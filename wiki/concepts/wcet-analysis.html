@@ -6,6 +6,18 @@
 <title>WCET analysis · Silent Zero wiki</title>
 <meta name="description" content="upper bounds on execution time, what they need, and where seL4 stands.">
 <link rel="canonical" href="https://silentzero.ooo/wiki/concepts/wcet-analysis.html">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://silentzero.ooo/wiki/concepts/wcet-analysis.html">
+<meta property="og:site_name" content="Silent Zero OS">
+<meta property="og:title" content="WCET analysis · Silent Zero wiki">
+<meta property="og:description" content="upper bounds on execution time, what they need, and where seL4 stands.">
+<meta property="og:image" content="https://silentzero.ooo/assets/og.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Silent Zero OS: Bare minimum. Verified. Real-time. An OS for the AI era.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/concepts/wcet-analysis.html#page", "url": "https://silentzero.ooo/wiki/concepts/wcet-analysis.html", "headline": "WCET analysis", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/concepts/wcet-analysis.html#crumbs"}, "description": "Upper bounds on execution time, what they need, and where seL4 stands.", "dateModified": "2026-11-14"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/concepts/wcet-analysis.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "WCET analysis", "item": "https://silentzero.ooo/wiki/concepts/wcet-analysis.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
 <link rel="alternate" type="text/markdown" href="/wiki/concepts/wcet-analysis.html.md">
 <link rel="icon" href="/favicon.ico?v=227f1130" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v=227f1130" type="image/svg+xml">
@@ -90,6 +102,9 @@ h1, h2, .titleblock .name {
   text-decoration-thickness: 2px; text-underline-offset: 0.35em;
 }
 .btn::after { content: "\00a0\2193"; color: var(--accent); }
+.btn.go::after { content: "\00a0\2192"; }
+.hero.nf { border-bottom: 0; min-height: 72vh; }
+.hero.nf .meta a { color: var(--muted); }
 .btn:hover { text-decoration-thickness: 3px; }
 .meta { color: var(--muted); font-size: 0.95rem; }
 

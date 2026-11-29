@@ -7,6 +7,7 @@ The Markdown in wiki/ is the source; Claude writes it to the rules in wiki/CLAUD
 that link to it. Pages without a type (the schema, the log, the rings) stay Markdown on GitHub."""
 import hashlib
 import html as _h
+import json
 import re
 import subprocess
 import sys
@@ -136,10 +137,43 @@ addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimatio
 mark();
 </script>"""
 
-def page(title, head, body, crumb, path="/", description="", markdown=True, full_title=None, in_wiki=True):
+def social(title, description, path, ld_type):
+    """Link previews in social media and chats: the same image as the start page (paper/ogshot.py), this page's title and line."""
+    e = _h.escape
+    return "\n".join([
+        f'<meta property="og:type" content="{"article" if ld_type == "TechArticle" else "website"}">',
+        f'<meta property="og:url" content="{SITE}{path}">',
+        f'<meta property="og:site_name" content="{PUBLIC_NAME} OS">',
+        f'<meta property="og:title" content="{e(title)}">',
+        *([f'<meta property="og:description" content="{e(description)}">'] if description else []),
+        f'<meta property="og:image" content="{SITE}/assets/og.png">',
+        '<meta property="og:image:width" content="2400">',
+        '<meta property="og:image:height" content="1260">',
+        f'<meta property="og:image:alt" content="{PUBLIC_NAME} OS: Bare minimum. Verified. Real-time. An OS for the AI era.">',
+        '<meta name="twitter:card" content="summary_large_image">'])
+
+def jsonld(title, description, path, ld_type, modified, in_wiki):
+    """Structured data for search engines and assistants (schema.org), without names: the page, where it sits, its licence and date."""
+    url = SITE + path
+    crumbs = [("Silent Zero OS", SITE + "/")] + ([("Wiki", SITE + "/wiki/")] if in_wiki and path != "/wiki/" else []) + [(title.split(" · ")[0], url)]
+    node = {"@type": ld_type, "@id": url + "#page", "url": url, ("headline" if ld_type == "TechArticle" else "name"): title.split(" · ")[0],
+            "inLanguage": "en", "isPartOf": {"@id": SITE + "/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/",
+            "breadcrumb": {"@id": url + "#crumbs"}}
+    if description:
+        node["description"] = description[0].upper() + description[1:]
+    if modified:
+        node["dateModified"] = modified
+    trail = {"@type": "BreadcrumbList", "@id": url + "#crumbs",
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}
+    site = {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": PUBLIC_NAME + " OS", "inLanguage": "en"}
+    data = {"@context": "https://schema.org", "@graph": [node, trail, site]}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+def page(title, head, body, crumb, path="/", description="", markdown=True, full_title=None, in_wiki=True, modified=None, ld_type="WebPage", noindex=False):
     back = '<li><a href="/">\u2190 The paper</a></li>' + ('' if title == "Wiki" or not in_wiki else '<li><a href="/wiki/">\u2190 Wiki index</a></li>')
     toc = back.replace('<li>', '<li class="toc-back">') + '<li><a href="#top">↑ Top</a></li>' + "".join(
         f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>' for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body))
+    shown = full_title if full_title else (PUBLIC_NAME + " wiki" if title == "Wiki" else title + " · " + PUBLIC_NAME + " wiki")
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -148,6 +182,9 @@ def page(title, head, body, crumb, path="/", description="", markdown=True, full
 <title>{_h.escape(full_title) if full_title else (PUBLIC_NAME + " wiki" if title == "Wiki" else _h.escape(title) + " · " + PUBLIC_NAME + " wiki")}</title>
 {('<meta name="description" content="' + _h.escape(description) + '">') if description else ""}
 <link rel="canonical" href="{SITE}{path}">
+{'<meta name="robots" content="noindex">' if noindex else ""}
+{social(shown, description, path, ld_type)}
+{'' if noindex else jsonld(shown, description, path, ld_type, modified, in_wiki)}
 {('<link rel="alternate" type="text/markdown" href="' + md_url(path) + '">') if markdown else ""}
 <link rel="icon" href="/favicon.ico?v={iv}" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v={iv}" type="image/svg+xml">
@@ -224,7 +261,7 @@ for name, p in pages.items():
             + f'      <p class="ver">{" · ".join(bits)}</p>\n    </div>')
     out = p["file"].with_suffix(".html")
     plain = re.sub(r"\s+", " ", re.sub("<[^>]+>", "", _h.unescape(public(sub)))).strip()   # the one-line subtitle, for search results
-    out.write_text(page(public(p["title"]), head, html_body, CRUMB, path=p["url"], description=plain), encoding="utf-8")
+    out.write_text(page(public(p["title"]), head, html_body, CRUMB, path=p["url"], description=plain, modified=meta.get("updated"), ld_type="TechArticle"), encoding="utf-8")
     # the same page as clean Markdown for assistants and agents: public name, links to the other pages' Markdown (llmstxt.org)
     md = [f"# {public(p['title'])}", ""]
     if plain:
@@ -262,7 +299,7 @@ index_head = (f'    <div class="titleblock">\n      <h1 class="name">Wiki</h1>\n
               f'      <p class="sub">What the sources behind the paper show, page by page.</p>\n'
               f'      <p class="ver">{len(pages) - 1} pages · updated {date(pages["index"]["meta"].get("updated", "2026-01-01"))} · <a href="#how">How this wiki is made</a></p>\n    </div>')
 WIKI_DESC = "What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed."
-(wiki / "index.html").write_text(page("Wiki", index_head, index_body, f'<a href="/">{PUBLIC_NAME} OS</a>', path="/wiki/", description=WIKI_DESC), encoding="utf-8")
+(wiki / "index.html").write_text(page("Wiki", index_head, index_body, f'<a href="/">{PUBLIC_NAME} OS</a>', path="/wiki/", description=WIKI_DESC, modified=pages["index"]["meta"].get("updated"), ld_type="CollectionPage"), encoding="utf-8")
 (wiki / "index.html.md").write_text(f"# Silent Zero wiki\n\n> {WIKI_DESC}\n\n" + re.sub(r" \{#[\w-]+\}$", "", public(wikilinks(intro + cat, "index", markdown=True)), flags=re.M).strip() + "\n", encoding="utf-8")
 print(f"wiki: {written + 1} pages")
 
@@ -290,7 +327,7 @@ lx_body.append("</div>")
 lx_head = (f'    <div class="titleblock">\n      <h1 class="name">Lexicon</h1>\n'
            f'      <p class="sub">Every term in one line. G leads to the glossary, W to the wiki.</p>\n    </div>')
 (root / "lexicon").mkdir(exist_ok=True)
-(root / "lexicon" / "index.html").write_text(page("Lexicon", lx_head, "\n".join(lx_body), f'<a href="/">{PUBLIC_NAME} OS</a>', path="/lexicon/", description="Every term of the Silent Zero paper and wiki in one line.", markdown=False), encoding="utf-8")
+(root / "lexicon" / "index.html").write_text(page("Lexicon", lx_head, "\n".join(lx_body), f'<a href="/">{PUBLIC_NAME} OS</a>', path="/lexicon/", description="Every term of the Silent Zero paper and wiki in one line.", markdown=False, ld_type="DefinedTermSet"), encoding="utf-8")
 
 # --- the two doors, Use and Devel: real pages, also laid over the start page as sheets (paper/sheets.py, sheets.json) ---
 for _n in sheets.NAMES:
@@ -318,7 +355,9 @@ ll = [f"# {PUBLIC_NAME} OS", "",
       f"review status. Each wiki page has a clean Markdown version at its address plus `.md` (`page.html` is `page.html.md`).", "",
       "## Paper", "",
       f"- [{PUBLIC_NAME} OS, working paper ({'v' + version.split('-v')[-1]})]({SITE}/silent-zero.pdf): the full paper as PDF, always the newest version",
-      f"- [The paper as a web page]({SITE}/): the same argument with a short summary first, in English (header also in German, French, Spanish, Italian)", "",
+      f"- [The paper as a web page]({SITE}/): the same argument with a short summary first, in English (header also in German, French, Spanish, Italian)",
+      f"- [The paper as Markdown]({SITE}/index.html.md): the source text of the newest version, with its references",
+      f"- [Everything in one file]({SITE}/llms-full.txt): the paper, the two doors and every wiki page as one Markdown text", "",
       "## Start here", "",
       *[f"- [{sheets.DATA[n]['title']}]({SITE}/{sheets.DATA[n]['dir']}/index.html.md): {sheets.DATA[n]['description']}" for n in sheets.NAMES], "",
       "## Wiki", "",
@@ -338,4 +377,57 @@ ll += ["", "## Project", "",
 ll += [f"- [{public(p['title'])}]({SITE + md_url(p['url'])})" + (f" ({p['by']})" if p["by"] else "")
        for _, p, _ in sorted(catalogue, key=lambda t: t[1]["title"].lower()) if p["meta"]["type"] == "source"]
 (root / "llms.txt").write_text("\n".join(ll) + "\n", encoding="utf-8")
-print(f"agents: sitemap.xml ({len(urls)} urls), llms.txt, {len(catalogue) + 1} Markdown pages")
+
+# the paper as Markdown beside the start page, and llms-full.txt: the paper, the doors and every wiki page in one text
+paper_md = (root / "paper" / "src.md").read_text(encoding="utf-8")
+(root / "index.html.md").write_text(paper_md, encoding="utf-8")
+full = [f"# {PUBLIC_NAME} OS: everything in one file", "",
+        f"> The working paper ({version}), the two doors and every page of the wiki, as Markdown. Generated from the repository {REPO}; "
+        "text CC BY 4.0. Each part starts with a line that gives its address.", ""]
+full += ["---", "", f"Source: {SITE}/", "", paper_md.strip(), ""]
+for n in sheets.NAMES:
+    full += ["---", "", f"Source: {SITE}/{sheets.DATA[n]['dir']}/", "", (root / sheets.DATA[n]["dir"] / "index.html.md").read_text(encoding="utf-8").strip(), ""]
+for u in ["/wiki/"] + [p["url"] for _, p, _ in sorted(catalogue, key=lambda t: ([k for k, *_ in GROUPS].index(t[1]["meta"]["type"]), t[1]["title"].lower()))]:
+    f = root / md_url(u).lstrip("/")
+    if f.exists():
+        full += ["---", "", f"Source: {SITE}{u}", "", f.read_text(encoding="utf-8").strip(), ""]
+(root / "llms-full.txt").write_text("\n".join(full) + "\n", encoding="utf-8")
+
+# a page for addresses that do not exist (GitHub Pages serves 404.html): the start page's header, with a way back
+nf_links = " · ".join([f'<a href="/wiki/">Wiki</a>', f'<a href="/lexicon/">Lexicon</a>']
+                      + [f'<a href="/{sheets.DATA[n]["dir"]}/">{_h.escape(sheets.DATA[n]["tab"])}</a>' for n in sheets.NAMES])
+(root / "404.html").write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nothing here · {PUBLIC_NAME} OS</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico?v={iv}" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg?v={iv}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={iv}">
+<style>
+{css}
+</style>
+</head>
+<body>
+<header class="hero nf" id="top">
+  <div class="hero-inner">
+    <h1>Nothing here</h1>
+    <p class="lede">This page is not part of the bare minimum.</p>
+    <div class="titleblock">
+      <p class="name">{PUBLIC_NAME} OS</p>
+      <p class="sub">Bare minimum. Verified. Real-time. An OS for the AI era.</p>
+    </div>
+    <p class="status">The address may have moved, or it never existed. Everything else is one step away.</p>
+    <div class="actions">
+      <a class="btn go" href="/">Back to the paper</a>
+      <span class="meta">{nf_links}</span>
+    </div>
+  </div>
+</header>
+<footer><div><span class="about"><span>{PUBLIC_NAME} OS</span><span class="sep"> · </span><span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></span><span class="links"><a href="/">Paper</a> <a href="/wiki/">Wiki</a> <a href="{REPO}">GitHub</a> <a href="https://unwritten.studio/impressum">Imprint</a></span></div></footer>
+</body>
+</html>
+""", encoding="utf-8")
+print(f"agents: sitemap.xml ({len(urls)} urls), llms.txt, llms-full.txt, 404.html, {len(catalogue) + 1} Markdown pages")

@@ -200,6 +200,7 @@ page = f"""<!doctype html>
 <title>Silent Zero OS</title>
 <meta name="description" content="Silent Zero OS – Bare minimum. Verified. Real-time. An OS for the AI era. A working paper: a bootloader, a formally verified microkernel and the bare minimum to run AI safely and in real time, built entirely from existing open source.">
 <link rel="canonical" href="{SITE}/">
+<link rel="alternate" type="text/markdown" href="{SITE}/index.html.md">
 <!-- link previews in social media and chats; the image comes from paper/ogshot.py -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://silentzero.ooo/">
