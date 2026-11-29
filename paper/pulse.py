@@ -119,7 +119,7 @@ def band(root):
 
     return f"""<section class="pulse" id="activity" aria-label="Latest changes"><div>
 <div class="pulse-now">
-<p class="pulse-title"><span class="dot" aria-hidden="true"></span>Paper · Wiki · Project</p>
+<p class="pulse-title"><span class="dot" aria-hidden="true"></span>Latest changes</p>
 <p class="pulse-date"><time datetime="{last.isoformat()}">{_day(last)} {last.year}</time></p>
 <p class="pulse-meta">{active} active days in the last {DAYS // 7} weeks · <a href="#changes">All changes</a></p>
 <div class="strip" role="img" aria-label="{strip_label}">{"".join(cells)}</div>

@@ -85,13 +85,13 @@ h1, h2, .titleblock .name {
 .btn {
   font: 600 1.125rem/1.3 var(--font-text); color: var(--ink-deep);
   text-decoration: underline; text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px; text-underline-offset: 0.35em;
+  text-decoration-thickness: 1px; text-underline-offset: 0.35em;
 }
 .btn::after { content: "\00a0\2193"; color: var(--accent); }
 .btn.go::after { content: "\00a0\2192"; }
 .hero.nf { border-bottom: 0; min-height: 72vh; }
 .hero.nf .meta a { color: var(--muted); }
-.btn:hover { text-decoration-thickness: 3px; }
+.btn:hover { text-decoration-thickness: 2px; }
 .meta { color: var(--muted); font-size: 0.95rem; }
 
 .layout { padding-block: 4rem 6rem; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
@@ -207,7 +207,20 @@ footer .links { display: flex; gap: 1.4rem; }
 
 /* status line under the title block */
 .hero .status { max-width: var(--measure); margin: 1.6rem 0 0; color: var(--ink); }
-.hero .status a { hyphens: manual; }   /* no "Is-sues" in German */
+.hero .status a { hyphens: manual; }
+/* why, what, how: three large hooks with one sentence each, then the state of things */
+.hero .status p { margin: 1.6rem 0 0; }
+.wwh { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.5rem 1.6rem; margin: 2.4rem 0 0; }
+.wwh dt { font: 700 1rem/1.75 var(--font-text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-deep); }
+.wwh dt::after { content: ""; display: block; width: 1.4rem; height: 0; margin-top: 0.35rem; border-top: 1px solid var(--accent); }
+/* a signpost under the three questions: the way for users points left, the way for developers right, as the tabs lie */
+.signpost { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; margin: 2.6rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--rule); }
+.signpost a { font-weight: 600; color: var(--ink-deep); text-decoration: none; }
+.signpost a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.25em; }
+.signpost .l::before { content: "\2190\00a0"; color: var(--accent); }
+.signpost .r::after { content: "\00a0\2192"; color: var(--accent); }
+.wwh dd { margin: 0; }
+@media (max-width: 45rem) { .wwh { grid-template-columns: 1fr; gap: 0.35rem; } .wwh dd { margin-bottom: 1.2rem; } }   /* no "Is-sues" in German */
 
 /* wide figures extend only to the right while the contents column is visible */
 @media (min-width: 76rem) {
