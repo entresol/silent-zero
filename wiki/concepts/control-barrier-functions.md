@@ -1,9 +1,9 @@
 ---
 type: concept
 status: reviewed
-sources: [2026-yu-safe-night-vla, 2025-hu-vlsa-vision-language, 2026-park-your-model-already, 2026-agarwal-multi-link-safety, 2026-tsinghua-libero-safety-comprehensive, 2026-unverified-silent-failures-physical]
+sources: [2026-yu-safe-night-vla, 2025-hu-vlsa-vision-language, 2026-park-your-model-already, 2026-agarwal-multi-link-safety, 2026-tsinghua-libero-safety-comprehensive, 2026-unverified-silent-failures-physical, 2026-cao-anytime-valid-runtime]
 short: Filter keeping a robot inside safe states
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 # Control barrier functions
@@ -21,6 +21,8 @@ Five papers in the wiki put a CBF filter behind a frozen vision-language-action 
 - A thermal-perception policy with a joint-space filter on a Franka arm: the barrier is on link spheres against a box, the tabletop and a wall that the authors modelled, not perceived; the paper states no theorem and reports success rates, not collision counts, with the filter raising mirror rejection of the full model from 4 to 15 of 20 trials in normal light, scored on the first predicted step ([[2026-yu-safe-night-vla]], Table II).
 
 In the first three, the guarantee is conditional on a geometry that perception supplies, and each reports collisions that remain; the chunk-level filter reports neither a guarantee beyond the statement that its constraint enforces forward invariance nor collision counts. None proves the filter, its perception or the controller below it. The thermal-perception paper adds that a blocked policy often keeps proposing similar actions, so being stopped and colliding can end in the same task failure ([[2026-yu-safe-night-vla]], §V-B). A literature review names the same weakness: the guarantees weaken when state estimates are stale, the dynamics model is wrong or the action representation differs from the one the proof assumes ([[2026-unverified-silent-failures-physical]], §11). When no safe action exists the systems differ: one executes the nominal action, one stops ([[2026-agarwal-multi-link-safety]], [[2026-park-your-model-already]]).
+
+A sixth paper monitors the certificate instead of filtering: it tests closed-loop data for evidence that a learned barrier's drift condition no longer fits, with a stated false-alarm bound, and stops the arm on an alarm; in simulation it cut unsafe trajectories of a π0.5 policy under injected faults from 46.11 to 10.56 per cent ([[2026-cao-anytime-valid-runtime]], Table 2). The authors prove a false-alarm bound; detection power and delay are left to future work (§6).
 
 ## Related
 

@@ -1,8 +1,8 @@
 ---
 type: design
 status: reviewed
-sources: [nd-coreboot-architecture, nd-coreboot-vboot, nd-chromeos-verified-boot, nd-uboot-verified-boot, nd-raspberrypi-boot, nd-tfa-firmware-design, nd-opensbi, nd-sel4-x64-platform, nd-sel4-microkit-user-manual, nd-sel4-verified-configurations, 2018-cook-model-checking-boot, 2020-straznickas-verified-first-stage, 2021-tao-dice-formally-verified, 2026-sel4-release-17, nd-sel4-supported-platforms, 2024-riscv-privileged-isa-manual, nd-coreboot-payloads, nd-heads, nd-linuxboot]
-updated: 2026-11-28
+sources: [nd-coreboot-architecture, nd-coreboot-vboot, nd-chromeos-verified-boot, nd-uboot-verified-boot, nd-raspberrypi-boot, nd-tfa-firmware-design, nd-opensbi, nd-sel4-x64-platform, nd-sel4-microkit-user-manual, nd-sel4-verified-configurations, 2018-cook-model-checking-boot, 2020-straznickas-verified-first-stage, 2021-tao-dice-formally-verified, 2026-sel4-release-17, nd-sel4-supported-platforms, 2024-riscv-privileged-isa-manual, nd-coreboot-payloads, nd-heads, nd-linuxboot, nd-dasharo-overview, nd-apple-boot-apple-silicon, nd-apple-startup-disk-policy]
+updated: 2026-11-29
 ---
 
 # The bootloader
@@ -43,6 +43,8 @@ Release 17.0.0 of seL4 (30 October 2026) fixes a missing instruction-cache flush
 
 Our reading of the second video: the zOS loader now sits where the paper puts it, between the firmware and the kernel, and the check works on the real kernel image, not on a stand-in. It is still a hash stored next to the image, so it catches accidents, not someone who can rewrite both; the signature is the next step. The loader itself, OpenSBI and seL4's ELF loader remain assumed. Built with GCC 15.2 the loader is 7,333 bytes for this model and 7,809 bytes for QEMU's `virt` machine, between seven tenths and three quarters of it the renderer and its font data ([loader README](https://github.com/entresol/silent-zero/tree/main/loader#size)).
 
+Two further references: [[nd-dasharo-overview]] lists the boards on which the Dasharo firmware distribution, mostly built on coreboot, is supported (in its openness table no row reaches -100%), and Apple documents a boot chain whose per-system policy, signed by a key inside the chip, lets the owner choose Full, Reduced or Permissive security; only Permissive allows a custom kernel, and Apple does not support that ([[apple-silicon-boot]], [[nd-apple-startup-disk-policy]]). Our reading: the policy shows a user-controlled choice of trust, which the paper's loader does not have (it has no configuration); whether any zOS or seL4 loader can run there is not answered.
+
 ## The paper and its sources
 
 - Section 3's "Boot code lies outside seL4's verified configurations" is confirmed by [[nd-sel4-verified-configurations]].
@@ -50,6 +52,7 @@ Our reading of the second video: the zOS loader now sits where the paper puts it
 - "What the loader has measured itself": our reading: on the PC, Arm and Pi rows above, firmware has run before the loader, some of it closed. The loader can hash stored firmware images, as coreboot's measurements do, but cannot attest what actually ran before it; the first screen can only mark that as assumed, as the paper says.
 
 - On a PC, [[heads]] is a Linux payload in the coreboot ROM that measures into a TPM and checks signed files with keys the user holds; it keeps the closed Intel parts beneath it and needs a re-signing step after every kernel update ([[nd-heads]]). [[linuxboot]] makes a Linux kernel and initramfs the loader, and Heads is one of its runtimes ([[nd-linuxboot]], [[nd-heads]]). Our reading: both bound the design range around a loader that the paper describes as checking one signed image.
+
 
 ## Open
 

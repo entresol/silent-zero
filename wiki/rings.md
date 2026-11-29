@@ -140,9 +140,9 @@ Vendor firmware, distributions and other platforms; for the daily run once the t
 - [x] nd-heads
 - [x] nd-linuxboot
 - [x] nd-oreboot
-- [ ] nd-dasharo-overview
-- [ ] nd-apple-boot-apple-silicon
-- [ ] nd-apple-startup-disk-policy
+- [x] nd-dasharo-overview
+- [x] nd-apple-boot-apple-silicon
+- [x] nd-apple-startup-disk-policy
 - [ ] nd-asahi-m1n1
 - [ ] 2023-tcg-pc-client-firmware-profile
 

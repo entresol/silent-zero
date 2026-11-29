@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-11-29 · Site
+
+The wiki worked in four sources: a preprint on monitoring learned barrier certificates for robot policies, and three pages on firmware (the Dasharo supported-hardware list and two Apple documents on the Mac boot process and its security policies). Four source pages and one system page (apple-silicon-boot) were created. The pages on simplex, the safety path, control barrier functions, coreboot, Heads, the bootloader and the root of trust changed in substance. New lexicon term: Apple silicon boot. The Monday lint did not run today.
+
 ## 2026-11-28 · Site
 
 The wiki worked in four sources: a preprint comparing four ways to run robot action chunks on stale observations, and three pages on open PC and RISC-V firmware (the Heads project wiki, the LinuxBoot page, the oreboot README). Four source pages and three system pages (heads, linuxboot, oreboot) were created. The pages on action chunking, real-time loops, coreboot and the bootloader changed in substance. New lexicon terms: Heads, LinuxBoot, oreboot. The Monday lint did not run today.

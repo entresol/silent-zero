@@ -2,7 +2,7 @@
 
 > A simple safe controller guarding an untrusted one; tested with learned controllers.
 
-Concept · LLM reviewed · updated 2026-11-21 · 4 sources · https://silentzero.ooo/wiki/concepts/simplex.html
+Concept · LLM reviewed · updated 2026-11-29 · 5 sources · https://silentzero.ooo/wiki/concepts/simplex.html
 
 A pattern for running a controller one cannot trust: a high-performance controller drives the system, a simple safe controller stands by, and a safety monitor decides when to switch to the safe one. It was first proposed to test new controllers safely on safety-critical systems and to update control software online, by Sha, Rajkumar and Gagliardi in 1994 and Seto et al. in 1998; it is now used to make learned controllers usable in such systems ([The Use of the Simplex Architecture to Enhance Safety in Deep-Learning-Powered Autonomous Systems](https://silentzero.ooo/wiki/sources/2025-nesti-use-simplex-architecture.html.md), §2.2).
 
@@ -23,6 +23,8 @@ A 2026 research agenda uses Simplex as the runtime layer for foundation-model-en
 
 A 2026 preprint builds the switching rule from design-time artifacts, with several certified safe controllers and a switch between them. In simulation a one-step prediction kept a ground robot within its limit when the model was matched, but on hardware only a horizon of about 15 control periods did so in every configuration ([context-dependent regions of attraction for a multi-candidate Simplex](https://silentzero.ooo/wiki/sources/2026-jager-context-dependent-runtime.html.md), §IV-C, §IV-E1).
 
+A 2026 preprint adds a monitor of the certificate itself: it audits a learned barrier function from observed closed-loop runs with a sequential test, claims a bound on false alarms (conditional on the certificate holding, per episode) and, on an alarm, triggers a protective stop. In a simulation of a π0.5 policy with six injected faults, the stop cut trajectories that left a workspace box from 46.11 to 10.56 per cent. The authors say it detects evidence against the certificate, not an approaching unsafe state ([Anytime-valid monitoring of learned barrier certificates](https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html.md), Remark 5, Table 2). Our reading: a trigger of this kind belongs beside the switching rule, and its alarm still needs a fallback that does not depend on the learned side.
+
 ## Open questions
 
 - The Silent Zero paper dates the pattern to 2001 and cites Sha 2001; [The Use of the Simplex Architecture to Enhance Safety in Deep-Learning-Powered Autonomous Systems](https://silentzero.ooo/wiki/sources/2025-nesti-use-simplex-architecture.html.md) dates it to 1994.
@@ -31,6 +33,7 @@ A 2026 preprint builds the switching rule from design-time artifacts, with sever
 ## Sources
 
 - [a neuro-symbolic assurance agenda for learning-enabled CPS](https://silentzero.ooo/wiki/sources/2026-zheng-assuring-learning-enabled.html.md)
+- [Anytime-valid monitoring of learned barrier certificates](https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html.md)
 - [context-dependent regions of attraction for a multi-candidate Simplex](https://silentzero.ooo/wiki/sources/2026-jager-context-dependent-runtime.html.md)
 - [Synergistic Simplex](https://silentzero.ooo/wiki/sources/2026-bansal-synergistic-simplex-cooperative.html.md)
 - [The Use of the Simplex Architecture to Enhance Safety in Deep-Learning-Powered Autonomous Systems](https://silentzero.ooo/wiki/sources/2025-nesti-use-simplex-architecture.html.md)

@@ -475,7 +475,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <div class="titleblock">
       <h1 class="name">Heads</h1>
       <p class="sub">coreboot plus a Linux payload that measures into a TPM and checks boot files signed with the user’s keys; tamper-evident, not tamper-proof.</p>
-      <p class="ver">System · <a href="/wiki/#how">LLM reviewed</a> · updated 28 Nov 2026 · 1 source</p>
+      <p class="ver">System · <a href="/wiki/#how">LLM reviewed</a> · updated 29 Nov 2026 · 2 sources</p>
     </div>
   </div>
 </header>
@@ -486,6 +486,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <p>Open-source firmware for laptops and servers that puts a Linux payload into the coreboot ROM, measures each boot step into a TPM and checks signed boot files with keys the user holds (<a href="/wiki/sources/nd-heads.html">Heads: the project wiki’s overview</a>). According to a summary of a 2020 talk on the project’s wiki, it is tamper-evident, not tamper-proof: it detects tampering and alerts the user instead of blocking, and the signing keys are the user’s.</p>
 <h2 id="state-november-2026">State, November 2026</h2>
 <p>The project wiki lists boards from several makers, among them ThinkPads, MSI PRO Z690 and Z790, NovaCustom and Nitropad (<a href="/wiki/sources/nd-heads.html">Heads: the project wiki’s overview</a>). It is a payload of <a href="/wiki/systems/coreboot.html">coreboot</a>; the closed Intel parts beneath it are measured, not replaced. A summary of a 2024 design session calls re-signing after each kernel update the central usability problem and says it blocks mainstream adoption. The page calls Heads and its wiki free and open source and links its GitHub repository; it gives no release, version or licence text, so the licence is not covered by the wiki’s sources.</p>
+<p>The Dasharo documentation lists a laptop package that moves from coreboot with UEFI to coreboot with Heads (<a href="/wiki/sources/nd-dasharo-overview.html">Dasharo: supported hardware</a>).</p>
 <h2 id="open-questions">Open questions</h2>
 <ul>
 <li>Whether Heads’ checks could govern a signed static image instead of a Linux kernel, and what Heads would measure then. See <a href="/wiki/design/bootloader.html">The bootloader</a>.</li>
@@ -493,7 +494,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 
 <h2 id="page-sources">Sources</h2>
 <p class="links-note">What this page rests on.</p>
-<ul class="linked-from"><li><a href="/wiki/sources/nd-heads.html">Heads: the project wiki&#x27;s overview</a></li></ul>
+<ul class="linked-from"><li><a href="/wiki/sources/nd-dasharo-overview.html">Dasharo: supported hardware</a></li><li><a href="/wiki/sources/nd-heads.html">Heads: the project wiki&#x27;s overview</a></li></ul>
 <h2 id="related-pages">Related pages</h2>
 <p class="links-note">Pages this one links to, and pages that link here.</p>
 <ul class="linked-from"><li><a href="/wiki/design/bootloader.html">The bootloader</a> <span class="kind">Design</span></li><li><a href="/wiki/systems/coreboot.html">coreboot</a> <span class="kind">System</span></li></ul>

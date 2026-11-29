@@ -1,8 +1,8 @@
 # Control barrier functions
 
-> A filter that keeps a robot’s commanded motion inside a safe set; five VLA filters, guarantees conditional on perception or on modelled geometry.
+> A filter that keeps a robot’s commanded motion inside a safe set; five VLA filters and a monitor of the certificate, guarantees conditional on perception or on modelled geometry.
 
-Concept · LLM reviewed · updated 2026-11-26 · 6 sources · https://silentzero.ooo/wiki/concepts/control-barrier-functions.html
+Concept · LLM reviewed · updated 2026-11-29 · 7 sources · https://silentzero.ooo/wiki/concepts/control-barrier-functions.html
 
 A control barrier function (CBF) turns "stay away from the obstacle" into a condition on a robot's commanded motion. The safe states form the set where a function h(x) is at least zero. A quadratic program picks the control closest to the policy's nominal command that still satisfies the condition that h may fall no faster than a rate set by a design function (ḣ ≥ −α(h)). If the robot starts inside the set, the condition keeps it there ([VLSA and AEGIS, a barrier-function layer for VLA policies](https://silentzero.ooo/wiki/sources/2025-hu-vlsa-vision-language.html.md), §III, §IV-C). Used as a safety filter between a learned policy and the arm, it leaves the policy's action untouched when no risk is near and corrects it otherwise.
 
@@ -18,6 +18,8 @@ Five papers in the wiki put a CBF filter behind a frozen vision-language-action 
 
 In the first three, the guarantee is conditional on a geometry that perception supplies, and each reports collisions that remain; the chunk-level filter reports neither a guarantee beyond the statement that its constraint enforces forward invariance nor collision counts. None proves the filter, its perception or the controller below it. The thermal-perception paper adds that a blocked policy often keeps proposing similar actions, so being stopped and colliding can end in the same task failure ([Safe-Night VLA, thermal perception and a barrier filter on a Franka arm](https://silentzero.ooo/wiki/sources/2026-yu-safe-night-vla.html.md), §V-B). A literature review names the same weakness: the guarantees weaken when state estimates are stale, the dynamics model is wrong or the action representation differs from the one the proof assumes ([Silent failures in physical AI, a literature review of runtime action authorization](https://silentzero.ooo/wiki/sources/2026-unverified-silent-failures-physical.html.md), §11). When no safe action exists the systems differ: one executes the nominal action, one stops ([multi-link safety filtering for VLA policies](https://silentzero.ooo/wiki/sources/2026-agarwal-multi-link-safety.html.md), [KNOWS, a safety filter steered by the policy's attention](https://silentzero.ooo/wiki/sources/2026-park-your-model-already.html.md)).
 
+A sixth paper monitors the certificate instead of filtering: it tests closed-loop data for evidence that a learned barrier's drift condition no longer fits, with a stated false-alarm bound, and stops the arm on an alarm; in simulation it cut unsafe trajectories of a π0.5 policy under injected faults from 46.11 to 10.56 per cent ([Anytime-valid monitoring of learned barrier certificates](https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html.md), Table 2). The authors prove a false-alarm bound; detection power and delay are left to future work (§6).
+
 ## Related
 
 [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md), [Simplex architecture](https://silentzero.ooo/wiki/concepts/simplex.html.md), [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md), [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md).
@@ -29,6 +31,7 @@ In the first three, the guarantee is conditional on a geometry that perception s
 
 ## Sources
 
+- [Anytime-valid monitoring of learned barrier certificates](https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html.md)
 - [KNOWS, a safety filter steered by the policy's attention](https://silentzero.ooo/wiki/sources/2026-park-your-model-already.html.md)
 - [LIBERO-Safety, a benchmark for physical and semantic safety of VLA models](https://silentzero.ooo/wiki/sources/2026-tsinghua-libero-safety-comprehensive.html.md)
 - [multi-link safety filtering for VLA policies](https://silentzero.ooo/wiki/sources/2026-agarwal-multi-link-safety.html.md)
