@@ -277,3 +277,11 @@ Source added to the pool today, daily run (a May 2026 preprint found late). Crea
 ## [2026-11-28] ingest | nd-heads, nd-linuxboot, nd-oreboot
 
 Backlog, in the order of the rings (firmware and boot, periphery); no decision is open, so the limit did not hold. Created: three source pages, all read in full (the Heads page's linked talks and articles not read; its talk summaries are the wiki's own words) and the system pages [[heads]], [[linuxboot]] and [[oreboot]]. Changed: [[coreboot]] (a paragraph on the three), [[bootloader]] (a bullet and sources), index, rings. The fact checks flagged about 25 points, mostly lost hedges ("plans to support", "primarily", "in many cases"), a wrongly dated LinuxBoot claim and unmarked inferences; all fixed. Open: Heads' and oreboot's licences and release states are not in the sources, and whether Heads' flash write protection holds on each board is unanswered. No question for the team.
+
+## [2026-11-29] ingest | 2026-cao-anytime-valid-runtime
+
+Source added to the pool today, daily run. Created: one source page, read in part (main text and conclusion; proofs and most appendix tables not read; no claim rests on them). Changed: [[simplex]], [[safety-path]] and [[control-barrier-functions]] (a monitor of the certificate, with its limits), index. The statistic bounds false alarms, not missed detections, and the experiment is in simulation with six hand-picked faults; the pages say so. No question for the team.
+
+## [2026-11-29] ingest | nd-dasharo-overview, nd-apple-boot-apple-silicon, nd-apple-startup-disk-policy
+
+Backlog, in the order of the rings (firmware and boot, periphery); no decision is open, so the limit did not hold. Created: three source pages, all read in full (single documentation pages), and the system page [[apple-silicon-boot]]. Changed: [[coreboot]] (the supported boards and openness table), [[heads]] (a laptop package), [[bootloader]] and [[root-of-trust]] (a paragraph each), index, rings. The Dasharo page, contrary to the pool's note, says nothing about measured or verified boot; the page says so. The Apple pages are Apple's own words and say nothing on proofs. nd-asahi-m1n1 and the TCG profile remain in the backlog. No question for the team.

@@ -37,3 +37,5 @@ Each boot stage checks the next against a signature before running it, starting 
 
 - [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md)
 - [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md)
+- [Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md)
+- [Apple: Startup Disk security policy control for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-startup-disk-policy.html.md)

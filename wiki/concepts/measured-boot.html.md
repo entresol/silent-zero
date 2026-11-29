@@ -30,3 +30,4 @@ DICE's engine and first layer have a verified implementation: memory safe, funct
 
 - [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md)
 - [Verified boot](https://silentzero.ooo/wiki/concepts/verified-boot.html.md)
+- [Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md)
