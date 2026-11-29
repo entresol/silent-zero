@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://silentzero.ooo/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://silentzero.ooo/lexicon/</loc></url>
   <url><loc>https://silentzero.ooo/use/</loc></url>
   <url><loc>https://silentzero.ooo/devel/</loc></url>
-  <url><loc>https://silentzero.ooo/wiki/concepts/action-chunking.html</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/concepts/action-chunking.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/agent-operating-systems.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html</loc><lastmod>2026-10-31</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/confused-deputy.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/concepts/control-barrier-functions.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/concepts/control-barrier-functions.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/functional-correctness.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/information-flow-control.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/iommu.html</loc><lastmod>2026-11-02</lastmod></url>
@@ -18,21 +18,21 @@
   <url><loc>https://silentzero.ooo/wiki/concepts/mixed-criticality.html</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/model-context-protocol.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/object-capabilities.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/concepts/prompt-injection.html</loc><lastmod>2026-11-21</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/concepts/proof-automation.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/concepts/prompt-injection.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/concepts/proof-automation.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/risc-v.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/safety-certification.html</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/concepts/simplex.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/concepts/simplex.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/time-protection.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/verified-boot.html</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/wcet-analysis.html</loc><lastmod>2026-11-14</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/design/bootloader.html</loc><lastmod>2026-10-31</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/design/bootloader.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/design/broker.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/design/drivers.html</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/design/kernel.html</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/design/real-time-loops.html</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/design/root-of-trust.html</loc><lastmod>2026-11-02</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/design/safety-path.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/design/real-time-loops.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/design/root-of-trust.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/design/safety-path.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/design/static-system.html</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/1988-hardy-confused-deputy-or.html</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html</loc><lastmod>2026-10-29</lastmod></url>
@@ -76,15 +76,18 @@
   <url><loc>https://silentzero.ooo/wiki/sources/2025-zhao-verifying-device-drivers.html</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-abi-research-rtos-robotics-ranking.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-agarwal-multi-link-safety.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/2026-agouzoul-understanding-asynchronous-inference.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-ahn-promise-proof-automation.html</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-anthropic-project-glasswing-initial.html</loc><lastmod>2026-10-31</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-anthropic-project-glasswing-securing.html</loc><lastmod>2026-10-31</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-bansal-synergistic-simplex-cooperative.html</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-bower-cohesix-research-operating.html</loc><lastmod>2026-10-31</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-chen-ravel-asynchronous-rolling.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-chen-typego-os-runtime.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-elisa-enabling-linux-safety.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-google-opentitan-shipping-production.html</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof-osdi.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html</loc><lastmod>2026-10-31</lastmod></url>
@@ -140,27 +143,43 @@
   <url><loc>https://silentzero.ooo/wiki/sources/2026-trustworthy-guaranteeing-timeliness-mcs.html</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-trustworthy-lionsos.html</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-trustworthy-where-are-we.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/2026-tsinghua-libero-safety-comprehensive.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-tyler-smt-based-deductive.html</loc><lastmod>2026-10-29</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/2026-unverified-autoreal-sel4-proof.html</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/2026-unverified-silent-failures-physical.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-wang-agentic-os-kernel.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-wang-real-time-robot.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-wu-mosaic-knowledge-guided.html</loc><lastmod>2026-11-07</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-xu-safel4-rethinking-safe.html</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/2026-yu-safe-night-vla.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-zhao-agate-capability-microkernels.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-zhao-agenticos-intent-oriented.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-zheng-assuring-learning-enabled.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-zheng-llm-agent-capabilities.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/nd-amd-opensil.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/nd-apple-startup-disk-policy.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/nd-caliptra.html</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/nd-chromeos-verified-boot.html</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/nd-coreboot-amd-psp.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/nd-coreboot-architecture.html</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/nd-coreboot-intel-fsp.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/nd-coreboot-measured-boot.html</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/nd-coreboot-payloads.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/nd-coreboot-vboot.html</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/nd-dasharo-overview.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/nd-heads.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/nd-intel-fsp-binaries.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/nd-linux-landlock-unprivileged-access.html</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/nd-linux-real-time-preemption.html</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/nd-linuxboot.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/nd-mars-research-atmosphere.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/nd-me-cleaner.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/nd-nvidia-openshell-overview.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/nd-opensbi.html</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/nd-oreboot.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/nd-raspberrypi-boot.html</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/nd-riscv-international-about.html</loc><lastmod>2026-10-31</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html</loc><lastmod>2026-10-29</lastmod></url>
@@ -179,15 +198,22 @@
   <url><loc>https://silentzero.ooo/wiki/sources/nd-uboot-verified-boot.html</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/agate.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/agentos.html</loc><lastmod>2026-11-01</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/systems/amd-opensil.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/systems/amd-psp.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/systems/apple-silicon-boot.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/atmosphere.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/cheriot.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/cohesix.html</loc><lastmod>2026-10-31</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/systems/coreboot.html</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/systems/coreboot.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/cva6.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/elisa.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/systems/heads.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/systems/intel-fsp.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/systems/intel-me.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/intentcap.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/kataos.html</loc><lastmod>2026-10-31</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/landlock.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/systems/linuxboot.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/lionsos.html</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/microkit.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/mxc.html</loc><lastmod>2026-11-21</lastmod></url>
@@ -195,6 +221,7 @@
   <url><loc>https://silentzero.ooo/wiki/systems/opensbi.html</loc><lastmod>2026-10-31</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/openshell.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/opentitan.html</loc><lastmod>2026-10-31</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/systems/oreboot.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/pikeos.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/preempt-rt.html</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/systems/qnx.html</loc><lastmod>2026-11-21</lastmod></url>

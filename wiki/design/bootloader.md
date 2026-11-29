@@ -1,8 +1,8 @@
 ---
 type: design
 status: reviewed
-sources: [nd-coreboot-architecture, nd-coreboot-vboot, nd-chromeos-verified-boot, nd-uboot-verified-boot, nd-raspberrypi-boot, nd-tfa-firmware-design, nd-opensbi, nd-sel4-x64-platform, nd-sel4-microkit-user-manual, nd-sel4-verified-configurations, 2018-cook-model-checking-boot, 2020-straznickas-verified-first-stage, 2021-tao-dice-formally-verified, 2026-sel4-release-17, nd-sel4-supported-platforms, 2024-riscv-privileged-isa-manual]
-updated: 2026-10-31
+sources: [nd-coreboot-architecture, nd-coreboot-vboot, nd-chromeos-verified-boot, nd-uboot-verified-boot, nd-raspberrypi-boot, nd-tfa-firmware-design, nd-opensbi, nd-sel4-x64-platform, nd-sel4-microkit-user-manual, nd-sel4-verified-configurations, 2018-cook-model-checking-boot, 2020-straznickas-verified-first-stage, 2021-tao-dice-formally-verified, 2026-sel4-release-17, nd-sel4-supported-platforms, 2024-riscv-privileged-isa-manual, nd-coreboot-payloads, nd-heads, nd-linuxboot, nd-dasharo-overview, nd-apple-boot-apple-silicon, nd-apple-startup-disk-policy]
+updated: 2026-11-29
 ---
 
 # The bootloader
@@ -19,7 +19,7 @@ In zOS the bootloader "checks one signed, static system image and starts it, or 
 
 | Platform | What runs before it | How the kernel is started today | Source |
 | --- | --- | --- | --- |
-| PC (x86-64) | vendor firmware and, with coreboot, its stages up to the payload | a Multiboot loader such as GRUB or syslinux; Microkit requires a Multiboot 2 loader | [[nd-coreboot-architecture]], [[nd-sel4-x64-platform]], [[nd-sel4-microkit-user-manual]] |
+| PC (x86-64) | vendor firmware and, with coreboot, its stages up to the payload | a Multiboot loader such as GRUB or syslinux; Microkit requires a Multiboot 2 loader; coreboot's payloads include a static ELF binary and GRUB2 | [[nd-coreboot-architecture]], [[nd-coreboot-payloads]], [[nd-sel4-x64-platform]], [[nd-sel4-microkit-user-manual]] |
 | Arm boards | on Arm's reference platforms TF-A's BL1, BL2 and BL31; on vendor boards often a vendor ROM in place of BL1 and BL2 | U-Boot loads the Microkit image, and the Microkit loader starts seL4 | [[nd-tfa-firmware-design]], [[nd-sel4-microkit-user-manual]] |
 | Raspberry Pi 4 and 5 | ROM and EEPROM bootloader, on the Pi 4 also the GPU firmware; on the Pi 5 the bootloader loads the kernel image itself | for Microkit on the Pi 4B, U-Boot, then the Microkit loader | [[nd-raspberrypi-boot]], [[nd-sel4-microkit-user-manual]] |
 | RISC-V | OpenSBI in machine mode; on the HiFive Premier P550 firmware, then OpenSBI and U-Boot from SPI flash | U-Boot, or OpenSBI with the image as its payload, then the Microkit loader | [[nd-opensbi]], [[nd-sel4-microkit-user-manual]], [[nd-sel4-supported-platforms]] |
@@ -43,11 +43,16 @@ Release 17.0.0 of seL4 (30 October 2026) fixes a missing instruction-cache flush
 
 Our reading of the second video: the zOS loader now sits where the paper puts it, between the firmware and the kernel, and the check works on the real kernel image, not on a stand-in. It is still a hash stored next to the image, so it catches accidents, not someone who can rewrite both; the signature is the next step. The loader itself, OpenSBI and seL4's ELF loader remain assumed. Built with GCC 15.2 the loader is 7,333 bytes for this model and 7,809 bytes for QEMU's `virt` machine, between seven tenths and three quarters of it the renderer and its font data ([loader README](https://github.com/entresol/silent-zero/tree/main/loader#size)).
 
+Two further references: [[nd-dasharo-overview]] lists the boards on which the Dasharo firmware distribution, mostly built on coreboot, is supported (in its openness table no row reaches -100%), and Apple documents a boot chain whose per-system policy, signed by a key inside the chip, lets the owner choose Full, Reduced or Permissive security; only Permissive allows a custom kernel, and Apple does not support that ([[apple-silicon-boot]], [[nd-apple-startup-disk-policy]]). Our reading: the policy shows a user-controlled choice of trust, which the paper's loader does not have (it has no configuration); whether any zOS or seL4 loader can run there is not answered.
+
 ## The paper and its sources
 
 - Section 3's "Boot code lies outside seL4's verified configurations" is confirmed by [[nd-sel4-verified-configurations]].
 - "No fallback": coreboot's vboot falls back automatically between two signed read-write slots, and to a read-only recovery firmware that reinstalls from external media, possibly with the user's help ([[nd-coreboot-vboot]]). The Raspberry Pi's own firmware offers `tryboot` and partition walks for A/B schemes below any loader ([[nd-raspberrypi-boot]]). Our reading: the paper's loader has one image, so a failed update leaves the robot stopped where vboot would boot the previous signed version; once nothing verifies, both end with a person. On a Pi, the firmware's fallback would have to be configured off, or accepted below the loader.
 - "What the loader has measured itself": our reading: on the PC, Arm and Pi rows above, firmware has run before the loader, some of it closed. The loader can hash stored firmware images, as coreboot's measurements do, but cannot attest what actually ran before it; the first screen can only mark that as assumed, as the paper says.
+
+- On a PC, [[heads]] is a Linux payload in the coreboot ROM that measures into a TPM and checks signed files with keys the user holds; it keeps the closed Intel parts beneath it and needs a re-signing step after every kernel update ([[nd-heads]]). [[linuxboot]] makes a Linux kernel and initramfs the loader, and Heads is one of its runtimes ([[nd-linuxboot]], [[nd-heads]]). Our reading: both bound the design range around a loader that the paper describes as checking one signed image.
+
 
 ## Open
 

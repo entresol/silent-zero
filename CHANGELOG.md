@@ -4,6 +4,26 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-11-29 · Site
+
+The wiki worked in four sources: a preprint on monitoring learned barrier certificates for robot policies, and three pages on firmware (the Dasharo supported-hardware list and two Apple documents on the Mac boot process and its security policies). Four source pages and one system page (apple-silicon-boot) were created. The pages on simplex, the safety path, control barrier functions, coreboot, Heads, the bootloader and the root of trust changed in substance. New lexicon term: Apple silicon boot. The Monday lint did not run today.
+
+## 2026-11-28 · Site
+
+The wiki worked in four sources: a preprint comparing four ways to run robot action chunks on stale observations, and three pages on open PC and RISC-V firmware (the Heads project wiki, the LinuxBoot page, the oreboot README). Four source pages and three system pages (heads, linuxboot, oreboot) were created. The pages on action chunking, real-time loops, coreboot and the bootloader changed in substance. New lexicon terms: Heads, LinuxBoot, oreboot. The Monday lint did not run today.
+
+## 2026-11-27 · Site
+
+The wiki worked in four sources: CARI, a preprint on injecting instructions through the runtime feedback of a component a coding agent must call, and three READMEs on PC firmware (Intel's FSP binaries, AMD's openSIL, the me_cleaner project's account of the Intel ME). Four source pages were created, and two system pages, Intel ME and AMD openSIL. Pages changed in substance: prompt injection (a further attack path and its measured defences), root of trust, Intel FSP, AMD PSP and coreboot (what the three READMEs add). New lexicon terms: Intel ME, AMD openSIL.
+
+## 2026-11-26 · Site
+
+The wiki worked in four sources: Safe-Night VLA, a thermal-perception robot policy with a barrier-function filter on modelled boundaries, and three pages of coreboot's documentation on payloads, the AMD Platform Security Processor and Intel's Firmware Support Package. Four source pages were created, with system pages for the AMD PSP and the FSP. The pages on control barrier functions, the safety path and coreboot changed in substance; the root-of-trust and bootloader pages got a line each. New lexicon terms: AMD PSP, Intel FSP.
+
+## 2026-11-25 · Site
+
+The wiki worked in three sources from the backlog: LIBERO-Safety, a benchmark of physical and semantic safety for robot policies with a chunk-level barrier filter, a single-author literature review of runtime action authorization for physical AI, and AutoReal, a 7-billion-parameter model that proves about half of a sample of seL4 theorems in Isabelle. Three source pages were created. The pages on control barrier functions, proof automation and the safety path changed in substance; no new lexicon terms.
+
 ## 2026-11-24-v0.19 · Paper
 
 Sections 5 and 6 now say what exists beside Silent Zero and what it does not settle. Section 5: Table 1 gains Atmosphere (a Rust microkernel verified with Verus), the agent sandboxes OpenShell and Microsoft Execution Containers, and the real-time stacks for certification, PikeOS and QNX with NVIDIA Halos. The paragraph on others building this adds Agate (a capability microkernel with a user-space broker), IntentCap (single-use capability leases checked outside the model), TypeGo and SpecOS, and says that most of these designs do not name real-time control as a goal, where it said that none does. A new paragraph describes the stacks built for certification that already sell the split between AI and safety, as their vendors describe it. Section 6: the clause on hardened Linux is narrower, because OpenShell and Microsoft's containers already deny by default and keep their policy outside the agent; what the pages read leave out is a grant bound to each call's recipient, data and parameters, and a proof of the enforcement. A new paragraph, "Certification is open", records what the seL4 Foundation's page claims and does not claim, that the sources name no seL4-based product with a safety certificate, that how a proof becomes evidence for a certification body is open, and that a certified partition for the safety loop beside Silent Zero's authority path is a possible composition. It promises no route to a certificate. Fourteen references added.

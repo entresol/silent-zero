@@ -104,9 +104,9 @@ Work that extends the design, competes with it or attacks its assumptions: other
 - [x] 2026-elisa-enabling-linux-safety
 - [x] 2025-hu-vlsa-vision-language
 - [x] 2026-park-your-model-already
-- [ ] 2026-tsinghua-libero-safety-comprehensive
-- [ ] 2026-unverified-silent-failures-physical
-- [ ] 2026-unverified-autoreal-seL4-proof
+- [x] 2026-tsinghua-libero-safety-comprehensive
+- [x] 2026-unverified-silent-failures-physical
+- [x] 2026-unverified-autoreal-sel4-proof
 
 ### firmware and boot, core · worked in on 2026-10-30
 
@@ -131,18 +131,18 @@ The sources that carry the paper's firmware, bootloader and root-of-trust layers
 
 Vendor firmware, distributions and other platforms; for the daily run once the team opens it.
 
-- [ ] nd-coreboot-payloads
-- [ ] nd-coreboot-amd-psp
-- [ ] nd-coreboot-intel-fsp
-- [ ] nd-intel-fsp-binaries
-- [ ] nd-amd-opensil
-- [ ] nd-me-cleaner
-- [ ] nd-heads
-- [ ] nd-linuxboot
-- [ ] nd-oreboot
-- [ ] nd-dasharo-overview
-- [ ] nd-apple-boot-apple-silicon
-- [ ] nd-apple-startup-disk-policy
+- [x] nd-coreboot-payloads
+- [x] nd-coreboot-amd-psp
+- [x] nd-coreboot-intel-fsp
+- [x] nd-intel-fsp-binaries
+- [x] nd-amd-opensil
+- [x] nd-me-cleaner
+- [x] nd-heads
+- [x] nd-linuxboot
+- [x] nd-oreboot
+- [x] nd-dasharo-overview
+- [x] nd-apple-boot-apple-silicon
+- [x] nd-apple-startup-disk-policy
 - [ ] nd-asahi-m1n1
 - [ ] 2023-tcg-pc-client-firmware-profile
 

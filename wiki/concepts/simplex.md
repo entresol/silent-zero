@@ -1,9 +1,9 @@
 ---
 type: concept
 status: reviewed
-sources: [2025-nesti-use-simplex-architecture, 2026-bansal-synergistic-simplex-cooperative, 2026-zheng-assuring-learning-enabled, 2026-jager-context-dependent-runtime]
+sources: [2025-nesti-use-simplex-architecture, 2026-bansal-synergistic-simplex-cooperative, 2026-zheng-assuring-learning-enabled, 2026-jager-context-dependent-runtime, 2026-cao-anytime-valid-runtime]
 glossary: Simplex architecture
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 # Simplex architecture
@@ -26,6 +26,8 @@ A 2026 variant, Synergistic Simplex, lets information flow both ways: the safety
 A 2026 research agenda uses Simplex as the runtime layer for foundation-model-enabled cyber-physical systems and names shielding (modifying single actions) as a variant beside switching; there is no demonstration and no concrete switching rule (§5.1 gives only a qualitative condition and names real-time reachability as a basis) ([[2026-zheng-assuring-learning-enabled]], §5.1). The agenda's monitor reads symbolic world-model elements, interface states and uncertainty estimates that the learned side exposes (§5.1). Our reading: closer to the relaxed form of [[2026-bansal-synergistic-simplex-cooperative]] than to the strict form; the paper does not discuss the difference.
 
 A 2026 preprint builds the switching rule from design-time artifacts, with several certified safe controllers and a switch between them. In simulation a one-step prediction kept a ground robot within its limit when the model was matched, but on hardware only a horizon of about 15 control periods did so in every configuration ([[2026-jager-context-dependent-runtime]], §IV-C, §IV-E1).
+
+A 2026 preprint adds a monitor of the certificate itself: it audits a learned barrier function from observed closed-loop runs with a sequential test, claims a bound on false alarms (conditional on the certificate holding, per episode) and, on an alarm, triggers a protective stop. In a simulation of a π0.5 policy with six injected faults, the stop cut trajectories that left a workspace box from 46.11 to 10.56 per cent. The authors say it detects evidence against the certificate, not an approaching unsafe state ([[2026-cao-anytime-valid-runtime]], Remark 5, Table 2). Our reading: a trigger of this kind belongs beside the switching rule, and its alarm still needs a fallback that does not depend on the learned side.
 
 ## Open questions
 

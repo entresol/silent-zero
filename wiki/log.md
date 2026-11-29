@@ -249,3 +249,39 @@ Backlog, in the order of the rings; no decision is open, so the limit did not ho
 ## [2026-11-24] ingest | 2026-elisa-enabling-linux-safety, 2025-hu-vlsa-vision-language, 2026-park-your-model-already
 
 Backlog, in the order of the rings; no decision is open, so the limit did not hold. Created: three source pages (all read in full; the VLSA and KNOWS references and KNOWS's appendix equations not read, no claim rests on them), the system page [[elisa]] and the concept page [[control-barrier-functions]], which three pages needed. Changed: [[safety-path]] (a paragraph on two more barrier filters, a line on ELISA), [[real-time-loops]] (per-step costs of the two filters), [[safety-certification]] (a bullet on ELISA), [[preempt-rt]] (a link), index, rings. The ELISA source is a press release; it names no standard and no certificate. The VLSA abstract's "nearly 10%" and "over 50%" differ from the table, and the KNOWS headline of 43 per cent is a difference in percentage points against the authors' own reconstruction of the earlier design; both pages say so. No question for the team.
+
+## [2026-11-25] ingest | 2026-tsinghua-libero-safety-comprehensive, 2026-unverified-silent-failures-physical, 2026-unverified-autoreal-sel4-proof
+
+Backlog, in the order of the rings; no decision is open, so the limit did not hold. Created: three source pages, each read in part (LIBERO-Safety without its training and suite appendices, the review without its literature map and simulator sections, AutoReal without its appendices; no claim rests on the unread parts). Changed: [[control-barrier-functions]] (a chunk-level filter, the review's caveat on guarantees), [[proof-automation]] (a bullet on AutoReal), [[safety-path]] (the review and the benchmark). Checked: the text of LIBERO-Safety says π0.5 is best in all suites and levels, while its Table 3 shows OpenVLA-OFT higher in several cells; the page says so. The pool entries of the review and of AutoReal had placeholder authors and titles; the pages follow the PDFs. Nothing under Needs a decision.
+
+## [2026-11-26] ingest | 2026-yu-safe-night-vla
+
+Source added to the pool today, daily run. Created: one source page, read in full except the references. Changed: [[control-barrier-functions]] (a fifth filter, in joint space on modelled boundaries; a blocked policy keeps proposing the same action), [[safety-path]] (a paragraph with our reading on the filter's geometry), index. The paper states no theorem for its filter and reports success rates, not collision counts; the page says so. No question for the team.
+
+## [2026-11-26] ingest | nd-coreboot-payloads, nd-coreboot-amd-psp, nd-coreboot-intel-fsp
+
+Backlog, in the order of the rings (firmware and boot, periphery); no decision is open, so the limit did not hold. Created: three source pages (the AMD page read partly: overview, structures, tools and references, not the byte layouts of every entry type) and the system pages [[amd-psp]] and [[intel-fsp]]. Changed: [[coreboot]] (a section on payloads, the PSP and the FSP, the documentation's licence), [[root-of-trust]] (an open point), [[bootloader]] (a PC row entry on payloads), index, rings. The payloads page does not say whether SeaBIOS can start Multiboot kernels, so whether a zOS loader can start a Microkit image from coreboot stays open. All three pages are coreboot's documentation, not AMD's or Intel's. No question for the team.
+
+## [2026-11-27] ingest | 2026-fu-cari-cross-boundary
+
+Source added to the pool today, daily run. Created: one source page, read in part (the appendices not read; no claim rests on them). Changed: [[prompt-injection]] (a paragraph on injection through a peer component's runtime feedback), index. The [[broker]] page stands at 19,995 bytes, 5 under the build's limit of 20,000, so the row planned for it was left out; the page wants splitting before it can take more (the case is on the source page and in prompt-injection). The attack set-up is synthetic and the defences tested are system prompts only; the page says so. No question for the team.
+
+## [2026-11-27] ingest | nd-intel-fsp-binaries, nd-amd-opensil, nd-me-cleaner
+
+Backlog, in the order of the rings (firmware and boot, periphery); no decision is open, so the limit did not hold. Created: three source pages, all read in full (short READMEs), and the system pages [[intel-me]] and [[amd-opensil]]. Changed: [[intel-fsp]] (Intel's binary repository), [[amd-psp]] (a pointer to openSIL), [[coreboot]] (a sentence on the ME), [[root-of-trust]] (the PC open point now names ME, FSP binaries and openSIL), index, rings. The me_cleaner page is the project's own account of the ME, not Intel's; the openSIL README is undated and its roadmap line "trending 2026" was not checked. The licence of Intel's binaries is not stated in the source. No question for the team.
+
+## [2026-11-28] ingest | 2026-agouzoul-understanding-asynchronous-inference
+
+Source added to the pool today, daily run (a May 2026 preprint found late). Created: one source page, read in part (main text; appendices and references not read; no claim rests on them). Changed: [[action-chunking]] (a paragraph on the four-way comparison), [[real-time-loops]] (a table row and an open point), index. The fact check flagged 19 points, among them wrong GPU use, a lost "primarily", cost ratios worded as additions, and an overstated "every method degrades"; all fixed. The paper compares methods in simulation with fixed delays and uses privileged future states for VLASH on LIBERO; the page says so. No question for the team.
+
+## [2026-11-28] ingest | nd-heads, nd-linuxboot, nd-oreboot
+
+Backlog, in the order of the rings (firmware and boot, periphery); no decision is open, so the limit did not hold. Created: three source pages, all read in full (the Heads page's linked talks and articles not read; its talk summaries are the wiki's own words) and the system pages [[heads]], [[linuxboot]] and [[oreboot]]. Changed: [[coreboot]] (a paragraph on the three), [[bootloader]] (a bullet and sources), index, rings. The fact checks flagged about 25 points, mostly lost hedges ("plans to support", "primarily", "in many cases"), a wrongly dated LinuxBoot claim and unmarked inferences; all fixed. Open: Heads' and oreboot's licences and release states are not in the sources, and whether Heads' flash write protection holds on each board is unanswered. No question for the team.
+
+## [2026-11-29] ingest | 2026-cao-anytime-valid-runtime
+
+Source added to the pool today, daily run. Created: one source page, read in part (main text and conclusion; proofs and most appendix tables not read; no claim rests on them). Changed: [[simplex]], [[safety-path]] and [[control-barrier-functions]] (a monitor of the certificate, with its limits), index. The statistic bounds false alarms, not missed detections, and the experiment is in simulation with six hand-picked faults; the pages say so. No question for the team.
+
+## [2026-11-29] ingest | nd-dasharo-overview, nd-apple-boot-apple-silicon, nd-apple-startup-disk-policy
+
+Backlog, in the order of the rings (firmware and boot, periphery); no decision is open, so the limit did not hold. Created: three source pages, all read in full (single documentation pages), and the system page [[apple-silicon-boot]]. Changed: [[coreboot]] (the supported boards and openness table), [[heads]] (a laptop package), [[bootloader]] and [[root-of-trust]] (a paragraph each), index, rings. The Dasharo page, contrary to the pool's note, says nothing about measured or verified boot; the page says so. The Apple pages are Apple's own words and say nothing on proofs. nd-asahi-m1n1 and the TCG profile remain in the backlog. No question for the team.

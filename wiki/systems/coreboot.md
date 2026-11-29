@@ -1,9 +1,9 @@
 ---
 type: system
 status: reviewed
-sources: [nd-coreboot-architecture, nd-coreboot-vboot, nd-coreboot-measured-boot]
+sources: [nd-coreboot-architecture, nd-coreboot-vboot, nd-coreboot-measured-boot, nd-coreboot-payloads, nd-coreboot-amd-psp, nd-coreboot-intel-fsp, nd-me-cleaner, nd-heads, nd-linuxboot, nd-oreboot, nd-dasharo-overview]
 short: Open firmware in stages with a fixed payload
-updated: 2026-10-30
+updated: 2026-11-29
 ---
 
 # coreboot
@@ -18,9 +18,19 @@ Documentation for version 26.09. Verified boot (vboot) roots trust in the write-
 
 The read-write firmware includes processor-specific binaries such as `fspm.bin` and `fsps.bin`, in our reading Intel's memory and silicon initialisation ([[nd-coreboot-vboot]]). The first measurement is taken by coreboot's own boot block; Intel Boot Guard and AMD Hardware Validated Boot root only the verification of that block in hardware ([[nd-coreboot-measured-boot]]).
 
+On AMD machines the image also carries firmware for the Platform Security Processor, an on-die processor that, according to coreboot's guide, initialises the silicon before the x86 cores start; coreboot's tools assemble the firmware images into its image ([[nd-coreboot-amd-psp]], [[amd-psp]]). On Intel boards coreboot calls Intel's FSP and collects its bugs itself, since Intel does not list them ([[nd-coreboot-intel-fsp]], [[intel-fsp]]). Free firmware on Intel boards also depends on the ME, a signed co-processor whose firmware the me_cleaner project can only reduce ([[nd-me-cleaner]], [[intel-me]]).
+
+## Payloads
+
+The payload can be any statically linked ELF binary, SeaBIOS, edk2, GRUB2, Linux or Heads ([[nd-coreboot-payloads]]). The documentation page does not say whether any of them can start a Multiboot 2 image, which Microkit needs ([[nd-sel4-microkit-user-manual]]).
+
+[[nd-dasharo-overview]] lists the boards on which the Dasharo distribution of coreboot is supported, in three support tiers, with a table that compares the size of its closed part with the vendor image (smaller on all but one of its 23 rows, none at -100%); one laptop package moves from coreboot with UEFI to coreboot with Heads.
+
+[[heads]] puts a Linux payload with TPM measurement and user-signed boot files into the ROM ([[nd-heads]]). [[linuxboot]] is the wider idea of Linux as the bootloader; [[oreboot]] is a Rust fork that currently plans to support only LinuxBoot payloads ([[nd-linuxboot]], [[nd-oreboot]]).
+
 ## Licence and code
 
-Not yet covered by the wiki's sources.
+The documentation is licensed CC-by 4.0 ([[nd-coreboot-payloads]]). The licence of the code is not yet covered by the wiki's sources.
 
 ## Open questions
 
