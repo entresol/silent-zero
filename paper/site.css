@@ -78,6 +78,9 @@ h1, h2, .titleblock .name {
   text-decoration-thickness: 2px; text-underline-offset: 0.35em;
 }
 .btn::after { content: "\00a0\2193"; color: var(--accent); }
+.btn.go::after { content: "\00a0\2192"; }
+.hero.nf { border-bottom: 0; min-height: 72vh; }
+.hero.nf .meta a { color: var(--muted); }
 .btn:hover { text-decoration-thickness: 3px; }
 .meta { color: var(--muted); font-size: 0.95rem; }
 

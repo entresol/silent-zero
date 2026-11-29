@@ -393,14 +393,41 @@ for u in ["/wiki/"] + [p["url"] for _, p, _ in sorted(catalogue, key=lambda t: (
         full += ["---", "", f"Source: {SITE}{u}", "", f.read_text(encoding="utf-8").strip(), ""]
 (root / "llms-full.txt").write_text("\n".join(full) + "\n", encoding="utf-8")
 
-# a page for addresses that do not exist (GitHub Pages serves 404.html)
-nf_head = (f'    <div class="titleblock">\n      <h1 class="name">Page not found</h1>\n'
-           f'      <p class="sub">This address does not exist, or it moved.</p>\n    </div>')
-nf_body = ('<p>Try one of these:</p>\n<ul>'
-           '<li><a href="/">The paper</a>: what Silent Zero is, and why</li>'
-           + "".join(f'<li><a href="/{sheets.DATA[n]["dir"]}/">{_h.escape(sheets.DATA[n]["title"])}</a></li>' for n in sheets.NAMES)
-           + '<li><a href="/wiki/">The wiki</a>: the sources behind the paper, page by page</li>'
-           '<li><a href="/lexicon/">The lexicon</a>: every term in one line</li></ul>')
-(root / "404.html").write_text(page("Page not found", nf_head, nf_body, f'<a href="/">{PUBLIC_NAME} OS</a>', path="/404.html",
-    description="", markdown=False, full_title=f"Page not found · {PUBLIC_NAME} OS", in_wiki=False, noindex=True), encoding="utf-8")
+# a page for addresses that do not exist (GitHub Pages serves 404.html): the start page's header, with a way back
+nf_links = " · ".join([f'<a href="/wiki/">Wiki</a>', f'<a href="/lexicon/">Lexicon</a>']
+                      + [f'<a href="/{sheets.DATA[n]["dir"]}/">{_h.escape(sheets.DATA[n]["tab"])}</a>' for n in sheets.NAMES])
+(root / "404.html").write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nothing here · {PUBLIC_NAME} OS</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico?v={iv}" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg?v={iv}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v={iv}">
+<style>
+{css}
+</style>
+</head>
+<body>
+<header class="hero nf" id="top">
+  <div class="hero-inner">
+    <h1>Nothing here.</h1>
+    <p class="lede">This page is not part of the bare minimum.</p>
+    <div class="titleblock">
+      <p class="name">{PUBLIC_NAME} OS</p>
+      <p class="sub">Bare minimum. Verified. Real-time. An OS for the AI era.</p>
+    </div>
+    <p class="status">The address may have moved, or it never existed. Everything else is one step away.</p>
+    <div class="actions">
+      <a class="btn go" href="/">Back to the paper</a>
+      <span class="meta">{nf_links}</span>
+    </div>
+  </div>
+</header>
+<footer><div><span class="about"><span>{PUBLIC_NAME} OS</span><span class="sep"> · </span><span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></span><span class="links"><a href="/">Paper</a> <a href="/wiki/">Wiki</a> <a href="{REPO}">GitHub</a> <a href="https://unwritten.studio/impressum">Imprint</a></span></div></footer>
+</body>
+</html>
+""", encoding="utf-8")
 print(f"agents: sitemap.xml ({len(urls)} urls), llms.txt, llms-full.txt, 404.html, {len(catalogue) + 1} Markdown pages")
