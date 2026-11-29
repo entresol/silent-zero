@@ -1,8 +1,8 @@
 ---
 type: design
 status: reviewed
-sources: [2026-google-opentitan-shipping-production, nd-caliptra, nd-coreboot-architecture, nd-coreboot-vboot, nd-coreboot-measured-boot, nd-tfa-firmware-design, nd-opensbi, nd-raspberrypi-boot, 2021-tao-dice-formally-verified, 2022-zhang-pa-boot-formally, nd-sel4-verified-configurations, nd-sel4-microkit-user-manual, 2019-markettos-thunderclap-exploring-vulnerabilities, nd-coreboot-amd-psp, nd-coreboot-intel-fsp, nd-intel-fsp-binaries, nd-amd-opensil, nd-me-cleaner]
-updated: 2026-11-27
+sources: [2026-google-opentitan-shipping-production, nd-caliptra, nd-coreboot-architecture, nd-coreboot-vboot, nd-coreboot-measured-boot, nd-tfa-firmware-design, nd-opensbi, nd-raspberrypi-boot, 2021-tao-dice-formally-verified, 2022-zhang-pa-boot-formally, nd-sel4-verified-configurations, nd-sel4-microkit-user-manual, 2019-markettos-thunderclap-exploring-vulnerabilities, nd-coreboot-amd-psp, nd-coreboot-intel-fsp, nd-intel-fsp-binaries, nd-amd-opensil, nd-me-cleaner, nd-apple-boot-apple-silicon, nd-apple-startup-disk-policy]
+updated: 2026-11-29
 ---
 
 # Root of trust and firmware
@@ -39,11 +39,14 @@ The bottom of zOS: a root of trust that measures the first code to run, together
 | An enabled IOMMU confines a malicious device | attacked successfully on general-purpose systems in 2019, see [[iommu]] | test | [[2019-markettos-thunderclap-exploring-vulnerabilities]] |
 | Microkit boot chain: loader, kernel, capDL initialiser | implemented; the loader is never executed again | documentation | [[nd-sel4-microkit-user-manual]] |
 
+Apple's Mac chips are a counterpart on Arm: Boot ROM, Low-Level Bootloader and iBoot, with an anti-replay value in storage attached to the Secure Enclave and a policy the owner sets; the sources are Apple's own pages ([[apple-silicon-boot]], [[nd-apple-boot-apple-silicon]]). Our reading: it is not open to inspection, and nothing on the pages states a proof.
+
 ## The paper and its sources
 
 - In brief, Section 3 and Section 5 say OpenTitan has shipped in production Chromebooks since March 2026. Confirmed by [[2026-google-opentitan-shipping-production]]. The paper classes this layer as *assumed*, and the sources do not change that.
 - Section 3's roles for OpenSBI and trusted firmware are confirmed by [[nd-sel4-microkit-user-manual]], [[nd-opensbi]] and [[nd-tfa-firmware-design]].
 - Section 6 says firmware below the kernel "has full access to memory and cannot be confined by any kernel". The sources confirm that this firmware runs at higher privilege; they do not discuss confining it.
+
 
 ## Open
 

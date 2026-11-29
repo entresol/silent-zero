@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # zOS wiki
@@ -13,27 +13,28 @@ The catalogue of every page, with one line each. Read this first.
 - [[static-system]] · one description, one image: what Microkit checks, what is not proved, and the run-time swap in LionsOS, the kernel underneath. 6 sources.
 - [[broker]] · the only component that hands out authority: capability patterns, CaMeL and FIDES, why model-based defences fail, three agent-OS designs for the same job, CaMeL between agents; nothing proven yet; the industry's agent sandboxes grant by resource; IntentCap and Agate are the nearest published neighbours; a budget for cumulative irreversible exposure. 35 sources.
 - [[real-time-loops]] · the loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, no proven bound yet. 21 sources.
-- [[safety-path]] · Simplex in zOS: the agent proposes, the loop disposes; tested, not proven; the paper's 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry. 20 sources.
-- [[root-of-trust]] · the firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all *assumed* in the paper's terms; AMD PSP through coreboot's documentation, Intel FSP binaries and ME, AMD's open library. 18 sources.
-- [[bootloader]] · where the zOS loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot's payloads, Heads and LinuxBoot. 19 sources.
+- [[safety-path]] · Simplex in zOS: the agent proposes, the loop disposes; tested, not proven; the paper's 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry. 23 sources.
+- [[root-of-trust]] · the firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all *assumed* in the paper's terms; AMD PSP through coreboot's documentation, Intel FSP binaries and ME, AMD's open library. 20 sources.
+- [[bootloader]] · where the zOS loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot's payloads, Heads and LinuxBoot. 22 sources.
 - [[drivers]] · user-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits. 13 sources.
 
 ## Not yet covered
 
-The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the designs that touch it. Firmware on PCs beyond these (Dasharo) and on Apple silicon is in the backlog. Also not yet covered: the multicore proof, the ratification status of CHERI for RISC-V after April 2026 (the sources here stop there), the seams between proven parts and the driver island.
+The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the designs that touch it. Firmware on Apple silicon beyond its boot documentation (the Asahi loader) and the TCG PC client profile are in the backlog. Also not yet covered: the multicore proof, the ratification status of CHERI for RISC-V after April 2026 (the sources here stop there), the seams between proven parts and the driver island.
 
 ## Systems
 
 - [[sel4]] · the verified microkernel zOS builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases. 18 sources.
 - [[microkit]] · the build system for static seL4 systems: protection domains, channels, budgets, one image. 7 sources.
 - [[lionsos]] · static OS from small components on seL4 and Microkit; first driver verified; Summit 2026 talks on x86-64 VMs and driver specifications. 9 sources.
-- [[coreboot]] · open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot. 10 sources.
-- [[heads]] · coreboot plus a Linux payload that measures into a TPM and checks boot files signed with the user's keys; tamper-evident, not tamper-proof. 1 source.
+- [[coreboot]] · open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot. 11 sources.
+- [[heads]] · coreboot plus a Linux payload that measures into a TPM and checks boot files signed with the user's keys; tamper-evident, not tamper-proof. 2 sources.
 - [[linuxboot]] · a Linux kernel and initramfs as the bootloader instead of UEFI's late stages; a Linux Foundation project. 2 sources.
 - [[oreboot]] · a coreboot fork in Rust that plans to start only LinuxBoot payloads. 1 source.
 - [[amd-psp]] · AMD's on-die processor that starts first and runs signed firmware; documented only through coreboot's image guide. 2 sources.
 - [[amd-opensil]] · AMD's open C libraries for silicon start-up; a server proof of concept, MIT. 1 source.
 - [[intel-fsp]] · Intel's binary initialisation code that coreboot calls; seven bugs collected by coreboot; Intel posts the binaries per platform. 2 sources.
+- [[apple-silicon-boot]] · Apple's secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support. 2 sources.
 - [[intel-me]] · Intel's signed co-processor in PC chipsets; a script reduces its firmware but cannot remove it. 1 source.
 - [[tf-a]] · Arm's reference firmware; BL31 stays resident at EL3 below the kernel. 2 sources.
 - [[opensbi]] · RISC-V firmware in machine mode below the kernel. 3 sources.
@@ -72,7 +73,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[verified-boot]] · each stage checks the next against a key the attacker cannot change; proofs about boot code so far. 6 sources.
 - [[measured-boot]] · each stage records what runs next; TPM and DICE; a verified DICE implementation. 4 sources.
 - [[time-protection]] · closing timing channels between domains; prototypes on CVA6, proof for seL4 in progress. 5 sources.
-- [[simplex]] · a simple safe controller guarding an untrusted one; tested with learned controllers. 4 sources.
+- [[simplex]] · a simple safe controller guarding an untrusted one; tested with learned controllers. 5 sources.
 - [[action-chunking]] · slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison; no bound on delay. 8 sources.
 - [[ai-vulnerability-discovery]] · AI models finding software flaws at scale: DARPA's challenge and Anthropic's figures, the bottleneck moving to patching. 3 sources.
 - [[information-flow-control]] · labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS. 8 sources.
@@ -81,7 +82,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[mixed-criticality]] · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.
 - [[model-context-protocol]] · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list. 6 sources.
 - [[agent-operating-systems]] · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel. 20 sources.
-- [[control-barrier-functions]] · a filter that keeps a robot's commanded motion inside a safe set; five VLA filters, guarantees conditional on perception or on modelled geometry. 6 sources.
+- [[control-barrier-functions]] · a filter that keeps a robot's commanded motion inside a safe set; five VLA filters and a monitor of the certificate, guarantees conditional on perception or on modelled geometry. 7 sources.
 - [[safety-certification]] · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA's aim for Linux. 6 sources.
 
 ## Sources
@@ -142,6 +143,9 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[nd-heads]] · the Heads wiki's overview: coreboot with a Linux payload, TPM measurement, user-signed /boot; summaries of talks. report, full text.
 - [[nd-linuxboot]] · the LinuxBoot project page: Linux as the bootloader, reasons without figures. report, full text.
 - [[nd-oreboot]] · the oreboot README: a Rust coreboot fork for LinuxBoot payloads, a RISC-V boot log. report, full text.
+- [[nd-dasharo-overview]] · the Dasharo hardware list: boards, three support tiers, a table of how much smaller the closed part is than the vendor image. report, full text.
+- [[nd-apple-boot-apple-silicon]] · Apple's account of the Mac boot chain: Boot ROM, LLB, iBoot, a Secure-Enclave-signed policy with an anti-replay value. report, full text.
+- [[nd-apple-startup-disk-policy]] · Apple's three policy levels (Full, Reduced, Permissive) and what Permissive allows. report, full text.
 - [[nd-coreboot-measured-boot]] · TPM measurements, a software-rooted first measurement, vendor hardware roots behind it. report, full text.
 - [[nd-chromeos-verified-boot]] · Chromium OS's design: against the opportunistic attacker, the owner keeps control, rollback a weakness. design, full text.
 - [[nd-tfa-firmware-design]] · Arm's boot stages BL1 to BL33; BL31 resident at EL3. report, cold boot and runtime services.
@@ -195,6 +199,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2026-lide-arsenal-assured-robotics]] · ARSENAL, seL4 Summit 2026 talk abstract: ROS 2 on seL4 for Army ground vehicles, two configurations, a proof of concept each; security services planned. report, abstract only.
 - [[2026-steinder-towards-agent-operating]] · IBM position paper: an Agent-OS with 13 primitives on a Kubernetes control plane; no measurements. position, full text.
 - [[2026-yu-safe-night-vla]] · thermal perception for a VLA plus a joint-space barrier filter on modelled boundaries; mirror rejection 4 to 15 of 20 with the filter. measurement, full text.
+- [[2026-cao-anytime-valid-runtime]] · a sequential test that audits a learned barrier certificate from closed-loop runs; a protective stop on alarm cut unsafe VLA rollouts from 46.11 to 10.56 per cent in simulation. test, read in part.
 - [[2025-hu-vlsa-vision-language]] · AEGIS: a barrier-function layer behind a VLA policy; collision avoidance 18.7 to 77.9 % on SafeLIBERO, theorem conditional on perception. measurement, full text.
 - [[2026-park-your-model-already]] · KNOWS: the policy's own attention names the target; collisions with moving obstacles 70.8 to 26.9 % against the authors' baseline, simulation only. measurement, full text.
 - [[2026-elisa-enabling-linux-safety]] · ELISA's press release of February 2026: NVIDIA joins; the project aims to help certify Linux-based safety systems. report, full text.
