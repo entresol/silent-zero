@@ -20,7 +20,7 @@ Licence: the build scripts are BSD-2-Clause. The text and figures: [CC BY 4.0](.
 
 ## For search engines and assistants
 
-`robots.txt` is written by hand and allows everything. `build_wiki.py` writes `sitemap.xml`, `llms.txt` (format: https://llmstxt.org/) and, beside every wiki page, its clean Markdown version `page.html.md` (public name, links to the other pages' Markdown). Do not edit these by hand; change the source and run `paper/build.sh`. `build_site.py` adds the canonical address and the JSON-LD to the paper's page.
+`robots.txt` is written by hand and allows everything. `build_wiki.py` writes `sitemap.xml`, `llms.txt` (format: https://llmstxt.org/), `llms-full.txt` (the paper, the doors and every wiki page in one Markdown text), `index.html.md` (the paper's source as Markdown), `404.html` and, beside every wiki page, its clean Markdown version `page.html.md` (public name, links to the other pages' Markdown). Do not edit these by hand; change the source and run `paper/build.sh`. `build_site.py` adds the canonical address and the JSON-LD to the paper's page.
 
 ## The activity band
 
