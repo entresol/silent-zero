@@ -413,7 +413,7 @@ nf_links = " · ".join([f'<a href="/wiki/">Wiki</a>', f'<a href="/lexicon/">Lexi
 <body>
 <header class="hero nf" id="top">
   <div class="hero-inner">
-    <h1>Nothing here.</h1>
+    <h1>Nothing here</h1>
     <p class="lede">This page is not part of the bare minimum.</p>
     <div class="titleblock">
       <p class="name">{PUBLIC_NAME} OS</p>
