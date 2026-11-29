@@ -2,7 +2,7 @@
 
 > Where the Silent Zero loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot’s payloads, Heads and LinuxBoot.
 
-Design · LLM reviewed · updated 2026-11-28 · 19 sources · https://silentzero.ooo/wiki/design/bootloader.html
+Design · LLM reviewed · updated 2026-11-29 · 22 sources · https://silentzero.ooo/wiki/design/bootloader.html
 
 In Silent Zero the bootloader "checks one signed, static system image and starts it, or stops. There is no menu, no configuration and no fallback, and nothing of it stays resident." It draws the first screen, showing only compiled-in text and what it has measured itself, and marks as assumed what it cannot check, itself included. It belongs to the trusted base as *assumed*. A first prototype for RISC-V checks a hash rather than a signature and is just under 8 KB, more than two thirds of it the renderer and its font data (paper, Section 3).
 
@@ -40,6 +40,8 @@ Release 17.0.0 of seL4 (30 October 2026) fixes a missing instruction-cache flush
 
 Our reading of the second video: the Silent Zero loader now sits where the paper puts it, between the firmware and the kernel, and the check works on the real kernel image, not on a stand-in. It is still a hash stored next to the image, so it catches accidents, not someone who can rewrite both; the signature is the next step. The loader itself, OpenSBI and seL4's ELF loader remain assumed. Built with GCC 15.2 the loader is 7,333 bytes for this model and 7,809 bytes for QEMU's `virt` machine, between seven tenths and three quarters of it the renderer and its font data ([loader README](https://github.com/entresol/silent-zero/tree/main/loader#size)).
 
+Two further references: [Dasharo: supported hardware](https://silentzero.ooo/wiki/sources/nd-dasharo-overview.html.md) lists the boards on which the Dasharo firmware distribution, mostly built on coreboot, is supported (in its openness table no row reaches -100%), and Apple documents a boot chain whose per-system policy, signed by a key inside the chip, lets the owner choose Full, Reduced or Permissive security; only Permissive allows a custom kernel, and Apple does not support that ([Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md), [Apple: Startup Disk security policy control for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-startup-disk-policy.html.md)). Our reading: the policy shows a user-controlled choice of trust, which the paper's loader does not have (it has no configuration); whether any Silent Zero or seL4 loader can run there is not answered.
+
 ## The paper and its sources
 
 - Section 3's "Boot code lies outside seL4's verified configurations" is confirmed by [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md).
@@ -47,6 +49,7 @@ Our reading of the second video: the Silent Zero loader now sits where the paper
 - "What the loader has measured itself": our reading: on the PC, Arm and Pi rows above, firmware has run before the loader, some of it closed. The loader can hash stored firmware images, as coreboot's measurements do, but cannot attest what actually ran before it; the first screen can only mark that as assumed, as the paper says.
 
 - On a PC, [Heads](https://silentzero.ooo/wiki/systems/heads.html.md) is a Linux payload in the coreboot ROM that measures into a TPM and checks signed files with keys the user holds; it keeps the closed Intel parts beneath it and needs a re-signing step after every kernel update ([Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)). [LinuxBoot](https://silentzero.ooo/wiki/systems/linuxboot.html.md) makes a Linux kernel and initramfs the loader, and Heads is one of its runtimes ([LinuxBoot: the project page](https://silentzero.ooo/wiki/sources/nd-linuxboot.html.md), [Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)). Our reading: both bound the design range around a loader that the paper describes as checking one signed image.
+
 
 ## Open
 
@@ -57,10 +60,13 @@ Our reading of the second video: the Silent Zero loader now sits where the paper
 
 ## Sources
 
+- [Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md)
+- [Apple: Startup Disk security policy control for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-startup-disk-policy.html.md)
 - [Chromium OS: Verified Boot (design document)](https://silentzero.ooo/wiki/sources/nd-chromeos-verified-boot.html.md)
 - [coreboot: architecture and boot stages](https://silentzero.ooo/wiki/sources/nd-coreboot-architecture.html.md)
 - [coreboot: payloads](https://silentzero.ooo/wiki/sources/nd-coreboot-payloads.html.md)
 - [coreboot: verified boot (vboot)](https://silentzero.ooo/wiki/sources/nd-coreboot-vboot.html.md)
+- [Dasharo: supported hardware](https://silentzero.ooo/wiki/sources/nd-dasharo-overview.html.md)
 - [DICE\*, a Formally Verified Implementation of DICE Measured Boot](https://silentzero.ooo/wiki/sources/2021-tao-dice-formally-verified.html.md)
 - [Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)
 - [LinuxBoot: the project page](https://silentzero.ooo/wiki/sources/nd-linuxboot.html.md)
@@ -82,6 +88,7 @@ Our reading of the second video: the Silent Zero loader now sits where the paper
 - [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md)
 - [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md)
 - [Verified boot](https://silentzero.ooo/wiki/concepts/verified-boot.html.md)
+- [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md)
 - [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md)
 - [Heads](https://silentzero.ooo/wiki/systems/heads.html.md)
 - [LinuxBoot](https://silentzero.ooo/wiki/systems/linuxboot.html.md)

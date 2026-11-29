@@ -2,7 +2,7 @@
 
 > The firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all assumed in the paper’s terms; AMD PSP through coreboot’s documentation, Intel FSP binaries and ME, AMD’s open library.
 
-Design · LLM reviewed · updated 2026-11-27 · 18 sources · https://silentzero.ooo/wiki/design/root-of-trust.html
+Design · LLM reviewed · updated 2026-11-29 · 20 sources · https://silentzero.ooo/wiki/design/root-of-trust.html
 
 The bottom of Silent Zero: a root of trust that measures the first code to run, together with the hardware's memory management and IOMMU. Firmware runs here with more privilege than the kernel; on RISC-V, Microkit relies on SBI firmware such as OpenSBI in machine mode, and on Arm trusted firmware at the highest exception level plays that role. "This layer belongs to the trusted base and is *assumed*." (paper, Section 3).
 
@@ -36,11 +36,14 @@ The bottom of Silent Zero: a root of trust that measures the first code to run, 
 | An enabled IOMMU confines a malicious device | attacked successfully on general-purpose systems in 2019, see [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md) | test | [Thunderclap](https://silentzero.ooo/wiki/sources/2019-markettos-thunderclap-exploring-vulnerabilities.html.md) |
 | Microkit boot chain: loader, kernel, capDL initialiser | implemented; the loader is never executed again | documentation | [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md) |
 
+Apple's Mac chips are a counterpart on Arm: Boot ROM, Low-Level Bootloader and iBoot, with an anti-replay value in storage attached to the Secure Enclave and a policy the owner sets; the sources are Apple's own pages ([Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md), [Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md)). Our reading: it is not open to inspection, and nothing on the pages states a proof.
+
 ## The paper and its sources
 
 - In brief, Section 3 and Section 5 say OpenTitan has shipped in production Chromebooks since March 2026. Confirmed by [OpenTitan shipping in production](https://silentzero.ooo/wiki/sources/2026-google-opentitan-shipping-production.html.md). The paper classes this layer as *assumed*, and the sources do not change that.
 - Section 3's roles for OpenSBI and trusted firmware are confirmed by [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md), [OpenSBI](https://silentzero.ooo/wiki/sources/nd-opensbi.html.md) and [Trusted Firmware-A: firmware design](https://silentzero.ooo/wiki/sources/nd-tfa-firmware-design.html.md).
 - Section 6 says firmware below the kernel "has full access to memory and cannot be confined by any kernel". The sources confirm that this firmware runs at higher privilege; they do not discuss confining it.
+
 
 ## Open
 
@@ -52,6 +55,8 @@ The bottom of Silent Zero: a root of trust that measures the first code to run, 
 ## Sources
 
 - [AMD openSIL (repository README)](https://silentzero.ooo/wiki/sources/nd-amd-opensil.html.md)
+- [Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md)
+- [Apple: Startup Disk security policy control for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-startup-disk-policy.html.md)
 - [Caliptra](https://silentzero.ooo/wiki/sources/nd-caliptra.html.md)
 - [coreboot: AMD PSP firmware integration guide](https://silentzero.ooo/wiki/sources/nd-coreboot-amd-psp.html.md)
 - [coreboot: architecture and boot stages](https://silentzero.ooo/wiki/sources/nd-coreboot-architecture.html.md)
@@ -76,12 +81,14 @@ The bottom of Silent Zero: a root of trust that measures the first code to run, 
 - [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md)
 - [AMD openSIL](https://silentzero.ooo/wiki/systems/amd-opensil.html.md)
 - [AMD Platform Security Processor (PSP)](https://silentzero.ooo/wiki/systems/amd-psp.html.md)
+- [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md)
 - [Intel Firmware Support Package (FSP)](https://silentzero.ooo/wiki/systems/intel-fsp.html.md)
 - [Intel Management Engine (ME)](https://silentzero.ooo/wiki/systems/intel-me.html.md)
 - [OpenTitan](https://silentzero.ooo/wiki/systems/opentitan.html.md)
 - [Trusted Firmware-A](https://silentzero.ooo/wiki/systems/tf-a.html.md)
 - [CHERI is being standardised](https://silentzero.ooo/wiki/sources/2026-moore-cheri-is-being.html.md)
 - [CHERI standardisation status](https://silentzero.ooo/wiki/sources/2026-kurd-cheri-standardisation-status.html.md)
+- [Dasharo: supported hardware](https://silentzero.ooo/wiki/sources/nd-dasharo-overview.html.md)
 - [Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)
 - [ISA 1.0 released](https://silentzero.ooo/wiki/sources/2025-cheriot-cheriot-isa-1.html.md)
 - [Nuvoton's OpenTitan chip](https://silentzero.ooo/wiki/sources/2025-cnx-nuvoton-introduces-first.html.md)

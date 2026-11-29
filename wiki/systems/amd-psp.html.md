@@ -30,3 +30,4 @@ AMD also publishes an open library for silicon initialisation, [AMD openSIL](htt
 - [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md)
 - [AMD openSIL](https://silentzero.ooo/wiki/systems/amd-opensil.html.md)
 - [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md)
+- [Dasharo: supported hardware](https://silentzero.ooo/wiki/sources/nd-dasharo-overview.html.md)
