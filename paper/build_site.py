@@ -232,13 +232,13 @@ page = f"""<!doctype html>
     <div class="titleblock">
       <p class="name">Silent Zero OS</p>
       <p class="sub" data-t="sub">{en["sub"]}</p>
-      <p class="ver" data-t="ver">{en["ver"]}</p>
     </div>
-    <p class="status" data-t="status">{en["status"]}</p>
+    <div class="status" data-t="status">{en["status"]}</div>
     <div class="actions">
       <a class="btn" href="silent-zero.pdf" download="silent-zero.pdf" data-t="btn">{en["btn"]}</a>
       <span class="meta" data-t="meta">{en["meta"]}</span>
     </div>
+    <div data-t="signpost">{en["signpost"]}</div>
   </div>
 </header>
 {pulse.band(_top)}<script>

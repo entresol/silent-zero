@@ -6,6 +6,10 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-11-29 · Site
 
+The start page says first why Silent Zero exists, what it is and how it is built. Under the title, three short paragraphs headed Why, What and How replace the line about the first bootloader: operating systems too big to verify and with no proven timing are a leaky foundation that sealing agents in from above cannot fix; Silent Zero is that foundation, an operating system for the AI era wherever agents run; it builds on seL4 and labels every guarantee proven, tested or assumed. A paragraph says where things stand (one robot and one task to start with, a working paper, a first bootloader, nothing to install yet). Under the download, a signpost leads straight to the pages for users and for developers, left and right as the tabs lie. The latest changes are named on their own band now, not in the title block. All of it in the five languages of the header.
+
+## 2026-11-29 · Site
+
 The wiki worked in four sources: a preprint on monitoring learned barrier certificates for robot policies, and three pages on firmware (the Dasharo supported-hardware list and two Apple documents on the Mac boot process and its security policies). Four source pages and one system page (apple-silicon-boot) were created. The pages on simplex, the safety path, control barrier functions, coreboot, Heads, the bootloader and the root of trust changed in substance. New lexicon term: Apple silicon boot. The Monday lint did not run today.
 
 ## 2026-11-28 · Site
