@@ -1,7 +1,7 @@
 ---
 type: source
 id: 2023-tcg-pc-client-firmware-profile
-status: drafted
+status: reviewed
 read: partial
 kind: report
 sources: [2023-tcg-pc-client-firmware-profile]
@@ -20,7 +20,7 @@ Trusted Computing Group, ["TCG PC Client Platform Firmware Profile Specification
 - **PCR layout.** Table 1 (§3.3.4): PCR 0 for the SRTM, BIOS, host platform extensions and embedded option ROMs; 1 host configuration; 2 UEFI driver and application code; 3 their configuration and data; 4 boot manager code and boot attempts; 5 boot manager configuration and the partition table; 6 manufacturer-specific; 7 Secure Boot policy; 8 to 15 for the static OS; 16 debug; 23 application support. Indices not in the table are not allowed.
 - **Log.** Each extension of a PCR creates an entry in the TCG event log, so a challenger can see how the final values were built (§3.3.4). Firmware must measure into every enabled PCR bank (§3.3.4).
 - **Failure and opt-out.** If a measurement into PCR 0 cannot be made, none of the other SRTM PCR values can be trusted (§3.3.4.1). The platform may let an operator switch measurement off, in which case the TPM must be disabled and no log entries made (§3.3, informative).
-- **Other cores.** A non-host platform, a separate execution environment such as a server management controller, must not prevent measuring and reporting the true platform state (§2.2.5). The dynamic root of trust (DRTM) is a separate chain with no dependence on the SRTM chain (§2.2.13).
+- **Other cores.** A non-host platform, a separate execution environment such as a server management controller, must not prevent measuring and reporting the true platform state (§2.2.5). The dynamic root of trust (DRTM) is a separate chain with no direct dependence on the SRTM chain; implementations may create one, and it should then be stated in the platform certificate (§2.2.13).
 
 ## How
 
@@ -28,7 +28,7 @@ A specification: requirements ("MUST", "SHALL") and informative comments. It rep
 
 ## Limits
 
-It states what firmware must record, not that the record is true. The trust rests on the SRTM staying unchanged, and the text leaves how the SRTM is protected to the manufacturer. A careful reader adds that a PCR value says nothing until someone compares it with an expected value, which the specification names as the challenger's work (§2.2.2). It does not mention coreboot, seL4 or any open-source firmware; the UEFI-centred PCR table does not say how a non-UEFI platform maps to it.
+It states what firmware must record, not that the record is true. The trust rests on the SRTM staying unchanged, and in the parts read the text leaves how the SRTM is protected to the manufacturer; the maintenance sections (§5.2, §5.3), which the SRTM clause points to, were not read. A careful reader adds that a PCR value says nothing until someone compares it with an expected value, which the specification names as the challenger's work (§2.2.2). It does not mention coreboot, seL4 or any open-source firmware; in the parts read, the UEFI-centred PCR table does not say how a non-UEFI platform maps to it.
 
 ## Against the wiki
 

@@ -18,7 +18,7 @@ The secure boot of a Mac with Apple silicon: Boot ROM, Low-Level Bootloader, iBo
 
 ## A third-party loader
 
-m1n1 is the Asahi Linux project's bootloader for these chips. It starts kernel images, device trees and initramfs images that are concatenated into one payload, and is installed into an OS container with Apple's `kmutil configure-boot`. It is MIT-licensed up to version 1.9.9 and GPL version 2 or later from 2.0.0 ([[nd-asahi-m1n1]]). The README does not say which policy level the install needs, so the link to Permissive Security is our reading, not the source's. It does not say whether an seL4 or Microkit image can be a payload.
+m1n1 is the Asahi Linux project's bootloader for these chips. It starts kernel images, device trees and initramfs images (the README's example is `Image.gz`) that are concatenated into one payload, and is installed into an OS container with Apple's `kmutil configure-boot`. It is MIT-licensed up to version 1.9.9 and GPL version 2 or later from 2.0.0 ([[nd-asahi-m1n1]]). The README does not say which policy level the install needs, so the link to Permissive Security is our reading, not the source's. It does not say whether an seL4 or Microkit image can be a payload.
 
 ## Licence and code
 

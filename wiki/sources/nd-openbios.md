@@ -1,7 +1,7 @@
 ---
 type: source
 id: nd-openbios
-status: drafted
+status: reviewed
 read: full
 kind: report
 sources: [nd-openbios]
@@ -14,7 +14,7 @@ Front page of the project, [openbios.org](https://openbios.org/). Snapshot of 2 
 
 ## What it shows
 
-- **What it is.** The project offers free and open-source implementations of Open Firmware, IEEE 1275-1994, firmware with an instruction-set-independent device interface. The page names x86, AMD64, PowerPC, ARM, SPARC and MIPS as target platforms, and servers, workstations and embedded systems as targets. Commercial implementations exist from Sun, Firmworks, CodeGen, Apple, IBM and others.
+- **What it is.** The project offers free and open-source implementations of Open Firmware, IEEE 1275-1994, firmware with an instruction-set-independent device interface. The page says it is Open Firmware's goal to work on all common platforms, naming x86, AMD64, PowerPC, ARM, SPARC and MIPS, and names servers, workstations and embedded systems as targets. The interface can be used to boot an operating system from expansion cards without native initialisation code. Commercial implementations exist from Sun, Firmworks, CodeGen, Apple, IBM and others.
 - **Place in the boot chain.** In most cases the implementations on the site rely on another low-level firmware for hardware initialisation, such as coreboot or U-Boot.
 - **State.** The newest news item is the release of OpenBIOS v1.1 on 4 May 2013, after four years and over 600 commits, with better booting of various kernels under QEMU. v1.0 followed on 1 March 2009. Sun released its OpenBOOT source under a BSD licence in September 2006, which the page notes.
 - **Licence.** The navigation lists a licensing page and a "Why GPL?" page; the licence text itself is not on this page.
@@ -29,8 +29,8 @@ The page does not say whether the project is still maintained beyond its last re
 
 ## Against the wiki
 
-- [[coreboot]]: **extends**. Open Firmware is, in the project's words, firmware that usually runs on top of coreboot or U-Boot. Whether coreboot's documentation lists it as a payload is not answered by this page. See [[openbios]].
-- [[bootloader]]: **extends** as history: a firmware standard from the 1990s whose interface hides the device initialisation.
+- [[coreboot]]: **extends**. In the project's words, most of the implementations on its site rely on an additional low-level firmware for hardware initialisation, such as coreboot or U-Boot. Whether coreboot's documentation lists it as a payload is not answered by this page. See [[openbios]].
+- [[bootloader]]: **extends** as history: a firmware standard from 1994 (IEEE 1275-1994) with an instruction-set-independent device interface.
 
 ## For zOS
 
