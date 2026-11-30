@@ -1,8 +1,8 @@
 # Root of trust and firmware
 
-> The firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all assumed in the paper’s terms; AMD PSP through coreboot’s documentation, Intel FSP binaries and ME, AMD’s open library.
+> The firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all assumed in the paper’s terms; AMD PSP through coreboot’s documentation, Intel FSP binaries and ME, AMD’s open library; the TCG’s PC profile.
 
-Design · LLM reviewed · updated 2026-11-29 · 20 sources · https://silentzero.ooo/wiki/design/root-of-trust.html
+Design · LLM reviewed · updated 2026-11-30 · 21 sources · https://silentzero.ooo/wiki/design/root-of-trust.html
 
 The bottom of Silent Zero: a root of trust that measures the first code to run, together with the hardware's memory management and IOMMU. Firmware runs here with more privilege than the kernel; on RISC-V, Microkit relies on SBI firmware such as OpenSBI in machine mode, and on Arm trusted firmware at the highest exception level plays that role. "This layer belongs to the trusted base and is *assumed*." (paper, Section 3).
 
@@ -38,6 +38,8 @@ The bottom of Silent Zero: a root of trust that measures the first code to run, 
 
 Apple's Mac chips are a counterpart on Arm: Boot ROM, Low-Level Bootloader and iBoot, with an anti-replay value in storage attached to the Secure Enclave and a policy the owner sets; the sources are Apple's own pages ([Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md), [Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md)). Our reading: it is not open to inspection, and nothing on the pages states a proof.
 
+For PCs, the TCG's PC Client profile gives the standard wording of "where trust starts": a static root of trust for measurement that is immutable except by manufacturer-controlled means, with a measurement chain into the TPM ([TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md), [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md)).
+
 ## The paper and its sources
 
 - In brief, Section 3 and Section 5 say OpenTitan has shipped in production Chromebooks since March 2026. Confirmed by [OpenTitan shipping in production](https://silentzero.ooo/wiki/sources/2026-google-opentitan-shipping-production.html.md). The paper classes this layer as *assumed*, and the sources do not change that.
@@ -72,6 +74,7 @@ Apple's Mac chips are a counterpart on Arm: Boot ROM, Low-Level Bootloader and i
 - [Raspberry Pi documentation: boot](https://silentzero.ooo/wiki/sources/nd-raspberrypi-boot.html.md)
 - [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)
 - [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)
+- [TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md)
 - [Thunderclap](https://silentzero.ooo/wiki/sources/2019-markettos-thunderclap-exploring-vulnerabilities.html.md)
 - [Trusted Firmware-A: firmware design](https://silentzero.ooo/wiki/sources/nd-tfa-firmware-design.html.md)
 
@@ -79,6 +82,7 @@ Apple's Mac chips are a counterpart on Arm: Boot ROM, Low-Level Bootloader and i
 
 - [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md)
 - [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md)
+- [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md)
 - [AMD openSIL](https://silentzero.ooo/wiki/systems/amd-opensil.html.md)
 - [AMD Platform Security Processor (PSP)](https://silentzero.ooo/wiki/systems/amd-psp.html.md)
 - [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md)
@@ -91,5 +95,6 @@ Apple's Mac chips are a counterpart on Arm: Boot ROM, Low-Level Bootloader and i
 - [Dasharo: supported hardware](https://silentzero.ooo/wiki/sources/nd-dasharo-overview.html.md)
 - [Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)
 - [ISA 1.0 released](https://silentzero.ooo/wiki/sources/2025-cheriot-cheriot-isa-1.html.md)
+- [m1n1: the Asahi Linux bootloader for Apple silicon](https://silentzero.ooo/wiki/sources/nd-asahi-m1n1.html.md)
 - [Nuvoton's OpenTitan chip](https://silentzero.ooo/wiki/sources/2025-cnx-nuvoton-introduces-first.html.md)
 - [The RISC-V Instruction Set Manual, Volume II](https://silentzero.ooo/wiki/sources/2024-riscv-privileged-isa-manual.html.md)

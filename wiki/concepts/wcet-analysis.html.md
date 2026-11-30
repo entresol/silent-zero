@@ -50,11 +50,14 @@ The project plans a separate bound for each kernel operation, because capabiliti
 
 ## Related pages
 
+- [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)
+- [CHERIoT](https://silentzero.ooo/wiki/systems/cheriot.html.md)
 - [CVA6](https://silentzero.ooo/wiki/systems/cva6.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Trusted Firmware-A](https://silentzero.ooo/wiki/systems/tf-a.html.md)
 - [CHERIoT, complete memory safety for embedded devices](https://silentzero.ooo/wiki/sources/2023-amar-cheriot-complete-memory.html.md)
 - [context-dependent regions of attraction for a multi-candidate Simplex](https://silentzero.ooo/wiki/sources/2026-jager-context-dependent-runtime.html.md)
 - [fence.t.s for out-of-order cores](https://silentzero.ooo/wiki/sources/2024-wistoff-fence-t-s.html.md)

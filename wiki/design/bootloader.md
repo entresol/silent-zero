@@ -1,8 +1,8 @@
 ---
 type: design
 status: reviewed
-sources: [nd-coreboot-architecture, nd-coreboot-vboot, nd-chromeos-verified-boot, nd-uboot-verified-boot, nd-raspberrypi-boot, nd-tfa-firmware-design, nd-opensbi, nd-sel4-x64-platform, nd-sel4-microkit-user-manual, nd-sel4-verified-configurations, 2018-cook-model-checking-boot, 2020-straznickas-verified-first-stage, 2021-tao-dice-formally-verified, 2026-sel4-release-17, nd-sel4-supported-platforms, 2024-riscv-privileged-isa-manual, nd-coreboot-payloads, nd-heads, nd-linuxboot, nd-dasharo-overview, nd-apple-boot-apple-silicon, nd-apple-startup-disk-policy]
-updated: 2026-11-29
+sources: [nd-coreboot-architecture, nd-coreboot-vboot, nd-chromeos-verified-boot, nd-uboot-verified-boot, nd-raspberrypi-boot, nd-tfa-firmware-design, nd-opensbi, nd-sel4-x64-platform, nd-sel4-microkit-user-manual, nd-sel4-verified-configurations, 2018-cook-model-checking-boot, 2020-straznickas-verified-first-stage, 2021-tao-dice-formally-verified, 2026-sel4-release-17, nd-sel4-supported-platforms, 2024-riscv-privileged-isa-manual, nd-coreboot-payloads, nd-heads, nd-linuxboot, nd-dasharo-overview, nd-apple-boot-apple-silicon, nd-apple-startup-disk-policy, nd-asahi-m1n1, 2023-tcg-pc-client-firmware-profile, nd-openbios]
+updated: 2026-11-30
 ---
 
 # The bootloader
@@ -44,6 +44,8 @@ Release 17.0.0 of seL4 (30 October 2026) fixes a missing instruction-cache flush
 Our reading of the second video: the zOS loader now sits where the paper puts it, between the firmware and the kernel, and the check works on the real kernel image, not on a stand-in. It is still a hash stored next to the image, so it catches accidents, not someone who can rewrite both; the signature is the next step. The loader itself, OpenSBI and seL4's ELF loader remain assumed. Built with GCC 15.2 the loader is 7,333 bytes for this model and 7,809 bytes for QEMU's `virt` machine, between seven tenths and three quarters of it the renderer and its font data ([loader README](https://github.com/entresol/silent-zero/tree/main/loader#size)).
 
 Two further references: [[nd-dasharo-overview]] lists the boards on which the Dasharo firmware distribution, mostly built on coreboot, is supported (in its openness table no row reaches -100%), and Apple documents a boot chain whose per-system policy, signed by a key inside the chip, lets the owner choose Full, Reduced or Permissive security; only Permissive allows a custom kernel, and Apple does not support that ([[apple-silicon-boot]], [[nd-apple-startup-disk-policy]]). Our reading: the policy shows a user-controlled choice of trust, which the paper's loader does not have (it has no configuration); whether any zOS or seL4 loader can run there is not answered.
+
+Three more references. Apple silicon has a third-party loader, m1n1, that starts kernel images with a device tree and an initramfs; whether it could start a Microkit image is not stated ([[nd-asahi-m1n1]], [[apple-silicon-boot]]). The TCG's PC Client profile sets what PC firmware measures into which TPM register; if the zOS loader reports measurements on a PC, that is the layout a standard verifier expects, which is our reading, not something the paper states ([[2023-tcg-pc-client-firmware-profile]], [[measured-boot]]). OpenBIOS is Open Firmware, last released in 2013, and a historical reference only ([[openbios]]).
 
 ## The paper and its sources
 

@@ -43,3 +43,4 @@ A careful reader adds: a measurement records what ran; it does not stop anything
 - [coreboot: AMD PSP firmware integration guide](https://silentzero.ooo/wiki/sources/nd-coreboot-amd-psp.html.md)
 - [coreboot: Intel FSP documentation](https://silentzero.ooo/wiki/sources/nd-coreboot-intel-fsp.html.md)
 - [Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)
+- [TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md)

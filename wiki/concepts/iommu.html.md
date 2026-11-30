@@ -33,6 +33,7 @@ A memory management unit for devices. Devices such as network cards, storage con
 - [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md)
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [The static system](https://silentzero.ooo/wiki/design/static-system.html.md)
+- [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md)
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md)
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md)
 - [Raspberry Pi](https://silentzero.ooo/wiki/systems/raspberry-pi.html.md)

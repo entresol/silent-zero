@@ -1,14 +1,14 @@
 ---
 type: system
 status: reviewed
-sources: [nd-coreboot-architecture, nd-coreboot-vboot, nd-coreboot-measured-boot, nd-coreboot-payloads, nd-coreboot-amd-psp, nd-coreboot-intel-fsp, nd-me-cleaner, nd-heads, nd-linuxboot, nd-oreboot, nd-dasharo-overview]
+sources: [nd-coreboot-architecture, nd-coreboot-vboot, nd-coreboot-measured-boot, nd-coreboot-payloads, nd-coreboot-amd-psp, nd-coreboot-intel-fsp, nd-me-cleaner, nd-heads, nd-linuxboot, nd-oreboot, nd-dasharo-overview, 2023-tcg-pc-client-firmware-profile, nd-openbios]
 short: Open firmware in stages with a fixed payload
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # coreboot
 
-Open-source firmware that initialises a machine and hands over to a payload. It is built from stages, each loading the next: bootblock, an optional verstage for verified boot, romstage (DRAM), postcar, ramstage (devices, tables, lockdown) and the payload, which is fixed in coreboot's file system and cannot be chosen at run time ([[nd-coreboot-architecture]]).
+Open-source firmware that initialises a machine and hands over to a payload. It is built from stages, each loading the next: bootblock, an optional verstage for [[verified-boot|verified boot]], romstage (DRAM), postcar, ramstage (devices, tables, lockdown) and the payload, which is fixed in coreboot's file system and cannot be chosen at run time ([[nd-coreboot-architecture]]).
 
 ## State, October 2026
 
@@ -27,6 +27,8 @@ The payload can be any statically linked ELF binary, SeaBIOS, edk2, GRUB2, Linux
 [[nd-dasharo-overview]] lists the boards on which the Dasharo distribution of coreboot is supported, in three support tiers, with a table that compares the size of its closed part with the vendor image (smaller on all but one of its 23 rows, none at -100%); one laptop package moves from coreboot with UEFI to coreboot with Heads.
 
 [[heads]] puts a Linux payload with TPM measurement and user-signed boot files into the ROM ([[nd-heads]]). [[linuxboot]] is the wider idea of Linux as the bootloader; [[oreboot]] is a Rust fork that currently plans to support only LinuxBoot payloads ([[nd-linuxboot]], [[nd-oreboot]]).
+
+Two further references. [[openbios]] is a free Open Firmware implementation that, in its own words, usually relies on coreboot or U-Boot for hardware initialisation; its last release named on its page is from 2013 ([[nd-openbios]]). The TCG's PC Client profile sets the PCR layout that PC firmware measures into; coreboot's documentation lists a different default, with its stages in PCR 2 ([[2023-tcg-pc-client-firmware-profile]], [[nd-coreboot-measured-boot]]; see [[measured-boot]]).
 
 ## Licence and code
 

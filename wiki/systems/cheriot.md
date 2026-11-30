@@ -20,7 +20,7 @@ The project released version 1.0 of the specification on 3 November 2025 by the 
 
 ## What it is, and what it is not
 
-- Isolation without an MMU, aimed at deterministic latency; no WCET analysis is reported.
+- Isolation without an MMU, aimed at deterministic latency; no [[wcet-analysis|WCET]] analysis is reported.
 - Guarantees argued from the design, with SMT checks of some properties of the capability encoding; our reading: no proof of the cores or of the RTOS switcher is reported.
 - Our reading: a different route from seL4's, protection checked by the processor on every access, rather than a proven kernel managing page tables.
 

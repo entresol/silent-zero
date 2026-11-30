@@ -1,10 +1,10 @@
 # coreboot
 
-> Open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot.
+> Open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot; Open Firmware and the TCG’s PC profile.
 
-System · LLM reviewed · updated 2026-11-29 · 11 sources · https://silentzero.ooo/wiki/systems/coreboot.html
+System · LLM reviewed · updated 2026-11-30 · 13 sources · https://silentzero.ooo/wiki/systems/coreboot.html
 
-Open-source firmware that initialises a machine and hands over to a payload. It is built from stages, each loading the next: bootblock, an optional verstage for verified boot, romstage (DRAM), postcar, ramstage (devices, tables, lockdown) and the payload, which is fixed in coreboot's file system and cannot be chosen at run time ([coreboot: architecture and boot stages](https://silentzero.ooo/wiki/sources/nd-coreboot-architecture.html.md)).
+Open-source firmware that initialises a machine and hands over to a payload. It is built from stages, each loading the next: bootblock, an optional verstage for [verified boot](https://silentzero.ooo/wiki/concepts/verified-boot.html.md), romstage (DRAM), postcar, ramstage (devices, tables, lockdown) and the payload, which is fixed in coreboot's file system and cannot be chosen at run time ([coreboot: architecture and boot stages](https://silentzero.ooo/wiki/sources/nd-coreboot-architecture.html.md)).
 
 ## State, October 2026
 
@@ -23,6 +23,8 @@ The payload can be any statically linked ELF binary, SeaBIOS, edk2, GRUB2, Linux
 [Dasharo: supported hardware](https://silentzero.ooo/wiki/sources/nd-dasharo-overview.html.md) lists the boards on which the Dasharo distribution of coreboot is supported, in three support tiers, with a table that compares the size of its closed part with the vendor image (smaller on all but one of its 23 rows, none at -100%); one laptop package moves from coreboot with UEFI to coreboot with Heads.
 
 [Heads](https://silentzero.ooo/wiki/systems/heads.html.md) puts a Linux payload with TPM measurement and user-signed boot files into the ROM ([Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)). [LinuxBoot](https://silentzero.ooo/wiki/systems/linuxboot.html.md) is the wider idea of Linux as the bootloader; [oreboot](https://silentzero.ooo/wiki/systems/oreboot.html.md) is a Rust fork that currently plans to support only LinuxBoot payloads ([LinuxBoot: the project page](https://silentzero.ooo/wiki/sources/nd-linuxboot.html.md), [oreboot: the README](https://silentzero.ooo/wiki/sources/nd-oreboot.html.md)).
+
+Two further references. [OpenBIOS](https://silentzero.ooo/wiki/systems/openbios.html.md) is a free Open Firmware implementation that, in its own words, usually relies on coreboot or U-Boot for hardware initialisation; its last release named on its page is from 2013 ([OpenBIOS: free Open Firmware implementations](https://silentzero.ooo/wiki/sources/nd-openbios.html.md)). The TCG's PC Client profile sets the PCR layout that PC firmware measures into; coreboot's documentation lists a different default, with its stages in PCR 2 ([TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md), [coreboot: measured boot](https://silentzero.ooo/wiki/sources/nd-coreboot-measured-boot.html.md); see [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md)).
 
 ## Licence and code
 
@@ -44,17 +46,22 @@ The documentation is licensed CC-by 4.0 ([coreboot: payloads](https://silentzero
 - [Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)
 - [LinuxBoot: the project page](https://silentzero.ooo/wiki/sources/nd-linuxboot.html.md)
 - [me_cleaner (repository README)](https://silentzero.ooo/wiki/sources/nd-me-cleaner.html.md)
+- [OpenBIOS: free Open Firmware implementations](https://silentzero.ooo/wiki/sources/nd-openbios.html.md)
 - [oreboot: the README](https://silentzero.ooo/wiki/sources/nd-oreboot.html.md)
+- [TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md)
 
 ## Related pages
 
 - [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md)
+- [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md)
+- [Verified boot](https://silentzero.ooo/wiki/concepts/verified-boot.html.md)
 - [AMD openSIL](https://silentzero.ooo/wiki/systems/amd-opensil.html.md)
 - [AMD Platform Security Processor (PSP)](https://silentzero.ooo/wiki/systems/amd-psp.html.md)
 - [Heads](https://silentzero.ooo/wiki/systems/heads.html.md)
 - [Intel Firmware Support Package (FSP)](https://silentzero.ooo/wiki/systems/intel-fsp.html.md)
 - [Intel Management Engine (ME)](https://silentzero.ooo/wiki/systems/intel-me.html.md)
 - [LinuxBoot](https://silentzero.ooo/wiki/systems/linuxboot.html.md)
+- [OpenBIOS](https://silentzero.ooo/wiki/systems/openbios.html.md)
 - [oreboot](https://silentzero.ooo/wiki/systems/oreboot.html.md)
 - [AMD openSIL (repository README)](https://silentzero.ooo/wiki/sources/nd-amd-opensil.html.md)
 - [Intel FSP binaries (repository README)](https://silentzero.ooo/wiki/sources/nd-intel-fsp-binaries.html.md)

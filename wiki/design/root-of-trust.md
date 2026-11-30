@@ -1,8 +1,8 @@
 ---
 type: design
 status: reviewed
-sources: [2026-google-opentitan-shipping-production, nd-caliptra, nd-coreboot-architecture, nd-coreboot-vboot, nd-coreboot-measured-boot, nd-tfa-firmware-design, nd-opensbi, nd-raspberrypi-boot, 2021-tao-dice-formally-verified, 2022-zhang-pa-boot-formally, nd-sel4-verified-configurations, nd-sel4-microkit-user-manual, 2019-markettos-thunderclap-exploring-vulnerabilities, nd-coreboot-amd-psp, nd-coreboot-intel-fsp, nd-intel-fsp-binaries, nd-amd-opensil, nd-me-cleaner, nd-apple-boot-apple-silicon, nd-apple-startup-disk-policy]
-updated: 2026-11-29
+sources: [2026-google-opentitan-shipping-production, nd-caliptra, nd-coreboot-architecture, nd-coreboot-vboot, nd-coreboot-measured-boot, nd-tfa-firmware-design, nd-opensbi, nd-raspberrypi-boot, 2021-tao-dice-formally-verified, 2022-zhang-pa-boot-formally, nd-sel4-verified-configurations, nd-sel4-microkit-user-manual, 2019-markettos-thunderclap-exploring-vulnerabilities, nd-coreboot-amd-psp, nd-coreboot-intel-fsp, nd-intel-fsp-binaries, nd-amd-opensil, nd-me-cleaner, nd-apple-boot-apple-silicon, nd-apple-startup-disk-policy, 2023-tcg-pc-client-firmware-profile]
+updated: 2026-11-30
 ---
 
 # Root of trust and firmware
@@ -40,6 +40,8 @@ The bottom of zOS: a root of trust that measures the first code to run, together
 | Microkit boot chain: loader, kernel, capDL initialiser | implemented; the loader is never executed again | documentation | [[nd-sel4-microkit-user-manual]] |
 
 Apple's Mac chips are a counterpart on Arm: Boot ROM, Low-Level Bootloader and iBoot, with an anti-replay value in storage attached to the Secure Enclave and a policy the owner sets; the sources are Apple's own pages ([[apple-silicon-boot]], [[nd-apple-boot-apple-silicon]]). Our reading: it is not open to inspection, and nothing on the pages states a proof.
+
+For PCs, the TCG's PC Client profile gives the standard wording of "where trust starts": a static root of trust for measurement that is immutable except by manufacturer-controlled means, with a measurement chain into the TPM ([[2023-tcg-pc-client-firmware-profile]], [[measured-boot]]).
 
 ## The paper and its sources
 
