@@ -507,7 +507,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
   <article>
 <p>Arm’s reference firmware for boot and for the runtime at EL3. On AArch64 its cold boot runs BL1 from trusted ROM, BL2, then BL31, the runtime firmware at EL3, an optional secure-world payload BL32 and finally BL33, the normal-world loader such as U-Boot or UEFI (<a href="/wiki/sources/nd-tfa-firmware-design.html">Trusted Firmware-A: firmware design</a>).</p>
 <h2 id="state-october-2026">State, October 2026</h2>
-<p>Version 2.15.0. BL31 runs at EL3 in trusted SRAM and serves runtime services, among them PSCI for power management, through secure monitor calls (<a href="/wiki/sources/nd-tfa-firmware-design.html">Trusted Firmware-A: firmware design</a>). An optional trusted OS (BL32) can run in the secure world beside the normal-world kernel (<a href="/wiki/sources/nd-tfa-firmware-design.html">Trusted Firmware-A: firmware design</a>). Microkit warns that when the kernel makes a secure monitor call it cannot preempt the monitor, so its WCET properties are no longer guaranteed (<a href="/wiki/sources/nd-sel4-microkit-user-manual.html">seL4 Microkit: User Manual, v2.3.0</a>); on TF-A platforms that monitor is BL31, in our reading.</p>
+<p>Version 2.15.0. BL31 runs at EL3 in trusted SRAM and serves runtime services, among them PSCI for power management, through secure monitor calls (<a href="/wiki/sources/nd-tfa-firmware-design.html">Trusted Firmware-A: firmware design</a>). An optional trusted OS (BL32) can run in the secure world beside the normal-world kernel (<a href="/wiki/sources/nd-tfa-firmware-design.html">Trusted Firmware-A: firmware design</a>). Microkit warns that when the kernel makes a secure monitor call it cannot preempt the monitor, so its <a href="/wiki/concepts/wcet-analysis.html">WCET</a> properties are no longer guaranteed (<a href="/wiki/sources/nd-sel4-microkit-user-manual.html">seL4 Microkit: User Manual, v2.3.0</a>); on TF-A platforms that monitor is BL31, in our reading.</p>
 <h2 id="licence-and-code">Licence and code</h2>
 <p>Not yet covered by the wiki’s sources.</p>
 <h2 id="open-questions">Open questions</h2>
@@ -520,7 +520,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <ul class="linked-from"><li><a href="/wiki/sources/nd-sel4-microkit-user-manual.html">seL4 Microkit: User Manual, v2.3.0</a></li><li><a href="/wiki/sources/nd-tfa-firmware-design.html">Trusted Firmware-A: firmware design</a></li></ul>
 <h2 id="related-pages">Related pages</h2>
 <p class="links-note">Pages this one links to, and pages that link here.</p>
-<ul class="linked-from"><li><a href="/wiki/design/root-of-trust.html">Root of trust and firmware</a> <span class="kind">Design</span></li></ul>
+<ul class="linked-from"><li><a href="/wiki/design/root-of-trust.html">Root of trust and firmware</a> <span class="kind">Design</span></li><li><a href="/wiki/concepts/wcet-analysis.html">WCET analysis</a> <span class="kind">Concept</span></li></ul>
   </article>
 </div>
 <footer><div><span class="about"><span>Silent Zero OS</span><span class="sep"> · </span><span>Wiki</span><span class="sep"> · </span><span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></span><span class="links"><a href="/">Paper</a> <a href="https://github.com/entresol/silent-zero/tree/main/wiki">GitHub</a> <a href="https://unwritten.studio/impressum">Imprint</a></span></div></footer>

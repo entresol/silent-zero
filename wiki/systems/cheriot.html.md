@@ -16,7 +16,7 @@ The project released version 1.0 of the specification on 3 November 2025 by the 
 
 ## What it is, and what it is not
 
-- Isolation without an MMU, aimed at deterministic latency; no WCET analysis is reported.
+- Isolation without an MMU, aimed at deterministic latency; no [WCET](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md) analysis is reported.
 - Guarantees argued from the design, with SMT checks of some properties of the capability encoding; our reading: no proof of the cores or of the RTOS switcher is reported.
 - Our reading: a different route from seL4's, protection checked by the processor on every access, rather than a proven kernel managing page tables.
 
@@ -45,4 +45,5 @@ The paper links the RTOS source on GitHub (`microsoft/CHERIoT-RTOS`); its licenc
 
 - [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
 - [RISC-V](https://silentzero.ooo/wiki/concepts/risc-v.html.md)
+- [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [OpenTitan](https://silentzero.ooo/wiki/systems/opentitan.html.md)

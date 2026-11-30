@@ -1,8 +1,8 @@
 # The bootloader
 
-> Where the Silent Zero loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot’s payloads, Heads and LinuxBoot.
+> Where the Silent Zero loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot’s payloads, Heads and LinuxBoot; Asahi’s loader, the TCG’s PC profile.
 
-Design · LLM reviewed · updated 2026-11-29 · 22 sources · https://silentzero.ooo/wiki/design/bootloader.html
+Design · LLM reviewed · updated 2026-11-30 · 25 sources · https://silentzero.ooo/wiki/design/bootloader.html
 
 In Silent Zero the bootloader "checks one signed, static system image and starts it, or stops. There is no menu, no configuration and no fallback, and nothing of it stays resident." It draws the first screen, showing only compiled-in text and what it has measured itself, and marks as assumed what it cannot check, itself included. It belongs to the trusted base as *assumed*. A first prototype for RISC-V checks a hash rather than a signature and is just under 8 KB, more than two thirds of it the renderer and its font data (paper, Section 3).
 
@@ -42,6 +42,8 @@ Our reading of the second video: the Silent Zero loader now sits where the paper
 
 Two further references: [Dasharo: supported hardware](https://silentzero.ooo/wiki/sources/nd-dasharo-overview.html.md) lists the boards on which the Dasharo firmware distribution, mostly built on coreboot, is supported (in its openness table no row reaches -100%), and Apple documents a boot chain whose per-system policy, signed by a key inside the chip, lets the owner choose Full, Reduced or Permissive security; only Permissive allows a custom kernel, and Apple does not support that ([Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md), [Apple: Startup Disk security policy control for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-startup-disk-policy.html.md)). Our reading: the policy shows a user-controlled choice of trust, which the paper's loader does not have (it has no configuration); whether any Silent Zero or seL4 loader can run there is not answered.
 
+Three more references. Apple silicon has a third-party loader, m1n1, that starts kernel images with a device tree and an initramfs; whether it could start a Microkit image is not stated ([m1n1: the Asahi Linux bootloader for Apple silicon](https://silentzero.ooo/wiki/sources/nd-asahi-m1n1.html.md), [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md)). The TCG's PC Client profile sets what PC firmware measures into which TPM register; if the Silent Zero loader reports measurements on a PC, that is the layout a standard verifier expects, which is our reading, not something the paper states ([TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md), [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md)). OpenBIOS is Open Firmware, last released in 2013, and a historical reference only ([OpenBIOS](https://silentzero.ooo/wiki/systems/openbios.html.md)).
+
 ## The paper and its sources
 
 - Section 3's "Boot code lies outside seL4's verified configurations" is confirmed by [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md).
@@ -70,7 +72,9 @@ Two further references: [Dasharo: supported hardware](https://silentzero.ooo/wik
 - [DICE\*, a Formally Verified Implementation of DICE Measured Boot](https://silentzero.ooo/wiki/sources/2021-tao-dice-formally-verified.html.md)
 - [Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)
 - [LinuxBoot: the project page](https://silentzero.ooo/wiki/sources/nd-linuxboot.html.md)
+- [m1n1: the Asahi Linux bootloader for Apple silicon](https://silentzero.ooo/wiki/sources/nd-asahi-m1n1.html.md)
 - [Model Checking Boot Code from AWS Data Centers](https://silentzero.ooo/wiki/sources/2018-cook-model-checking-boot.html.md)
+- [OpenBIOS: free Open Firmware implementations](https://silentzero.ooo/wiki/sources/nd-openbios.html.md)
 - [OpenSBI](https://silentzero.ooo/wiki/sources/nd-opensbi.html.md)
 - [Raspberry Pi documentation: boot](https://silentzero.ooo/wiki/sources/nd-raspberrypi-boot.html.md)
 - [release 17.0.0](https://silentzero.ooo/wiki/sources/2026-sel4-release-17.html.md)
@@ -78,6 +82,7 @@ Two further references: [Dasharo: supported hardware](https://silentzero.ooo/wik
 - [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)
 - [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)
 - [seL4 on PC99 (x86-64)](https://silentzero.ooo/wiki/sources/nd-sel4-x64-platform.html.md)
+- [TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md)
 - [The RISC-V Instruction Set Manual, Volume II](https://silentzero.ooo/wiki/sources/2024-riscv-privileged-isa-manual.html.md)
 - [Towards a Verified First-Stage Bootloader in Coq](https://silentzero.ooo/wiki/sources/2020-straznickas-verified-first-stage.html.md)
 - [Trusted Firmware-A: firmware design](https://silentzero.ooo/wiki/sources/nd-tfa-firmware-design.html.md)
@@ -92,6 +97,7 @@ Two further references: [Dasharo: supported hardware](https://silentzero.ooo/wik
 - [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md)
 - [Heads](https://silentzero.ooo/wiki/systems/heads.html.md)
 - [LinuxBoot](https://silentzero.ooo/wiki/systems/linuxboot.html.md)
+- [OpenBIOS](https://silentzero.ooo/wiki/systems/openbios.html.md)
 - [oreboot](https://silentzero.ooo/wiki/systems/oreboot.html.md)
 - [SiFive and the HiFive boards](https://silentzero.ooo/wiki/systems/sifive-hifive.html.md)
 - [Booting Windows on an x86-64 seL4-based VMM](https://silentzero.ooo/wiki/sources/2026-nguyen-booting-windows-x86-64.html.md)

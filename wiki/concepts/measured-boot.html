@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Measured boot · Silent Zero wiki</title>
-<meta name="description" content="each stage records what runs next; TPM and DICE; a verified DICE implementation.">
+<meta name="description" content="each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG’s PC layout.">
 <link rel="canonical" href="https://silentzero.ooo/wiki/concepts/measured-boot.html">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://silentzero.ooo/wiki/concepts/measured-boot.html">
 <meta property="og:site_name" content="Silent Zero OS">
 <meta property="og:title" content="Measured boot · Silent Zero wiki">
-<meta property="og:description" content="each stage records what runs next; TPM and DICE; a verified DICE implementation.">
+<meta property="og:description" content="each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG’s PC layout.">
 <meta property="og:image" content="https://silentzero.ooo/assets/og.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Silent Zero OS: Bare minimum. Verified. Real-time. An OS for the AI era.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/concepts/measured-boot.html#page", "url": "https://silentzero.ooo/wiki/concepts/measured-boot.html", "headline": "Measured boot", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/concepts/measured-boot.html#crumbs"}, "description": "Each stage records what runs next; TPM and DICE; a verified DICE implementation.", "dateModified": "2026-10-30"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/concepts/measured-boot.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Measured boot", "item": "https://silentzero.ooo/wiki/concepts/measured-boot.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/concepts/measured-boot.html#page", "url": "https://silentzero.ooo/wiki/concepts/measured-boot.html", "headline": "Measured boot", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/concepts/measured-boot.html#crumbs"}, "description": "Each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG’s PC layout.", "dateModified": "2026-11-30"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/concepts/measured-boot.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Measured boot", "item": "https://silentzero.ooo/wiki/concepts/measured-boot.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
 <link rel="alternate" type="text/markdown" href="/wiki/concepts/measured-boot.html.md">
 <link rel="icon" href="/favicon.ico?v=227f1130" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v=227f1130" type="image/svg+xml">
@@ -496,14 +496,14 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <p class="crumbs"><a href="/">Silent Zero OS</a> · <a href="/wiki/">Wiki</a></p>
     <div class="titleblock">
       <h1 class="name">Measured boot</h1>
-      <p class="sub">each stage records what runs next; TPM and DICE; a verified DICE implementation.</p>
-      <p class="ver">Concept · <a href="/wiki/#how">LLM reviewed</a> · updated 30 Oct 2026 · 4 sources</p>
+      <p class="sub">each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG’s PC layout.</p>
+      <p class="ver">Concept · <a href="/wiki/#how">LLM reviewed</a> · updated 30 Nov 2026 · 5 sources</p>
     </div>
   </div>
 </header>
 <button class="menu" type="button" aria-controls="toc" aria-expanded="false" aria-label="Contents" hidden><span></span></button>
 <div class="layout">
-  <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li class="toc-back"><a href="/wiki/">← Wiki index</a></li><li><a href="#top">↑ Top</a></li><li><a href="#two-designs">Two designs</a></li><li><a href="#state-october-2026">State, October 2026</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#page-sources">Sources</a></li><li><a href="#related-pages">Related pages</a></li></ol></nav>
+  <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li class="toc-back"><a href="/wiki/">← Wiki index</a></li><li><a href="#top">↑ Top</a></li><li><a href="#two-designs">Two designs</a></li><li><a href="#the-pc-profile">The PC profile</a></li><li><a href="#state-october-2026">State, October 2026</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#page-sources">Sources</a></li><li><a href="#related-pages">Related pages</a></li></ol></nav>
   <article>
 <p>Each boot stage records a hash of the next before handing over, so that afterwards someone can check what ran (<a href="/wiki/sources/nd-coreboot-measured-boot.html">coreboot: measured boot</a>; <a href="/wiki/sources/2021-tao-dice-formally-verified.html">DICE*, a Formally Verified Implementation of DICE Measured Boot</a>, §1). Our reading: measurement alone, as in coreboot’s TPM chain, stops nothing from running; its value lies in the record being checked. Some designs combine it with verification; DICE does both.</p>
 <h2 id="two-designs">Two designs</h2>
@@ -511,6 +511,8 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <li><strong>With a TPM.</strong> Measurements are extended into TPM registers. In coreboot the first measurement is taken by its own boot block, a root “rooted in software”; Intel Boot Guard and AMD Hardware Validated Boot move typically the <em>verification</em> root into hardware, and Boot Guard’s measurement mode was never deployed (<a href="/wiki/sources/nd-coreboot-measured-boot.html">coreboot: measured boot</a>).</li>
 <li><strong>With DICE.</strong> A hardware engine first authenticates the next layer by signature, then derives an identity from a device secret and the hash of the next layer, then locks the secret; each layer derives its keys from that identity, so any firmware change changes the keys. It needs less hardware than a TPM (<a href="/wiki/sources/2021-tao-dice-formally-verified.html">DICE*, a Formally Verified Implementation of DICE Measured Boot</a>, §1, §2). Caliptra provides such a measurement root inside data-centre SoCs (<a href="/wiki/sources/nd-caliptra.html">Caliptra</a>).</li>
 </ul>
+<h2 id="the-pc-profile">The PC profile</h2>
+<p>For PC firmware the Trusted Computing Group fixes the layout. The profile requires the static root of trust for measurement to be immutable except by manufacturer-controlled means, makes each stage measure the next before it hands over, assigns PCRs 0 to 7 to firmware and boot-manager uses (PCR 7 holds the Secure Boot policy) and logs each extension in an event log (<a href="/wiki/sources/2023-tcg-pc-client-firmware-profile.html">TCG PC Client Platform Firmware Profile, version 1.06 revision 52</a>, §3.2 and §3.3.4; the page’s reading is partial). Coreboot’s documentation describes a different default layout, with its stages in PCR 2 (<a href="/wiki/sources/nd-coreboot-measured-boot.html">coreboot: measured boot</a>); how a verifier reconciles the two is not stated in either source.</p>
 <h2 id="state-october-2026">State, October 2026</h2>
 <p>DICE’s engine and first layer have a verified implementation: memory safe, functionally correct and free of secret-dependent branches and memory accesses at the level of the generated C, with the compiler and about 850 lines of platform code trusted; it runs on an STM32 microcontroller (<a href="/wiki/sources/2021-tao-dice-formally-verified.html">DICE*, a Formally Verified Implementation of DICE Measured Boot</a>). A first-stage RISC-V measurement root that signs what it loads has a partial proof against instruction semantics (<a href="/wiki/sources/2020-straznickas-verified-first-stage.html">Towards a Verified First-Stage Bootloader in Coq</a>).</p>
 <h2 id="open-questions">Open questions</h2>
@@ -520,10 +522,10 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 
 <h2 id="page-sources">Sources</h2>
 <p class="links-note">What this page rests on.</p>
-<ul class="linked-from"><li><a href="/wiki/sources/nd-caliptra.html">Caliptra</a></li><li><a href="/wiki/sources/nd-coreboot-measured-boot.html">coreboot: measured boot</a></li><li><a href="/wiki/sources/2021-tao-dice-formally-verified.html">DICE\*, a Formally Verified Implementation of DICE Measured Boot</a> <span class="kind">Tao et al. 2021</span></li><li><a href="/wiki/sources/2020-straznickas-verified-first-stage.html">Towards a Verified First-Stage Bootloader in Coq</a> <span class="kind">Straznickas 2020</span></li></ul>
+<ul class="linked-from"><li><a href="/wiki/sources/nd-caliptra.html">Caliptra</a></li><li><a href="/wiki/sources/nd-coreboot-measured-boot.html">coreboot: measured boot</a></li><li><a href="/wiki/sources/2021-tao-dice-formally-verified.html">DICE\*, a Formally Verified Implementation of DICE Measured Boot</a> <span class="kind">Tao et al. 2021</span></li><li><a href="/wiki/sources/2023-tcg-pc-client-firmware-profile.html">TCG PC Client Platform Firmware Profile, version 1.06 revision 52</a></li><li><a href="/wiki/sources/2020-straznickas-verified-first-stage.html">Towards a Verified First-Stage Bootloader in Coq</a> <span class="kind">Straznickas 2020</span></li></ul>
 <h2 id="related-pages">Related pages</h2>
 <p class="links-note">Pages this one links to, and pages that link here.</p>
-<ul class="linked-from"><li><a href="/wiki/design/bootloader.html">The bootloader</a> <span class="kind">Design</span></li><li><a href="/wiki/concepts/verified-boot.html">Verified boot</a> <span class="kind">Concept</span></li><li><a href="/wiki/sources/nd-apple-boot-apple-silicon.html">Apple: boot process for a Mac with Apple silicon</a> <span class="kind">Source</span></li></ul>
+<ul class="linked-from"><li><a href="/wiki/design/root-of-trust.html">Root of trust and firmware</a> <span class="kind">Design</span></li><li><a href="/wiki/design/bootloader.html">The bootloader</a> <span class="kind">Design</span></li><li><a href="/wiki/concepts/verified-boot.html">Verified boot</a> <span class="kind">Concept</span></li><li><a href="/wiki/systems/coreboot.html">coreboot</a> <span class="kind">System</span></li><li><a href="/wiki/sources/nd-apple-boot-apple-silicon.html">Apple: boot process for a Mac with Apple silicon</a> <span class="kind">Source</span></li></ul>
   </article>
 </div>
 <footer><div><span class="about"><span>Silent Zero OS</span><span class="sep"> · </span><span>Wiki</span><span class="sep"> · </span><span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></span><span class="links"><a href="/">Paper</a> <a href="https://github.com/entresol/silent-zero/tree/main/wiki">GitHub</a> <a href="https://unwritten.studio/impressum">Imprint</a></span></div></footer>

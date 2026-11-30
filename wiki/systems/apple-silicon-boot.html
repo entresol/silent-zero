@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Apple silicon boot · Silent Zero wiki</title>
-<meta name="description" content="Apple’s secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support.">
+<meta name="description" content="Apple’s secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support; the Asahi loader.">
 <link rel="canonical" href="https://silentzero.ooo/wiki/systems/apple-silicon-boot.html">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://silentzero.ooo/wiki/systems/apple-silicon-boot.html">
 <meta property="og:site_name" content="Silent Zero OS">
 <meta property="og:title" content="Apple silicon boot · Silent Zero wiki">
-<meta property="og:description" content="Apple’s secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support.">
+<meta property="og:description" content="Apple’s secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support; the Asahi loader.">
 <meta property="og:image" content="https://silentzero.ooo/assets/og.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Silent Zero OS: Bare minimum. Verified. Real-time. An OS for the AI era.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/systems/apple-silicon-boot.html#page", "url": "https://silentzero.ooo/wiki/systems/apple-silicon-boot.html", "headline": "Apple silicon boot", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/systems/apple-silicon-boot.html#crumbs"}, "description": "Apple’s secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support.", "dateModified": "2026-11-29"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/systems/apple-silicon-boot.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Apple silicon boot", "item": "https://silentzero.ooo/wiki/systems/apple-silicon-boot.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/systems/apple-silicon-boot.html#page", "url": "https://silentzero.ooo/wiki/systems/apple-silicon-boot.html", "headline": "Apple silicon boot", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/systems/apple-silicon-boot.html#crumbs"}, "description": "Apple’s secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support; the Asahi loader.", "dateModified": "2026-11-30"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/systems/apple-silicon-boot.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Apple silicon boot", "item": "https://silentzero.ooo/wiki/systems/apple-silicon-boot.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
 <link rel="alternate" type="text/markdown" href="/wiki/systems/apple-silicon-boot.html.md">
 <link rel="icon" href="/favicon.ico?v=227f1130" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v=227f1130" type="image/svg+xml">
@@ -496,14 +496,14 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <p class="crumbs"><a href="/">Silent Zero OS</a> · <a href="/wiki/">Wiki</a></p>
     <div class="titleblock">
       <h1 class="name">Apple silicon boot</h1>
-      <p class="sub">Apple’s secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support.</p>
-      <p class="ver">System · <a href="/wiki/#how">LLM reviewed</a> · updated 29 Nov 2026 · 2 sources</p>
+      <p class="sub">Apple’s secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support; the Asahi loader.</p>
+      <p class="ver">System · <a href="/wiki/#how">LLM reviewed</a> · updated 30 Nov 2026 · 3 sources</p>
     </div>
   </div>
 </header>
 <button class="menu" type="button" aria-controls="toc" aria-expanded="false" aria-label="Contents" hidden><span></span></button>
 <div class="layout">
-  <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li class="toc-back"><a href="/wiki/">← Wiki index</a></li><li><a href="#top">↑ Top</a></li><li><a href="#state-november-2026">State, November 2026</a></li><li><a href="#licence-and-code">Licence and code</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#page-sources">Sources</a></li><li><a href="#related-pages">Related pages</a></li></ol></nav>
+  <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li class="toc-back"><a href="/wiki/">← Wiki index</a></li><li><a href="#top">↑ Top</a></li><li><a href="#state-november-2026">State, November 2026</a></li><li><a href="#a-third-party-loader">A third-party loader</a></li><li><a href="#licence-and-code">Licence and code</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#page-sources">Sources</a></li><li><a href="#related-pages">Related pages</a></li></ol></nav>
   <article>
 <p>The secure boot of a Mac with Apple silicon: Boot ROM, Low-Level Bootloader, iBoot, with a per-system policy signed by a key inside the Secure Enclave. Both pages are Apple’s own documentation (<a href="/wiki/sources/nd-apple-boot-apple-silicon.html">Apple: boot process for a Mac with Apple silicon</a>, <a href="/wiki/sources/nd-apple-startup-disk-policy.html">Apple: Startup Disk security policy control for a Mac with Apple silicon</a>).</p>
 <h2 id="state-november-2026">State, November 2026</h2>
@@ -512,17 +512,19 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <li>An anti-replay value in storage attached to the Secure Enclave stops an old, weaker policy from being restored (<a href="/wiki/sources/nd-apple-boot-apple-silicon.html">Apple: boot process for a Mac with Apple silicon</a>).</li>
 <li>A foreign kernel loses access to some decryption keys, by design (<a href="/wiki/sources/nd-apple-startup-disk-policy.html">Apple: Startup Disk security policy control for a Mac with Apple silicon</a>).</li>
 </ul>
+<h2 id="a-third-party-loader">A third-party loader</h2>
+<p>m1n1 is the Asahi Linux project’s bootloader for these chips. It starts kernel images, device trees and initramfs images (the README’s example is <code>Image.gz</code>) that are concatenated into one payload, and is installed into an OS container with Apple’s <code>kmutil configure-boot</code>. It is MIT-licensed up to version 1.9.9 and GPL version 2 or later from 2.0.0 (<a href="/wiki/sources/nd-asahi-m1n1.html">m1n1: the Asahi Linux bootloader for Apple silicon</a>). The README does not say which policy level the install needs, so the link to Permissive Security is our reading, not the source’s. It does not say whether an seL4 or Microkit image can be a payload.</p>
 <h2 id="licence-and-code">Licence and code</h2>
-<p>The pages document behaviour; they give no code, licence or hardware documentation. Our reading: the chain is not open to inspection from these pages. Non-Apple projects for this hardware are not covered by the wiki’s sources yet.</p>
+<p>Apple’s pages document behaviour; they give no code, licence or hardware documentation. Our reading: the chain is not open to inspection from these pages. Of the non-Apple projects for this hardware the wiki covers only m1n1’s README.</p>
 <h2 id="open-questions">Open questions</h2>
 <ul>
-<li>Whether a seL4 or Silent Zero loader could run under Permissive Security, and what hardware documentation exists for the chip.</li>
+<li>Whether an seL4 or Silent Zero loader could run under Permissive Security, or as an m1n1 payload, and what hardware documentation exists for the chip.</li>
 <li>Which parts of the chain are verified. Apple’s pages say nothing on proofs.</li>
 </ul>
 
 <h2 id="page-sources">Sources</h2>
 <p class="links-note">What this page rests on.</p>
-<ul class="linked-from"><li><a href="/wiki/sources/nd-apple-boot-apple-silicon.html">Apple: boot process for a Mac with Apple silicon</a></li><li><a href="/wiki/sources/nd-apple-startup-disk-policy.html">Apple: Startup Disk security policy control for a Mac with Apple silicon</a></li></ul>
+<ul class="linked-from"><li><a href="/wiki/sources/nd-apple-boot-apple-silicon.html">Apple: boot process for a Mac with Apple silicon</a></li><li><a href="/wiki/sources/nd-apple-startup-disk-policy.html">Apple: Startup Disk security policy control for a Mac with Apple silicon</a></li><li><a href="/wiki/sources/nd-asahi-m1n1.html">m1n1: the Asahi Linux bootloader for Apple silicon</a></li></ul>
 <h2 id="related-pages">Related pages</h2>
 <p class="links-note">Pages this one links to, and pages that link here.</p>
 <ul class="linked-from"><li><a href="/wiki/design/root-of-trust.html">Root of trust and firmware</a> <span class="kind">Design</span></li><li><a href="/wiki/design/bootloader.html">The bootloader</a> <span class="kind">Design</span></li></ul>

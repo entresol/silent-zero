@@ -2,7 +2,7 @@
 
 > What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed.
 
-This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 162 sources, 21 concepts, 36 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
+This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 165 sources, 21 concepts, 37 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
 
 ## How this wiki is made
 
@@ -22,8 +22,8 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md) · the only component that hands out authority: capability patterns, CaMeL and FIDES, why model-based defences fail, three agent-OS designs for the same job, CaMeL between agents; nothing proven yet; the industry's agent sandboxes grant by resource; IntentCap and Agate are the nearest published neighbours; a budget for cumulative irreversible exposure. 35 sources.
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md) · the loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, no proven bound yet. 21 sources.
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md) · Simplex in Silent Zero: the agent proposes, the loop disposes; tested, not proven; the paper's 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry. 23 sources.
-- [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md) · the firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all *assumed* in the paper's terms; AMD PSP through coreboot's documentation, Intel FSP binaries and ME, AMD's open library. 20 sources.
-- [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md) · where the Silent Zero loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot's payloads, Heads and LinuxBoot. 22 sources.
+- [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md) · the firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all *assumed* in the paper's terms; AMD PSP through coreboot's documentation, Intel FSP binaries and ME, AMD's open library; the TCG's PC profile. 21 sources.
+- [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md) · where the Silent Zero loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot's payloads, Heads and LinuxBoot; Asahi's loader, the TCG's PC profile. 25 sources.
 - [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md) · user-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits. 13 sources.
 
 ## Systems
@@ -31,14 +31,15 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) · the verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases. 18 sources.
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md) · the build system for static seL4 systems: protection domains, channels, budgets, one image. 7 sources.
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md) · static OS from small components on seL4 and Microkit; first driver verified; Summit 2026 talks on x86-64 VMs and driver specifications. 9 sources.
-- [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md) · open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot. 11 sources.
+- [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md) · open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot; Open Firmware and the TCG's PC profile. 13 sources.
 - [Heads](https://silentzero.ooo/wiki/systems/heads.html.md) · coreboot plus a Linux payload that measures into a TPM and checks boot files signed with the user's keys; tamper-evident, not tamper-proof. 2 sources.
 - [LinuxBoot](https://silentzero.ooo/wiki/systems/linuxboot.html.md) · a Linux kernel and initramfs as the bootloader instead of UEFI's late stages; a Linux Foundation project. 2 sources.
 - [oreboot](https://silentzero.ooo/wiki/systems/oreboot.html.md) · a coreboot fork in Rust that plans to start only LinuxBoot payloads. 1 source.
 - [AMD Platform Security Processor (PSP)](https://silentzero.ooo/wiki/systems/amd-psp.html.md) · AMD's on-die processor that starts first and runs signed firmware; documented only through coreboot's image guide. 2 sources.
 - [AMD openSIL](https://silentzero.ooo/wiki/systems/amd-opensil.html.md) · AMD's open C libraries for silicon start-up; a server proof of concept, MIT. 1 source.
 - [Intel Firmware Support Package (FSP)](https://silentzero.ooo/wiki/systems/intel-fsp.html.md) · Intel's binary initialisation code that coreboot calls; seven bugs collected by coreboot; Intel posts the binaries per platform. 2 sources.
-- [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md) · Apple's secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support. 2 sources.
+- [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md) · Apple's secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support; the Asahi loader. 3 sources.
+- [OpenBIOS](https://silentzero.ooo/wiki/systems/openbios.html.md) · free Open Firmware (IEEE 1275), usually on top of coreboot or U-Boot; last release 2013. 1 source.
 - [Intel Management Engine (ME)](https://silentzero.ooo/wiki/systems/intel-me.html.md) · Intel's signed co-processor in PC chipsets; a script reduces its firmware but cannot remove it. 1 source.
 - [Trusted Firmware-A](https://silentzero.ooo/wiki/systems/tf-a.html.md) · Arm's reference firmware; BL31 stays resident at EL3 below the kernel. 2 sources.
 - [OpenSBI](https://silentzero.ooo/wiki/systems/opensbi.html.md) · RISC-V firmware in machine mode below the kernel. 3 sources.
@@ -75,7 +76,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md) · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources.
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md) · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback. 15 sources.
 - [Verified boot](https://silentzero.ooo/wiki/concepts/verified-boot.html.md) · each stage checks the next against a key the attacker cannot change; proofs about boot code so far. 6 sources.
-- [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md) · each stage records what runs next; TPM and DICE; a verified DICE implementation. 4 sources.
+- [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md) · each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG's PC layout. 5 sources.
 - [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md) · closing timing channels between domains; prototypes on CVA6, proof for seL4 in progress. 5 sources.
 - [Simplex architecture](https://silentzero.ooo/wiki/concepts/simplex.html.md) · a simple safe controller guarding an untrusted one; tested with learned controllers. 5 sources.
 - [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md) · slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison; no bound on delay. 8 sources.
@@ -150,6 +151,9 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Dasharo: supported hardware](https://silentzero.ooo/wiki/sources/nd-dasharo-overview.html.md) · the Dasharo hardware list: boards, three support tiers, a table of how much smaller the closed part is than the vendor image. report, full text.
 - [Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md) · Apple's account of the Mac boot chain: Boot ROM, LLB, iBoot, a Secure-Enclave-signed policy with an anti-replay value. report, full text.
 - [Apple: Startup Disk security policy control for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-startup-disk-policy.html.md) · Apple's three policy levels (Full, Reduced, Permissive) and what Permissive allows. report, full text.
+- [m1n1: the Asahi Linux bootloader for Apple silicon](https://silentzero.ooo/wiki/sources/nd-asahi-m1n1.html.md) · the m1n1 README: Asahi's bootloader for Apple silicon, payloads by concatenation, MIT then GPL; nothing on security. report, full text.
+- [OpenBIOS: free Open Firmware implementations](https://silentzero.ooo/wiki/sources/nd-openbios.html.md) · the OpenBIOS front page: free Open Firmware, usually on coreboot or U-Boot, last release 2013. report, full text.
+- [TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md) · the TCG PC firmware profile 1.06 r52: immutable SRTM, measure before handover, the PCR table. report, partial text.
 - [coreboot: measured boot](https://silentzero.ooo/wiki/sources/nd-coreboot-measured-boot.html.md) · TPM measurements, a software-rooted first measurement, vendor hardware roots behind it. report, full text.
 - [Chromium OS: Verified Boot (design document)](https://silentzero.ooo/wiki/sources/nd-chromeos-verified-boot.html.md) · Chromium OS's design: against the opportunistic attacker, the owner keeps control, rollback a weakness. design, full text.
 - [Trusted Firmware-A: firmware design](https://silentzero.ooo/wiki/sources/nd-tfa-firmware-design.html.md) · Arm's boot stages BL1 to BL33; BL31 resident at EL3. report, cold boot and runtime services.
@@ -257,4 +261,4 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 
 ## Not yet covered
 
-The Silent Zero part *agents* has no page yet; [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) covers the designs that touch it. Firmware on Apple silicon beyond its boot documentation (the Asahi loader) and the TCG PC client profile are in the backlog. Also not yet covered: the multicore proof, the ratification status of CHERI for RISC-V after April 2026 (the sources here stop there), the seams between proven parts and the driver island.
+The Silent Zero part *agents* has no page yet; [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) covers the designs that touch it. Also not yet covered: the multicore proof, the ratification status of CHERI for RISC-V after April 2026 (the sources here stop there), the seams between proven parts and the driver island.

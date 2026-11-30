@@ -27,7 +27,7 @@ Designs that give language-model agents a runtime in which the operating-system 
 
 Three of the fourteen build on seL4, Agate is a capability microkernel of its own and SpecOS would sit on one, the others on a host kernel, a hypervisor or an ordinary process model. The paper makes the remark that none of the designs it names has real-time control as its aim, and it does not name Quine; it holds for AgenticOS, Agent libOS and Quine as read here; for [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md) whether it has a real-time aim is open. The pages read on OpenShell and MXC name none either. Among the newer ones, TypeGo and SpecOS name real-time control as an aim: TypeGo in a Python runtime with no proved bound, SpecOS as a design with no implementation reported; Agate has a deadline scheduler for user responses, which is not a control loop.
 
-- IBM researchers argue for an "Agent-OS" for enterprise deployments with 13 platform primitives; their prototype, rossoctl, is a Kubernetes control plane with sidecars, authorization and an MCP gateway, limited to cloud and datacentre deployments. The paper reports no measurements and has no verified component ([Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)).
+- IBM researchers argue for an "Agent-OS" for enterprise deployments with 13 platform primitives; their prototype, rossoctl, is a Kubernetes control plane with sidecars, authorization and an MCP gateway ([Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)), limited to cloud and datacentre deployments. The paper reports no measurements and has no verified component ([Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)).
 
 - The two industry sandboxes, [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md) and [Microsoft Execution Containers (MXC)](https://silentzero.ooo/wiki/systems/mxc.html.md), are products, not research designs: both are described by their vendors only, with no proof, audit or evaluation in the sources read. MXC says it is generally available and OpenShell is a Developer Preview in one distribution. NVIDIA has integrated OpenShell into MXC ([Execution Containers, policy-driven containment for AI agents](https://silentzero.ooo/wiki/sources/2026-microsoft-execution-containers-policy-driven.html.md)).
 
@@ -72,6 +72,7 @@ Three of the fourteen build on seL4, Agate is a capability microkernel of its ow
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
 - [Agate](https://silentzero.ooo/wiki/systems/agate.html.md)
 - [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md)
 - [Cohesix](https://silentzero.ooo/wiki/systems/cohesix.html.md)

@@ -512,7 +512,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <p>The project released version 1.0 of the specification on 3 November 2025 by the post’s address. It gives December 2024 as the last ISA change, names CHERIoT Ibex 1.0 and CHERIoT Kudu as implementations (Kudu without an official release yet), and says the first chips with the Ibex-based core were returning from the fab, with mass production planned for 2026. All of this is the project’s own account, without data. Version 2.0 is meant to be source-compatible with 1.0 on top of the RISC-V CHERI base, which the post calls “tentatively named Y” (<a href="/wiki/sources/2025-cheriot-cheriot-isa-1.html">ISA 1.0 released</a>).</p>
 <h2 id="what-it-is-and-what-it-is-not">What it is, and what it is not</h2>
 <ul>
-<li>Isolation without an MMU, aimed at deterministic latency; no WCET analysis is reported.</li>
+<li>Isolation without an MMU, aimed at deterministic latency; no <a href="/wiki/concepts/wcet-analysis.html">WCET</a> analysis is reported.</li>
 <li>Guarantees argued from the design, with SMT checks of some properties of the capability encoding; our reading: no proof of the cores or of the RTOS switcher is reported.</li>
 <li>Our reading: a different route from seL4’s, protection checked by the processor on every access, rather than a proven kernel managing page tables.</li>
 </ul>
@@ -532,7 +532,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <ul class="linked-from"><li><a href="/wiki/sources/2026-moore-cheri-is-being.html">CHERI is being standardised</a> <span class="kind">Moore 2026</span></li><li><a href="/wiki/sources/2026-kurd-cheri-standardisation-status.html">CHERI standardisation status</a> <span class="kind">Kurd 2026</span></li><li><a href="/wiki/sources/2023-amar-cheriot-complete-memory.html">CHERIoT, complete memory safety for embedded devices</a> <span class="kind">Amar et al. 2023</span></li><li><a href="/wiki/sources/2025-cheriot-cheriot-isa-1.html">ISA 1.0 released</a> <span class="kind">CHERIoT 2025</span></li></ul>
 <h2 id="related-pages">Related pages</h2>
 <p class="links-note">Pages this one links to, and pages that link here.</p>
-<ul class="linked-from"><li><a href="/wiki/concepts/object-capabilities.html">Object capabilities</a> <span class="kind">Concept</span></li><li><a href="/wiki/concepts/risc-v.html">RISC-V</a> <span class="kind">Concept</span></li><li><a href="/wiki/systems/opentitan.html">OpenTitan</a> <span class="kind">System</span></li></ul>
+<ul class="linked-from"><li><a href="/wiki/concepts/object-capabilities.html">Object capabilities</a> <span class="kind">Concept</span></li><li><a href="/wiki/concepts/risc-v.html">RISC-V</a> <span class="kind">Concept</span></li><li><a href="/wiki/concepts/wcet-analysis.html">WCET analysis</a> <span class="kind">Concept</span></li><li><a href="/wiki/systems/opentitan.html">OpenTitan</a> <span class="kind">System</span></li></ul>
   </article>
 </div>
 <footer><div><span class="about"><span>Silent Zero OS</span><span class="sep"> · </span><span>Wiki</span><span class="sep"> · </span><span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></span><span class="links"><a href="/">Paper</a> <a href="https://github.com/entresol/silent-zero/tree/main/wiki">GitHub</a> <a href="https://unwritten.studio/impressum">Imprint</a></span></div></footer>
