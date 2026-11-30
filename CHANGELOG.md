@@ -6,7 +6,7 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-11-30 · Site
 
-Wiki: three sources worked in (the m1n1 bootloader of Asahi Linux, the TCG PC Client firmware profile, OpenBIOS), with three source pages and one new system page, OpenBIOS. Changed in substance: Apple silicon boot (the third-party loader), measured boot (the PC profile and coreboot's different default PCR layout), coreboot, bootloader and root of trust. New lexicon term: OpenBIOS. The Monday lint added eight missing links between pages and found nothing else.
+Wiki: three sources worked in (the m1n1 bootloader of Asahi Linux, the TCG PC Client firmware profile, OpenBIOS), with three source pages and one new system page, OpenBIOS. Changed in substance: Apple silicon boot (the third-party loader), measured boot (the PC profile and coreboot's different default PCR layout), coreboot, bootloader and root of trust. New lexicon term: OpenBIOS. The Monday lint added seven missing links between pages and found nothing else.
 
 ## 2026-11-29 · Site
 

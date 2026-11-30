@@ -288,7 +288,7 @@ Backlog, in the order of the rings (firmware and boot, periphery); no decision i
 
 ## [2026-11-30] lint
 
-Monday lint. `wiki_lint.py` found nothing. The reading pass found no contradiction between pages and no `drafted` page held back for a reason that no longer holds. Fixed: eight first mentions that named a concept without linking it (verified boot on [[coreboot]], IOMMU on [[lionsos]] and [[memory-safe-code]], WCET on [[tf-a]], [[cheriot]] and [[real-time-loops]], Simplex on [[real-time-loops]], the confused deputy on [[broker]], MCP on [[agent-operating-systems]]). Left open: nothing.
+Monday lint. `wiki_lint.py` found nothing. The reading pass found no contradiction between pages and no `drafted` page held back for a reason that no longer holds. Fixed: seven first mentions that named a concept without linking it (verified boot on [[coreboot]], IOMMU on [[lionsos]] and [[memory-safe-code]], WCET on [[tf-a]], [[cheriot]] and [[real-time-loops]], Simplex on [[real-time-loops]], MCP on [[agent-operating-systems]]). Left open: the confused deputy is named but not linked on [[broker]], which stands at 19,995 bytes, 5 under the build's limit; the page wants splitting before it can take the link (as already noted on 2026-11-27). No question for the team.
 
 ## [2026-11-30] ingest | nd-asahi-m1n1, 2023-tcg-pc-client-firmware-profile, nd-openbios
 
