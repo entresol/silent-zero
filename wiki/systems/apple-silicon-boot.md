@@ -1,9 +1,9 @@
 ---
 type: system
 status: reviewed
-sources: [nd-apple-boot-apple-silicon, nd-apple-startup-disk-policy]
+sources: [nd-apple-boot-apple-silicon, nd-apple-startup-disk-policy, nd-asahi-m1n1]
 short: Apple's owner-set secure boot on Mac chips
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Apple silicon boot
@@ -16,11 +16,15 @@ The secure boot of a Mac with Apple silicon: Boot ROM, Low-Level Bootloader, iBo
 - An anti-replay value in storage attached to the Secure Enclave stops an old, weaker policy from being restored ([[nd-apple-boot-apple-silicon]]).
 - A foreign kernel loses access to some decryption keys, by design ([[nd-apple-startup-disk-policy]]).
 
+## A third-party loader
+
+m1n1 is the Asahi Linux project's bootloader for these chips. It starts kernel images, device trees and initramfs images that are concatenated into one payload, and is installed into an OS container with Apple's `kmutil configure-boot`. It is MIT-licensed up to version 1.9.9 and GPL version 2 or later from 2.0.0 ([[nd-asahi-m1n1]]). The README does not say which policy level the install needs, so the link to Permissive Security is our reading, not the source's. It does not say whether an seL4 or Microkit image can be a payload.
+
 ## Licence and code
 
-The pages document behaviour; they give no code, licence or hardware documentation. Our reading: the chain is not open to inspection from these pages. Non-Apple projects for this hardware are not covered by the wiki's sources yet.
+Apple's pages document behaviour; they give no code, licence or hardware documentation. Our reading: the chain is not open to inspection from these pages. Of the non-Apple projects for this hardware the wiki covers only m1n1's README.
 
 ## Open questions
 
-- Whether a seL4 or zOS loader could run under Permissive Security, and what hardware documentation exists for the chip.
+- Whether an seL4 or zOS loader could run under Permissive Security, or as an m1n1 payload, and what hardware documentation exists for the chip.
 - Which parts of the chain are verified. Apple's pages say nothing on proofs.

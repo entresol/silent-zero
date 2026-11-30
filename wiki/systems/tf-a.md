@@ -12,7 +12,7 @@ Arm's reference firmware for boot and for the runtime at EL3. On AArch64 its col
 
 ## State, October 2026
 
-Version 2.15.0. BL31 runs at EL3 in trusted SRAM and serves runtime services, among them PSCI for power management, through secure monitor calls ([[nd-tfa-firmware-design]]). An optional trusted OS (BL32) can run in the secure world beside the normal-world kernel ([[nd-tfa-firmware-design]]). Microkit warns that when the kernel makes a secure monitor call it cannot preempt the monitor, so its WCET properties are no longer guaranteed ([[nd-sel4-microkit-user-manual]]); on TF-A platforms that monitor is BL31, in our reading.
+Version 2.15.0. BL31 runs at EL3 in trusted SRAM and serves runtime services, among them PSCI for power management, through secure monitor calls ([[nd-tfa-firmware-design]]). An optional trusted OS (BL32) can run in the secure world beside the normal-world kernel ([[nd-tfa-firmware-design]]). Microkit warns that when the kernel makes a secure monitor call it cannot preempt the monitor, so its [[wcet-analysis|WCET]] properties are no longer guaranteed ([[nd-sel4-microkit-user-manual]]); on TF-A platforms that monitor is BL31, in our reading.
 
 ## Licence and code
 

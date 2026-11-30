@@ -143,14 +143,14 @@ Vendor firmware, distributions and other platforms; for the daily run once the t
 - [x] nd-dasharo-overview
 - [x] nd-apple-boot-apple-silicon
 - [x] nd-apple-startup-disk-policy
-- [ ] nd-asahi-m1n1
-- [ ] 2023-tcg-pc-client-firmware-profile
+- [x] nd-asahi-m1n1
+- [x] 2023-tcg-pc-client-firmware-profile
 
 ## Ring 3 · history and setting
 
 Foundations, history of the field, regulation, the robot. Needed for concept pages and context, not for the state of a `design/` page.
 
-- [ ] nd-openbios (moved from ring 2 on 2026-10-30: Open Firmware, last release 2013, history)
+- [x] nd-openbios (moved from ring 2 on 2026-10-30: Open Firmware, last release 2013, history)
 - [ ] 2001-sha-using-simplicity-control (moved from ring 1 on 2026-10-29: the pattern goes back to 1994 and is history for the bare minimum; no open copy)
 - [ ] 1966-dennis-programming-semantics-multiprogrammed
 - [ ] 1972-anderson-computer-security-technology

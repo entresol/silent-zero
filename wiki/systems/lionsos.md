@@ -24,7 +24,7 @@ Two more talks of the same summit: libvmm, the VMM library on Microkit, boots an
 - Lock-free, bounded, single-producer, single-consumer queues in shared memory, zero copy, signalled by notifications ([[2022-parker-sel4-device-driver]], [[2026-heiser-mcs-safety-os]]).
 - Virtualisers multiplex devices and translate addresses; copiers separate clients where needed ([[2026-trustworthy-lionsos]], [[2026-heiser-mcs-safety-os]]).
 - Unmodified Linux drivers can run in a virtual machine as a driver VM ([[2026-heiser-mcs-safety-os]]).
-- Driver size: an i.MX8 Ethernet driver of 569 lines, against 4,775 for the Linux driver, written by a second-year student, according to Heiser's overview; unmodified Linux drivers run in a VM with a large trusted base behind an IOMMU ([[2026-heiser-sel4-operating-systems]]).
+- Driver size: an i.MX8 Ethernet driver of 569 lines, against 4,775 for the Linux driver, written by a second-year student, according to Heiser's overview; unmodified Linux drivers run in a VM with a large trusted base behind an [[iommu|IOMMU]] ([[2026-heiser-sel4-operating-systems]]).
 - Small code: in a point-of-sale demonstrator the trusted components average about 210 lines ([[2026-heiser-mcs-safety-os]]); the design paper counts about 3.1 kSLOC of trusted code there ([[2025-heiser-fast-secure-adaptable]], §6.2.1).
 - Measured against Linux: on a 1 Gb/s Arm board one core carries the full gigabit with a third to spare where Linux plateaus at about 500 Mb/s, with round-trip times three to ten times lower. Free IPC would change little, by the authors' simulation. The numbers are throughput, load and round-trip times, not bounds ([[2025-heiser-fast-secure-adaptable]], §6.3).
 
