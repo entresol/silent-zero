@@ -1,8 +1,8 @@
 # Object capabilities
 
-> References that both designate and authorise; permission versus authority; caretaker and membrane.
+> References that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model.
 
-Concept · LLM reviewed · updated 2026-11-21 · 7 sources · https://silentzero.ooo/wiki/concepts/object-capabilities.html
+Concept · LLM reviewed · updated 2026-12-01 · 8 sources · https://silentzero.ooo/wiki/concepts/object-capabilities.html
 
 A capability is a reference that indivisibly combines designating an object, the permission to use it, and the means to use it. In the object-capability model, a program can obtain a reference only by holding it from the start, by creating the object, by being created with it, or by being handed it by someone who holds it: "only connectivity begets connectivity" ([Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md), §9.1, §9.2).
 
@@ -13,6 +13,10 @@ Permission is what a program may invoke directly. Authority is every effect it c
 ## Restricting what a capability grants
 
 A capability by itself gives full and lasting access. Restrictions are built from small programs placed in between: a caretaker that forwards calls until it is switched off makes a grant revocable; a membrane that wraps everything passing through keeps the restriction even against a target that tries to hand out direct access ([Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md), §9.3). Between machines, a revocation that does not arrive fails unsafe, so a grant should lapse by itself when contact is lost (§11.5.3).
+
+## Origin
+
+The list-of-capabilities model is described in Dennis and Van Horn's 1966 article: a computation runs in a sphere of protection given by a C-list, a grant can only pass on authority the granting sphere holds and can narrow a segment's access, and a protected entry point gives a called procedure its own C-list ([Dennis and Van Horn: Programming Semantics for Multiprogrammed Computations (1966)](https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html.md)).
 
 ## State, October 2026
 
@@ -33,6 +37,7 @@ PACE's "capabilities" are request-compiled records checked by the host (purpose,
 - [Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md)
 - [CHERIoT, complete memory safety for embedded devices](https://silentzero.ooo/wiki/sources/2023-amar-cheriot-complete-memory.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
+- [Dennis and Van Horn: Programming Semantics for Multiprogrammed Computations (1966)](https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md)
 - [Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md)
