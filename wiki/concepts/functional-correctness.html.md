@@ -33,6 +33,7 @@ Proved at C level for AArch32, AArch64, RISC-V and x86-64 in their verified conf
 ## Related pages
 
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [limitations on formal verification for AI safety](https://silentzero.ooo/wiki/sources/2024-dickson-limitations-formal-verification.html.md)

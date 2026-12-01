@@ -1,8 +1,8 @@
 ---
 type: design
 status: reviewed
-sources: [nd-sel4-microkit-user-manual, 2022-wistoff-systematic-prevention-core, 2026-trustworthy-where-are-we, 2009-klein-sel4-formal-verification, 2018-klein-formally-verified-software, nd-sel4-verified-configurations, 2026-sel4-functional-correctness-proof, 2026-heiser-mcs-safety-os, 2026-trustworthy-guaranteeing-timeliness-mcs, nd-trustworthy-wcet-worst-case, 2026-sillitoe-resurrecting-sel4-wcet, 2026-sel4-release-17, nd-sel4-sel4-roadmap, nd-trustworthy-proof-statistics, 2026-proofcraft-sel4-security-proofs, 2026-heiser-sel4-operating-systems, 2026-heiser-trustworthy-systems-update, 2024-wistoff-fence-t-s, 2026-sison-two-interfaces-sel4, 2025-chen-atmosphere-practical-verified, nd-mars-research-atmosphere, 2026-xu-safel4-rethinking-safe]
-updated: 2026-11-22
+sources: [1972-anderson-computer-security-technology, 1982-lamport-byzantine-generals-problem, nd-sel4-microkit-user-manual, 2022-wistoff-systematic-prevention-core, 2026-trustworthy-where-are-we, 2009-klein-sel4-formal-verification, 2018-klein-formally-verified-software, nd-sel4-verified-configurations, 2026-sel4-functional-correctness-proof, 2026-heiser-mcs-safety-os, 2026-trustworthy-guaranteeing-timeliness-mcs, nd-trustworthy-wcet-worst-case, 2026-sillitoe-resurrecting-sel4-wcet, 2026-sel4-release-17, nd-sel4-sel4-roadmap, nd-trustworthy-proof-statistics, 2026-proofcraft-sel4-security-proofs, 2026-heiser-sel4-operating-systems, 2026-heiser-trustworthy-systems-update, 2024-wistoff-fence-t-s, 2026-sison-two-interfaces-sel4, 2025-chen-atmosphere-practical-verified, nd-mars-research-atmosphere, 2026-xu-safel4-rethinking-safe]
+updated: 2026-12-01
 ---
 
 # The kernel
@@ -43,6 +43,7 @@ No current seL4 has a WCET bound on a 64-bit core. Budgets keep an agent from ta
 ## How the paper uses these sources
 
 - Section 3 cites the seL4 roadmap (seL4 Foundation n.d.-b) for "Its C-level verification is complete for RISC-V"; the primary source is now in the wiki, [[2026-sel4-functional-correctness-proof]], which could be cited directly.
+- Section 1 cites Anderson 1972 for the three conditions on a reference monitor and takes the size of the trusted part from the third. Confirmed: [[1972-anderson-computer-security-technology]] states them (see [[reference-monitor]]); its §4.1.1 words the third as testable "exhaustively if necessary". Section 1 cites Lamport et al. 1982 for the word Byzantine; see [[byzantine-faults]].
 - Section 4 cites [[2026-heiser-mcs-safety-os]] for "Provable schedulability for MCS remains ongoing research". Confirmed: the slides give September 2027 for the schedulability framework.
 - Section 2.3's figure of about 8,700 lines of C meets a third count: a 2026 overview by Heiser gives 8,500 lines of C for 200,000 lines of proof script and 11 person-years ([[2026-heiser-sel4-operating-systems]]). A question on the 8,700 figure is already open as an issue.
 - Section 2.3 cites [[2009-klein-sel4-formal-verification]] for the cost of the first proof ("roughly 25 person-years", a repeat "under ten"). The source gives about 22 in total and estimates 8 for a repeat; the project page the paper also cites gives about 25 and a repeat under ten ([[nd-trustworthy-proof-statistics]]). Confirmed against that page, which counts documentation in its total. The same sentence says the proof "covered about 8,700 lines of C"; the page says 7,500 of 8,700 lines were verified.

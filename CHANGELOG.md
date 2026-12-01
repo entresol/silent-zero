@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-01 · Site
+
+Wiki: three sources worked in (Dennis and Van Horn 1966 on capability lists, Anderson's 1972 planning study on the reference monitor, Lamport et al. 1982 on the Byzantine generals), with three source pages and two new concept pages, reference monitor and Byzantine faults. Changed in substance: object capabilities (the 1966 origin) and the kernel page (how the paper uses Anderson and Lamport). New lexicon terms: Reference monitor, Byzantine component.
+
 ## 2026-11-30 · Site
 
 Wiki: three sources worked in (the m1n1 bootloader of Asahi Linux, the TCG PC Client firmware profile, OpenBIOS), with three source pages and one new system page, OpenBIOS. Changed in substance: Apple silicon boot (the third-party loader), measured boot (the PC profile and coreboot's different default PCR layout), coreboot, bootloader and root of trust. New lexicon term: OpenBIOS. The Monday lint added seven missing links between pages and found nothing else.

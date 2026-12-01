@@ -1,9 +1,9 @@
 ---
 type: concept
 status: reviewed
-sources: [2006-miller-robust-composition-towards, 2018-klein-formally-verified-software, 2025-debenedetti-defeating-prompt-injections, 2023-amar-cheriot-complete-memory, 2025-costa-securing-ai-agents, 2026-zhang-agent-libos-runtime, 2026-li-pace-provenance-aware]
+sources: [1966-dennis-programming-semantics-multiprogrammed, 2006-miller-robust-composition-towards, 2018-klein-formally-verified-software, 2025-debenedetti-defeating-prompt-injections, 2023-amar-cheriot-complete-memory, 2025-costa-securing-ai-agents, 2026-zhang-agent-libos-runtime, 2026-li-pace-provenance-aware]
 glossary: Capability
-updated: 2026-11-21
+updated: 2026-12-01
 ---
 
 # Object capabilities
@@ -17,6 +17,10 @@ Permission is what a program may invoke directly. Authority is every effect it c
 ## Restricting what a capability grants
 
 A capability by itself gives full and lasting access. Restrictions are built from small programs placed in between: a caretaker that forwards calls until it is switched off makes a grant revocable; a membrane that wraps everything passing through keeps the restriction even against a target that tries to hand out direct access ([[2006-miller-robust-composition-towards]], §9.3). Between machines, a revocation that does not arrive fails unsafe, so a grant should lapse by itself when contact is lost (§11.5.3).
+
+## Origin
+
+The list-of-capabilities model is described in Dennis and Van Horn's 1966 article: a computation runs in a sphere of protection given by a C-list, a grant can only pass on authority the granting sphere holds and can narrow a segment's access, and a protected entry point gives a called procedure its own C-list ([[1966-dennis-programming-semantics-multiprogrammed]]).
 
 ## State, October 2026
 

@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # zOS wiki
@@ -68,7 +68,9 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[iommu]] · the memory management unit for devices: what it limits, and the 2019 attacks that worked although it was on. 3 sources.
 - [[wcet-analysis]] · upper bounds on execution time, what they need, and where seL4 stands. 7 sources.
 - [[functional-correctness]] · what seL4's refinement proof gives, what it assumes, where it holds. 5 sources.
-- [[object-capabilities]] · references that both designate and authorise; permission versus authority; caretaker and membrane. 7 sources.
+- [[object-capabilities]] · references that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model. 8 sources.
+- [[reference-monitor]] · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies. 3 sources.
+- [[byzantine-faults]] · a part that may fail in any way, lying included: what Lamport's article proves and why zOS does not answer with votes. 1 source.
 - [[confused-deputy]] · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources.
 - [[prompt-injection]] · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback. 15 sources.
 - [[verified-boot]] · each stage checks the next against a key the attacker cannot change; proofs about boot code so far. 6 sources.
@@ -131,6 +133,9 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2026-google-opentitan-shipping-production]] · OpenTitan ships in Chromebooks, March 2026. report, full text.
 - [[1988-hardy-confused-deputy-or]] · the compiler that overwrote the billing file: why capabilities bundle naming and permission. position, full text.
 - [[2006-miller-robust-composition-towards]] · object capabilities, permission versus authority, revocable grants, revocation across machines. design, chapters 1–3, 8, 9, 11, 12.
+- [[1966-dennis-programming-semantics-multiprogrammed]] · the first account of capability lists: spheres of protection, grants that only narrow, protected entry points. design, full text.
+- [[1972-anderson-computer-security-technology]] · the reference monitor and its three conditions, from the Air Force's planning study. design, sections on the monitor and the plan.
+- [[1982-lamport-byzantine-generals-problem]] · the Byzantine generals: agreement needs more than two-thirds loyal with oral messages, any number with signatures. proof, full text.
 - [[2025-debenedetti-defeating-prompt-injections]] · CaMeL: capabilities and policies around an untrusted model; 77 % utility, no successful attacks within its threat model. test, main text and appendices D, E, I.
 - [[2026-nasr-attacker-moves-second]] · adaptive attacks break 12 prompt-injection and jailbreak defences, most above 90 %. test, full text.
 - [[nd-coreboot-architecture]] · coreboot's stages from bootblock to a payload fixed at build time. report, full text.
