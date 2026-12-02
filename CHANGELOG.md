@@ -6,7 +6,7 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-02 · Site
 
-Wiki: six sources worked in, with six source pages. Three came from today's pool additions (SPA on plan-first information-flow control with persistent state, GAAP on private-data disclosure control, and a late-2025 survey of MCP security) and three from the backlog (Torvalds' 1991 posting through a news article, Liedtke's 1993 IPC paper, and the 1992 Tanenbaum–Torvalds debate as reprinted in 1999). Changed in substance: information-flow control, MCP, prompt injection and the broker page. No new lexicon terms.
+Wiki: six sources worked in, with six source pages. Three came from today's pool additions (SPA on plan-first information-flow control with persistent state, GAAP on private-data disclosure control, and a late-2025 survey of MCP security) and three from the backlog (Torvalds' 1991 posting through a news article, Liedtke's 1993 IPC paper, and the 1992 Tanenbaum–Torvalds debate as reprinted in 1999). Changed in substance: information-flow control, MCP, prompt injection. No new lexicon terms.
 
 ## 2026-12-01 · Site
 

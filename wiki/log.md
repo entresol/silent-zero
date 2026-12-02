@@ -300,7 +300,7 @@ Backlog, in the order of the rings (history and setting); no decision is open, s
 
 ## [2026-12-02] ingest | 2026-girrens-spa-securing-persistent, 2026-stanley-ai-agent-execution, 2025-gaire-systematization-knowledge-security
 
-Sources added to the pool today, daily run (the MCP survey is from December 2025, found late). Created: three source pages, each read in part (main text, evaluation and limits; proofs, appendices and most of the survey's threat sections not read; no claim rests on them). Changed: [[information-flow-control]] (plan-first and cross-task labels; an open question on the utility price), [[model-context-protocol]], [[prompt-injection]] and [[broker]]. A second agent's fact check flagged 13 points on the pages (one wrong reading of the survey's forecast, a baseline-utility figure called a rejection rate, unmarked inferences, missing qualifiers on the mode of the figures); all fixed. No question for the team.
+Sources added to the pool today, daily run (the MCP survey is from December 2025, found late). Created: three source pages, each read in part (main text, evaluation and limits; proofs, appendices and most of the survey's threat sections not read; no claim rests on them). Changed: [[information-flow-control]] (plan-first and cross-task labels; an open question on the utility price), [[model-context-protocol]] and [[prompt-injection]]. A second agent's fact check flagged 13 points on the pages (one wrong reading of the survey's forecast, a baseline-utility figure called a rejection rate, unmarked inferences, missing qualifiers on the mode of the figures); all fixed. No question for the team.
 
 ## [2026-12-02] ingest | 1991-torvalds-posting-comp-os, 1993-liedtke-improving-ipc-kernel, 1999-dibona-open-sources-voices
 
