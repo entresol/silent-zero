@@ -36,6 +36,7 @@ The pattern and its remedy have been established since 1988; Miller generalises 
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md)
+- [a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md)
 - [Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md)
 - [CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md)
 - [Dennis and Van Horn: Programming Semantics for Multiprogrammed Computations (1966)](https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html.md)
