@@ -155,9 +155,9 @@ Foundations, history of the field, regulation, the robot. Needed for concept pag
 - [x] 1966-dennis-programming-semantics-multiprogrammed
 - [x] 1972-anderson-computer-security-technology
 - [x] 1982-lamport-byzantine-generals-problem
-- [ ] 1991-torvalds-posting-comp-os
-- [ ] 1993-liedtke-improving-ipc-kernel
-- [ ] 1999-dibona-open-sources-voices
+- [x] 1991-torvalds-posting-comp-os
+- [x] 1993-liedtke-improving-ipc-kernel
+- [x] 1999-dibona-open-sources-voices
 - [ ] 2016-heiser-l4-microkernels-lessons
 - [ ] 2016-w3c-25-years-ago
 - [ ] 2017-tanenbaum-open-letter-intel

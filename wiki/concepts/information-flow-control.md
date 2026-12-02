@@ -1,9 +1,9 @@
 ---
 type: concept
 status: reviewed
-sources: [2025-costa-securing-ai-agents, 2025-debenedetti-defeating-prompt-injections, 2026-chinaei-causality-laundering-denial, 2026-zhang-agent-libos-runtime, 2026-zhao-agenticos-intent-oriented, 2026-narisetty-adaptive-evaluation-out, 2026-nikolaou-camelot-camel-orchestrated, 2026-li-pace-provenance-aware]
+sources: [2025-costa-securing-ai-agents, 2025-debenedetti-defeating-prompt-injections, 2026-chinaei-causality-laundering-denial, 2026-zhang-agent-libos-runtime, 2026-zhao-agenticos-intent-oriented, 2026-narisetty-adaptive-evaluation-out, 2026-nikolaou-camelot-camel-orchestrated, 2026-li-pace-provenance-aware, 2026-girrens-spa-securing-persistent, 2026-stanley-ai-agent-execution]
 glossary: Information-flow control
-updated: 2026-11-21
+updated: 2026-12-02
 ---
 
 # Information-flow control
@@ -22,6 +22,8 @@ Every piece of data carries labels for where it came from (integrity) and who ma
 
 CaMeLoT turns CaMeL's provenance into a conservative static taint on the plan (anything undecidable before execution counts as tainted) and does not handle reader sets, so confidentiality, directly, leaving them to CaMeL at run time ([[2026-nikolaou-camelot-camel-orchestrated]], §3.2 for the lattice and taint rule; §3, §4, §5.1 for reader sets). PACE combines a minimum cut over declared flow edges with effect-authority checks, takes origin labels from deployment assignment as a stated premise, and says it does not establish noninterference ([[2026-li-pace-provenance-aware]], §4.4, C.6).
 
+Two preprints of 2026 take the labels across more than one task. SPA labels every stored result with confidentiality and integrity, lets a later planner see only metadata about it, and runs one complete plan per query. With the check on, attack success was 0.0 and 0.2 per cent on AgentDojo and its multi-query extension, and baseline utility in its concrete mode fell from 53.0 to 29.0 and from 62.5 to 35.3 per cent; attack success was at most 0.4 and 0.6 per cent also with the check off, and the authors call their attack a weak probe ([[2026-girrens-spa-securing-persistent]], abstract, §7.4, §7.5). GAAP tracks individual private data items, keeps a persistent log of what was disclosed to whom and treats later answers from that party as possibly carrying it; it guards confidentiality only and assumes no trust in the model or the prompt; its annotations of tool semantics are trusted because they are open to audit, and our reading adds that the guarantee therefore rests on them and on the user's answers ([[2026-stanley-ai-agent-execution]], §1.1, §4, §5.5).
+
 ## Authority is not information flow
 
 Our reading: capabilities limit what a component can reach; labels limit where data may go once it is reached. A deceived agent with narrow capabilities can still leak what it holds through a channel it is allowed to use. The zOS paper makes the same point (Section 6) and cites [[2025-costa-securing-ai-agents]] for adding information-flow control.
@@ -30,4 +32,5 @@ Our reading: capabilities limit what a component can reach; labels limit where d
 
 - Where labels would be enforced in zOS: in the [[broker]], in the agent's runtime, or both.
 - A refusal is a flow too. A 2026 preprint argues that what an agent infers from a denied tool call leaves no trace for flat tracking over successful calls, naming FIDES as the closest system, and proposes recording denials as events in a provenance graph; its evidence is three constructed scenarios and it does not claim full non-interference for implicit flows ([[2026-chinaei-causality-laundering-denial]], §2.5, §7.6). For zOS: what the broker's replies to refused requests disclose.
+- Whether strict integrity labels can keep their protection at a smaller cost in rejected plans. SPA names field-level labels, argument-specific rules and scoped endorsement as ways to try ([[2026-girrens-spa-securing-persistent]], limitations section).
 - Implicit flows and timing: what the agent's runtime leaks below the labels. See [[time-protection]].

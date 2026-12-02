@@ -1,8 +1,8 @@
 # Model Context Protocol
 
-> The open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor’s guide to OWASP’s MCP list.
+> The open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor’s guide to OWASP’s MCP list; a late-2025 survey; GAAP builds on its structure.
 
-Concept · LLM reviewed · updated 2026-11-23 · 6 sources · https://silentzero.ooo/wiki/concepts/model-context-protocol.html
+Concept · LLM reviewed · updated 2026-12-02 · 8 sources · https://silentzero.ooo/wiki/concepts/model-context-protocol.html
 
 An open protocol, introduced by Anthropic in November 2024, with which an AI application connects to external tools and data. A client inside a host application manages connections to servers; a server offers tools, resources and prompts over JSON-RPC, on a local pipe or over HTTP. The model chooses tools from the free-text descriptions the servers supply ([breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md), §II; [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md), §1; [MCP-38](https://silentzero.ooo/wiki/sources/2026-shen-mcp-38-comprehensive.html.md), §2.2). The paper says it has been governed by the Agentic AI Foundation under the Linux Foundation since December 2025, citing an announcement this wiki has not yet worked in (paper, Section 3 and the table in Section 5), and describes a humanoid robot's agent moving its joints through MCP tools (Section 7).
 
@@ -20,6 +20,8 @@ On MCPTox, PACE cut worst-group attack success to 0.0, 2.62 and 2.65 per cent fr
 
 Another source is not a preprint but a security vendor's guide to the first OWASP project on MCP, version 0.1 of 2025. Its ten risks include tool poisoning, intent-flow subversion and context over-sharing as well as command injection, weak authentication, leaked tokens and supply-chain attacks; the post itself calls the CVEs "classic web application vulnerabilities" in new use, and it counts more than 30 CVEs in two months of 2026. Its figures are the vendor's and come largely without a method ([the OWASP MCP Top 10](https://silentzero.ooo/wiki/sources/2026-owasp-owasp-mcp-top.html.md)). The OWASP original is not in the pool.
 
+Two more sources. A December 2025 survey sorts MCP risks into security threats and safety hazards, puts the weakness in the coupling of context and action, and recommends among other things signed tool manifests with immutable versions and identity-aware proxies; in the parts read it measures nothing, and its forecast that MCP will become the "kernel" of an AI-native operating system is an opinion ([a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md), §I, §VI-A, §IX). GAAP uses MCP's structured calls as the place to attach flow control, with open annotations of what each tool reveals; it builds on the protocol's structure, where the sources above mostly treat the protocol as the problem (our reading) ([GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md), §1.1).
+
 ## Open questions
 
 - Whether the weaknesses of the early specification hold for the revisions since; Maloyan and Namiot analyse one version.
@@ -27,8 +29,10 @@ Another source is not a preprint but a security vendor's guide to the first OWAS
 
 ## Sources
 
+- [a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md)
 - [Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md)
 - [breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md)
+- [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md)
 - [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md)
 - [MCP-38](https://silentzero.ooo/wiki/sources/2026-shen-mcp-38-comprehensive.html.md)
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md)
