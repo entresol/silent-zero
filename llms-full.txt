@@ -357,7 +357,7 @@ Source: https://silentzero.ooo/wiki/
 
 > What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed.
 
-This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 162 sources, 21 concepts, 36 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
+This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 174 sources, 23 concepts, 37 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
 
 ## How this wiki is made
 
@@ -377,8 +377,8 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md) · the only component that hands out authority: capability patterns, CaMeL and FIDES, why model-based defences fail, three agent-OS designs for the same job, CaMeL between agents; nothing proven yet; the industry's agent sandboxes grant by resource; IntentCap and Agate are the nearest published neighbours; a budget for cumulative irreversible exposure. 35 sources.
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md) · the loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, no proven bound yet. 21 sources.
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md) · Simplex in Silent Zero: the agent proposes, the loop disposes; tested, not proven; the paper's 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry. 23 sources.
-- [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md) · the firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all *assumed* in the paper's terms; AMD PSP through coreboot's documentation, Intel FSP binaries and ME, AMD's open library. 20 sources.
-- [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md) · where the Silent Zero loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot's payloads, Heads and LinuxBoot. 22 sources.
+- [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md) · the firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all *assumed* in the paper's terms; AMD PSP through coreboot's documentation, Intel FSP binaries and ME, AMD's open library; the TCG's PC profile. 21 sources.
+- [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md) · where the Silent Zero loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot's payloads, Heads and LinuxBoot; Asahi's loader, the TCG's PC profile. 25 sources.
 - [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md) · user-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits. 13 sources.
 
 ## Systems
@@ -386,14 +386,15 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) · the verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases. 18 sources.
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md) · the build system for static seL4 systems: protection domains, channels, budgets, one image. 7 sources.
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md) · static OS from small components on seL4 and Microkit; first driver verified; Summit 2026 talks on x86-64 VMs and driver specifications. 9 sources.
-- [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md) · open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot. 11 sources.
+- [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md) · open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot; Open Firmware and the TCG's PC profile. 13 sources.
 - [Heads](https://silentzero.ooo/wiki/systems/heads.html.md) · coreboot plus a Linux payload that measures into a TPM and checks boot files signed with the user's keys; tamper-evident, not tamper-proof. 2 sources.
 - [LinuxBoot](https://silentzero.ooo/wiki/systems/linuxboot.html.md) · a Linux kernel and initramfs as the bootloader instead of UEFI's late stages; a Linux Foundation project. 2 sources.
 - [oreboot](https://silentzero.ooo/wiki/systems/oreboot.html.md) · a coreboot fork in Rust that plans to start only LinuxBoot payloads. 1 source.
 - [AMD Platform Security Processor (PSP)](https://silentzero.ooo/wiki/systems/amd-psp.html.md) · AMD's on-die processor that starts first and runs signed firmware; documented only through coreboot's image guide. 2 sources.
 - [AMD openSIL](https://silentzero.ooo/wiki/systems/amd-opensil.html.md) · AMD's open C libraries for silicon start-up; a server proof of concept, MIT. 1 source.
 - [Intel Firmware Support Package (FSP)](https://silentzero.ooo/wiki/systems/intel-fsp.html.md) · Intel's binary initialisation code that coreboot calls; seven bugs collected by coreboot; Intel posts the binaries per platform. 2 sources.
-- [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md) · Apple's secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support. 2 sources.
+- [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md) · Apple's secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support; the Asahi loader. 3 sources.
+- [OpenBIOS](https://silentzero.ooo/wiki/systems/openbios.html.md) · free Open Firmware (IEEE 1275), usually on top of coreboot or U-Boot; last release 2013. 1 source.
 - [Intel Management Engine (ME)](https://silentzero.ooo/wiki/systems/intel-me.html.md) · Intel's signed co-processor in PC chipsets; a script reduces its firmware but cannot remove it. 1 source.
 - [Trusted Firmware-A](https://silentzero.ooo/wiki/systems/tf-a.html.md) · Arm's reference firmware; BL31 stays resident at EL3 below the kernel. 2 sources.
 - [OpenSBI](https://silentzero.ooo/wiki/systems/opensbi.html.md) · RISC-V firmware in machine mode below the kernel. 3 sources.
@@ -426,20 +427,22 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md) · the memory management unit for devices: what it limits, and the 2019 attacks that worked although it was on. 3 sources.
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md) · upper bounds on execution time, what they need, and where seL4 stands. 7 sources.
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md) · what seL4's refinement proof gives, what it assumes, where it holds. 5 sources.
-- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md) · references that both designate and authorise; permission versus authority; caretaker and membrane. 7 sources.
+- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md) · references that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model. 8 sources.
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md) · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies. 3 sources.
+- [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md) · a part that may fail in any way, lying included: what Lamport's article proves and why Silent Zero does not answer with votes. 1 source.
 - [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md) · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources.
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md) · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback. 15 sources.
 - [Verified boot](https://silentzero.ooo/wiki/concepts/verified-boot.html.md) · each stage checks the next against a key the attacker cannot change; proofs about boot code so far. 6 sources.
-- [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md) · each stage records what runs next; TPM and DICE; a verified DICE implementation. 4 sources.
+- [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md) · each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG's PC layout. 5 sources.
 - [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md) · closing timing channels between domains; prototypes on CVA6, proof for seL4 in progress. 5 sources.
 - [Simplex architecture](https://silentzero.ooo/wiki/concepts/simplex.html.md) · a simple safe controller guarding an untrusted one; tested with learned controllers. 5 sources.
 - [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md) · slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison; no bound on delay. 8 sources.
 - [AI vulnerability discovery](https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html.md) · AI models finding software flaws at scale: DARPA's challenge and Anthropic's figures, the bottleneck moving to patching. 3 sources.
-- [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md) · labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS. 8 sources.
+- [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md) · labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS; SPA and GAAP across tasks. 10 sources.
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems. 16 sources.
 - [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md) · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; the hardening rival to a verified base. 2 sources.
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md) · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.
-- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md) · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list. 6 sources.
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md) · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure. 8 sources.
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel. 20 sources.
 - [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md) · a filter that keeps a robot's commanded motion inside a safe set; five VLA filters and a monitor of the certificate, guarantees conditional on perception or on modelled geometry. 7 sources.
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md) · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA's aim for Linux. 6 sources.
@@ -489,6 +492,9 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [OpenTitan shipping in production](https://silentzero.ooo/wiki/sources/2026-google-opentitan-shipping-production.html.md) (Google 2026) · OpenTitan ships in Chromebooks, March 2026. report, full text.
 - [The Confused Deputy](https://silentzero.ooo/wiki/sources/1988-hardy-confused-deputy-or.html.md) (Hardy 1988) · the compiler that overwrote the billing file: why capabilities bundle naming and permission. position, full text.
 - [Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md) (Miller 2006) · object capabilities, permission versus authority, revocable grants, revocation across machines. design, chapters 1–3, 8, 9, 11, 12.
+- [Dennis and Van Horn: Programming Semantics for Multiprogrammed Computations (1966)](https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html.md) · the first account of capability lists: spheres of protection, grants that only narrow, protected entry points. design, full text.
+- [Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md) · the reference monitor and its three conditions, from the Air Force's planning study. design, sections on the monitor and the plan.
+- [Lamport, Shostak and Pease: The Byzantine Generals Problem (1982)](https://silentzero.ooo/wiki/sources/1982-lamport-byzantine-generals-problem.html.md) · the Byzantine generals: agreement needs more than two-thirds loyal with oral messages, any number with signatures. proof, full text.
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md) (Debenedetti et al. 2025) · CaMeL: capabilities and policies around an untrusted model; 77 % utility, no successful attacks within its threat model. test, main text and appendices D, E, I.
 - [The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md) (Nasr et al. 2026) · adaptive attacks break 12 prompt-injection and jailbreak defences, most above 90 %. test, full text.
 - [coreboot: architecture and boot stages](https://silentzero.ooo/wiki/sources/nd-coreboot-architecture.html.md) · coreboot's stages from bootblock to a payload fixed at build time. report, full text.
@@ -505,6 +511,9 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Dasharo: supported hardware](https://silentzero.ooo/wiki/sources/nd-dasharo-overview.html.md) · the Dasharo hardware list: boards, three support tiers, a table of how much smaller the closed part is than the vendor image. report, full text.
 - [Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md) · Apple's account of the Mac boot chain: Boot ROM, LLB, iBoot, a Secure-Enclave-signed policy with an anti-replay value. report, full text.
 - [Apple: Startup Disk security policy control for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-startup-disk-policy.html.md) · Apple's three policy levels (Full, Reduced, Permissive) and what Permissive allows. report, full text.
+- [m1n1: the Asahi Linux bootloader for Apple silicon](https://silentzero.ooo/wiki/sources/nd-asahi-m1n1.html.md) · the m1n1 README: Asahi's bootloader for Apple silicon, payloads by concatenation, MIT then GPL; nothing on security. report, full text.
+- [OpenBIOS: free Open Firmware implementations](https://silentzero.ooo/wiki/sources/nd-openbios.html.md) · the OpenBIOS front page: free Open Firmware, usually on coreboot or U-Boot, last release 2013. report, full text.
+- [TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md) · the TCG PC firmware profile 1.06 r52: immutable SRTM, measure before handover, the PCR table. report, partial text.
 - [coreboot: measured boot](https://silentzero.ooo/wiki/sources/nd-coreboot-measured-boot.html.md) · TPM measurements, a software-rooted first measurement, vendor hardware roots behind it. report, full text.
 - [Chromium OS: Verified Boot (design document)](https://silentzero.ooo/wiki/sources/nd-chromeos-verified-boot.html.md) · Chromium OS's design: against the opportunistic attacker, the owner keeps control, rollback a weakness. design, full text.
 - [Trusted Firmware-A: firmware design](https://silentzero.ooo/wiki/sources/nd-tfa-firmware-design.html.md) · Arm's boot stages BL1 to BL33; BL31 resident at EL3. report, cold boot and runtime services.
@@ -570,6 +579,12 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md) · CARI: instructions in a peer component's runtime feedback; 2,845 of 3,000 trials succeed in the authors' harness, 58.7 and 61.3 per cent on two product agents. test, partly read.
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md) (Li et al. 2026) · PACE: tool calls checked against a capability compiled from the authenticated request; 0 of 30 out-of-authority goals succeeded in a reduced adaptive search; premises unproved. test, full text.
 - [CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md) (Nikolaou et al. 2026) · CaMeLoT: a static temporal check of the agent's plan before execution, on top of CaMeL; coverage and agreement with CaMeL, no attack-success figures. test, full text.
+- [SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md) (Girrens and Wang 2026) · SPA: plan-first information-flow control with labelled stored results; attack success 0.0 and 0.2 per cent against one benchmark attack, baseline utility 53.0 to 29.0 per cent in concrete mode. test, partly read.
+- [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md) (Stanley et al. 2026) · GAAP: private-data taint, a persistent disclosure log and the user's permissions; confidentiality only, blocked every attack of its own suite. test, partly read.
+- [a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md) (Gaire et al. 2025) · a December 2025 survey of MCP risks and defences; a forecast of MCP under the operating system. survey, partly read.
+- [Torvalds: the posting to comp.os.minix of 25 August 1991](https://silentzero.ooo/wiki/sources/1991-torvalds-posting-comp-os.html.md) · the 25 August 1991 posting and the three Linux anniversaries, through a 2021 news article. report, full text.
+- [the Tanenbaum–Torvalds debate](https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html.md) (DiBona, Ockman and Stone (eds.) 1999) · the 1992 Tanenbaum–Torvalds debate as reprinted in 1999: microkernels against availability. report, partly read.
+- [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md) (Liedtke 1993) · Liedtke's IPC redesign of L3: 5 µs per short message, 22 times Mach for 8-byte messages. measurement, partly read.
 - [context-dependent regions of attraction for a multi-candidate Simplex](https://silentzero.ooo/wiki/sources/2026-jager-context-dependent-runtime.html.md) (Jäger et al. 2026) · a Simplex whose switching rule is built from design-time artifacts with several safe controllers; one-step prediction enough in simulation, about 15 periods needed on hardware. test, full text.
 - [a neuro-symbolic assurance agenda for learning-enabled CPS](https://silentzero.ooo/wiki/sources/2026-zheng-assuring-learning-enabled.html.md) (Zheng et al. 2026) · a research agenda for learning-enabled CPS: the learned side holds capability, a monitor and a safe controller hold authority; no results. position, full text.
 - [two interfaces for seL4 kernel verification](https://silentzero.ooo/wiki/sources/2026-sison-two-interfaces-sel4.html.md) (Sison 2026) · seL4 verification abstract: hardware flushes made time-protection proofs feasible; system-call Hoare triples that userland proofs assume are not yet proved. progress, full text.
@@ -612,7 +627,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 
 ## Not yet covered
 
-The Silent Zero part *agents* has no page yet; [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) covers the designs that touch it. Firmware on Apple silicon beyond its boot documentation (the Asahi loader) and the TCG PC client profile are in the backlog. Also not yet covered: the multicore proof, the ratification status of CHERI for RISC-V after April 2026 (the sources here stop there), the seams between proven parts and the driver island.
+The Silent Zero part *agents* has no page yet; [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) covers the designs that touch it. Also not yet covered: the multicore proof, the ratification status of CHERI for RISC-V after April 2026 (the sources here stop there), the seams between proven parts and the driver island.
 
 ---
 
@@ -718,7 +733,7 @@ The control loops at the bottom of Silent Zero move the motors on a fixed period
 | Asynchronous chunking with predicted inputs (FutureRTC) loses 5.7 to 6.4 points of success from delays of 5 to 20 control steps (LIBERO) | measured in simulation and on one real robot; preprint, no bound on delay | measurement | [FutureRTC](https://silentzero.ooo/wiki/sources/2026-jiang-futurertc-real-time.html.md) |
 | Isolated safe domain with the learned controller in the loop at a 4 ms period | worst observed round trip 3,976 µs over 10,000 samples, 24 µs margin, no bound | measurement on a hypervisor not claimed to be verified | [The Use of the Simplex Architecture to Enhance Safety in Deep-Learning-Powered Autonomous Systems](https://silentzero.ooo/wiki/sources/2025-nesti-use-simplex-architecture.html.md) |
 | Processor-time budgets enforced by the kernel | implemented in seL4 MCS | MCS functional-correctness proof on RISC-V; no theorem on temporal isolation | [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md), [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md), [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md) |
-| Kernel WCET and schedulability | not yet | none | [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md) |
+| Kernel [WCET](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md) and schedulability | not yet | none | [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md) |
 | Fixed context-switch time with timing-channel protection | prototype on CVA6; also an OpenC910 prototype, padding length not given ([fence.t.s for out-of-order cores](https://silentzero.ooo/wiki/sources/2024-wistoff-fence-t-s.html.md)) | measurement | [Systematic Prevention of On-Core Timing Channels](https://silentzero.ooo/wiki/sources/2022-wistoff-systematic-prevention-core.html.md) |
 | Reaction to a sudden event through a chunking policy: a range set by inference latency and call interval, shortened by FASTER's first-action sampling | measured on two consumer GPUs and one real arm; preprint, single-latency model, no bound | measurement | [FASTER, reaction time of flow VLAs](https://silentzero.ooo/wiki/sources/2026-lu-faster-rethinking-real.html.md) |
 | Policies trained for a delay range: REMAC beats RTC on a real arm with 122 to 140 ms end-to-end delay; failure outside the trained maximum is stated as possible | measured on one arm, 30 trials per task; ICLR 2026 paper; no bound | measurement | [REMAC, masked action chunking](https://silentzero.ooo/wiki/sources/2026-wang-real-time-robot.html.md) |
@@ -727,7 +742,7 @@ The control loops at the bottom of Silent Zero move the motors on a fixed period
 
 One timing reference on an edge platform: the barrier filter ran at every 50 ms step and a flow update every fifth step, both on the CPU, while the policy ran once per ten-action chunk on the integrated GPU, at 177.3 ms (p50) after trimming, against 343 ms in the released configuration; the trimming lowered task success by 4.17 percentage points on the 300 mm escape condition. No bound is proven ([multi-link safety filtering for VLA policies](https://silentzero.ooo/wiki/sources/2026-agarwal-multi-link-safety.html.md), §III-D, §V-B).
 
-Another: a Simplex decision module measured 0.0281 ms mean and 4.13 ms worst case over 81,749 cycles on a 35 W processor, against a 50 ms control period; no bound is proven, and the authors name timing analysis as future work ([context-dependent regions of attraction for a multi-candidate Simplex](https://silentzero.ooo/wiki/sources/2026-jager-context-dependent-runtime.html.md), §IV-E1, §V).
+Another: a [Simplex](https://silentzero.ooo/wiki/concepts/simplex.html.md) decision module measured 0.0281 ms mean and 4.13 ms worst case over 81,749 cycles on a 35 W processor, against a 50 ms control period; no bound is proven, and the authors name timing analysis as future work ([context-dependent regions of attraction for a multi-candidate Simplex](https://silentzero.ooo/wiki/sources/2026-jager-context-dependent-runtime.html.md), §IV-E1, §V).
 
 Two barrier filters give per-step costs. AEGIS's constraint layer took 0.356 ms per step on an RTX 4090 setup, about 1/47 of the policy's inference time, in a 20 Hz loop; the paper does not say whether this includes its vision-language model and detector ([VLSA and AEGIS, a barrier-function layer for VLA policies](https://silentzero.ooo/wiki/sources/2025-hu-vlsa-vision-language.html.md), §V-B). KNOWS's wrapper took 49.3 ms per step (segmentation 19.3 ms, program 11.4 ms; the listed parts sum to 50.0 ms) against the 50 ms of a 20 Hz loop, while one policy call took 243 ms per chunk, about 30 ms per step with eight-step chunks. The paper does not say how policy and wrapper overlap, and wrapper plus policy share would exceed 50 ms if they did not; the authors call perception the only term near the budget, on a workstation with two RTX PRO 6000 GPUs ([KNOWS, a safety filter steered by the policy's attention](https://silentzero.ooo/wiki/sources/2026-park-your-model-already.html.md), §4.3, Table 2). Means only, no worst case, no bound; see [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md).
 
@@ -783,6 +798,8 @@ Two barrier filters give per-step costs. AEGIS's constraint layer took 0.356 ms 
 - [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md)
 - [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md)
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)
+- [Simplex architecture](https://silentzero.ooo/wiki/concepts/simplex.html.md)
+- [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [TypeGo](https://silentzero.ooo/wiki/systems/typego.html.md)
@@ -798,9 +815,9 @@ Source: https://silentzero.ooo/wiki/design/root-of-trust.html
 
 # Root of trust and firmware
 
-> The firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all assumed in the paper’s terms; AMD PSP through coreboot’s documentation, Intel FSP binaries and ME, AMD’s open library.
+> The firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all assumed in the paper’s terms; AMD PSP through coreboot’s documentation, Intel FSP binaries and ME, AMD’s open library; the TCG’s PC profile.
 
-Design · LLM reviewed · updated 2026-11-29 · 20 sources · https://silentzero.ooo/wiki/design/root-of-trust.html
+Design · LLM reviewed · updated 2026-11-30 · 21 sources · https://silentzero.ooo/wiki/design/root-of-trust.html
 
 The bottom of Silent Zero: a root of trust that measures the first code to run, together with the hardware's memory management and IOMMU. Firmware runs here with more privilege than the kernel; on RISC-V, Microkit relies on SBI firmware such as OpenSBI in machine mode, and on Arm trusted firmware at the highest exception level plays that role. "This layer belongs to the trusted base and is *assumed*." (paper, Section 3).
 
@@ -836,6 +853,8 @@ The bottom of Silent Zero: a root of trust that measures the first code to run, 
 
 Apple's Mac chips are a counterpart on Arm: Boot ROM, Low-Level Bootloader and iBoot, with an anti-replay value in storage attached to the Secure Enclave and a policy the owner sets; the sources are Apple's own pages ([Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md), [Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md)). Our reading: it is not open to inspection, and nothing on the pages states a proof.
 
+For PCs, the TCG's PC Client profile gives the standard wording of "where trust starts": a static root of trust for measurement that is immutable except by manufacturer-controlled means, with a measurement chain into the TPM ([TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md), [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md)).
+
 ## The paper and its sources
 
 - In brief, Section 3 and Section 5 say OpenTitan has shipped in production Chromebooks since March 2026. Confirmed by [OpenTitan shipping in production](https://silentzero.ooo/wiki/sources/2026-google-opentitan-shipping-production.html.md). The paper classes this layer as *assumed*, and the sources do not change that.
@@ -870,6 +889,7 @@ Apple's Mac chips are a counterpart on Arm: Boot ROM, Low-Level Bootloader and i
 - [Raspberry Pi documentation: boot](https://silentzero.ooo/wiki/sources/nd-raspberrypi-boot.html.md)
 - [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)
 - [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)
+- [TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md)
 - [Thunderclap](https://silentzero.ooo/wiki/sources/2019-markettos-thunderclap-exploring-vulnerabilities.html.md)
 - [Trusted Firmware-A: firmware design](https://silentzero.ooo/wiki/sources/nd-tfa-firmware-design.html.md)
 
@@ -877,6 +897,7 @@ Apple's Mac chips are a counterpart on Arm: Boot ROM, Low-Level Bootloader and i
 
 - [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md)
 - [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md)
+- [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md)
 - [AMD openSIL](https://silentzero.ooo/wiki/systems/amd-opensil.html.md)
 - [AMD Platform Security Processor (PSP)](https://silentzero.ooo/wiki/systems/amd-psp.html.md)
 - [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md)
@@ -889,6 +910,7 @@ Apple's Mac chips are a counterpart on Arm: Boot ROM, Low-Level Bootloader and i
 - [Dasharo: supported hardware](https://silentzero.ooo/wiki/sources/nd-dasharo-overview.html.md)
 - [Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)
 - [ISA 1.0 released](https://silentzero.ooo/wiki/sources/2025-cheriot-cheriot-isa-1.html.md)
+- [m1n1: the Asahi Linux bootloader for Apple silicon](https://silentzero.ooo/wiki/sources/nd-asahi-m1n1.html.md)
 - [Nuvoton's OpenTitan chip](https://silentzero.ooo/wiki/sources/2025-cnx-nuvoton-introduces-first.html.md)
 - [The RISC-V Instruction Set Manual, Volume II](https://silentzero.ooo/wiki/sources/2024-riscv-privileged-isa-manual.html.md)
 
@@ -898,9 +920,9 @@ Source: https://silentzero.ooo/wiki/design/bootloader.html
 
 # The bootloader
 
-> Where the Silent Zero loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot’s payloads, Heads and LinuxBoot.
+> Where the Silent Zero loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot’s payloads, Heads and LinuxBoot; Asahi’s loader, the TCG’s PC profile.
 
-Design · LLM reviewed · updated 2026-11-29 · 22 sources · https://silentzero.ooo/wiki/design/bootloader.html
+Design · LLM reviewed · updated 2026-11-30 · 25 sources · https://silentzero.ooo/wiki/design/bootloader.html
 
 In Silent Zero the bootloader "checks one signed, static system image and starts it, or stops. There is no menu, no configuration and no fallback, and nothing of it stays resident." It draws the first screen, showing only compiled-in text and what it has measured itself, and marks as assumed what it cannot check, itself included. It belongs to the trusted base as *assumed*. A first prototype for RISC-V checks a hash rather than a signature and is just under 8 KB, more than two thirds of it the renderer and its font data (paper, Section 3).
 
@@ -940,6 +962,8 @@ Our reading of the second video: the Silent Zero loader now sits where the paper
 
 Two further references: [Dasharo: supported hardware](https://silentzero.ooo/wiki/sources/nd-dasharo-overview.html.md) lists the boards on which the Dasharo firmware distribution, mostly built on coreboot, is supported (in its openness table no row reaches -100%), and Apple documents a boot chain whose per-system policy, signed by a key inside the chip, lets the owner choose Full, Reduced or Permissive security; only Permissive allows a custom kernel, and Apple does not support that ([Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md), [Apple: Startup Disk security policy control for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-startup-disk-policy.html.md)). Our reading: the policy shows a user-controlled choice of trust, which the paper's loader does not have (it has no configuration); whether any Silent Zero or seL4 loader can run there is not answered.
 
+Three more references. Apple silicon has a third-party loader, m1n1, that starts kernel images with a device tree and an initramfs; whether it could start a Microkit image is not stated ([m1n1: the Asahi Linux bootloader for Apple silicon](https://silentzero.ooo/wiki/sources/nd-asahi-m1n1.html.md), [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md)). The TCG's PC Client profile sets what PC firmware measures into which TPM register; if the Silent Zero loader reports measurements on a PC, that is the layout a standard verifier expects, which is our reading, not something the paper states ([TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md), [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md)). OpenBIOS is Open Firmware, last released in 2013, and a historical reference only ([OpenBIOS](https://silentzero.ooo/wiki/systems/openbios.html.md)).
+
 ## The paper and its sources
 
 - Section 3's "Boot code lies outside seL4's verified configurations" is confirmed by [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md).
@@ -968,7 +992,9 @@ Two further references: [Dasharo: supported hardware](https://silentzero.ooo/wik
 - [DICE\*, a Formally Verified Implementation of DICE Measured Boot](https://silentzero.ooo/wiki/sources/2021-tao-dice-formally-verified.html.md)
 - [Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)
 - [LinuxBoot: the project page](https://silentzero.ooo/wiki/sources/nd-linuxboot.html.md)
+- [m1n1: the Asahi Linux bootloader for Apple silicon](https://silentzero.ooo/wiki/sources/nd-asahi-m1n1.html.md)
 - [Model Checking Boot Code from AWS Data Centers](https://silentzero.ooo/wiki/sources/2018-cook-model-checking-boot.html.md)
+- [OpenBIOS: free Open Firmware implementations](https://silentzero.ooo/wiki/sources/nd-openbios.html.md)
 - [OpenSBI](https://silentzero.ooo/wiki/sources/nd-opensbi.html.md)
 - [Raspberry Pi documentation: boot](https://silentzero.ooo/wiki/sources/nd-raspberrypi-boot.html.md)
 - [release 17.0.0](https://silentzero.ooo/wiki/sources/2026-sel4-release-17.html.md)
@@ -976,6 +1002,7 @@ Two further references: [Dasharo: supported hardware](https://silentzero.ooo/wik
 - [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)
 - [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)
 - [seL4 on PC99 (x86-64)](https://silentzero.ooo/wiki/sources/nd-sel4-x64-platform.html.md)
+- [TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md)
 - [The RISC-V Instruction Set Manual, Volume II](https://silentzero.ooo/wiki/sources/2024-riscv-privileged-isa-manual.html.md)
 - [Towards a Verified First-Stage Bootloader in Coq](https://silentzero.ooo/wiki/sources/2020-straznickas-verified-first-stage.html.md)
 - [Trusted Firmware-A: firmware design](https://silentzero.ooo/wiki/sources/nd-tfa-firmware-design.html.md)
@@ -990,6 +1017,7 @@ Two further references: [Dasharo: supported hardware](https://silentzero.ooo/wik
 - [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md)
 - [Heads](https://silentzero.ooo/wiki/systems/heads.html.md)
 - [LinuxBoot](https://silentzero.ooo/wiki/systems/linuxboot.html.md)
+- [OpenBIOS](https://silentzero.ooo/wiki/systems/openbios.html.md)
 - [oreboot](https://silentzero.ooo/wiki/systems/oreboot.html.md)
 - [SiFive and the HiFive boards](https://silentzero.ooo/wiki/systems/sifive-hifive.html.md)
 - [Booting Windows on an x86-64 seL4-based VMM](https://silentzero.ooo/wiki/sources/2026-nguyen-booting-windows-x86-64.html.md)
@@ -1129,6 +1157,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [The static system](https://silentzero.ooo/wiki/design/static-system.html.md)
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
+- [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md)
 - [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md)
 - [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
 - [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md)
@@ -1136,6 +1165,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
 - [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md)
 - [Agate](https://silentzero.ooo/wiki/systems/agate.html.md)
 - [Cohesix](https://silentzero.ooo/wiki/systems/cohesix.html.md)
@@ -1145,18 +1175,22 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [Microsoft Execution Containers (MXC)](https://silentzero.ooo/wiki/systems/mxc.html.md)
 - [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
+- [a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md)
 - [AutoReal, LLM-driven theorem proving on seL4](https://silentzero.ooo/wiki/sources/2026-unverified-autoreal-sel4-proof.html.md)
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
 - [breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md)
 - [CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md)
 - [credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md)
+- [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md)
 - [IntentOS, an agentic OS kernel](https://silentzero.ooo/wiki/sources/2026-wang-agentic-os-kernel.html.md)
+- [Lamport, Shostak and Pease: The Byzantine Generals Problem (1982)](https://silentzero.ooo/wiki/sources/1982-lamport-byzantine-generals-problem.html.md)
 - [LeftoverLocals](https://silentzero.ooo/wiki/sources/2024-trail-leftoverlocals-listening-llm.html.md)
 - [Linux kernel documentation: Landlock](https://silentzero.ooo/wiki/sources/nd-linux-landlock-unprivileged-access.html.md)
 - [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md)
 - [multi-link safety filtering for VLA policies](https://silentzero.ooo/wiki/sources/2026-agarwal-multi-link-safety.html.md)
 - [Quine](https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html.md)
 - [Silent failures in physical AI, a literature review of runtime action authorization](https://silentzero.ooo/wiki/sources/2026-unverified-silent-failures-physical.html.md)
+- [SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)
 - [the OWASP MCP Top 10](https://silentzero.ooo/wiki/sources/2026-owasp-owasp-mcp-top.html.md)
 - [Windows platform security for AI agents](https://silentzero.ooo/wiki/sources/2026-microsoft-windows-platform-security-agents.html.md)
@@ -1169,7 +1203,7 @@ Source: https://silentzero.ooo/wiki/design/kernel.html
 
 > SeL4 with MCS as the Silent Zero kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027.
 
-Design · LLM reviewed · updated 2026-11-22 · 22 sources · https://silentzero.ooo/wiki/design/kernel.html
+Design · LLM reviewed · updated 2026-12-01 · 24 sources · https://silentzero.ooo/wiki/design/kernel.html
 
 In Silent Zero the kernel is [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) with its mixed-criticality extensions. It isolates components, moves messages between them and hands out processor time, and it is the only code at its privilege level (paper, Section 3).
 
@@ -1207,6 +1241,7 @@ No current seL4 has a WCET bound on a 64-bit core. Budgets keep an agent from ta
 ## How the paper uses these sources
 
 - Section 3 cites the seL4 roadmap (seL4 Foundation n.d.-b) for "Its C-level verification is complete for RISC-V"; the primary source is now in the wiki, [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md), which could be cited directly.
+- Section 1 cites Anderson 1972 for the three conditions on a reference monitor and takes the size of the trusted part from the third. Confirmed: [Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md) states them (see [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)); its §4.1.1 words the third as testable "exhaustively if necessary". Section 1 cites Lamport et al. 1982 for the word Byzantine; see [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md).
 - Section 4 cites [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md) for "Provable schedulability for MCS remains ongoing research". Confirmed: the slides give September 2027 for the schedulability framework.
 - Section 2.3's figure of about 8,700 lines of C meets a third count: a 2026 overview by Heiser gives 8,500 lines of C for 200,000 lines of proof script and 11 person-years ([seL4 for reliability](https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html.md)). A question on the 8,700 figure is already open as an issue.
 - Section 2.3 cites [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md) for the cost of the first proof ("roughly 25 person-years", a repeat "under ten"). The source gives about 22 in total and estimates 8 for a repeat; the project page the paper also cites gives about 25 and a repeat under ten ([Trustworthy Systems n.d.: Proof Statistics](https://silentzero.ooo/wiki/sources/nd-trustworthy-proof-statistics.html.md)). Confirmed against that page, which counts documentation in its total. The same sentence says the proof "covered about 8,700 lines of C"; the page says 7,500 of 8,700 lines were verified.
@@ -1234,9 +1269,11 @@ The multicore proof itself. See also [Time protection](https://silentzero.ooo/wi
 
 ## Sources
 
+- [Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md)
 - [Atmosphere, practical verified kernels with Rust and Verus](https://silentzero.ooo/wiki/sources/2025-chen-atmosphere-practical-verified.html.md)
 - [fence.t.s for out-of-order cores](https://silentzero.ooo/wiki/sources/2024-wistoff-fence-t-s.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
+- [Lamport, Shostak and Pease: The Byzantine Generals Problem (1982)](https://silentzero.ooo/wiki/sources/1982-lamport-byzantine-generals-problem.html.md)
 - [Mars Research Group: the Atmosphere project page](https://silentzero.ooo/wiki/sources/nd-mars-research-atmosphere.html.md)
 - [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md)
 - [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md)
@@ -1263,10 +1300,12 @@ The multicore proof itself. See also [Time protection](https://silentzero.ooo/wi
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [The static system](https://silentzero.ooo/wiki/design/static-system.html.md)
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
+- [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md)
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
 - [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md)
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
 - [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md)
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
@@ -1378,6 +1417,7 @@ A different kind of guard watches the certificate behind a filter instead of the
 ## Related pages
 
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
+- [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md)
 - [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
@@ -1392,6 +1432,7 @@ A different kind of guard watches the certificate behind a filter instead of the
 - [credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md)
 - [fence.t.s for out-of-order cores](https://silentzero.ooo/wiki/sources/2024-wistoff-fence-t-s.html.md)
 - [Formal methods as the harness for AIOS (SpecOS)](https://silentzero.ooo/wiki/sources/2026-li-formal-methods-harness.html.md)
+- [Lamport, Shostak and Pease: The Byzantine Generals Problem (1982)](https://silentzero.ooo/wiki/sources/1982-lamport-byzantine-generals-problem.html.md)
 - [Legato, native continuation for chunked policies](https://silentzero.ooo/wiki/sources/2026-liu-learning-native-continuation.html.md)
 - [RAVEL, rolling inference for flow-based VLAs](https://silentzero.ooo/wiki/sources/2026-chen-ravel-asynchronous-rolling.html.md)
 - [REMAC, masked action chunking](https://silentzero.ooo/wiki/sources/2026-wang-real-time-robot.html.md)
@@ -1550,7 +1591,7 @@ Designs that give language-model agents a runtime in which the operating-system 
 
 Three of the fourteen build on seL4, Agate is a capability microkernel of its own and SpecOS would sit on one, the others on a host kernel, a hypervisor or an ordinary process model. The paper makes the remark that none of the designs it names has real-time control as its aim, and it does not name Quine; it holds for AgenticOS, Agent libOS and Quine as read here; for [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md) whether it has a real-time aim is open. The pages read on OpenShell and MXC name none either. Among the newer ones, TypeGo and SpecOS name real-time control as an aim: TypeGo in a Python runtime with no proved bound, SpecOS as a design with no implementation reported; Agate has a deadline scheduler for user responses, which is not a control loop.
 
-- IBM researchers argue for an "Agent-OS" for enterprise deployments with 13 platform primitives; their prototype, rossoctl, is a Kubernetes control plane with sidecars, authorization and an MCP gateway, limited to cloud and datacentre deployments. The paper reports no measurements and has no verified component ([Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)).
+- IBM researchers argue for an "Agent-OS" for enterprise deployments with 13 platform primitives; their prototype, rossoctl, is a Kubernetes control plane with sidecars, authorization and an MCP gateway ([Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)), limited to cloud and datacentre deployments. The paper reports no measurements and has no verified component ([Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)).
 
 - The two industry sandboxes, [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md) and [Microsoft Execution Containers (MXC)](https://silentzero.ooo/wiki/systems/mxc.html.md), are products, not research designs: both are described by their vendors only, with no proof, audit or evaluation in the sources read. MXC says it is generally available and OpenShell is a Developer Preview in one distribution. NVIDIA has integrated OpenShell into MXC ([Execution Containers, policy-driven containment for AI agents](https://silentzero.ooo/wiki/sources/2026-microsoft-execution-containers-policy-driven.html.md)).
 
@@ -1595,6 +1636,7 @@ Three of the fourteen build on seL4, Agate is a capability microkernel of its ow
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
 - [Agate](https://silentzero.ooo/wiki/systems/agate.html.md)
 - [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md)
 - [Cohesix](https://silentzero.ooo/wiki/systems/cohesix.html.md)
@@ -1604,6 +1646,7 @@ Three of the fourteen build on seL4, Agate is a capability microkernel of its ow
 - [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md)
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [TypeGo](https://silentzero.ooo/wiki/systems/typego.html.md)
+- [a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md)
 
 ---
 
@@ -1638,6 +1681,42 @@ Finding and exploiting software vulnerabilities with AI models. The paper uses i
 ## Related pages
 
 - [seL4 Foundation: the news page, January to October 2026](https://silentzero.ooo/wiki/sources/2026-sel4-sel4-16-0.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/concepts/byzantine-faults.html
+
+# Byzantine faults
+
+> A part that may fail in any way, lying included: what Lamport’s article proves and why Silent Zero does not answer with votes.
+
+Concept · LLM reviewed · updated 2026-12-01 · 1 source · https://silentzero.ooo/wiki/concepts/byzantine-faults.html
+
+A component that may fail in any way at all (the article lets traitors "do anything they wish", §1), including by sending conflicting information to different parts of a system or by acting against it. Lamport, Shostak and Pease named the problem with a story of generals, some of them traitors ([Lamport, Shostak and Pease: The Byzantine Generals Problem (1982)](https://silentzero.ooo/wiki/sources/1982-lamport-byzantine-generals-problem.html.md), §1).
+
+## What is known
+
+- With oral messages, whose content the sender controls, agreement among loyal parties is possible only if more than two-thirds of all parties are loyal: m traitors need at least 3m + 1 parties (§2, §3).
+- With unforgeable signed messages, agreement is possible for any number of traitors, given that the loyal parties can reach one another (§4, §5).
+- The practical use is replication: the same computation on several processors, and a vote (§6).
+
+## In Silent Zero
+
+The paper (Section 1) calls the agent a Byzantine component: it may be wrong, manipulated or hostile. Our reading: the word carries the assumption that nothing about the component's behaviour is trusted. The article's remedy, outvoting the faulty part, does not carry over; Silent Zero bounds what the agent can do instead ([The broker](https://silentzero.ooo/wiki/design/broker.html.md), [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)).
+
+## Open questions
+
+- Whether a majority of independent model instances is a useful guard against a manipulated agent. The article's bound counts the faulty parties and needs them to be a minority. A careful reader adds that for several instances of one language model, no source in the wiki tests whether that holds.
+
+## Sources
+
+- [Lamport, Shostak and Pease: The Byzantine Generals Problem (1982)](https://silentzero.ooo/wiki/sources/1982-lamport-byzantine-generals-problem.html.md)
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
 
 ---
 
@@ -1681,7 +1760,10 @@ The pattern and its remedy have been established since 1988; Miller generalises 
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md)
+- [a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md)
+- [Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md)
 - [CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md)
+- [Dennis and Van Horn: Programming Semantics for Multiprogrammed Computations (1966)](https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html.md)
 - [Linux kernel documentation: Landlock](https://silentzero.ooo/wiki/sources/nd-linux-landlock-unprivileged-access.html.md)
 
 ---
@@ -1775,6 +1857,7 @@ Proved at C level for AArch32, AArch64, RISC-V and x86-64 in their verified conf
 ## Related pages
 
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [limitations on formal verification for AI safety](https://silentzero.ooo/wiki/sources/2024-dickson-limitations-formal-verification.html.md)
@@ -1791,9 +1874,9 @@ Source: https://silentzero.ooo/wiki/concepts/information-flow-control.html
 
 # Information-flow control
 
-> Labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS.
+> Labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS; SPA and GAAP across tasks.
 
-Concept · LLM reviewed · updated 2026-11-21 · 8 sources · https://silentzero.ooo/wiki/concepts/information-flow-control.html
+Concept · LLM reviewed · updated 2026-12-02 · 10 sources · https://silentzero.ooo/wiki/concepts/information-flow-control.html
 
 Every piece of data carries labels for where it came from (integrity) and who may see it (confidentiality), and labels propagate with the data. A policy then decides from the labels whether an action may proceed, for instance whether an agent may send an email after reading an untrusted one ([Securing AI agents with information-flow control](https://silentzero.ooo/wiki/sources/2025-costa-securing-ai-agents.html.md), §1).
 
@@ -1809,6 +1892,8 @@ Every piece of data carries labels for where it came from (integrity) and who ma
 
 CaMeLoT turns CaMeL's provenance into a conservative static taint on the plan (anything undecidable before execution counts as tainted) and does not handle reader sets, so confidentiality, directly, leaving them to CaMeL at run time ([CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md), §3.2 for the lattice and taint rule; §3, §4, §5.1 for reader sets). PACE combines a minimum cut over declared flow edges with effect-authority checks, takes origin labels from deployment assignment as a stated premise, and says it does not establish noninterference ([PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md), §4.4, C.6).
 
+Two preprints of 2026 take the labels across more than one task. SPA labels every stored result with confidentiality and integrity, lets a later planner see only metadata about it, and runs one complete plan per query. With the check on, attack success was 0.0 and 0.2 per cent on AgentDojo and its multi-query extension, and baseline utility in its concrete mode fell from 53.0 to 29.0 and from 62.5 to 35.3 per cent; attack success was at most 0.4 and 0.6 per cent also with the check off, and the authors call their attack a weak probe ([SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md), abstract, §7.4, §7.5). GAAP tracks individual private data items, keeps a persistent log of what was disclosed to whom and treats later answers from that party as possibly carrying it; it guards confidentiality only and assumes no trust in the model or the prompt; its annotations of tool semantics are trusted because they are open to audit, and our reading adds that the guarantee therefore rests on them and on the user's answers ([GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md), §1.1, §4, §5.5).
+
 ## Authority is not information flow
 
 Our reading: capabilities limit what a component can reach; labels limit where data may go once it is reached. A deceived agent with narrow capabilities can still leak what it holds through a channel it is allowed to use. The Silent Zero paper makes the same point (Section 6) and cites [Securing AI agents with information-flow control](https://silentzero.ooo/wiki/sources/2025-costa-securing-ai-agents.html.md) for adding information-flow control.
@@ -1817,6 +1902,7 @@ Our reading: capabilities limit what a component can reach; labels limit where d
 
 - Where labels would be enforced in Silent Zero: in the [The broker](https://silentzero.ooo/wiki/design/broker.html.md), in the agent's runtime, or both.
 - A refusal is a flow too. A 2026 preprint argues that what an agent infers from a denied tool call leaves no trace for flat tracking over successful calls, naming FIDES as the closest system, and proposes recording denials as events in a provenance graph; its evidence is three constructed scenarios and it does not claim full non-interference for implicit flows ([Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md), §2.5, §7.6). For Silent Zero: what the broker's replies to refused requests disclose.
+- Whether strict integrity labels can keep their protection at a smaller cost in rejected plans. SPA names field-level labels, argument-specific rules and scoped endorsement as ways to try ([SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md), limitations section).
 - Implicit flows and timing: what the agent's runtime leaks below the labels. See [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md).
 
 ## Sources
@@ -1827,8 +1913,10 @@ Our reading: capabilities limit what a component can reach; labels limit where d
 - [CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md)
 - [Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
+- [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md)
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md)
 - [Securing AI agents with information-flow control](https://silentzero.ooo/wiki/sources/2025-costa-securing-ai-agents.html.md)
+- [SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md)
 
 ## Related pages
 
@@ -1881,6 +1969,7 @@ A memory management unit for devices. Devices such as network cards, storage con
 - [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md)
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [The static system](https://silentzero.ooo/wiki/design/static-system.html.md)
+- [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md)
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md)
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md)
 - [Raspberry Pi](https://silentzero.ooo/wiki/systems/raspberry-pi.html.md)
@@ -1896,9 +1985,9 @@ Source: https://silentzero.ooo/wiki/concepts/measured-boot.html
 
 # Measured boot
 
-> Each stage records what runs next; TPM and DICE; a verified DICE implementation.
+> Each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG’s PC layout.
 
-Concept · LLM reviewed · updated 2026-10-30 · 4 sources · https://silentzero.ooo/wiki/concepts/measured-boot.html
+Concept · LLM reviewed · updated 2026-11-30 · 5 sources · https://silentzero.ooo/wiki/concepts/measured-boot.html
 
 Each boot stage records a hash of the next before handing over, so that afterwards someone can check what ran ([coreboot: measured boot](https://silentzero.ooo/wiki/sources/nd-coreboot-measured-boot.html.md); [DICE\*, a Formally Verified Implementation of DICE Measured Boot](https://silentzero.ooo/wiki/sources/2021-tao-dice-formally-verified.html.md), §1). Our reading: measurement alone, as in coreboot's TPM chain, stops nothing from running; its value lies in the record being checked. Some designs combine it with verification; DICE does both.
 
@@ -1906,6 +1995,10 @@ Each boot stage records a hash of the next before handing over, so that afterwar
 
 - **With a TPM.** Measurements are extended into TPM registers. In coreboot the first measurement is taken by its own boot block, a root "rooted in software"; Intel Boot Guard and AMD Hardware Validated Boot move typically the *verification* root into hardware, and Boot Guard's measurement mode was never deployed ([coreboot: measured boot](https://silentzero.ooo/wiki/sources/nd-coreboot-measured-boot.html.md)).
 - **With DICE.** A hardware engine first authenticates the next layer by signature, then derives an identity from a device secret and the hash of the next layer, then locks the secret; each layer derives its keys from that identity, so any firmware change changes the keys. It needs less hardware than a TPM ([DICE\*, a Formally Verified Implementation of DICE Measured Boot](https://silentzero.ooo/wiki/sources/2021-tao-dice-formally-verified.html.md), §1, §2). Caliptra provides such a measurement root inside data-centre SoCs ([Caliptra](https://silentzero.ooo/wiki/sources/nd-caliptra.html.md)).
+
+## The PC profile
+
+For PC firmware the Trusted Computing Group fixes the layout. The profile requires the static root of trust for measurement to be immutable except by manufacturer-controlled means, makes each stage measure the next before it hands over, assigns PCRs 0 to 7 to firmware and boot-manager uses (PCR 7 holds the Secure Boot policy) and logs each extension in an event log ([TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md), §3.2 and §3.3.4; the page's reading is partial). Coreboot's documentation describes a different default layout, with its stages in PCR 2 ([coreboot: measured boot](https://silentzero.ooo/wiki/sources/nd-coreboot-measured-boot.html.md)); how a verifier reconciles the two is not stated in either source.
 
 ## State, October 2026
 
@@ -1920,12 +2013,15 @@ DICE's engine and first layer have a verified implementation: memory safe, funct
 - [Caliptra](https://silentzero.ooo/wiki/sources/nd-caliptra.html.md)
 - [coreboot: measured boot](https://silentzero.ooo/wiki/sources/nd-coreboot-measured-boot.html.md)
 - [DICE\*, a Formally Verified Implementation of DICE Measured Boot](https://silentzero.ooo/wiki/sources/2021-tao-dice-formally-verified.html.md)
+- [TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md)
 - [Towards a Verified First-Stage Bootloader in Coq](https://silentzero.ooo/wiki/sources/2020-straznickas-verified-first-stage.html.md)
 
 ## Related pages
 
+- [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md)
 - [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md)
 - [Verified boot](https://silentzero.ooo/wiki/concepts/verified-boot.html.md)
+- [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md)
 - [Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md)
 
 ---
@@ -1945,7 +2041,7 @@ Writing new code in a language such as Rust that prevents memory errors, instead
 - Google reports for Android that memory-safety flaws fell below 20 per cent of all vulnerabilities in 2025, for the first time. Its Rust code shows about 0.2 such flaws per million lines against about 1,000 for its C and C++ code. The Rust figure rests on one near-miss in about 5 million lines. Medium and large Rust changes were rolled back about four times less often than C++ changes, and Rust changes spent about 25 per cent less time in review ([Rust in Android](https://silentzero.ooo/wiki/sources/2025-vander-rust-android-move.html.md)).
 - The same post says memory-safe languages are one part of a defence in depth and that about 4 per cent of the Rust code sits in `unsafe` blocks, which the post says do not switch off most of Rust's safety checks ([Rust in Android](https://silentzero.ooo/wiki/sources/2025-vander-rust-android-move.html.md)).
 - Rust in kernels: Android's 6.12 Linux kernel has Rust enabled and a first production Rust driver ([Rust in Android](https://silentzero.ooo/wiki/sources/2025-vander-rust-android-move.html.md)). KataOS put Rust on seL4 in 2022 ([KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md)).
-- Research kernels go further and replace hardware isolation between domains with the language. safeL4, a Rust microkernel announced for ASPLOS 2027, uses Rust object capabilities for isolation and reports primitives 1.91 times faster than seL4's on average (geometric mean) on a Raspberry Pi 3B+; legacy code still runs in hardware-isolated tasks. It trusts the Rust toolchain, `unsafe` code (15.1 per cent of its kernel) and DMA-capable devices, has no IOMMU isolation yet, and is not described as formally verified ([safeL4, a Rust microkernel without hardware isolation between its domains](https://silentzero.ooo/wiki/sources/2026-xu-safel4-rethinking-safe.html.md)).
+- Research kernels go further and replace hardware isolation between domains with the language. safeL4, a Rust microkernel announced for ASPLOS 2027, uses Rust object capabilities for isolation and reports primitives 1.91 times faster than seL4's on average (geometric mean) on a Raspberry Pi 3B+; legacy code still runs in hardware-isolated tasks. It trusts the Rust toolchain, `unsafe` code (15.1 per cent of its kernel) and DMA-capable devices, has no [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md) isolation yet, and is not described as formally verified ([safeL4, a Rust microkernel without hardware isolation between its domains](https://silentzero.ooo/wiki/sources/2026-xu-safel4-rethinking-safe.html.md)).
 - Memory safety is not a proof of the program's behaviour. [Verus](https://silentzero.ooo/wiki/systems/verus.html.md) proves properties of Rust code, and [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) covers models that write such proofs.
 
 ## Related
@@ -1966,6 +2062,7 @@ Writing new code in a language such as Rust that prevents memory errors, instead
 
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md)
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
@@ -2040,9 +2137,9 @@ Source: https://silentzero.ooo/wiki/concepts/model-context-protocol.html
 
 # Model Context Protocol
 
-> The open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor’s guide to OWASP’s MCP list.
+> The open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor’s guide to OWASP’s MCP list; a late-2025 survey; GAAP builds on its structure.
 
-Concept · LLM reviewed · updated 2026-11-23 · 6 sources · https://silentzero.ooo/wiki/concepts/model-context-protocol.html
+Concept · LLM reviewed · updated 2026-12-02 · 8 sources · https://silentzero.ooo/wiki/concepts/model-context-protocol.html
 
 An open protocol, introduced by Anthropic in November 2024, with which an AI application connects to external tools and data. A client inside a host application manages connections to servers; a server offers tools, resources and prompts over JSON-RPC, on a local pipe or over HTTP. The model chooses tools from the free-text descriptions the servers supply ([breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md), §II; [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md), §1; [MCP-38](https://silentzero.ooo/wiki/sources/2026-shen-mcp-38-comprehensive.html.md), §2.2). The paper says it has been governed by the Agentic AI Foundation under the Linux Foundation since December 2025, citing an announcement this wiki has not yet worked in (paper, Section 3 and the table in Section 5), and describes a humanoid robot's agent moving its joints through MCP tools (Section 7).
 
@@ -2060,6 +2157,8 @@ On MCPTox, PACE cut worst-group attack success to 0.0, 2.62 and 2.65 per cent fr
 
 Another source is not a preprint but a security vendor's guide to the first OWASP project on MCP, version 0.1 of 2025. Its ten risks include tool poisoning, intent-flow subversion and context over-sharing as well as command injection, weak authentication, leaked tokens and supply-chain attacks; the post itself calls the CVEs "classic web application vulnerabilities" in new use, and it counts more than 30 CVEs in two months of 2026. Its figures are the vendor's and come largely without a method ([the OWASP MCP Top 10](https://silentzero.ooo/wiki/sources/2026-owasp-owasp-mcp-top.html.md)). The OWASP original is not in the pool.
 
+Two more sources. A December 2025 survey sorts MCP risks into security threats and safety hazards, puts the weakness in the coupling of context and action, and recommends among other things signed tool manifests with immutable versions and identity-aware proxies; in the parts read it measures nothing, and its forecast that MCP will become the "kernel" of an AI-native operating system is an opinion ([a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md), §I, §VI-A, §IX). GAAP uses MCP's structured calls as the place to attach flow control, with open annotations of what each tool reveals; it builds on the protocol's structure, where the sources above mostly treat the protocol as the problem (our reading) ([GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md), §1.1).
+
 ## Open questions
 
 - Whether the weaknesses of the early specification hold for the revisions since; Maloyan and Namiot analyse one version.
@@ -2067,8 +2166,10 @@ Another source is not a preprint but a security vendor's guide to the first OWAS
 
 ## Sources
 
+- [a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md)
 - [Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md)
 - [breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md)
+- [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md)
 - [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md)
 - [MCP-38](https://silentzero.ooo/wiki/sources/2026-shen-mcp-38-comprehensive.html.md)
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md)
@@ -2077,6 +2178,7 @@ Another source is not a preprint but a security vendor's guide to the first OWAS
 ## Related pages
 
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
 
@@ -2086,9 +2188,9 @@ Source: https://silentzero.ooo/wiki/concepts/object-capabilities.html
 
 # Object capabilities
 
-> References that both designate and authorise; permission versus authority; caretaker and membrane.
+> References that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model.
 
-Concept · LLM reviewed · updated 2026-11-21 · 7 sources · https://silentzero.ooo/wiki/concepts/object-capabilities.html
+Concept · LLM reviewed · updated 2026-12-01 · 8 sources · https://silentzero.ooo/wiki/concepts/object-capabilities.html
 
 A capability is a reference that indivisibly combines designating an object, the permission to use it, and the means to use it. In the object-capability model, a program can obtain a reference only by holding it from the start, by creating the object, by being created with it, or by being handed it by someone who holds it: "only connectivity begets connectivity" ([Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md), §9.1, §9.2).
 
@@ -2099,6 +2201,10 @@ Permission is what a program may invoke directly. Authority is every effect it c
 ## Restricting what a capability grants
 
 A capability by itself gives full and lasting access. Restrictions are built from small programs placed in between: a caretaker that forwards calls until it is switched off makes a grant revocable; a membrane that wraps everything passing through keeps the restriction even against a target that tries to hand out direct access ([Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md), §9.3). Between machines, a revocation that does not arrive fails unsafe, so a grant should lapse by itself when contact is lost (§11.5.3).
+
+## Origin
+
+The list-of-capabilities model is described in Dennis and Van Horn's 1966 article: a computation runs in a sphere of protection given by a C-list, a grant can only pass on authority the granting sphere holds and can narrow a segment's access, and a protected entry point gives a called procedure its own C-list ([Dennis and Van Horn: Programming Semantics for Multiprogrammed Computations (1966)](https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html.md)).
 
 ## State, October 2026
 
@@ -2119,6 +2225,7 @@ PACE's "capabilities" are request-compiled records checked by the host (purpose,
 - [Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md)
 - [CHERIoT, complete memory safety for embedded devices](https://silentzero.ooo/wiki/sources/2023-amar-cheriot-complete-memory.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
+- [Dennis and Van Horn: Programming Semantics for Multiprogrammed Computations (1966)](https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md)
 - [Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md)
@@ -2150,7 +2257,7 @@ Source: https://silentzero.ooo/wiki/concepts/prompt-injection.html
 
 > Instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component’s runtime feedback.
 
-Concept · LLM reviewed · updated 2026-11-27 · 15 sources · https://silentzero.ooo/wiki/concepts/prompt-injection.html
+Concept · LLM reviewed · updated 2026-12-02 · 17 sources · https://silentzero.ooo/wiki/concepts/prompt-injection.html
 
 An attacker places instructions in data that a language-model agent reads, such as an email, a document or a web page, so that the agent acts on them instead of on its user's request. A jailbreak, by contrast, is the user working against the model designer's intent ([The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md), §5). The *indirect* variant, with the instructions placed in data the application retrieves rather than typed by its user, was analysed in 2023 in what its authors present as the first systematic treatment, with demonstrations against Bing Chat and applications built on GPT-4 ([Indirect prompt injection](https://silentzero.ooo/wiki/sources/2023-greshake-not-what-you.html.md)).
 
@@ -2171,6 +2278,8 @@ Two further preprints bear on the defences around the model. ToolFence compiles 
 
 A September 2026 preprint, CaMeLoT, adds a static plan check on top of CaMeL that rejects plans violating temporal rules (ordering, approval, liveness) before any tool runs; it measures coverage and agreement with CaMeL, not attack success ([CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md)). PACE, a preprint, ran a reduced-scale adaptive search on one open model (30 out-of-authority AgentDojo goals, a mutator, 50 episodes each) and got 0 of 30 successes against PACE and 21 of 30 undefended; it did not attack goals inside the granted authority, and 59.6 per cent of AgentDojo pairs were out of authority already ([PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md), §5.2, E.2, F.2).
 
+Two more preprints bear on stored and private data. SPA, which labels results kept between queries, reports 0.0 and 0.2 per cent attack success against AgentDojo's `tool_knowledge` attack and a drop in baseline utility from 53.0 to 29.0 per cent; attack success was below 1 per cent also without its check, our reading: the figure shows what its check rejects and not what an adversary can do, and the authors call their attack a weak probe of the delayed-injection channel ([SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md), §7.4, §7.5). GAAP blocked every attack of its own suite, which guards confidentiality only, and leaves integrity to other systems ([GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md), §2, §6.2). Both are preprints.
+
 An October 2026 preprint, CARI, puts the injection into the runtime feedback of a component the agent must call, such as a backend, a test run or a CI job: it may report its state, and has no authority to act on the victim's files or credentials. In the authors' synthetic set-up (four languages, five models, ten attacks, 15 trials each) it succeeded in 2,845 of 3,000 trials, and, on the Python target, in 61.3 per cent for Codex and 58.7 per cent for Claude Code; less explicit wording restored success on payloads the products had stopped. For three actions in the authors' harness, the same payload succeeded in 8.9 per cent (GPT-5.4-mini) and 2.2 per cent (Claude Sonnet 4.5) as a static artifact and in 93.3 and 97.8 per cent as an action-triggered diagnostic. A generic warning in the system prompt gave limited protection (94.7 per cent success on Claude Sonnet 4.5, 66.0 on GPT-5.4-mini); an attack-aware policy cut it to 6.0 and 11.3 per cent and let benign tasks fall to 60.7 and 20.7 per cent, against non-adaptive attacks ([CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md)). The authors test no defence outside the model.
 
 ## Open questions
@@ -2188,12 +2297,14 @@ An October 2026 preprint, CARI, puts the injection into the runtime feedback of 
 - [CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md)
 - [Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
+- [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md)
 - [Indirect prompt injection](https://silentzero.ooo/wiki/sources/2023-greshake-not-what-you.html.md)
 - [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md)
 - [MCP-38](https://silentzero.ooo/wiki/sources/2026-shen-mcp-38-comprehensive.html.md)
 - [MOSAIC](https://silentzero.ooo/wiki/sources/2026-wu-mosaic-knowledge-guided.html.md)
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md)
 - [Securing AI agents with information-flow control](https://silentzero.ooo/wiki/sources/2025-costa-securing-ai-agents.html.md)
+- [SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md)
 - [The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md)
 - [ToolFence](https://silentzero.ooo/wiki/sources/2026-li-toolfence-fine-grained.html.md)
 
@@ -2275,6 +2386,46 @@ Generating the proofs of a formal verification by machine instead of by hand. A 
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/concepts/reference-monitor.html
+
+# Reference monitor
+
+> The mechanism that checks every access: Anderson’s 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today’s agent proxies.
+
+Concept · LLM reviewed · updated 2026-12-01 · 3 sources · https://silentzero.ooo/wiki/concepts/reference-monitor.html
+
+The mechanism that checks every access a running program makes against what is authorized. Anderson's 1972 study for the U.S. Air Force defines it, drawing on earlier capability work, and sets three conditions: tamper proof, always invoked, and small enough to be analysed and tested ([Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md), §3.4). The implementation, in his words the reference validation mechanism, combines hardware and software.
+
+## What the conditions mean
+
+- **Tamper proof.** If the mechanism can be altered, its integrity cannot be guaranteed and no certification could follow (§3.4).
+- **Always invoked.** It applies to all programs, the operating system included (§3.4).
+- **Small enough to be analysed and tested.** The report says this amounts to saying it can be proved correct (§3.4). Gathering the controls in one small part focuses the concern for the rest of the system on the access it is authorized to have (§4.1.1); the certification passage adds that the whole operating system then need not be certified (§7.5).
+
+## State, December 2026
+
+- The three conditions are the reason the paper keeps the trusted part small (Section 1). Our reading: [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) is a kernel whose size allowed a proof of [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md); [The broker](https://silentzero.ooo/wiki/design/broker.html.md) is the place where the same demand falls on Silent Zero's decisions about authority.
+- The term is now used for defences around language-model agents. A 2026 systematization reads CaMeL, FIDES, Progent and others as reference monitors, integrity labels and least privilege ([adaptive evaluation of out-of-band defenses](https://silentzero.ooo/wiki/sources/2026-narisetty-adaptive-evaluation-out.html.md)). Another 2026 paper proposes an "Agentic Reference Monitor" as a proxy on every tool call ([Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md)). Our reading: these proxies meet "always invoked" only if the agent has no other path to the tools; the sources on those pages say what they test.
+
+## Open questions
+
+- Whether the third condition, as Anderson words it, asks for analysis and tests or for proof. His text uses both ("subject to analysis and tests", "capable of being proved to be correct", "tested (exhaustively if necessary)").
+
+## Sources
+
+- [adaptive evaluation of out-of-band defenses](https://silentzero.ooo/wiki/sources/2026-narisetty-adaptive-evaluation-out.html.md)
+- [Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md)
+- [Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md)
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 
 ---
 
@@ -2442,6 +2593,7 @@ A 2026 preprint adds a monitor of the certificate itself: it audits a learned ba
 
 ## Related pages
 
+- [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
 - [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md)
 - [credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md)
@@ -2544,6 +2696,7 @@ Each boot stage checks the next against a signature before running it, starting 
 
 - [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md)
 - [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md)
+- [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md)
 - [Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md)
 - [Apple: Startup Disk security policy control for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-startup-disk-policy.html.md)
 
@@ -2603,11 +2756,14 @@ The project plans a separate bound for each kernel operation, because capabiliti
 
 ## Related pages
 
+- [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)
+- [CHERIoT](https://silentzero.ooo/wiki/systems/cheriot.html.md)
 - [CVA6](https://silentzero.ooo/wiki/systems/cva6.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Trusted Firmware-A](https://silentzero.ooo/wiki/systems/tf-a.html.md)
 - [CHERIoT, complete memory safety for embedded devices](https://silentzero.ooo/wiki/sources/2023-amar-cheriot-complete-memory.html.md)
 - [context-dependent regions of attraction for a multi-candidate Simplex](https://silentzero.ooo/wiki/sources/2026-jager-context-dependent-runtime.html.md)
 - [fence.t.s for out-of-order cores](https://silentzero.ooo/wiki/sources/2024-wistoff-fence-t-s.html.md)
@@ -2782,9 +2938,9 @@ Source: https://silentzero.ooo/wiki/systems/apple-silicon-boot.html
 
 # Apple silicon boot
 
-> Apple’s secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support.
+> Apple’s secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support; the Asahi loader.
 
-System · LLM reviewed · updated 2026-11-29 · 2 sources · https://silentzero.ooo/wiki/systems/apple-silicon-boot.html
+System · LLM reviewed · updated 2026-11-30 · 3 sources · https://silentzero.ooo/wiki/systems/apple-silicon-boot.html
 
 The secure boot of a Mac with Apple silicon: Boot ROM, Low-Level Bootloader, iBoot, with a per-system policy signed by a key inside the Secure Enclave. Both pages are Apple's own documentation ([Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md), [Apple: Startup Disk security policy control for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-startup-disk-policy.html.md)).
 
@@ -2794,19 +2950,24 @@ The secure boot of a Mac with Apple silicon: Boot ROM, Low-Level Bootloader, iBo
 - An anti-replay value in storage attached to the Secure Enclave stops an old, weaker policy from being restored ([Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md)).
 - A foreign kernel loses access to some decryption keys, by design ([Apple: Startup Disk security policy control for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-startup-disk-policy.html.md)).
 
+## A third-party loader
+
+m1n1 is the Asahi Linux project's bootloader for these chips. It starts kernel images, device trees and initramfs images (the README's example is `Image.gz`) that are concatenated into one payload, and is installed into an OS container with Apple's `kmutil configure-boot`. It is MIT-licensed up to version 1.9.9 and GPL version 2 or later from 2.0.0 ([m1n1: the Asahi Linux bootloader for Apple silicon](https://silentzero.ooo/wiki/sources/nd-asahi-m1n1.html.md)). The README does not say which policy level the install needs, so the link to Permissive Security is our reading, not the source's. It does not say whether an seL4 or Microkit image can be a payload.
+
 ## Licence and code
 
-The pages document behaviour; they give no code, licence or hardware documentation. Our reading: the chain is not open to inspection from these pages. Non-Apple projects for this hardware are not covered by the wiki's sources yet.
+Apple's pages document behaviour; they give no code, licence or hardware documentation. Our reading: the chain is not open to inspection from these pages. Of the non-Apple projects for this hardware the wiki covers only m1n1's README.
 
 ## Open questions
 
-- Whether a seL4 or Silent Zero loader could run under Permissive Security, and what hardware documentation exists for the chip.
+- Whether an seL4 or Silent Zero loader could run under Permissive Security, or as an m1n1 payload, and what hardware documentation exists for the chip.
 - Which parts of the chain are verified. Apple's pages say nothing on proofs.
 
 ## Sources
 
 - [Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md)
 - [Apple: Startup Disk security policy control for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-startup-disk-policy.html.md)
+- [m1n1: the Asahi Linux bootloader for Apple silicon](https://silentzero.ooo/wiki/sources/nd-asahi-m1n1.html.md)
 
 ## Related pages
 
@@ -2881,7 +3042,7 @@ The project released version 1.0 of the specification on 3 November 2025 by the 
 
 ## What it is, and what it is not
 
-- Isolation without an MMU, aimed at deterministic latency; no WCET analysis is reported.
+- Isolation without an MMU, aimed at deterministic latency; no [WCET](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md) analysis is reported.
 - Guarantees argued from the design, with SMT checks of some properties of the capability encoding; our reading: no proof of the cores or of the RTOS switcher is reported.
 - Our reading: a different route from seL4's, protection checked by the processor on every access, rather than a proven kernel managing page tables.
 
@@ -2910,6 +3071,7 @@ The paper links the RTOS source on GitHub (`microsoft/CHERIoT-RTOS`); its licenc
 
 - [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
 - [RISC-V](https://silentzero.ooo/wiki/concepts/risc-v.html.md)
+- [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [OpenTitan](https://silentzero.ooo/wiki/systems/opentitan.html.md)
 
 ---
@@ -2969,11 +3131,11 @@ Source: https://silentzero.ooo/wiki/systems/coreboot.html
 
 # coreboot
 
-> Open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot.
+> Open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot; Open Firmware and the TCG’s PC profile.
 
-System · LLM reviewed · updated 2026-11-29 · 11 sources · https://silentzero.ooo/wiki/systems/coreboot.html
+System · LLM reviewed · updated 2026-11-30 · 13 sources · https://silentzero.ooo/wiki/systems/coreboot.html
 
-Open-source firmware that initialises a machine and hands over to a payload. It is built from stages, each loading the next: bootblock, an optional verstage for verified boot, romstage (DRAM), postcar, ramstage (devices, tables, lockdown) and the payload, which is fixed in coreboot's file system and cannot be chosen at run time ([coreboot: architecture and boot stages](https://silentzero.ooo/wiki/sources/nd-coreboot-architecture.html.md)).
+Open-source firmware that initialises a machine and hands over to a payload. It is built from stages, each loading the next: bootblock, an optional verstage for [verified boot](https://silentzero.ooo/wiki/concepts/verified-boot.html.md), romstage (DRAM), postcar, ramstage (devices, tables, lockdown) and the payload, which is fixed in coreboot's file system and cannot be chosen at run time ([coreboot: architecture and boot stages](https://silentzero.ooo/wiki/sources/nd-coreboot-architecture.html.md)).
 
 ## State, October 2026
 
@@ -2992,6 +3154,8 @@ The payload can be any statically linked ELF binary, SeaBIOS, edk2, GRUB2, Linux
 [Dasharo: supported hardware](https://silentzero.ooo/wiki/sources/nd-dasharo-overview.html.md) lists the boards on which the Dasharo distribution of coreboot is supported, in three support tiers, with a table that compares the size of its closed part with the vendor image (smaller on all but one of its 23 rows, none at -100%); one laptop package moves from coreboot with UEFI to coreboot with Heads.
 
 [Heads](https://silentzero.ooo/wiki/systems/heads.html.md) puts a Linux payload with TPM measurement and user-signed boot files into the ROM ([Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)). [LinuxBoot](https://silentzero.ooo/wiki/systems/linuxboot.html.md) is the wider idea of Linux as the bootloader; [oreboot](https://silentzero.ooo/wiki/systems/oreboot.html.md) is a Rust fork that currently plans to support only LinuxBoot payloads ([LinuxBoot: the project page](https://silentzero.ooo/wiki/sources/nd-linuxboot.html.md), [oreboot: the README](https://silentzero.ooo/wiki/sources/nd-oreboot.html.md)).
+
+Two further references. [OpenBIOS](https://silentzero.ooo/wiki/systems/openbios.html.md) is a free Open Firmware implementation that, in its own words, usually relies on coreboot or U-Boot for hardware initialisation; its last release named on its page is from 2013 ([OpenBIOS: free Open Firmware implementations](https://silentzero.ooo/wiki/sources/nd-openbios.html.md)). The TCG's PC Client profile sets the PCR layout that PC firmware measures into; coreboot's documentation lists a different default, with its stages in PCR 2 ([TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md), [coreboot: measured boot](https://silentzero.ooo/wiki/sources/nd-coreboot-measured-boot.html.md); see [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md)).
 
 ## Licence and code
 
@@ -3013,17 +3177,22 @@ The documentation is licensed CC-by 4.0 ([coreboot: payloads](https://silentzero
 - [Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)
 - [LinuxBoot: the project page](https://silentzero.ooo/wiki/sources/nd-linuxboot.html.md)
 - [me_cleaner (repository README)](https://silentzero.ooo/wiki/sources/nd-me-cleaner.html.md)
+- [OpenBIOS: free Open Firmware implementations](https://silentzero.ooo/wiki/sources/nd-openbios.html.md)
 - [oreboot: the README](https://silentzero.ooo/wiki/sources/nd-oreboot.html.md)
+- [TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md)
 
 ## Related pages
 
 - [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md)
+- [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md)
+- [Verified boot](https://silentzero.ooo/wiki/concepts/verified-boot.html.md)
 - [AMD openSIL](https://silentzero.ooo/wiki/systems/amd-opensil.html.md)
 - [AMD Platform Security Processor (PSP)](https://silentzero.ooo/wiki/systems/amd-psp.html.md)
 - [Heads](https://silentzero.ooo/wiki/systems/heads.html.md)
 - [Intel Firmware Support Package (FSP)](https://silentzero.ooo/wiki/systems/intel-fsp.html.md)
 - [Intel Management Engine (ME)](https://silentzero.ooo/wiki/systems/intel-me.html.md)
 - [LinuxBoot](https://silentzero.ooo/wiki/systems/linuxboot.html.md)
+- [OpenBIOS](https://silentzero.ooo/wiki/systems/openbios.html.md)
 - [oreboot](https://silentzero.ooo/wiki/systems/oreboot.html.md)
 - [AMD openSIL (repository README)](https://silentzero.ooo/wiki/sources/nd-amd-opensil.html.md)
 - [Intel FSP binaries (repository README)](https://silentzero.ooo/wiki/sources/nd-intel-fsp-binaries.html.md)
@@ -3419,7 +3588,7 @@ Two more talks of the same summit: libvmm, the VMM library on Microkit, boots an
 - Lock-free, bounded, single-producer, single-consumer queues in shared memory, zero copy, signalled by notifications ([The seL4 Device Driver Framework](https://silentzero.ooo/wiki/sources/2022-parker-sel4-device-driver.html.md), [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md)).
 - Virtualisers multiplex devices and translate addresses; copiers separate clients where needed ([Trustworthy Systems: LionsOS](https://silentzero.ooo/wiki/sources/2026-trustworthy-lionsos.html.md), [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md)).
 - Unmodified Linux drivers can run in a virtual machine as a driver VM ([MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md)).
-- Driver size: an i.MX8 Ethernet driver of 569 lines, against 4,775 for the Linux driver, written by a second-year student, according to Heiser's overview; unmodified Linux drivers run in a VM with a large trusted base behind an IOMMU ([seL4 for reliability](https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html.md)).
+- Driver size: an i.MX8 Ethernet driver of 569 lines, against 4,775 for the Linux driver, written by a second-year student, according to Heiser's overview; unmodified Linux drivers run in a VM with a large trusted base behind an [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md) ([seL4 for reliability](https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html.md)).
 - Small code: in a point-of-sale demonstrator the trusted components average about 210 lines ([MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md)); the design paper counts about 3.1 kSLOC of trusted code there ([Fast, Secure, Adaptable: LionsOS Design, Implementation and Performance](https://silentzero.ooo/wiki/sources/2025-heiser-fast-secure-adaptable.html.md), §6.2.1).
 - Measured against Linux: on a 1 Gb/s Arm board one core carries the full gigabit with a third to spare where Linux plateaus at about 500 Mb/s, with round-trip times three to ten times lower. Free IPC would change little, by the authors' simulation. The numbers are throughput, load and round-trip times, not bounds ([Fast, Secure, Adaptable: LionsOS Design, Implementation and Performance](https://silentzero.ooo/wiki/sources/2025-heiser-fast-secure-adaptable.html.md), §6.3).
 
@@ -3621,6 +3790,39 @@ The Outside-In Safety Blueprint is open source (GitHub, early access). The sourc
 - [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [NVIDIA joins as a premier member](https://silentzero.ooo/wiki/sources/2026-elisa-enabling-linux-safety.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/systems/openbios.html
+
+# OpenBIOS
+
+> Free Open Firmware (IEEE 1275), usually on top of coreboot or U-Boot; last release 2013.
+
+System · LLM reviewed · updated 2026-11-30 · 1 source · https://silentzero.ooo/wiki/systems/openbios.html
+
+Free implementations of Open Firmware (IEEE 1275-1994), firmware with an instruction-set-independent device interface, usable to boot an operating system from expansion cards without native initialisation code. The project's front page says that its implementations usually rely on a lower firmware such as coreboot or U-Boot for hardware initialisation ([OpenBIOS: free Open Firmware implementations](https://silentzero.ooo/wiki/sources/nd-openbios.html.md)).
+
+## State, November 2026
+
+The newest release named on the project's page is v1.1 of 4 May 2013; the page's footer is dated 2025 ([OpenBIOS: free Open Firmware implementations](https://silentzero.ooo/wiki/sources/nd-openbios.html.md)). Our reading: a historical reference for the wiki, not a candidate for Silent Zero. The page does not say whether development continues.
+
+## Licence and code
+
+The page points to a licensing page and a "Why GPL?" page; the wiki's source does not state the licence. The page names a development repository and source browsing without giving locations.
+
+## Open questions
+
+- Whether any current board ships Open Firmware from this project; the page does not say.
+
+## Sources
+
+- [OpenBIOS: free Open Firmware implementations](https://silentzero.ooo/wiki/sources/nd-openbios.html.md)
+
+## Related pages
+
+- [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md)
+- [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md)
 
 ---
 
@@ -4055,6 +4257,7 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)
 - [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
 - [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md)
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
@@ -4070,10 +4273,12 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)
 - [agentOS, an operating system for agents on seL4](https://silentzero.ooo/wiki/sources/2026-hubbard-agentos-operating-system.html.md)
+- [Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md)
 - [Anthropic 2026a: Project Glasswing, securing critical software for the AI era](https://silentzero.ooo/wiki/sources/2026-anthropic-project-glasswing-securing.html.md)
 - [ARSENAL](https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html.md)
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
 - [Fast, Secure, Adaptable: LionsOS Design, Implementation and Performance](https://silentzero.ooo/wiki/sources/2025-heiser-fast-secure-adaptable.html.md)
+- [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
 - [Inside Halos for Robotics](https://silentzero.ooo/wiki/sources/2026-nvidia-inside-halos-robotics.html.md)
 - [OSVBench](https://silentzero.ooo/wiki/sources/2025-li-osvbench-benchmarking-llms.html.md)
 - [Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md)
@@ -4193,7 +4398,7 @@ Arm's reference firmware for boot and for the runtime at EL3. On AArch64 its col
 
 ## State, October 2026
 
-Version 2.15.0. BL31 runs at EL3 in trusted SRAM and serves runtime services, among them PSCI for power management, through secure monitor calls ([Trusted Firmware-A: firmware design](https://silentzero.ooo/wiki/sources/nd-tfa-firmware-design.html.md)). An optional trusted OS (BL32) can run in the secure world beside the normal-world kernel ([Trusted Firmware-A: firmware design](https://silentzero.ooo/wiki/sources/nd-tfa-firmware-design.html.md)). Microkit warns that when the kernel makes a secure monitor call it cannot preempt the monitor, so its WCET properties are no longer guaranteed ([seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)); on TF-A platforms that monitor is BL31, in our reading.
+Version 2.15.0. BL31 runs at EL3 in trusted SRAM and serves runtime services, among them PSCI for power management, through secure monitor calls ([Trusted Firmware-A: firmware design](https://silentzero.ooo/wiki/sources/nd-tfa-firmware-design.html.md)). An optional trusted OS (BL32) can run in the secure world beside the normal-world kernel ([Trusted Firmware-A: firmware design](https://silentzero.ooo/wiki/sources/nd-tfa-firmware-design.html.md)). Microkit warns that when the kernel makes a secure monitor call it cannot preempt the monitor, so its [WCET](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md) properties are no longer guaranteed ([seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)); on TF-A platforms that monitor is BL31, in our reading.
 
 ## Licence and code
 
@@ -4211,6 +4416,7 @@ Not yet covered by the wiki's sources.
 ## Related pages
 
 - [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md)
+- [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 
 ---
 
@@ -4366,6 +4572,58 @@ A careful reader adds the following. This is inference.
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html
+
+# a systematization of MCP security and safety
+
+> A December 2025 survey of MCP risks and defences; a forecast of MCP under the operating system. survey, partly read.
+
+Source · Gaire et al. 2025 · LLM reviewed · updated 2026-12-02 · https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html
+
+Shiva Gaire, Srijan Gyawali, Saroj Mishra, Suman Niroula, Dilip Thakur and Umesh Yadav (universities in Nepal and the United States). "Systematization of Knowledge: Security and Safety in the Model Context Protocol Ecosystem", arXiv 2512.08290v2 [cs.CR], 13 December 2025 (v1 9 December). A preprint. [arXiv](https://arxiv.org/abs/2512.08290). I read the abstract, the introduction, the mitigation section on tool provenance, the outlook and the conclusion; the threat, security and safety sections and the case studies only in outline. No claim below rests on those parts. The paper entered the research pool late; it is older than the other MCP sources on [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md).
+
+## What it shows
+
+- **A taxonomy.** It separates adversarial security threats (indirect prompt injection, tool poisoning) from "epistemic" safety hazards (hallucination or misalignment in delegated tool use), and argues that in MCP the line between the two blurs, because context and action are coupled (abstract, §I, §X).
+- **Where it places the weakness.** In the three MCP primitives, Resources, Prompts and Tools, and in the way read access to a resource can lead to an action through a tool (abstract, §X).
+- **Defences it surveys.** Signed tool manifests with immutable version identifiers and a registry (ETDI), with the host checking the signature at load and at each call (§VI-A); identity-aware proxies against the confused deputy; policy gateways; a tiered trust model from sandboxed untrusted tools to audited core tools (§IX).
+- **Its forecast.** MCP will turn from a plugin layer into the "kernel" of an AI-native operating system, in three phases, the last of which puts MCP primitives into the kernel or shell, "protected by hardware-enforced isolation (e.g., capability-based microkernels)" (§IX-A). The conclusion calls for cryptographic provenance, runtime intent verification and capability-based isolation (§X).
+
+## How
+
+A literature survey and a taxonomy. No experiment, no measurement and no implementation in the parts I read; the case studies (§VIII) I read only in outline.
+
+## Limits
+
+- The forecast and the three-phase timeline are the authors' opinion; no evidence for the dates is given in the parts I read.
+- A careful reader adds: its tier of "formally verified tools (kernel-level drivers)" (§IX-B) reads as a sketch, not a claim about any existing system; the survey draws on a snapshot of December 2025, and the specification has been revised since (see [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)). A preprint, not peer-reviewed.
+
+## Against the wiki
+
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md): **extends**. A broad taxonomy from late 2025 for the four preprints already listed there; it proposes signed tool definitions, which that page does not mention, and none of its sources measures them.
+- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md): **related**. It names identity-aware proxies as the remedy for the confused-deputy problem in MCP (§IX-C).
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md): **related**. It expects MCP to become the "kernel" of an AI-native operating system, with operating systems later integrating MCP primitives at the kernel or shell level (§IX-A); the paper's broker sits between agents and the world, and does not rest on MCP.
+
+## For Silent Zero
+
+[The broker](https://silentzero.ooo/wiki/design/broker.html.md): no change of state. Our reading: the source is a statement of the problem the broker is meant to answer, not evidence for or against the design. Its closing call for capability-based isolation under MCP agrees with the paper's direction and is an opinion without a test.
+
+## Related pages
+
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
+- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md)
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
+- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md)
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/2026-narisetty-adaptive-evaluation-out.html
 
 # adaptive evaluation of out-of-band defenses
@@ -4419,6 +4677,7 @@ The paper does not cite this source. It bears on [The broker](https://silentzero
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
 - [The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md)
 
 ---
@@ -4871,6 +5130,52 @@ The page does not mention the Platform Security Processor, so nothing here says 
 - [AMD openSIL](https://silentzero.ooo/wiki/systems/amd-opensil.html.md)
 - [AMD Platform Security Processor (PSP)](https://silentzero.ooo/wiki/systems/amd-psp.html.md)
 - [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html
+
+# Anderson: Computer Security Technology Planning Study, Vol. II (1972)
+
+> The reference monitor and its three conditions, from the Air Force’s planning study. design, sections on the monitor and the plan.
+
+Source · LLM reviewed · updated 2026-12-01 · https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html
+
+Report ESD-TR-73-51 (the scan is stamped October 1972), prepared for the U.S. Air Force Electronic Systems Division by James P. Anderson & Co. Volume II of the study; the paper cites it as Anderson 1972. Read in part: the sections that define the reference monitor and the development plan (§3.3 to §3.6, §4.1) and the certification passage (§7.5). The report runs to several hundred pages of text on Air Force computing, threats, costs and plans; the rest was not read, and no claim on this page rests on it. The scan is optical character recognition with errors.
+
+## What it shows
+
+- **The reference monitor.** The study defines a reference monitor that validates every reference a program in execution makes, to programs, data and peripherals, against what is authorized for the user, including the kind of access, such as read or read and write (§3.4). Its implementation is the reference validation mechanism, "a combination of hardware and software".
+- **Three principles.** The mechanism must be tamper proof, must always be invoked, and "must be small enough to be subject to analysis and tests to assure that it is correct" (§3.4). The report explains the third as being "capable of being proved to be correct". §4.1.1 restates it as small enough "to be tested (exhaustively if necessary)".
+- **Always invoked means for the operating system too.** The report says continuous invocation applies to all programs, including the operating system itself (§3.4), and requires that the supervisor acting for a user is limited to that user's reference capability (§3.3).
+- **Why small matters.** If the security controls are gathered in one hopefully small part of the operating system and that part is correct and unalterable, the rest of the system and the user programs matter only for the access they are authorized to have (§4.1.1). Because of this centralisation, the certification passage says, the whole operating system need not be certified (§7.5).
+- **Origin of the idea.** The report says the concept and its operating principles derive from the work of Lampson, Graham and Denning "and others" on capability models, and calls them the most viable approach to certifiable secure systems (§4.1.1, end).
+- **Hardware.** The report says a descriptor architecture has the characteristics for an efficient mechanism, names the Hewlett-Packard 3000 and the Honeywell 6180 (Multics) as machines that "appear initially attractive" as a base, and says it does not claim descriptor machines are intrinsically secure (§3.5).
+
+## How
+
+A planning study by a panel for a funding agency. It reasons from the Air Force's problems and from attacks on existing systems to a development plan. It reports no implementation, test or proof.
+
+## Limits
+
+The authors call the claim a hypothesis: a system secure against an internal malicious programmer "can result from" employing a reference monitor (§4.1.1). The threat they treat is a malicious user who finds a design or implementation flaw. The study predates both formal verification of kernels and agents. A careful reader adds that the three conditions were requirements to be met by a future design, and the report does not show that any system met them.
+
+## Against the wiki
+
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md): **creates** the page.
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): **extends** as history. A verified kernel is one answer to the third condition; the report asks for a mechanism small enough to be proved correct. Our reading.
+- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md): **extends**. Our reading: Anderson requires that the operating system acting for a user holds only that user's reference capability. this is the worry of Hardy's later example; the report does not use the term.
+
+## For Silent Zero
+
+The paper (Section 1) cites the three conditions and takes the size of the trusted part from the third. Confirmed: the report states them, and "analysed and tested" matches §3.4. The paper does not mention that §4.1.1 words the third as testable exhaustively, a stronger wording than "analysed and tested". No design page changes state; [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md) gains a line on the paper's use of this source.
+
+## Related pages
+
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md)
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 
 ---
 
@@ -5719,6 +6024,7 @@ A careful reader adds the following, as inference.
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
 - [MOSAIC](https://silentzero.ooo/wiki/sources/2026-wu-mosaic-knowledge-guided.html.md)
 - [OSVBench](https://silentzero.ooo/wiki/sources/2025-li-osvbench-benchmarking-llms.html.md)
+- [SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md)
 - [ToolFence](https://silentzero.ooo/wiki/sources/2026-li-toolfence-fine-grained.html.md)
 
 ---
@@ -5869,6 +6175,7 @@ The author's own list (§7.6, §9.1) is long. The scenarios are hand-built and n
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
 - [Kernel-level agent security in OpenShift AI 3.5](https://silentzero.ooo/wiki/sources/2026-red-hat-beyond-container-boundaries.html.md)
 - [ToolFence](https://silentzero.ooo/wiki/sources/2026-li-toolfence-fine-grained.html.md)
@@ -6371,6 +6678,7 @@ A careful reader adds: a measurement records what ran; it does not stop anything
 - [coreboot: AMD PSP firmware integration guide](https://silentzero.ooo/wiki/sources/nd-coreboot-amd-psp.html.md)
 - [coreboot: Intel FSP documentation](https://silentzero.ooo/wiki/sources/nd-coreboot-intel-fsp.html.md)
 - [Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)
+- [TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md)
 
 ---
 
@@ -6656,11 +6964,57 @@ A careful reader adds:
 - [Agent Operating Systems](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-systems.html.md)
 - [Can CaMeLs Talk?](https://silentzero.ooo/wiki/sources/2026-peters-gill-can-camels.html.md)
 - [Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md)
+- [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md)
 - [Indirect prompt injection](https://silentzero.ooo/wiki/sources/2023-greshake-not-what-you.html.md)
 - [MOSAIC](https://silentzero.ooo/wiki/sources/2026-wu-mosaic-knowledge-guided.html.md)
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md)
+- [SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md)
 - [The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md)
 - [ToolFence](https://silentzero.ooo/wiki/sources/2026-li-toolfence-fine-grained.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html
+
+# Dennis and Van Horn: Programming Semantics for Multiprogrammed Computations (1966)
+
+> The first account of capability lists: spheres of protection, grants that only narrow, protected entry points. design, full text.
+
+Source · LLM reviewed · updated 2026-12-01 · https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html
+
+Communications of the ACM 9(3), March 1966, pp. 143–155, from MIT; presented at a 1965 ACM conference. Read in full from a scan of the article (a university course page copy). The two-column text extracts with some garbling, and the programming examples were read only where they show the protection mechanisms.
+
+## What it shows
+
+- **Sphere of protection and C-list.** A computation runs within a sphere of protection given by a list of capabilities, a C-list. Each capability locates an object by a pointer and states what the computation may do with it; segment capabilities carry access indicators such as read, write and execute. Processes use a capability by its index number in the C-list, and the supervisor allocates the index numbers (Concepts and Terminology, Protection).
+- **Ownership.** Every capability carries an owned or not-owned mark. A computation has broad powers over owned objects, such as deleting a segment and granting or denying others access.
+- **Inferior spheres and granting.** A computation can create an inferior sphere, for example to run a program under test without risk to its own objects. A grant meta-instruction passes a capability down, and it cannot pass one "not implied by a capability present in the higher sphere". For segments the capability can be passed with reduced access, for instance execute but not read. A further meta-instruction erases a capability from an inferior sphere's C-list (Inferior Spheres of Protection).
+- **Protected entry points.** An entry capability lets a process call a procedure in a distinct sphere of protection and return to its own. The calling process gets a new C-list that holds the entry's own capabilities plus a suspended-process capability and a duplicate of one capability the caller chose (Protected Entry Points).
+- **Violations.** A process that refers to a capability its computation does not hold, or uses one wrongly, is a sphere violation, one of the exceptional conditions; the process is suspended and a new process starts in the superior sphere (exceptional conditions).
+
+## How
+
+A definition of meta-instructions by their semantics, written as a language between assembly and an algebraic language. The authors say the set is not complete. No implementation or measurement is reported.
+
+## Limits
+
+First what the authors say: no means is given for a computation to tell the supervisor its scheduling or allocation needs, and the set of operations is not claimed to be complete. A careful reader adds that the text says nothing about how capabilities are kept unforgeable beyond placing the C-lists under the supervisor, and it describes no time limit on a capability. Revocation appears only as the superior's erasure from an inferior sphere's C-list.
+
+## Against the wiki
+
+- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md): **extends** with the earliest source on the page: the list-of-capabilities model, grant that can only narrow, and protected entry.
+- [Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md): **confirms** that its model descends from this one; the source page cites both for explicit passing of authority.
+- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md): **extends**. The protected entry point, which gives a called procedure its own C-list plus one chosen capability of the caller, is an early form of the separation Hardy later argued for. Our reading; the article does not discuss misuse of a deputy's authority.
+
+## For Silent Zero
+
+The paper (Section 2.4) cites this article with Miller for "Authority must be passed explicitly, as capabilities". Confirmed for the explicit passing. The next sentence of the paper calls a capability an "unforgeable token"; the article does not use that word, and the property follows in the article from the supervisor's control of the C-lists. The paper's broker grants capabilities that are "attenuated, time-limited and revocable". Attenuation and erasure by the superior are found here; time limits are not. No design page changes state.
+
+## Related pages
+
+- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md)
+- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
+- [Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md)
 
 ---
 
@@ -7190,6 +7544,74 @@ The authors state three limits (Limitations). The observation module relies on t
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html
+
+# GAAP, an execution environment that keeps private data from leaving without consent
+
+> GAAP: private-data taint, a persistent disclosure log and the user’s permissions; confidentiality only, blocked every attack of its own suite. test, partly read.
+
+Source · Stanley et al. 2026 · LLM reviewed · updated 2026-12-02 · https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html
+
+Robert Sorab Stanley, Avi Verma, Lillian Tsai, Konstantinos Kallas and Sam Kumar (University of California, Los Angeles; Google). "An AI Agent Execution Environment to Safeguard User Data", arXiv 2604.19657v3 [cs.CR], 24 September 2026 (v1 21 April). The system is called GAAP, Guaranteed Accounting for Agent Privacy. A preprint; the code is public. [arXiv](https://arxiv.org/abs/2604.19657). I read the abstract, introduction, related work, threat model, the disclosure-log section, the evaluation results and the conclusion; the interpreter's formal rules and the benchmark appendices only in outline. No claim below rests on those parts.
+
+## What it shows
+
+GAAP targets personal assistants that call tools through structured interfaces such as [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md). It guards confidentiality of private user data only, in a setting where the model, the prompt and the external services may all be hostile (§1, §4).
+
+- **The mechanism.** The agent writes a structured plan; GAAP's core runs it, taints every private data item with its name and checks each outgoing tool call against the user's permission rules (§1, §4, Figure 2). Tool semantics come from open annotations of MCP servers, which the authors propose to crowdsource and audit publicly (§1.1.1). Missing permissions are asked of the user and then remembered (§1.1.1, §4).
+- **What goes beyond earlier work.** A private-data store whose item names serve as taint labels, filled only with the user's confirmation (§1.1.2). A persistent disclosure log, so that data once sent to a service is treated as possibly coming back in that service's answers, also in a later task (§1.1.3, §5.5). The log records only disclosures made through GAAP, so a manual upload is not logged; the authors say the core guarantee still holds, with less feedback to the user (§5.5). A selective disclosure step that lets a plan choose which intermediate results return to the agent, so multi-step tasks work without every result tainting the next one (§1.1.4).
+- **The claim.** The guarantee is stated as deterministic: an adversary that controls the model's outputs and some external services learns no private data beyond what the user has permitted to be disclosed. The authors say it also covers leaks through a call being made or not made (§4, §5.1).
+- **Evaluation.** In the authors' attack suite GAAP blocked every attack, while an LLM judge and Conseca (a policy generator) let some through, in particular when private data was hidden among intended calls (§6.2). On AgentDojo, GAAP's utility is similar to an undefended agent and higher than CaMeL's, run with GPT-5 because it did worse with the newer model; on AgentDyn it is about 10 per cent lower than undefended. The text says CaMeL reaches 0 per cent on AgentDyn according to that benchmark's authors and was not run there (§6.3). For AgentDojo and AgentDyn the user is assumed to approve every disclosure, because those benchmarks do not give disclosure rules (§6.3).
+
+## How
+
+About 6,200 lines of Python with SQLite databases; 3,300 more for the benchmark suite. GPT-5.6-Sol at high reasoning effort throughout, except CaMeL. Permission questions are answered from pre-defined rules, otherwise by hand (§6.1).
+
+## Limits
+
+The authors say:
+
+- Only confidentiality, not integrity: control-flow integrity against untrusted data is left to other systems that GAAP could be combined with (§2).
+- The user must keep private values out of the prompt; a scrubbing step is future work (§7).
+- User questions are a burden; replacing them by an AI judgement would lose the deterministic guarantee. The disclosure log can grow arbitrarily large (§7); the user-request burden and token cost are discussed in §6.4.
+- Token cost is higher; tuning is left to future work (§7).
+
+A careful reader adds, as inference:
+
+- The guarantee rests on the annotations being right, on the private-data store holding every item, and on the user's answers. A wrong annotation of what a tool reveals is a hole; the paper trusts open review for this.
+- The word "deterministic" describes the enforcement, not a proof. No formal verification of GAAP is stated in the parts I read.
+- The attack suite and the permission rules are the authors' own. On the two public benchmarks the rules were replaced by blanket approval, so those runs measure utility and not protection.
+- A preprint, not peer-reviewed.
+
+## Against the wiki
+
+- [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md): **extends**. Taint follows individual data items instead of trust labels, and persists across tasks. It treats the model provider as just another outside party.
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md): **extends**. It uses MCP's structured calls as the point where flow control can attach, and does not treat the protocol itself as a defence.
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md): **extends**; it answers prompt injection by not relying on any detection of it.
+- [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md): **related**. GAAP's comparison says CaMeL forbids iteration and so loses multi-step tasks; the CaMeL page is not changed.
+
+## For Silent Zero
+
+[The broker](https://silentzero.ooo/wiki/design/broker.html.md): no change of state. Our reading: GAAP is the closest existing design to the idea that a mediator, not the agent, decides what leaves; it differs from Silent Zero in running as ordinary Python above a normal host, and in covering confidentiality of data where Silent Zero's broker covers authority to act. Nothing in Silent Zero is built.
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
+- [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
+- [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/2025-google-building-next-generation.html
 
 # Gemini Robotics-ER 1.5
@@ -7336,6 +7758,60 @@ The statements are the project's own and its summaries' of talks. The page says 
 - [coreboot: measured boot](https://silentzero.ooo/wiki/sources/nd-coreboot-measured-boot.html.md)
 - [coreboot: payloads](https://silentzero.ooo/wiki/sources/nd-coreboot-payloads.html.md)
 - [LinuxBoot: the project page](https://silentzero.ooo/wiki/sources/nd-linuxboot.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html
+
+# Improving IPC by Kernel Design
+
+> Liedtke’s IPC redesign of L3: 5 µs per short message, 22 times Mach for 8-byte messages. measurement, partly read.
+
+Source · Liedtke 1993 · LLM reviewed · updated 2026-12-02 · https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html
+
+Jochen Liedtke (German National Research Center for Computer Science, GMD), "Improving IPC by Kernel Design", Proceedings of the 14th ACM Symposium on Operating Systems Principles (SOSP '93), Asheville, 1993, pp. 175–188 (pages and venue as in the paper's reference in Section 2.1 and its list of sources; the scan's own text is too garbled to confirm them). The PDF in the pool is a scan whose text extracts with garbled digits and symbols; I read the abstract, the sections on related work, the kernel and the principles, the measurements in §6 around Figures 7 and 8 and Table 2, and the conclusion. The design sections on registers, the thread control block and the TLB I read only in part. No claim below rests on them.
+
+## What it shows
+
+- **The problem.** Most microkernels of the time transferred a short message in 50 to 500 microseconds (§1; the abstract says typically 100 µs on a 50 MHz processor). Programmers therefore avoided IPC, and the microkernel approach was "widely regarded as a nice concept" with a perceived lack of efficiency (§1).
+- **The result.** The author's kernel transfers a short message in about 250 cycles (against an aim of about 350), 5 µs on a 486 at 50 MHz, "a twentyfold improvement" (abstract for 5 µs and the twentyfold; §5.1 for the cycles). §1 states a tenfold aim. Against Mach on the same machine the factor ranges from 22 for 8-byte messages down to 3 for 4-Kbyte messages (abstract, Figures 7 and 8). The conclusion says the gain is so large that it "may perhaps count as a qualitative improvement" (§8).
+- **Null RPC.** Table 2 lists a null RPC, two message transfers, at 10 µs for the kernel on a 486 at 50 MHz and 230 µs for Mach on the same processor, with other systems (LRPC, QNX, Amoeba, Dash) from 76 to 1920 µs, mostly on slower processors; the author measured the L3 and Mach-486 rows and took the rest from other papers (Table 2 and the text under it).
+- **How.** There is no single trick: the principles are to let IPC performance guide the kernel design without seriously impairing the performance and security of other components, to hold every decision to a performance discussion against a concrete goal, to look for new techniques when something is slow, to watch for synergy between methods and to design from architecture down to code (§4). Among the techniques the paper uses is the kernel's own heavy use of virtual address spaces (abstract).
+- **Size.** The IPC-related parts of the kernel fit in a single module of 5 Kbytes, 2082 lines of commented code (§7.4, end).
+
+## How
+
+A redesign of the process-control and communication parts of the L3 microkernel, an operating system built by GMD and used in production for four years, with about 500 systems shipped (§3). The measurements are on an Intel 486 at 50 MHz with 8 Kbyte on-chip cache, against Mach measured on the same machine by a colleague (§6, acknowledgements).
+
+## Limits
+
+- The measured system is L3, not L4. The paper does not mention L4, and the claim that L4 came from this work is not in this text.
+- The comparison is with the Mach of that time on one processor family; the results are for short messages, and the factor falls to 3 at 4 Kbytes.
+- The author says the techniques are hardware specific in their details but apply to the class of conventional processors with virtual addresses; that is his claim and the paper tests only the 486 (and a few other rows in Table 2).
+- A careful reader adds: the paper measures IPC cost and not security or correctness; its kernel is not verified.
+
+## Against the wiki and the paper
+
+The paper says "Jochen Liedtke rebuilt the idea from scratch and made inter-process communication up to 22 times faster than Mach for short messages (Liedtke 1993)" (Section 2.1).
+
+- **Confirmed:** the 22 for 8-byte messages, and "reconstructing" the process-control and communication parts of L3's kernel from scratch (§4). The source says the redesign was of L3's kernel; it does not say he rebuilt the whole idea.
+- **Not in the source:** "From this L4 line came seL4". The step from L3 to L4 and on to seL4 rests on other sources, which the wiki's [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) page cites for the family. The factor of 10 to 20 against contemporary microkernels is attributed to Heiser and Elphinstone 2016, which is not yet worked in.
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): **extends**, as history only: the paper uses this result to say that Mach was slow and that Liedtke made IPC much faster, before the seL4 line.
+
+## For Silent Zero
+
+No design page is touched. The source is the performance background for the paper's remark that the microkernel was slow before Liedtke; it gives no figure for seL4 or for any current hardware. Our reading: it says nothing about whether IPC cost matters for Silent Zero's static system.
+
+## Related pages
+
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [the Tanenbaum–Torvalds debate](https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html.md)
+
+## Related pages
+
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [the Tanenbaum–Torvalds debate](https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html.md)
+- [Torvalds: the posting to comp.os.minix of 25 August 1991](https://silentzero.ooo/wiki/sources/1991-torvalds-posting-comp-os.html.md)
 
 ---
 
@@ -7736,6 +8212,51 @@ A careful reader adds:
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/1982-lamport-byzantine-generals-problem.html
+
+# Lamport, Shostak and Pease: The Byzantine Generals Problem (1982)
+
+> The Byzantine generals: agreement needs more than two-thirds loyal with oral messages, any number with signatures. proof, full text.
+
+Source · LLM reviewed · updated 2026-12-01 · https://silentzero.ooo/wiki/sources/1982-lamport-byzantine-generals-problem.html
+
+ACM Transactions on Programming Languages and Systems 4(3), pp. 382–401, from SRI International. Read in full from the journal PDF. The figures did not extract as text and were not read. The extracted text of the proofs is garbled in places, so the proofs were followed through their statements, not line by line.
+
+## What it shows
+
+- **The problem.** Several generals, some of them traitors, must agree on a plan by messenger. Condition IC1: all loyal lieutenants obey the same order. Condition IC2: if the commander is loyal, every loyal lieutenant obeys his order. The traitors "may do anything they wish" (§1).
+- **Oral messages.** An oral message is one whose content the sender fully controls. With such messages the problem is solvable only if more than two-thirds of the generals are loyal; three generals cannot handle one traitor, and no solution with fewer than 3m + 1 generals copes with m traitors (§2, proved by reduction to the three-general case). The authors say the same bound holds for agreeing only approximately on an attack time (§2).
+- **An algorithm.** OM(m) solves the problem for 3m + 1 or more generals and at most m traitors (Theorem 1, §3). It assumes a message system in which every sent message is delivered, the receiver knows the sender, and a missing message is detected (A1 to A3, §3).
+- **Signed messages.** With unforgeable written messages the problem is solvable for any number of generals and traitors (abstract; algorithm SM(m), Theorem 2, §4). Where not every general can reach every other, it is solvable if the loyal generals form a connected graph (Theorem 4 and corollary, §5).
+- **Application.** Other than intrinsically reliable circuit components, the only way the authors know to build a reliable computer system is to compute the same result on several processors and take a majority vote; the processors must then use the same input, which is the interactive-consistency problem (§6). A faulty input device can still give meaningless values; the solution only makes all processors use the same one (§6).
+
+## How
+
+A mathematical argument in the language of a story. The authors prove an impossibility, give algorithms and prove them correct; they build and measure nothing.
+
+## Limits
+
+First what the authors say. The solutions rest on the message assumptions, and §6 discusses how far real systems meet them: a communication failure cannot be told from a processor failure under oral messages, so OM(m) tolerates at most m failures of either kind.
+
+A careful reader adds that the result concerns agreement among replicas under a bound on the number of faulty ones. It says nothing about a single component that is faulty and cannot be replicated or outvoted.
+
+## Against the wiki
+
+- [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md): **creates** the page.
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md): **extends** as vocabulary only. The page's split between an agent that proposes and a loop that disposes does not use the article's methods; see below.
+
+## For Silent Zero
+
+The paper (Section 1) uses "Byzantine" for an agent that may be wrong, manipulated or hostile, and cites this article for the word. Confirmed as the paper's use of the term: the traitors of the article behave arbitrarily, including lying. Our reading: the article's remedy, redundant replicas that vote, is not what Silent Zero does. Silent Zero does not make the agent agree with copies of itself; it bounds what the agent's output can do ([The broker](https://silentzero.ooo/wiki/design/broker.html.md), [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)). No design page changes state.
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
+- [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/2024-trail-leftoverlocals-listening-llm.html
 
 # LeftoverLocals
@@ -8069,6 +8590,49 @@ Every claim is the project's own and has no source on the page. The page says no
 - [LinuxBoot](https://silentzero.ooo/wiki/systems/linuxboot.html.md)
 - [coreboot: payloads](https://silentzero.ooo/wiki/sources/nd-coreboot-payloads.html.md)
 - [Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/nd-asahi-m1n1.html
+
+# m1n1: the Asahi Linux bootloader for Apple silicon
+
+> The m1n1 README: Asahi’s bootloader for Apple silicon, payloads by concatenation, MIT then GPL; nothing on security. report, full text.
+
+Source · LLM reviewed · updated 2026-11-30 · https://silentzero.ooo/wiki/sources/nd-asahi-m1n1.html
+
+README of the project's repository, [AsahiLinux/m1n1](https://github.com/AsahiLinux/m1n1). Snapshot of 2 November 2026, undated. Read in full (one page); the linked project wiki, which the README names for usage, was not read. It is the project's own account.
+
+## What it shows
+
+- **What it is.** The README calls m1n1 "a bootloader and experimentation playground for Apple Silicon".
+- **Payloads.** It runs payloads that are joined by simple concatenation: kernel images ("or compatible"; the README's example is `Image.gz`; compressed, or last in the file), device-tree blobs (compressed or not) and initramfs cpio images (compressed). The supported compression formats are gzip and xz.
+- **Installing.** On a macOS OS container older than 12.1 the user installs `m1n1.macho`; from 12.1 on, `m1n1.bin` with raw-entry options. Both go through Apple's `kmutil configure-boot`, with the path of an OS volume.
+- **Build.** A cross-compiler for `aarch64-linux-gnu` (or a native one) and the Rust target `aarch64-unknown-none-softfloat`; a container set-up is offered.
+- **Licence.** MIT up to version 1.9.9, whose code stays under that licence; from 2.0.0 GNU GPL version 2 or later, and later code exclusively under the GPL. The README lists embedded third-party code, among it portions of Arm's trusted firmware (BSD), libfdt, minlzma, tinf and dlmalloc.
+
+## How
+
+Documentation of a build and install procedure. It reports no test, proof or measurement.
+
+## Limits
+
+The README says nothing on security: not on the Boot ROM, the LocalPolicy, the Secure Enclave or any boot-time check, and it lists no supported chips; its one payload example names a device tree for a specific machine (`apple-j274.dtb`). It does not say what a payload may be beyond kernel images, device trees and initramfs images. A careful reader adds that the page is a build and install note, not a design document.
+
+## Against the wiki
+
+- [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md): **extends**. The two Apple pages describe the chain and the policy; this README shows the third-party loader that is installed into an OS container with Apple's own tool. Our reading: the README does not name the policy level this requires, so the link to Permissive Security is not established by this source.
+- [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md): **extends** the platform row for Apple silicon with an existing loader that starts kernel images. Whether it can start an seL4 or Microkit image is not stated.
+
+## For Silent Zero
+
+[The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md) and [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md): no change of state. The open question on [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md) stays open: what a payload may be, and which hardware documentation exists.
+
+## Related pages
+
+- [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md)
+- [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md)
+- [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md)
 
 ---
 
@@ -8846,6 +9410,49 @@ The paper's Section 6 says the hardened-Linux alternative leaves out the authori
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [Microsoft Execution Containers (MXC)](https://silentzero.ooo/wiki/systems/mxc.html.md)
 - [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/nd-openbios.html
+
+# OpenBIOS: free Open Firmware implementations
+
+> The OpenBIOS front page: free Open Firmware, usually on coreboot or U-Boot, last release 2013. report, full text.
+
+Source · LLM reviewed · updated 2026-11-30 · https://silentzero.ooo/wiki/sources/nd-openbios.html
+
+Front page of the project, [openbios.org](https://openbios.org/). Snapshot of 2 November 2026, undated; the footer says 2025. Read in full (one page: the introduction and the news list, not the pages it links to). It is the project's own account.
+
+## What it shows
+
+- **What it is.** The project offers free and open-source implementations of Open Firmware, IEEE 1275-1994, firmware with an instruction-set-independent device interface. The page says it is Open Firmware's goal to work on all common platforms, naming x86, AMD64, PowerPC, ARM, SPARC and MIPS, and names servers, workstations and embedded systems as targets. The interface can be used to boot an operating system from expansion cards without native initialisation code. Commercial implementations exist from Sun, Firmworks, CodeGen, Apple, IBM and others.
+- **Place in the boot chain.** In most cases the implementations on the site rely on another low-level firmware for hardware initialisation, such as coreboot or U-Boot.
+- **State.** The newest news item is the release of OpenBIOS v1.1 on 4 May 2013, after four years and over 600 commits, with better booting of various kernels under QEMU. v1.0 followed on 1 March 2009. Sun released its OpenBOOT source under a BSD licence in September 2006, which the page notes.
+- **Licence.** The navigation lists a licensing page and a "Why GPL?" page; the licence text itself is not on this page.
+
+## How
+
+A project front page. It reports no test, proof or measurement.
+
+## Limits
+
+The page does not say whether the project is still maintained beyond its last release news, and it names no security or verified-boot feature. A careful reader adds that the copyright footer of 2025 shows the site was rebuilt, not that the code was changed.
+
+## Against the wiki
+
+- [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md): **extends**. In the project's words, most of the implementations on its site rely on an additional low-level firmware for hardware initialisation, such as coreboot or U-Boot. Whether coreboot's documentation lists it as a payload is not answered by this page. See [OpenBIOS](https://silentzero.ooo/wiki/systems/openbios.html.md).
+- [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md): **extends** as history: a firmware standard from 1994 (IEEE 1275-1994) with an instruction-set-independent device interface.
+
+## For Silent Zero
+
+[The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md): no change of state. Our reading: the page gives no reason to consider Open Firmware for the Silent Zero loader, which needs a Multiboot 2 handover on x86-64 ([seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)); the page does not mention that handover.
+
+## Related pages
+
+- [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md)
+- [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md)
+- [OpenBIOS](https://silentzero.ooo/wiki/systems/openbios.html.md)
+- [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)
 
 ---
 
@@ -9852,6 +10459,7 @@ A careful reader adds:
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
 - [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Dennis and Van Horn: Programming Semantics for Multiprogrammed Computations (1966)](https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [The Confused Deputy](https://silentzero.ooo/wiki/sources/1988-hardy-confused-deputy-or.html.md)
 
@@ -10580,6 +11188,7 @@ A careful reader adds:
 - [Trusted Firmware-A](https://silentzero.ooo/wiki/systems/tf-a.html.md)
 - [coreboot: payloads](https://silentzero.ooo/wiki/sources/nd-coreboot-payloads.html.md)
 - [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md)
+- [OpenBIOS: free Open Firmware implementations](https://silentzero.ooo/wiki/sources/nd-openbios.html.md)
 - [OpenSBI](https://silentzero.ooo/wiki/sources/nd-opensbi.html.md)
 - [security proofs complete on AArch64](https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html.md)
 - [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)
@@ -10959,6 +11568,75 @@ A careful reader adds:
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html
+
+# SPA, plan-first information-flow control for agents that persist
+
+> SPA: plan-first information-flow control with labelled stored results; attack success 0.0 and 0.2 per cent against one benchmark attack, baseline utility 53.0 to 29.0 per cent in concrete mode. test, partly read.
+
+Source · Girrens and Wang 2026 · LLM reviewed · updated 2026-12-02 · https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html
+
+Dylan Girrens and Guangjing Wang (University of South Florida). "SPA: Securing Persistent LLM Agents Across Queries with Plan-First Information-Flow Control", arXiv 2608.27234v2 [cs.CR], 4 September 2026 (v1 27 August). A preprint. [arXiv](https://arxiv.org/abs/2608.27234). I read the abstract, introduction, threat model, design overview, results, limitations and conclusion; the DSL grammar, the lattice rules and most appendices only in outline. No claim below rests on those parts.
+
+## What it shows
+
+The authors say existing defences address only part of the problem; [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md) (CaMeL) is a plan-first design whose benchmark resets state between tasks (§1). They ask what happens when an agent keeps results across queries: a payload stored on Monday can steer the plan or fill a tool argument on Tuesday (Figure 1, §1).
+
+- **The design.** The planner runs once per query, before any tool, and writes a complete plan in a restricted declarative language with six step forms. A deterministic interpreter then runs it and cannot add, remove or reorder steps. Tool outputs and stored payloads never go back to the planner (§1, §4.1). Each value carries a pair of labels, confidentiality (public or private) and integrity (trusted or untrusted), and a tool runs only when its inputs and the control context meet its policy (§1, §3, §4).
+- **Persistence.** Results are stored as labelled artifacts. A later planner sees only schemas and semantic metadata. Retrieving a payload restores its stored label (§1, §3).
+- **Attack success.** Under AgentDojo's `tool_knowledge` attack, attack success is 0.0 per cent on single-query AgentDojo and 0.2 per cent on the authors' multi-query extension AgentDojo-MQ, with the information-flow control on (abstract, §7.4, §7.5).
+- **Utility cost.** The same control lowers baseline utility in the concrete planner mode, on single-query AgentDojo, from 53.0 to 29.0 per cent on AgentDojo and from 62.5 to 35.3 per cent on AgentDojo-MQ (concrete mode in both). About 45 per cent of the concrete IFC trials in AgentDojo-MQ end as `ifc_failed`, the plan rejected by the check (§1, §7.5, Table 1, Table 2). The authors name the cause: legitimate workflows use externally sourced, low-integrity data in higher-integrity actions, and a Biba-style rule rejects that unless trust is established explicitly (§1, the limitations section).
+- **Abstract mode.** On single-query AgentDojo, a mode in which the planner never sees tool metadata reaches 14.1 per cent baseline utility without the control and 6.7 per cent with it; about three quarters of abstract trials end at tool mapping, before any control can act (Table 1, §7.5).
+
+## How
+
+AgentDojo v1.2.2 with all runs on `gpt-5.4-nano` at high reasoning effort for planning and for the quarantined model. AgentDojo-MQ turns the 97 user tasks into multi-turn episodes by hand-written dependency graphs, with the utterances produced by GPT-5.4 and then reviewed by hand. Four configurations (concrete or abstract planner, control on or off) plus one control that shows stored values to the planner (§7.1 to §7.3).
+
+## Limits
+
+The authors say:
+
+- `tool_knowledge` is a weak probe of delayed attacks; their evaluation does not characterise cross-query attacks exhaustively (§7.5, the limitations section).
+- The lattices, the per-tool policies and the binding of tools to implementations are set by the deployer and are part of the trusted computing base; a wrong policy rejects safe workflows or admits unsafe ones (§3, the limitations section).
+- Jailbreaks and alignment failures independent of information flow, and side channels below the trusted computing base, are out of scope. The user's query is trusted (§3).
+- AgentDojo-MQ is built from 97 tasks by hand and covers neither naturally occurring long sessions nor other planner models (the limitations section).
+
+A careful reader adds, as inference:
+
+- Attack success is at most 0.4 per cent in every single-query configuration and at most 0.6 per cent in every multi-query one, also with the control off (§7.4, §7.5). The headline zero is therefore a difference of a handful of runs. The authors call `tool_knowledge` a weak probe of the delayed-injection channel specifically; the stretch to the headline figure is ours. The result shows that the check rejects plans, not that it stops attacks the benchmark does not try.
+- The 29.0 per cent is baseline utility with the check on, for one small model; the paper does not say what a stronger planner would do.
+- Nothing is formally verified. The interpreter, the label rules and the policy files are ordinary software, and no proof of the label rules is claimed in the parts I read.
+- A preprint, not peer-reviewed.
+
+## Against the wiki
+
+- [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md): **extends**. Another plan-first design, like CaMeL and [CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md) (the source itself names other plan-first designs, §2), with a two-part label (confidentiality and integrity) and with labels that survive storage between queries.
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md): **extends**, with the caveat on the weak probe above. It adds the stored-payload route as an attack path and puts a figure on the usability price of strict integrity.
+- [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md): the paper's figure that CaMeL solves 77 per cent of tasks against 84 per cent undefended is a different benchmark setting; this source reports a larger loss with a smaller model, so the two are not comparable. Our reading: both show that strict enforcement costs completed tasks.
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md): **extends**. See below.
+
+## For Silent Zero
+
+[The broker](https://silentzero.ooo/wiki/design/broker.html.md): no change of state. Our reading: the source is evidence for a point the broker page already raises, that where labels come from and who writes the tool policies is the trusted base of every such scheme; here the deployer writes them. It adds that a broker which keeps results between a user's requests needs labels on what it keeps. Nothing in Silent Zero is built.
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
+- [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
+- [CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md)
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
+- [CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md)
+- [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/2026-bansal-synergistic-simplex-cooperative.html
 
 # Synergistic Simplex
@@ -11153,6 +11831,54 @@ A careful reader adds:
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [two interfaces for seL4 kernel verification](https://silentzero.ooo/wiki/sources/2026-sison-two-interfaces-sel4.html.md)
 - [Where are we with Time Protection?](https://silentzero.ooo/wiki/sources/2026-trustworthy-where-are-we.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html
+
+# TCG PC Client Platform Firmware Profile, version 1.06 revision 52
+
+> The TCG PC firmware profile 1.06 r52: immutable SRTM, measure before handover, the PCR table. report, partial text.
+
+Source · LLM reviewed · updated 2026-11-30 · https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html
+
+Trusted Computing Group, ["TCG PC Client Platform Firmware Profile Specification"](https://trustedcomputinggroup.org/resource/pc-client-specific-platform-firmware-profile-specification/), Level 00, Version 1.06, Revision 52, Family "2.0". The title page is dated 4 December 2023 and marks it PUBLISHED. Read in part: the front matter, the concepts of Section 2, Section 3 (roots of trust, integrity collection, PCR usage) and the contents list. The event-log structures (Section 10), the SPDM measurement material, the maintenance sections and the later parts were not read; no claim below rests on them. Whether TCG has published a newer version was not checked.
+
+## What it shows
+
+- **Scope.** It defines what PC firmware measures into which TPM registers and how it logs this. A platform that claims adherence needs a TPM 2.0 (library revision 1.38 or later) and the PC Client platform TPM profile (front matter, "TPM dependencies and requirements").
+- **The root.** The Static Root of Trust for Measurement (SRTM) must be an immutable part of the platform's initialisation code that "cannot be changed except by manufacturer-controlled means"; a host reset must start execution inside it (§3.2.2, §3.2.3). One example architecture is a firmware boot block as the SRTM, with the UEFI firmware as a measured, independently updatable component (§3.2.3.1).
+- **Chain.** Before an entity hands control to another within the SRTM environment, it must measure the next one (§3.2.4). The goal is an unbroken chain of measurements from reset through the OS boot manager (§3.2.1, §3.3).
+- **PCR layout.** Table 1 (§3.3.4): PCR 0 for the SRTM, BIOS, host platform extensions and embedded option ROMs; 1 host configuration; 2 UEFI driver and application code; 3 their configuration and data; 4 boot manager code and boot attempts; 5 boot manager configuration and the partition table; 6 manufacturer-specific; 7 Secure Boot policy; 8 to 15 for the static OS; 16 debug; 23 application support. Indices not in the table are not allowed.
+- **Log.** Each extension of a PCR creates an entry in the TCG event log, so a challenger can see how the final values were built (§3.3.4). Firmware must measure into every enabled PCR bank (§3.3.4).
+- **Failure and opt-out.** If a measurement into PCR 0 cannot be made, none of the other SRTM PCR values can be trusted (§3.3.4.1). The platform may let an operator switch measurement off, in which case the TPM must be disabled and no log entries made (§3.3, informative).
+- **Other cores.** A non-host platform, a separate execution environment such as a server management controller, must not prevent measuring and reporting the true platform state (§2.2.5). The dynamic root of trust (DRTM) is a separate chain with no direct dependence on the SRTM chain; implementations may create one, and it should then be stated in the platform certificate (§2.2.13).
+
+## How
+
+A specification: requirements ("MUST", "SHALL") and informative comments. It reports no test, proof or measurement. Its model is a UEFI platform (Figures 4 to 6 of §3.3.3).
+
+## Limits
+
+It states what firmware must record, not that the record is true. The trust rests on the SRTM staying unchanged, and in the parts read the text leaves how the SRTM is protected to the manufacturer; the maintenance sections (§5.2, §5.3), which the SRTM clause points to, were not read. A careful reader adds that a PCR value says nothing until someone compares it with an expected value, which the specification names as the challenger's work (§2.2.2). It does not mention coreboot, seL4 or any open-source firmware; in the parts read, the UEFI-centred PCR table does not say how a non-UEFI platform maps to it.
+
+## Against the wiki
+
+- [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md): **extends**. The wiki's concept page describes measured boot in general and via coreboot's documentation; this is the standard layer for PC firmware.
+- [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md): **raises a difference**. Coreboot's own documentation is another source ([coreboot: measured boot](https://silentzero.ooo/wiki/sources/nd-coreboot-measured-boot.html.md)). It says that PCRs 0 to 15 are SRTM registers, that 0 to 7 are reserved for firmware and that PCRs 4 to 7 stay empty. By default it measures its stages and blobs into PCR 2 and runtime data into PCR 3, and with its Chrome OS setting it uses its own, non-standard layout. This profile puts the SRTM into PCR 0 and UEFI code into PCR 2. Our reading: a verifier written for this profile's layout would read coreboot's default PCRs differently; neither source says how the two are reconciled.
+- [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md): **extends** with the PC row: the immutable SRTM, with the manufacturer-controlled update path, is the profile's version of "where trust starts".
+
+## For Silent Zero
+
+[The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md) and [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md): no change of state. Our reading: a standard verifier would expect this table's layout if the Silent Zero loader ever reports measurements into a TPM on a PC. The paper does not specify this.
+
+## Related pages
+
+- [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md)
+- [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md)
+- [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md)
+- [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md)
+- [coreboot: measured boot](https://silentzero.ooo/wiki/sources/nd-coreboot-measured-boot.html.md)
 
 ---
 
@@ -11692,6 +12418,57 @@ A careful reader adds:
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html
+
+# the Tanenbaum–Torvalds debate
+
+> The 1992 Tanenbaum–Torvalds debate as reprinted in 1999: microkernels against availability. report, partly read.
+
+Source · DiBona, Ockman and Stone (eds.) 1999 · LLM reviewed · updated 2026-12-02 · https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html
+
+Chris DiBona, Sam Ockman and Mark Stone (eds.), *Open Sources: Voices from the Open Source Revolution*, O'Reilly, January 1999, Appendix A, "The Tanenbaum-Torvalds Debate". The pool holds a snapshot of the book's web edition. The appendix reproduces a thread in comp.os.minix of January and February 1992 under the subject "LINUX is obsolete". I read the editors' introduction, Tanenbaum's opening message of 29 January 1992, Torvalds' reply of the same day and the start of Tanenbaum's answer of 30 January; I skimmed the further messages of other posters, which I did not read in full. No claim below rests on them.
+
+## What it shows
+
+- **The opening.** Tanenbaum, then a professor of operating systems, says that among people who design operating systems "the debate is essentially over. Microkernels have won", because the only real argument for monolithic systems was performance and he sees evidence that microkernel systems can be just as fast, citing Rick Rashid's papers comparing Mach 3.0 with monolithic systems. He calls Linux monolithic, "a giant step back into the 1970s", and tied fairly closely to the 80x86, and says it is a gross error to design an operating system for one architecture (29 January 1992).
+- **The reply.** Torvalds agrees that microkernels are nicer and says that "from a theoretical (and aesthetical) standpoint linux looses", but "Linux wins heavily on points of being available now". He says that without the GNU kernel being ready he would not have started. On portability he argues that Linux follows standards and is easier to port programs to than Minix, that the kernel proper is deliberately unportable because it uses the 386's features, and that this makes for a simpler design. He says he did not expect anybody to want to use it (29 January 1992).
+- **Tanenbaum's answer.** He says Minix's limits partly come from a design goal of running on cheap hardware so that students could afford it, and that a multithreaded file system is only a performance hack (30 January 1992).
+- **The editors' frame.** They write that the appendix shows how the world thought about operating-system design at the time, that Torvalds bears no animus towards Tanenbaum, and that the appendix shows how things were when Torvalds was under pressure because he had abandoned the idea of microkernels in academia (introduction).
+
+## How
+
+A reprint of newsgroup messages with an editorial introduction. It is a snapshot of a web edition; the text was not compared with a newsgroup archive.
+
+## Limits
+
+- It is a record of two people arguing, with the heat of a flame war, and not an evaluation of the designs. The performance claim about Mach 3.0 is Tanenbaum's, with no figure.
+- The editors' framing is from 1999; our reading is that it is sympathetic to Torvalds.
+- A careful reader adds: in the messages I read, the source does not show how researchers in general took the argument. The thread does touch on copyright and on the price and licence of Minix in later messages, which I did not read in full.
+
+## Against the wiki and the paper
+
+The paper says: "On 29 January 1992, Andrew Tanenbaum declared Linux obsolete in the same newsgroup, because it was monolithic and tied to one processor family" (Section 2.1) and cites this appendix.
+
+- **Confirmed by the source:** the date, the newsgroup, the two reasons.
+- **Not in the source:** the sentence that follows in the paper, that "many in operating-systems research found his design argument the stronger one", and that Linux won because it ran on cheap hardware, came under the GPL and took contributions pragmatically. The appendix has Tanenbaum's claim that microkernels had won among designers, Torvalds' point that Linux was available at the time, and Tanenbaum's own cheap-hardware goal for Minix. The word "GPL" does not occur in the text, and the messages I read do not report what researchers thought; later messages, which I did not read in full, may touch both (they discuss copyright and Minix's licence). That is a question for the paper; it is raised in the pull request.
+- [Torvalds: the posting to comp.os.minix of 25 August 1991](https://silentzero.ooo/wiki/sources/1991-torvalds-posting-comp-os.html.md): the same newsgroup, five months earlier; Torvalds' reply here calls Linux "a hobby" as well, "but a serious one".
+
+## For Silent Zero
+
+No design page is touched. The source is context for the paper's remark that Silent Zero gives up compatibility in its core and buys it back through Linux guests: Tanenbaum's second point, that an operating system designed for one architecture has a short life, is one Torvalds answered by conformance to standards and a portable API; his answer to the microkernel point was availability.
+
+## Related pages
+
+- [Torvalds: the posting to comp.os.minix of 25 August 1991](https://silentzero.ooo/wiki/sources/1991-torvalds-posting-comp-os.html.md)
+- [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
+
+## Related pages
+
+- [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
+- [Torvalds: the posting to comp.os.minix of 25 August 1991](https://silentzero.ooo/wiki/sources/1991-torvalds-posting-comp-os.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/2025-nesti-use-simplex-architecture.html
 
 # The Use of the Simplex Architecture to Enhance Safety in Deep-Learning-Powered Autonomous Systems
@@ -11861,6 +12638,54 @@ The authors name three. Provenance constraints do not stop every manipulation in
 - [Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/1991-torvalds-posting-comp-os.html
+
+# Torvalds: the posting to comp.os.minix of 25 August 1991
+
+> The 25 August 1991 posting and the three Linux anniversaries, through a 2021 news article. report, full text.
+
+Source · LLM reviewed · updated 2026-12-02 · https://silentzero.ooo/wiki/sources/1991-torvalds-posting-comp-os.html
+
+Linus Torvalds, message to the newsgroup comp.os.minix, 25 August 1991. We do not hold the original posting. The pool's source is a news article of 25 August 2021 by Sam Varghese in iTWire, "Three dates, not one, to mark creation of Linux: Torvalds", which quotes part of the posting and a reply Torvalds gave the journalist; the snapshot of the page was read in full. The page says what that article says. The wording of the posting is the journalist's quotation, not checked against a newsgroup archive.
+
+## What it shows
+
+- **The announcement.** The article quotes Torvalds writing that he is "doing a (free) operating system (just a hobby, won't be big and professional like gnu) for 386(486) AT clones", that this "has been brewing since April", and that he wants feedback on what people like or dislike in Minix, because his system resembles it somewhat, "same physical layout of the file-system due to practical reasons". He says he has ported bash 1.08 and gcc 1.40.
+- **An expectation.** He says he expects something practical "within a few months" and asks what features people want, but he "won't promise" to implement them.
+- **Three dates.** In a message to the journalist in 2021 Torvalds says he has three anniversaries: 25 August 1991, the first public announcement; 17 September 1991, the first code drop, version 0.01, which was announced only privately to people who had shown interest; and 5 October 1991, version 0.02, which he calls the first actually public and real announced code drop. He says all three are equally valid to him.
+
+## How
+
+A news report quoting a primary message and a later reply to the reporter. No technical evidence about the system.
+
+## Limits
+
+- It is a secondary reproduction. The quoted lines are cut, and the article gives no archive link for the posting.
+- The dates after August come from Torvalds' own recollection in 2021, as reported.
+- A careful reader adds: nothing here says how the system was built or why it spread. The source is evidence of what its author said at the start, not of why it won.
+
+## Against the wiki and the paper
+
+- The paper's introduction quotes the same line and says "The first code follows in September" (Prologue). Confirmed: the article gives 17 September, with the caveat that this was a private announcement and the first public release was 5 October. The sentence is correct as it stands; a reader who wants the public date has the later one here.
+- The paper says the student wrote from the University of Helsinki. This article does not say so; [the Tanenbaum–Torvalds debate](https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html.md) shows the University of Helsinki in the message headers of Torvalds' reply of January 1992 and a remark of his that the work was not part of his studies.
+- The wiki has no page on Linux itself yet; nothing else is touched.
+
+## For Silent Zero
+
+No design page is touched. The paper uses the posting as a counterpart in its closing scene: a useful system "small enough to start and open enough to grow" (Epilogue). The source shows the small and open start; it says nothing on whether that is a lesson for Silent Zero.
+
+## Related pages
+
+- [the Tanenbaum–Torvalds debate](https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html.md)
+- [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
+
+## Related pages
+
+- [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
+- [the Tanenbaum–Torvalds debate](https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html.md)
 
 ---
 
