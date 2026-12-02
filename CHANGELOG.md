@@ -6,6 +6,10 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-02 · Site
 
+The Why, What and How on the start page are plainer now, after readers found the first wording too abstract. Why: most systems run on monolithic kernels like Linux, too large to prove correct and without a guaranteed time for a system call, and the sandboxes and guardrails for AI agents sit on top of them and fail with them. What: Silent Zero starts at the bottom, with a kernel small enough to prove, meant to run wherever AI agents can run, from desktops to servers to robots. How: it builds on what exists, with seL4 as the current base, and labels every claim proven, tested or assumed. All five languages changed.
+
+## 2026-12-02 · Site
+
 Wiki: six sources worked in, with six source pages. Three came from today's pool additions (SPA on plan-first information-flow control with persistent state, GAAP on private-data disclosure control, and a late-2025 survey of MCP security) and three from the backlog (Torvalds' 1991 posting through a news article, Liedtke's 1993 IPC paper, and the 1992 Tanenbaum–Torvalds debate as reprinted in 1999). Changed in substance: information-flow control, MCP, prompt injection. No new lexicon terms.
 
 ## 2026-12-01 · Site
