@@ -2,7 +2,7 @@
 
 > Commercial separation kernel and hypervisor; IEC 61508 SIL 3 and ISO 26262 ASIL D listed by the vendor; untrusted ROS 2 beside certified control.
 
-System · LLM reviewed · updated 2026-11-21 · 3 sources · https://silentzero.ooo/wiki/systems/pikeos.html
+System · LLM reviewed · updated 2026-12-03 · 4 sources · https://silentzero.ooo/wiki/systems/pikeos.html
 
 A commercial separation kernel and hypervisor from SYSGO, sold with certification kits and services, for avionics, space, rail, automotive, industrial and medical systems, and now offered for robots and humanoids ([SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md), [SYSGO: PikeOS safety certification](https://silentzero.ooo/wiki/sources/nd-sysgo-safety-certification.html.md)).
 
@@ -12,6 +12,10 @@ A commercial separation kernel and hypervisor from SYSGO, sold with certificatio
 - **For robots:** a full ROS 2 distribution in an isolated partition, often with a standard Linux guest, "physically separated in memory and CPU time" from safety-critical control loops on the certified kernel ([SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md)).
 - **Platforms:** x86, ARM, PowerPC, RISC-V and selected multi-core SoCs ([SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md)).
 - **Market:** an analyst names it one of four leaders in robotics functional-safety RTOS, for its separation-kernel and hypervisor approach ([ranking of real-time operating systems for robotics safety](https://silentzero.ooo/wiki/sources/2026-abi-research-rtos-robotics-ranking.html.md)).
+
+## Origin
+
+A 2016 retrospective on L4 describes PikeOS as a commercial clone of the V2 interface of the L4 family by Sysgo, "certified for use in safety-critical avionics and deployed in aircraft and trains"; it cites Sysgo's press releases for this and names no certificate ([L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md), §2.1).
 
 ## Licence and code
 
@@ -28,6 +32,7 @@ A commercial product; the sources give no licence terms or source access.
 
 ## Sources
 
+- [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
 - [ranking of real-time operating systems for robotics safety](https://silentzero.ooo/wiki/sources/2026-abi-research-rtos-robotics-ranking.html.md)
 - [SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md)
 - [SYSGO: PikeOS safety certification](https://silentzero.ooo/wiki/sources/nd-sysgo-safety-certification.html.md)

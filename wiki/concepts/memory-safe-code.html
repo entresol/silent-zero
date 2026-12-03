@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Memory-safe code · Silent Zero wiki</title>
-<meta name="description" content="new code in Rust instead of C: Android’s memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; the hardening rival to a verified base.">
+<meta name="description" content="new code in Rust instead of C: Android’s memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base.">
 <link rel="canonical" href="https://silentzero.ooo/wiki/concepts/memory-safe-code.html">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://silentzero.ooo/wiki/concepts/memory-safe-code.html">
 <meta property="og:site_name" content="Silent Zero OS">
 <meta property="og:title" content="Memory-safe code · Silent Zero wiki">
-<meta property="og:description" content="new code in Rust instead of C: Android’s memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; the hardening rival to a verified base.">
+<meta property="og:description" content="new code in Rust instead of C: Android’s memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base.">
 <meta property="og:image" content="https://silentzero.ooo/assets/og.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Silent Zero OS: Bare minimum. Verified. Real-time. An OS for the AI era.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/concepts/memory-safe-code.html#page", "url": "https://silentzero.ooo/wiki/concepts/memory-safe-code.html", "headline": "Memory-safe code", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/concepts/memory-safe-code.html#crumbs"}, "description": "New code in Rust instead of C: Android’s memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; the hardening rival to a verified base.", "dateModified": "2026-11-22"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/concepts/memory-safe-code.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Memory-safe code", "item": "https://silentzero.ooo/wiki/concepts/memory-safe-code.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/concepts/memory-safe-code.html#page", "url": "https://silentzero.ooo/wiki/concepts/memory-safe-code.html", "headline": "Memory-safe code", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/concepts/memory-safe-code.html#crumbs"}, "description": "New code in Rust instead of C: Android’s memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base.", "dateModified": "2026-12-03"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/concepts/memory-safe-code.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Memory-safe code", "item": "https://silentzero.ooo/wiki/concepts/memory-safe-code.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
 <link rel="alternate" type="text/markdown" href="/wiki/concepts/memory-safe-code.html.md">
 <link rel="icon" href="/favicon.ico?v=227f1130" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v=227f1130" type="image/svg+xml">
@@ -496,8 +496,8 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <p class="crumbs"><a href="/">Silent Zero OS</a> · <a href="/wiki/">Wiki</a></p>
     <div class="titleblock">
       <h1 class="name">Memory-safe code</h1>
-      <p class="sub">new code in Rust instead of C: Android’s memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; the hardening rival to a verified base.</p>
-      <p class="ver">Concept · <a href="/wiki/#how">LLM reviewed</a> · updated 22 Nov 2026 · 2 sources</p>
+      <p class="sub">new code in Rust instead of C: Android’s memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base.</p>
+      <p class="ver">Concept · <a href="/wiki/#how">LLM reviewed</a> · updated 3 Dec 2026 · 3 sources</p>
     </div>
   </div>
 </header>
@@ -512,6 +512,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <li>The same post says memory-safe languages are one part of a defence in depth and that about 4 per cent of the Rust code sits in <code>unsafe</code> blocks, which the post says do not switch off most of Rust’s safety checks (<a href="/wiki/sources/2025-vander-rust-android-move.html">Rust in Android</a>).</li>
 <li>Rust in kernels: Android’s 6.12 Linux kernel has Rust enabled and a first production Rust driver (<a href="/wiki/sources/2025-vander-rust-android-move.html">Rust in Android</a>). KataOS put Rust on seL4 in 2022 (<a href="/wiki/systems/kataos.html">KataOS</a>).</li>
 <li>Research kernels go further and replace hardware isolation between domains with the language. safeL4, a Rust microkernel announced for ASPLOS 2027, uses Rust object capabilities for isolation and reports primitives 1.91 times faster than seL4’s on average (geometric mean) on a Raspberry Pi 3B+; legacy code still runs in hardware-isolated tasks. It trusts the Rust toolchain, <code>unsafe</code> code (15.1 per cent of its kernel) and DMA-capable devices, has no <a href="/wiki/concepts/iommu.html">IOMMU</a> isolation yet, and is not described as formally verified (<a href="/wiki/sources/2026-xu-safel4-rethinking-safe.html">safeL4, a Rust microkernel without hardware isolation between its domains</a>).</li>
+<li>Moving existing C to Rust is the other half of the route, and the authors of R2C2 say no existing translator has been formally verified. R2C2 checks single translations instead: an agent builds a Rocq proof that the Rust program refines the C program at the LLVM IR level, and Rocq checks it. On 519 small programs translated by a model it proved 486 and found three genuine errors, among them a length truncated to 32 bits; the programs average 13 lines, and the paper does not say whether any is driver or kernel code (<a href="/wiki/sources/2026-kim-translation-validation-llvm.html">R2C2, checking C-to-Rust translations with proofs</a>, §7.2; a preprint).</li>
 <li>Memory safety is not a proof of the program’s behaviour. <a href="/wiki/systems/verus.html">Verus</a> proves properties of Rust code, and <a href="/wiki/concepts/proof-automation.html">Proof automation</a> covers models that write such proofs.</li>
 </ul>
 <h2 id="related">Related</h2>
@@ -524,7 +525,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 
 <h2 id="page-sources">Sources</h2>
 <p class="links-note">What this page rests on.</p>
-<ul class="linked-from"><li><a href="/wiki/sources/2025-vander-rust-android-move.html">Rust in Android</a> <span class="kind">Vander Stoep 2025</span></li><li><a href="/wiki/sources/2026-xu-safel4-rethinking-safe.html">safeL4, a Rust microkernel without hardware isolation between its domains</a> <span class="kind">Xu et al. 2026</span></li></ul>
+<ul class="linked-from"><li><a href="/wiki/sources/2026-kim-translation-validation-llvm.html">R2C2, checking C-to-Rust translations with proofs</a> <span class="kind">Kim, Ryu and Hong 2026</span></li><li><a href="/wiki/sources/2025-vander-rust-android-move.html">Rust in Android</a> <span class="kind">Vander Stoep 2025</span></li><li><a href="/wiki/sources/2026-xu-safel4-rethinking-safe.html">safeL4, a Rust microkernel without hardware isolation between its domains</a> <span class="kind">Xu et al. 2026</span></li></ul>
 <h2 id="related-pages">Related pages</h2>
 <p class="links-note">Pages this one links to, and pages that link here.</p>
 <ul class="linked-from"><li><a href="/wiki/design/real-time-loops.html">Real-time loops</a> <span class="kind">Design</span></li><li><a href="/wiki/design/broker.html">The broker</a> <span class="kind">Design</span></li><li><a href="/wiki/concepts/iommu.html">IOMMU</a> <span class="kind">Concept</span></li><li><a href="/wiki/concepts/proof-automation.html">Proof automation</a> <span class="kind">Concept</span></li><li><a href="/wiki/systems/kataos.html">KataOS</a> <span class="kind">System</span></li><li><a href="/wiki/systems/landlock.html">Landlock</a> <span class="kind">System</span></li><li><a href="/wiki/systems/preempt-rt.html">PREEMPT_RT</a> <span class="kind">System</span></li><li><a href="/wiki/systems/verus.html">Verus</a> <span class="kind">System</span></li><li><a href="/wiki/sources/nd-oreboot.html">oreboot: the README</a> <span class="kind">Source</span></li></ul>

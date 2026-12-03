@@ -2,7 +2,7 @@
 
 > Liedtke’s IPC redesign of L3: 5 µs per short message, 22 times Mach for 8-byte messages. measurement, partly read.
 
-Source · Liedtke 1993 · LLM reviewed · updated 2026-12-02 · https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html
+Source · Liedtke 1993 · LLM reviewed · updated 2026-12-03 · https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html
 
 Jochen Liedtke (German National Research Center for Computer Science, GMD), "Improving IPC by Kernel Design", Proceedings of the 14th ACM Symposium on Operating Systems Principles (SOSP '93), Asheville, 1993, pp. 175–188 (pages and venue as in the paper's reference in Section 2.1 and its list of sources; the scan's own text is too garbled to confirm them). The PDF in the pool is a scan whose text extracts with garbled digits and symbols; I read the abstract, the sections on related work, the kernel and the principles, the measurements in §6 around Figures 7 and 8 and Table 2, and the conclusion. The design sections on registers, the thread control block and the TLB I read only in part. No claim below rests on them.
 
@@ -20,7 +20,7 @@ A redesign of the process-control and communication parts of the L3 microkernel,
 
 ## Limits
 
-- The measured system is L3, not L4. The paper does not mention L4, and the claim that L4 came from this work is not in this text.
+- The measured system is called L3, not L4. The paper does not mention L4, and the claim that L4 came from this work is not in this text. [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md) (§2.1) says that what this paper calls "L3" was an interim version of a radical redesign, and that the name L4 first appeared with the V2 ABI from 1995.
 - The comparison is with the Mach of that time on one processor family; the results are for short messages, and the factor falls to 3 at 4 Kbytes.
 - The author says the techniques are hardware specific in their details but apply to the class of conventional processors with virtual addresses; that is his claim and the paper tests only the 486 (and a few other rows in Table 2).
 - A careful reader adds: the paper measures IPC cost and not security or correctness; its kernel is not verified.
@@ -30,7 +30,8 @@ A redesign of the process-control and communication parts of the L3 microkernel,
 The paper says "Jochen Liedtke rebuilt the idea from scratch and made inter-process communication up to 22 times faster than Mach for short messages (Liedtke 1993)" (Section 2.1).
 
 - **Confirmed:** the 22 for 8-byte messages, and "reconstructing" the process-control and communication parts of L3's kernel from scratch (§4). The source says the redesign was of L3's kernel; it does not say he rebuilt the whole idea.
-- **Not in the source:** "From this L4 line came seL4". The step from L3 to L4 and on to seL4 rests on other sources, which the wiki's [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) page cites for the family. The factor of 10 to 20 against contemporary microkernels is attributed to Heiser and Elphinstone 2016, which is not yet worked in.
+- **Not in the source:** "From this L4 line came seL4". The step from L3 to L4 and on to seL4 rests on other sources, which the wiki's [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) page cites for the family. The factor of 10 to 20 against contemporary microkernels is Heiser and Elphinstone's statement of Liedtke's result (§1 of [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)), which also lists this paper's 250 cycles and 5 µs in its Table I; it is not a figure from this paper's own text, whose range against Mach is 22 down to 3.
+- [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md): **confirms** the 250 cycles and 5 µs on the 486 and **extends** with the L3 to L4 step and the later kernels.
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): **extends**, as history only: the paper uses this result to say that Mach was slow and that Liedtke made IPC much faster, before the seL4 line.
 
 ## For Silent Zero
@@ -40,10 +41,12 @@ No design page is touched. The source is the performance background for the pape
 ## Related pages
 
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
 - [the Tanenbaum–Torvalds debate](https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html.md)
 
 ## Related pages
 
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
 - [the Tanenbaum–Torvalds debate](https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html.md)
 - [Torvalds: the posting to comp.os.minix of 25 August 1991](https://silentzero.ooo/wiki/sources/1991-torvalds-posting-comp-os.html.md)

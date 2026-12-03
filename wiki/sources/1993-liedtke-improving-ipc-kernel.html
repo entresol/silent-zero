@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Silent Zero OS: Bare minimum. Verified. Real-time. An OS for the AI era.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html#page", "url": "https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html", "headline": "Improving IPC by Kernel Design", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html#crumbs"}, "description": "Liedtke’s IPC redesign of L3: 5 µs per short message, 22 times Mach for 8-byte messages. measurement, partly read.", "dateModified": "2026-12-02"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Improving IPC by Kernel Design", "item": "https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html#page", "url": "https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html", "headline": "Improving IPC by Kernel Design", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html#crumbs"}, "description": "Liedtke’s IPC redesign of L3: 5 µs per short message, 22 times Mach for 8-byte messages. measurement, partly read.", "dateModified": "2026-12-03"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Improving IPC by Kernel Design", "item": "https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
 <link rel="alternate" type="text/markdown" href="/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md">
 <link rel="icon" href="/favicon.ico?v=227f1130" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v=227f1130" type="image/svg+xml">
@@ -497,7 +497,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <div class="titleblock">
       <h1 class="name">Improving IPC by Kernel Design</h1>
       <p class="sub">Liedtke’s IPC redesign of L3: 5 µs per short message, 22 times Mach for 8-byte messages. measurement, partly read.</p>
-      <p class="ver">Source · Liedtke 1993 · <a href="/wiki/#how">LLM reviewed</a> · updated 2 Dec 2026</p>
+      <p class="ver">Source · Liedtke 1993 · <a href="/wiki/#how">LLM reviewed</a> · updated 3 Dec 2026</p>
     </div>
   </div>
 </header>
@@ -518,7 +518,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <p>A redesign of the process-control and communication parts of the L3 microkernel, an operating system built by GMD and used in production for four years, with about 500 systems shipped (§3). The measurements are on an Intel 486 at 50 MHz with 8 Kbyte on-chip cache, against Mach measured on the same machine by a colleague (§6, acknowledgements).</p>
 <h2 id="limits">Limits</h2>
 <ul>
-<li>The measured system is L3, not L4. The paper does not mention L4, and the claim that L4 came from this work is not in this text.</li>
+<li>The measured system is called L3, not L4. The paper does not mention L4, and the claim that L4 came from this work is not in this text. <a href="/wiki/sources/2016-heiser-l4-microkernels-lessons.html">L4 Microkernels, the Lessons from 20 Years</a> (§2.1) says that what this paper calls “L3” was an interim version of a radical redesign, and that the name L4 first appeared with the V2 ABI from 1995.</li>
 <li>The comparison is with the Mach of that time on one processor family; the results are for short messages, and the factor falls to 3 at 4 Kbytes.</li>
 <li>The author says the techniques are hardware specific in their details but apply to the class of conventional processors with virtual addresses; that is his claim and the paper tests only the 486 (and a few other rows in Table 2).</li>
 <li>A careful reader adds: the paper measures IPC cost and not security or correctness; its kernel is not verified.</li>
@@ -527,7 +527,8 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <p>The paper says “Jochen Liedtke rebuilt the idea from scratch and made inter-process communication up to 22 times faster than Mach for short messages (Liedtke 1993)” (Section 2.1).</p>
 <ul>
 <li><strong>Confirmed:</strong> the 22 for 8-byte messages, and “reconstructing” the process-control and communication parts of L3’s kernel from scratch (§4). The source says the redesign was of L3’s kernel; it does not say he rebuilt the whole idea.</li>
-<li><strong>Not in the source:</strong> “From this L4 line came seL4”. The step from L3 to L4 and on to seL4 rests on other sources, which the wiki’s <a href="/wiki/systems/sel4.html">seL4</a> page cites for the family. The factor of 10 to 20 against contemporary microkernels is attributed to Heiser and Elphinstone 2016, which is not yet worked in.</li>
+<li><strong>Not in the source:</strong> “From this L4 line came seL4”. The step from L3 to L4 and on to seL4 rests on other sources, which the wiki’s <a href="/wiki/systems/sel4.html">seL4</a> page cites for the family. The factor of 10 to 20 against contemporary microkernels is Heiser and Elphinstone’s statement of Liedtke’s result (§1 of <a href="/wiki/sources/2016-heiser-l4-microkernels-lessons.html">L4 Microkernels, the Lessons from 20 Years</a>), which also lists this paper’s 250 cycles and 5 µs in its Table I; it is not a figure from this paper’s own text, whose range against Mach is 22 down to 3.</li>
+<li><a href="/wiki/sources/2016-heiser-l4-microkernels-lessons.html">L4 Microkernels, the Lessons from 20 Years</a>: <strong>confirms</strong> the 250 cycles and 5 µs on the 486 and <strong>extends</strong> with the L3 to L4 step and the later kernels.</li>
 <li><a href="/wiki/systems/sel4.html">seL4</a>: <strong>extends</strong>, as history only: the paper uses this result to say that Mach was slow and that Liedtke made IPC much faster, before the seL4 line.</li>
 </ul>
 <h2 id="for-zos">For Silent Zero</h2>
@@ -535,12 +536,13 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <h2 id="related-pages">Related pages</h2>
 <ul>
 <li><a href="/wiki/systems/sel4.html">seL4</a></li>
+<li><a href="/wiki/sources/2016-heiser-l4-microkernels-lessons.html">L4 Microkernels, the Lessons from 20 Years</a></li>
 <li><a href="/wiki/sources/1999-dibona-open-sources-voices.html">the Tanenbaum–Torvalds debate</a></li>
 </ul>
 
 <h2 id="related-pages">Related pages</h2>
 <p class="links-note">Pages this one links to, and pages that link here.</p>
-<ul class="linked-from"><li><a href="/wiki/systems/sel4.html">seL4</a> <span class="kind">System</span></li><li><a href="/wiki/sources/1999-dibona-open-sources-voices.html">the Tanenbaum–Torvalds debate</a> <span class="kind">Source</span></li><li><a href="/wiki/sources/1991-torvalds-posting-comp-os.html">Torvalds: the posting to comp.os.minix of 25 August 1991</a> <span class="kind">Source</span></li></ul>
+<ul class="linked-from"><li><a href="/wiki/systems/sel4.html">seL4</a> <span class="kind">System</span></li><li><a href="/wiki/sources/2016-heiser-l4-microkernels-lessons.html">L4 Microkernels, the Lessons from 20 Years</a> <span class="kind">Source</span></li><li><a href="/wiki/sources/1999-dibona-open-sources-voices.html">the Tanenbaum–Torvalds debate</a> <span class="kind">Source</span></li><li><a href="/wiki/sources/1991-torvalds-posting-comp-os.html">Torvalds: the posting to comp.os.minix of 25 August 1991</a> <span class="kind">Source</span></li></ul>
   </article>
 </div>
 <footer><div><span class="about"><span>Silent Zero OS</span><span class="sep"> · </span><span>Wiki</span><span class="sep"> · </span><span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></span><span class="links"><a href="/">Paper</a> <a href="https://github.com/entresol/silent-zero/tree/main/wiki">GitHub</a> <a href="https://unwritten.studio/impressum">Imprint</a></span></div></footer>

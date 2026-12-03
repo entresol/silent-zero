@@ -2,7 +2,7 @@
 
 > The 25 August 1991 posting and the three Linux anniversaries, through a 2021 news article. report, full text.
 
-Source · LLM reviewed · updated 2026-12-02 · https://silentzero.ooo/wiki/sources/1991-torvalds-posting-comp-os.html
+Source · LLM reviewed · updated 2026-12-03 · https://silentzero.ooo/wiki/sources/1991-torvalds-posting-comp-os.html
 
 Linus Torvalds, message to the newsgroup comp.os.minix, 25 August 1991. We do not hold the original posting. The pool's source is a news article of 25 August 2021 by Sam Varghese in iTWire, "Three dates, not one, to mark creation of Linux: Torvalds", which quotes part of the posting and a reply Torvalds gave the journalist; the snapshot of the page was read in full. The page says what that article says. The wording of the posting is the journalist's quotation, not checked against a newsgroup archive.
 
@@ -36,8 +36,10 @@ No design page is touched. The paper uses the posting as a counterpart in its cl
 
 - [the Tanenbaum–Torvalds debate](https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html.md)
 - [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
+- ["25 years ago the world changed forever"](https://silentzero.ooo/wiki/sources/2016-w3c-25-years-ago.html.md)
 
 ## Related pages
 
+- ["25 years ago the world changed forever"](https://silentzero.ooo/wiki/sources/2016-w3c-25-years-ago.html.md)
 - [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
 - [the Tanenbaum–Torvalds debate](https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html.md)

@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Silent Zero OS: Bare minimum. Verified. Real-time. An OS for the AI era.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/systems/pikeos.html#page", "url": "https://silentzero.ooo/wiki/systems/pikeos.html", "headline": "PikeOS", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/systems/pikeos.html#crumbs"}, "description": "Commercial separation kernel and hypervisor; IEC 61508 SIL 3 and ISO 26262 ASIL D listed by the vendor; untrusted ROS 2 beside certified control.", "dateModified": "2026-11-21"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/systems/pikeos.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "PikeOS", "item": "https://silentzero.ooo/wiki/systems/pikeos.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/systems/pikeos.html#page", "url": "https://silentzero.ooo/wiki/systems/pikeos.html", "headline": "PikeOS", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/systems/pikeos.html#crumbs"}, "description": "Commercial separation kernel and hypervisor; IEC 61508 SIL 3 and ISO 26262 ASIL D listed by the vendor; untrusted ROS 2 beside certified control.", "dateModified": "2026-12-03"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/systems/pikeos.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "PikeOS", "item": "https://silentzero.ooo/wiki/systems/pikeos.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
 <link rel="alternate" type="text/markdown" href="/wiki/systems/pikeos.html.md">
 <link rel="icon" href="/favicon.ico?v=227f1130" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v=227f1130" type="image/svg+xml">
@@ -497,13 +497,13 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <div class="titleblock">
       <h1 class="name">PikeOS</h1>
       <p class="sub">commercial separation kernel and hypervisor; IEC 61508 SIL 3 and ISO 26262 ASIL D listed by the vendor; untrusted ROS 2 beside certified control.</p>
-      <p class="ver">System · <a href="/wiki/#how">LLM reviewed</a> · updated 21 Nov 2026 · 3 sources</p>
+      <p class="ver">System · <a href="/wiki/#how">LLM reviewed</a> · updated 3 Dec 2026 · 4 sources</p>
     </div>
   </div>
 </header>
 <button class="menu" type="button" aria-controls="toc" aria-expanded="false" aria-label="Contents" hidden><span></span></button>
 <div class="layout">
-  <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li class="toc-back"><a href="/wiki/">← Wiki index</a></li><li><a href="#top">↑ Top</a></li><li><a href="#state-november-2026">State, November 2026</a></li><li><a href="#licence-and-code">Licence and code</a></li><li><a href="#related">Related</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#page-sources">Sources</a></li><li><a href="#related-pages">Related pages</a></li></ol></nav>
+  <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li class="toc-back"><a href="/wiki/">← Wiki index</a></li><li><a href="#top">↑ Top</a></li><li><a href="#state-november-2026">State, November 2026</a></li><li><a href="#origin">Origin</a></li><li><a href="#licence-and-code">Licence and code</a></li><li><a href="#related">Related</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#page-sources">Sources</a></li><li><a href="#related-pages">Related pages</a></li></ol></nav>
   <article>
 <p>A commercial separation kernel and hypervisor from SYSGO, sold with certification kits and services, for avionics, space, rail, automotive, industrial and medical systems, and now offered for robots and humanoids (<a href="/wiki/sources/nd-sysgo-robotics-humanoids.html">SYSGO: PikeOS for robotics and humanoids</a>, <a href="/wiki/sources/nd-sysgo-safety-certification.html">SYSGO: PikeOS safety certification</a>).</p>
 <h2 id="state-november-2026">State, November 2026</h2>
@@ -513,6 +513,8 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <li><strong>Platforms:</strong> x86, ARM, PowerPC, RISC-V and selected multi-core SoCs (<a href="/wiki/sources/nd-sysgo-robotics-humanoids.html">SYSGO: PikeOS for robotics and humanoids</a>).</li>
 <li><strong>Market:</strong> an analyst names it one of four leaders in robotics functional-safety RTOS, for its separation-kernel and hypervisor approach (<a href="/wiki/sources/2026-abi-research-rtos-robotics-ranking.html">ranking of real-time operating systems for robotics safety</a>).</li>
 </ul>
+<h2 id="origin">Origin</h2>
+<p>A 2016 retrospective on L4 describes PikeOS as a commercial clone of the V2 interface of the L4 family by Sysgo, “certified for use in safety-critical avionics and deployed in aircraft and trains”; it cites Sysgo’s press releases for this and names no certificate (<a href="/wiki/sources/2016-heiser-l4-microkernels-lessons.html">L4 Microkernels, the Lessons from 20 Years</a>, §2.1).</p>
 <h2 id="licence-and-code">Licence and code</h2>
 <p>A commercial product; the sources give no licence terms or source access.</p>
 <h2 id="related">Related</h2>
@@ -525,7 +527,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 
 <h2 id="page-sources">Sources</h2>
 <p class="links-note">What this page rests on.</p>
-<ul class="linked-from"><li><a href="/wiki/sources/2026-abi-research-rtos-robotics-ranking.html">ranking of real-time operating systems for robotics safety</a> <span class="kind">ABI Research 2026</span></li><li><a href="/wiki/sources/nd-sysgo-robotics-humanoids.html">SYSGO: PikeOS for robotics and humanoids</a></li><li><a href="/wiki/sources/nd-sysgo-safety-certification.html">SYSGO: PikeOS safety certification</a></li></ul>
+<ul class="linked-from"><li><a href="/wiki/sources/2016-heiser-l4-microkernels-lessons.html">L4 Microkernels, the Lessons from 20 Years</a> <span class="kind">Heiser and Elphinstone 2016</span></li><li><a href="/wiki/sources/2026-abi-research-rtos-robotics-ranking.html">ranking of real-time operating systems for robotics safety</a> <span class="kind">ABI Research 2026</span></li><li><a href="/wiki/sources/nd-sysgo-robotics-humanoids.html">SYSGO: PikeOS for robotics and humanoids</a></li><li><a href="/wiki/sources/nd-sysgo-safety-certification.html">SYSGO: PikeOS safety certification</a></li></ul>
 <h2 id="related-pages">Related pages</h2>
 <p class="links-note">Pages this one links to, and pages that link here.</p>
 <ul class="linked-from"><li><a href="/wiki/design/safety-path.html">The safety path</a> <span class="kind">Design</span></li><li><a href="/wiki/concepts/mixed-criticality.html">Mixed criticality</a> <span class="kind">Concept</span></li><li><a href="/wiki/concepts/safety-certification.html">Safety certification</a> <span class="kind">Concept</span></li><li><a href="/wiki/systems/nvidia-halos.html">NVIDIA Halos for Robotics</a> <span class="kind">System</span></li><li><a href="/wiki/systems/qnx.html">QNX</a> <span class="kind">System</span></li><li><a href="/wiki/systems/sel4.html">seL4</a> <span class="kind">System</span></li></ul>
