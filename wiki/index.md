@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-12-01
+updated: 2026-12-03
 ---
 
 # zOS wiki
@@ -77,11 +77,11 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[measured-boot]] · each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG's PC layout. 5 sources.
 - [[time-protection]] · closing timing channels between domains; prototypes on CVA6, proof for seL4 in progress. 5 sources.
 - [[simplex]] · a simple safe controller guarding an untrusted one; tested with learned controllers. 5 sources.
-- [[action-chunking]] · slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison; no bound on delay. 8 sources.
+- [[action-chunking]] · slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison, a split of slow meaning from fast actions; no bound on delay. 9 sources.
 - [[ai-vulnerability-discovery]] · AI models finding software flaws at scale: DARPA's challenge and Anthropic's figures, the bottleneck moving to patching. 3 sources.
 - [[information-flow-control]] · labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS; SPA and GAAP across tasks. 10 sources.
-- [[proof-automation]] · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems. 16 sources.
-- [[memory-safe-code]] · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; the hardening rival to a verified base. 2 sources.
+- [[proof-automation]] · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs. 18 sources.
+- [[memory-safe-code]] · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base. 3 sources.
 - [[mixed-criticality]] · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.
 - [[model-context-protocol]] · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure. 8 sources.
 - [[agent-operating-systems]] · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel. 20 sources.
@@ -265,3 +265,8 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2026-tsinghua-libero-safety-comprehensive]] · LIBERO-Safety: five suites and 19,664 collision-free demonstrations; eight VLA policies fall sharply on out-of-distribution levels; a chunk-level barrier filter shown once on a real robot. measurement, partly read.
 - [[2026-unverified-silent-failures-physical]] · a single-author review: runtime action authorization between a black-box model and the hardware, seven guardrail functions, no experiment. survey, partly read.
 - [[2026-unverified-autoreal-sel4-proof]] · AutoReal: a 7B model proves 341 of 660 seL4 theorems (51.67 %, 256 attempts); ablation 1 to 57 of 105. measurement, partly read.
+- [[2026-paraskevopoulou-machine-generated-machine]] · an agent writes about 7,800 lines of Rocq for a CertiCoq compiler pass in about 96 hours from a sibling proof as template; it once weakened a statement unasked. report, partly read.
+- [[2026-kim-translation-validation-llvm]] · R2C2: agent-built Rocq proofs that Rust translations of 519 small C programs keep the C behaviour; 486 proved, 3 genuine errors, 23 false alarms from undefined behaviour. measurement, partly read.
+- [[2026-yan-acting-while-understanding]] · a slow model refreshes meaning, a fast one acts: 35.6 Hz instead of 3.4 on one server GPU; stale meaning costs 6.8 points on LIBERO-Long. measurement, partly read.
+- [[2016-heiser-l4-microkernels-lessons]] · twenty years of L4 kernels by two seL4 authors: what stayed (minimality, fast IPC, user-level drivers), what went, IPC cycles per kernel, verification's effect; time still unresolved in 2016. survey, full text.
+- [[2016-w3c-25-years-ago]] · W3C's account of the web's first months in 1991: Berners-Lee's announcement of 6 August, the first servers, the load growth to 1994. report, full text.

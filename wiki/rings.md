@@ -158,8 +158,8 @@ Foundations, history of the field, regulation, the robot. Needed for concept pag
 - [x] 1991-torvalds-posting-comp-os
 - [x] 1993-liedtke-improving-ipc-kernel
 - [x] 1999-dibona-open-sources-voices
-- [ ] 2016-heiser-l4-microkernels-lessons
-- [ ] 2016-w3c-25-years-ago
+- [x] 2016-heiser-l4-microkernels-lessons
+- [x] 2016-w3c-25-years-ago
 - [ ] 2017-tanenbaum-open-letter-intel
 - [ ] 2012-felt-android-permissions-user
 - [ ] 2017-fonseca-empirical-study-correctness

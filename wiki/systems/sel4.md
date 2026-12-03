@@ -1,14 +1,18 @@
 ---
 type: system
 status: reviewed
-sources: [2009-klein-sel4-formal-verification, 2018-klein-formally-verified-software, nd-sel4-verified-configurations, 2026-sel4-functional-correctness-proof, 2026-heiser-mcs-safety-os, 2026-trustworthy-guaranteeing-timeliness-mcs, nd-trustworthy-wcet-worst-case, 2026-sillitoe-resurrecting-sel4-wcet, 2026-sel4-release-17, 2026-he-neuro-symbolic-proof, 2022-google-announcing-kataos-sparrow, nd-trustworthy-proof-statistics, 2026-proofcraft-sel4-security-proofs, 2026-heiser-sel4-operating-systems, 2026-heiser-trustworthy-systems-update, 2026-sison-two-interfaces-sel4, nd-sel4-proofs-certification, 2026-sel4-sel4-16-0]
+sources: [2009-klein-sel4-formal-verification, 2018-klein-formally-verified-software, nd-sel4-verified-configurations, 2026-sel4-functional-correctness-proof, 2026-heiser-mcs-safety-os, 2026-trustworthy-guaranteeing-timeliness-mcs, nd-trustworthy-wcet-worst-case, 2026-sillitoe-resurrecting-sel4-wcet, 2026-sel4-release-17, 2026-he-neuro-symbolic-proof, 2022-google-announcing-kataos-sparrow, nd-trustworthy-proof-statistics, 2026-proofcraft-sel4-security-proofs, 2026-heiser-sel4-operating-systems, 2026-heiser-trustworthy-systems-update, 2026-sison-two-interfaces-sel4, nd-sel4-proofs-certification, 2026-sel4-sel4-16-0, 2016-heiser-l4-microkernels-lessons]
 glossary: seL4
-updated: 2026-11-22
+updated: 2026-12-03
 ---
 
 # seL4
 
 A microkernel of the L4 family whose C implementation has a machine-checked proof of [[functional-correctness]], first completed in 2009 for ARMv6 ([[2009-klein-sel4-formal-verification]]). It provides a minimal set of mechanisms: threads, capabilities, virtual address spaces, IPC, notifications and interrupt delivery ([[2018-klein-formally-verified-software]], §3.1). Drivers run in user mode, except the kernel's timer ([[2009-klein-sel4-formal-verification]], §3.3, §3.4). Its proofs are in Isabelle/HOL in the `seL4/l4v` repository ([[nd-sel4-verified-configurations]]).
+
+## Family and history
+
+seL4 belongs to the L4 family of microkernels, which grew out of Liedtke's L3 at GMD, built in the mid-1980s; the name L4 dates from the V2 interface of 1995 (§2.1). The authors of a 2016 retrospective, who worked on seL4, say they wrote it from scratch for verification and that it follows the family's principles of minimality, generality and fast IPC. Its Table II lists 10.2 thousand lines for the ARMv6 kernel, and the text says the kernel stayed about the size of the early versions ([[2016-heiser-l4-microkernels-lessons]], §2.1, §3.1). The same article lists what the line dropped on the way, among them long IPC, IPC timeouts and clans and chiefs, and what it added: notifications (Table IV) and user-level control of kernel memory (§3.4.3). It calls the kernel memory model seL4's main contribution to OS design (§3.4.3). For the origin of the speed claim see [[1993-liedtke-improving-ipc-kernel]].
 
 ## Proofs, October 2026
 
@@ -49,8 +53,8 @@ Under DARPA's HACMS programme, seL4 carried the mission computer of Boeing's Unm
 
 ## Performance
 
-Round-trip IPC on Intel Skylake: 986 cycles, against 2,717 for Fiasco.OC and 8,157 for Zircon, from Mi et al. 2019 as cited in [[2026-heiser-mcs-safety-os]].
+Round-trip IPC on Intel Skylake: 986 cycles, against 2,717 for Fiasco.OC and 8,157 for Zircon, from Mi et al. 2019 as cited in [[2026-heiser-mcs-safety-os]]. One-way IPC in 2013, by the authors of the 2016 retrospective: 188 cycles on an ARM11, 316 on a Cortex A9 and 301 on a Haswell Core i7 (Table I); they report the ARM11 figure as about 10 per cent better than the fastest kernel they had measured on that hardware (§4.7). The two sets differ in kind (one-way against round trip, other hardware) and are not compared here ([[2016-heiser-l4-microkernels-lessons]]).
 
 ## Not yet in the wiki
 
-CAmkES, the multicore proof. The roadmap is in [[nd-sel4-sel4-roadmap]]. See also [[time-protection]]; systems built on seL4: [[microkit]], [[lionsos]], [[kataos]], [[cohesix]].
+CAmkES, the multicore proof. The roadmap is in [[nd-sel4-sel4-roadmap]]. In 2016 the authors of [[2016-heiser-l4-microkernels-lessons]] (§5.2) described a big kernel lock or a multikernel as the multicore options, and a hybrid they were then exploring, a clustered multikernel; for the hybrid they said some formal guarantees would be kept under some assumptions and no longer cover the entire system, and the uniprocessor proof would be retained with small modifications; they made no strong claims. See also [[time-protection]]; systems built on seL4: [[microkit]], [[lionsos]], [[kataos]], [[cohesix]].

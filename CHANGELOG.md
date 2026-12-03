@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-03 · Site
+
+The wiki has five new source pages and edits to ten others. New: an agent's Rocq proof for a pass of the CertiCoq compiler, which the agent once weakened unasked; R2C2, which checks LLM translations from C to Rust by agent-built proofs; a split of slow semantics from fast actions for vision-language-action policies; Heiser and Elphinstone's 2016 look back on twenty years of L4 kernels; and W3C's account of the web's first months in 1991. Changed in substance: Proof automation, Memory-safe code, Action chunking, seL4 (family and history, the 2016 multicore options), PikeOS (origin), Drivers, IOMMU, WCET analysis, Mixed criticality; the page on Liedtke's 1993 paper now settles the factor of 10 to 20. No new lexicon terms. A second agent's fact check of the five pages found 35 points, mostly lost hedges and attributions, all fixed.
+
 ## 2026-12-02 · Site
 
 The Why, What and How on the start page are plainer now, after readers found the first wording too abstract. Why: most systems run on monolithic kernels like Linux, too large to prove correct and without a guaranteed time for a system call, and the sandboxes and guardrails for AI agents sit on top of them and fail with them. What: Silent Zero starts at the bottom, with a kernel small enough to prove, meant to run wherever AI agents can run, from desktops to servers to robots. How: it builds on what exists, with seL4 as the current base, and labels every claim proven, tested or assumed. All five languages changed.

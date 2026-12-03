@@ -1,9 +1,9 @@
 ---
 type: concept
 status: reviewed
-sources: [2026-heiser-mcs-safety-os, 2026-trustworthy-guaranteeing-timeliness-mcs, 2026-sel4-functional-correctness-proof, nd-sysgo-robotics-humanoids, 2026-nvidia-inside-halos-robotics, 2026-qnx-nvidia-deepen-collaboration, 2026-abi-research-rtos-robotics-ranking]
+sources: [2026-heiser-mcs-safety-os, 2026-trustworthy-guaranteeing-timeliness-mcs, 2026-sel4-functional-correctness-proof, nd-sysgo-robotics-humanoids, 2026-nvidia-inside-halos-robotics, 2026-qnx-nvidia-deepen-collaboration, 2026-abi-research-rtos-robotics-ranking, 2016-heiser-l4-microkernels-lessons]
 glossary: Mixed criticality (MCS)
-updated: 2026-10-29
+updated: 2026-12-03
 ---
 
 # Mixed criticality
@@ -18,6 +18,10 @@ A mixed-criticality system runs software of different criticality on one platfor
 
 - Functional correctness of the MCS kernel is proved on RISC-V since June 2026; a port to 64-bit Arm is under way ([[2026-sel4-functional-correctness-proof]]).
 - Budgets bound how much time a component may take. They do not yet give a deadline: that needs a WCET bound for the kernel and a schedulability analysis. Both are being built; the group gives September 2027 for the schedulability framework ([[2026-heiser-mcs-safety-os]], [[2026-trustworthy-guaranteeing-timeliness-mcs]]). See [[wcet-analysis]].
+
+## Where it started
+
+In 2016 the authors of an L4 retrospective named principled, policy-free control of CPU time as the one concept that still resisted a satisfactory abstraction: L4 kernels kept a fixed scheduling policy, in most cases priority-based round-robin (pluggable only in Fiasco.OC), and they cited work in progress on a parameterised scheduler ([[2016-heiser-l4-microkernels-lessons]], §3.4.4, §6). Our reading: the cited work in progress is the mixed-criticality line that led to MCS, which is the later answer in the same kernel; the article does not mention MCS.
 
 ## Commercial systems
 

@@ -5,7 +5,7 @@ status: reviewed
 read: full
 kind: proof
 sources: [2009-klein-sel4-formal-verification]
-updated: 2026-10-29
+updated: 2026-12-03
 ---
 
 # Klein et al. 2009: seL4, Formal Verification of an OS Kernel
@@ -46,6 +46,7 @@ A careful reader adds: the result is from 2009, for ARMv6. Later work closed sev
 
 - [[sel4]]: **extends** it with the origin of the proof, its assumptions and its cost. The wiki so far cited the proof only through [[2026-sillitoe-resurrecting-sel4-wcet]].
 - [[functional-correctness]]: created with this source.
+- [[2016-heiser-l4-microkernels-lessons]]: gives a later one-way IPC figure for seL4 on an ARM11, 188 cycles, against the 224 here (§4.7, Table I there).
 
 ## For zOS
 
