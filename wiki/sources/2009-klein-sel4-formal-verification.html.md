@@ -2,7 +2,7 @@
 
 > The first proof that seL4’s C code implements its specification; assumptions, cost, bugs found. proof, full text.
 
-Source · Klein et al. 2009 · LLM reviewed · updated 2026-10-29 · https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html
+Source · Klein et al. 2009 · LLM reviewed · updated 2026-12-03 · https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html
 
 Gerwin Klein, Kevin Elphinstone, Gernot Heiser, June Andronick and nine co-authors (NICTA, UNSW, Open Kernel Labs, ANU). SOSP 2009, Big Sky, October 2009. [PDF](https://trustworthy.systems/publications/papers/Klein_EHACDEEKNSTW_09.pdf).
 
@@ -40,6 +40,7 @@ A careful reader adds: the result is from 2009, for ARMv6. Later work closed sev
 
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): **extends** it with the origin of the proof, its assumptions and its cost. The wiki so far cited the proof only through [Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md).
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md): created with this source.
+- [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md): gives a later one-way IPC figure for seL4 on an ARM11, 188 cycles, against the 224 here (§4.7, Table I there).
 
 ## For Silent Zero
 
@@ -56,6 +57,7 @@ A careful reader adds: the result is from 2009, for ARMv6. Later work closed sev
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
+- [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
 - [OSVBench](https://silentzero.ooo/wiki/sources/2025-li-osvbench-benchmarking-llms.html.md)
 - [Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md)
 - [seL4 for reliability](https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html.md)

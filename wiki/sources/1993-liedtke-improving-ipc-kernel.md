@@ -5,7 +5,7 @@ status: reviewed
 read: partial
 kind: measurement
 sources: [1993-liedtke-improving-ipc-kernel]
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Liedtke 1993: Improving IPC by Kernel Design
@@ -26,7 +26,7 @@ A redesign of the process-control and communication parts of the L3 microkernel,
 
 ## Limits
 
-- The measured system is L3, not L4. The paper does not mention L4, and the claim that L4 came from this work is not in this text.
+- The measured system is called L3, not L4. The paper does not mention L4, and the claim that L4 came from this work is not in this text. [[2016-heiser-l4-microkernels-lessons]] (§2.1) says that what this paper calls "L3" was an interim version of a radical redesign, and that the name L4 first appeared with the V2 ABI from 1995.
 - The comparison is with the Mach of that time on one processor family; the results are for short messages, and the factor falls to 3 at 4 Kbytes.
 - The author says the techniques are hardware specific in their details but apply to the class of conventional processors with virtual addresses; that is his claim and the paper tests only the 486 (and a few other rows in Table 2).
 - A careful reader adds: the paper measures IPC cost and not security or correctness; its kernel is not verified.
@@ -36,7 +36,8 @@ A redesign of the process-control and communication parts of the L3 microkernel,
 The paper says "Jochen Liedtke rebuilt the idea from scratch and made inter-process communication up to 22 times faster than Mach for short messages (Liedtke 1993)" (Section 2.1).
 
 - **Confirmed:** the 22 for 8-byte messages, and "reconstructing" the process-control and communication parts of L3's kernel from scratch (§4). The source says the redesign was of L3's kernel; it does not say he rebuilt the whole idea.
-- **Not in the source:** "From this L4 line came seL4". The step from L3 to L4 and on to seL4 rests on other sources, which the wiki's [[sel4]] page cites for the family. The factor of 10 to 20 against contemporary microkernels is attributed to Heiser and Elphinstone 2016, which is not yet worked in.
+- **Not in the source:** "From this L4 line came seL4". The step from L3 to L4 and on to seL4 rests on other sources, which the wiki's [[sel4]] page cites for the family. The factor of 10 to 20 against contemporary microkernels is Heiser and Elphinstone's statement of Liedtke's result (§1 of [[2016-heiser-l4-microkernels-lessons]]), which also lists this paper's 250 cycles and 5 µs in its Table I; it is not a figure from this paper's own text, whose range against Mach is 22 down to 3.
+- [[2016-heiser-l4-microkernels-lessons]]: **confirms** the 250 cycles and 5 µs on the 486 and **extends** with the L3 to L4 step and the later kernels.
 - [[sel4]]: **extends**, as history only: the paper uses this result to say that Mach was slow and that Liedtke made IPC much faster, before the seL4 line.
 
 ## For zOS
@@ -46,4 +47,5 @@ No design page is touched. The source is the performance background for the pape
 ## Related pages
 
 - [[sel4]]
+- [[2016-heiser-l4-microkernels-lessons]]
 - [[1999-dibona-open-sources-voices]]

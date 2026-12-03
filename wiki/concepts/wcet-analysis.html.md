@@ -2,7 +2,7 @@
 
 > Upper bounds on execution time, what they need, and where seL4 stands.
 
-Concept · LLM reviewed · updated 2026-11-14 · 7 sources · https://silentzero.ooo/wiki/concepts/wcet-analysis.html
+Concept · LLM reviewed · updated 2026-12-03 · 8 sources · https://silentzero.ooo/wiki/concepts/wcet-analysis.html
 
 Worst-case execution time analysis computes an upper bound on how long a piece of code can run. A real-time system needs such bounds for its tasks and for the kernel beneath them, or nobody can show that a deadline holds. A *sound* analysis never underestimates the true worst case, and static analysis of the code makes that possible ([WCET analysis of seL4](https://silentzero.ooo/wiki/sources/nd-trustworthy-wcet-worst-case.html.md)).
 
@@ -34,6 +34,10 @@ The old work could not simply be reused. Besides the missing latencies, the old 
 
 The project plans a separate bound for each kernel operation, because capabilities let a system use only some of them; object destruction tends to have the highest WCET. The step after WCET is a schedulability framework that accounts for preemption by untrusted components ([Trustworthy Systems: Guaranteeing timeliness of MCS on seL4](https://silentzero.ooo/wiki/sources/2026-trustworthy-guaranteeing-timeliness-mcs.html.md)), due September 2027 according to [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md).
 
+## Design choices made for the bound
+
+In 2016 the seL4 authors reported that lazy scheduling, whose scheduler time was bounded only by the number of threads, gave way to Benno scheduling with a constant-time fix-up, a change they tie to the earlier WCET analysis (§4.2). They also kept a mostly non-preemptible kernel with preemption points in long-running operations, for hard bounds on interrupt latency and so that the kernel needs no concurrency for verification; the placement of the points builds on the same analysis (§4.4; [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)). The article describes the kernel before MCS.
+
 ## Open questions
 
 - Some kernel loops have no static bound and are constrained by system design instead, among them the scheduling-context queues of MCS. A parameterised bound or more preemption points will be needed ([Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md), §5.1). What a static system description can contribute is open; see [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md).
@@ -41,6 +45,7 @@ The project plans a separate bound for each kernel operation, because capabiliti
 ## Sources
 
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
+- [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
 - [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md)
 - [Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md)
 - [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)

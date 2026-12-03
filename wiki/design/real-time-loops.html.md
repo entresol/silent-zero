@@ -91,6 +91,7 @@ Two barrier filters give per-step costs. AEGIS's constraint layer took 0.356 ms 
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [TypeGo](https://silentzero.ooo/wiki/systems/typego.html.md)
+- [acting while understanding, splitting slow semantics from fast actions](https://silentzero.ooo/wiki/sources/2026-yan-acting-while-understanding.html.md)
 - [Anytime-valid monitoring of learned barrier certificates](https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html.md)
 - [ARSENAL](https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html.md)
 - [Fast, Secure, Adaptable: LionsOS Design, Implementation and Performance](https://silentzero.ooo/wiki/sources/2025-heiser-fast-secure-adaptable.html.md)

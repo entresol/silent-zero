@@ -5,7 +5,7 @@ status: reviewed
 read: partial
 kind: report
 sources: [1999-dibona-open-sources-voices]
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # DiBona, Ockman and Stone (eds.) 1999: the Tanenbaum–Torvalds debate
@@ -45,3 +45,4 @@ No design page is touched. The source is context for the paper's remark that zOS
 
 - [[1991-torvalds-posting-comp-os]]
 - [[1993-liedtke-improving-ipc-kernel]]
+- [[2016-heiser-l4-microkernels-lessons]]

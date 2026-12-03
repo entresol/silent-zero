@@ -1,9 +1,9 @@
 ---
 type: concept
 status: reviewed
-sources: [2026-heiser-trustworthy-systems-update, 2009-klein-sel4-formal-verification, nd-trustworthy-wcet-worst-case, 2026-sillitoe-resurrecting-sel4-wcet, 2026-trustworthy-guaranteeing-timeliness-mcs, 2026-heiser-mcs-safety-os, 2018-klein-formally-verified-software]
+sources: [2026-heiser-trustworthy-systems-update, 2009-klein-sel4-formal-verification, nd-trustworthy-wcet-worst-case, 2026-sillitoe-resurrecting-sel4-wcet, 2026-trustworthy-guaranteeing-timeliness-mcs, 2026-heiser-mcs-safety-os, 2018-klein-formally-verified-software, 2016-heiser-l4-microkernels-lessons]
 glossary: Worst-case execution time (WCET)
-updated: 2026-11-14
+updated: 2026-12-03
 ---
 
 # WCET analysis
@@ -37,6 +37,10 @@ Scale was the obstacle on RISC-V. The kernel expands to 1.5 million contextual b
 The old work could not simply be reused. Besides the missing latencies, the old kernel predated MCS and was much simpler, and the analysis ran on a heavily modified fork of Chronos, which became unmaintained ([[2026-trustworthy-guaranteeing-timeliness-mcs]]).
 
 The project plans a separate bound for each kernel operation, because capabilities let a system use only some of them; object destruction tends to have the highest WCET. The step after WCET is a schedulability framework that accounts for preemption by untrusted components ([[2026-trustworthy-guaranteeing-timeliness-mcs]]), due September 2027 according to [[2026-heiser-mcs-safety-os]].
+
+## Design choices made for the bound
+
+In 2016 the seL4 authors reported that lazy scheduling, whose scheduler time was bounded only by the number of threads, gave way to Benno scheduling with a constant-time fix-up, a change they tie to the earlier WCET analysis (§4.2). They also kept a mostly non-preemptible kernel with preemption points in long-running operations, for hard bounds on interrupt latency and so that the kernel needs no concurrency for verification; the placement of the points builds on the same analysis (§4.4; [[2016-heiser-l4-microkernels-lessons]]). The article describes the kernel before MCS.
 
 ## Open questions
 

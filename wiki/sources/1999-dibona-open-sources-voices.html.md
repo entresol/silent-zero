@@ -2,7 +2,7 @@
 
 > The 1992 Tanenbaum–Torvalds debate as reprinted in 1999: microkernels against availability. report, partly read.
 
-Source · DiBona, Ockman and Stone (eds.) 1999 · LLM reviewed · updated 2026-12-02 · https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html
+Source · DiBona, Ockman and Stone (eds.) 1999 · LLM reviewed · updated 2026-12-03 · https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html
 
 Chris DiBona, Sam Ockman and Mark Stone (eds.), *Open Sources: Voices from the Open Source Revolution*, O'Reilly, January 1999, Appendix A, "The Tanenbaum-Torvalds Debate". The pool holds a snapshot of the book's web edition. The appendix reproduces a thread in comp.os.minix of January and February 1992 under the subject "LINUX is obsolete". I read the editors' introduction, Tanenbaum's opening message of 29 January 1992, Torvalds' reply of the same day and the start of Tanenbaum's answer of 30 January; I skimmed the further messages of other posters, which I did not read in full. No claim below rests on them.
 
@@ -39,8 +39,11 @@ No design page is touched. The source is context for the paper's remark that Sil
 
 - [Torvalds: the posting to comp.os.minix of 25 August 1991](https://silentzero.ooo/wiki/sources/1991-torvalds-posting-comp-os.html.md)
 - [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
+- [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
 
 ## Related pages
 
+- ["25 years ago the world changed forever"](https://silentzero.ooo/wiki/sources/2016-w3c-25-years-ago.html.md)
 - [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
+- [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
 - [Torvalds: the posting to comp.os.minix of 25 August 1991](https://silentzero.ooo/wiki/sources/1991-torvalds-posting-comp-os.html.md)

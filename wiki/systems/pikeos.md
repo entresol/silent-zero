@@ -1,9 +1,9 @@
 ---
 type: system
 status: reviewed
-sources: [nd-sysgo-robotics-humanoids, nd-sysgo-safety-certification, 2026-abi-research-rtos-robotics-ranking]
+sources: [nd-sysgo-robotics-humanoids, nd-sysgo-safety-certification, 2026-abi-research-rtos-robotics-ranking, 2016-heiser-l4-microkernels-lessons]
 short: Commercial separation kernel and hypervisor
-updated: 2026-11-21
+updated: 2026-12-03
 ---
 
 # PikeOS
@@ -16,6 +16,10 @@ A commercial separation kernel and hypervisor from SYSGO, sold with certificatio
 - **For robots:** a full ROS 2 distribution in an isolated partition, often with a standard Linux guest, "physically separated in memory and CPU time" from safety-critical control loops on the certified kernel ([[nd-sysgo-robotics-humanoids]]).
 - **Platforms:** x86, ARM, PowerPC, RISC-V and selected multi-core SoCs ([[nd-sysgo-robotics-humanoids]]).
 - **Market:** an analyst names it one of four leaders in robotics functional-safety RTOS, for its separation-kernel and hypervisor approach ([[2026-abi-research-rtos-robotics-ranking]]).
+
+## Origin
+
+A 2016 retrospective on L4 describes PikeOS as a commercial clone of the V2 interface of the L4 family by Sysgo, "certified for use in safety-critical avionics and deployed in aircraft and trains"; it cites Sysgo's press releases for this and names no certificate ([[2016-heiser-l4-microkernels-lessons]], §2.1).
 
 ## Licence and code
 

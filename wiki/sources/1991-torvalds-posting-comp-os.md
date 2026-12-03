@@ -5,7 +5,7 @@ status: reviewed
 read: full
 kind: report
 sources: [1991-torvalds-posting-comp-os]
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Torvalds: the posting to comp.os.minix of 25 August 1991
@@ -42,3 +42,4 @@ No design page is touched. The paper uses the posting as a counterpart in its cl
 
 - [[1999-dibona-open-sources-voices]]
 - [[1993-liedtke-improving-ipc-kernel]]
+- [[2016-w3c-25-years-ago]]

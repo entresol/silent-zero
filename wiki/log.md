@@ -305,3 +305,16 @@ Sources added to the pool today, daily run (the MCP survey is from December 2025
 ## [2026-12-02] ingest | 1991-torvalds-posting-comp-os, 1993-liedtke-improving-ipc-kernel, 1999-dibona-open-sources-voices
 
 Backlog, in the order of the rings (history and setting); no decision is open, so the limit did not hold. Created: three source pages. The Torvalds page rests on a 2021 news article that quotes the posting, the Liedtke page on a scan with garbled digits read in part, the DiBona page on the first messages of the thread. A second agent's fact check flagged 15 points (section references, a few unmarked inferences, two negative claims about the thread that the unread part could contradict, one answer attributed to the wrong point); all fixed. Changed: none in substance. One question for the team, on the paper: its Section 2.1 cites the DiBona appendix for sentences about researchers' opinion and the GPL that the appendix does not contain.
+
+## [2026-12-03] ingest | 2026-paraskevopoulou-machine-generated-machine, 2026-kim-translation-validation-llvm, 2026-yan-acting-while-understanding
+
+Sources added to the pool today, daily run. Created: three source pages, each read in part (the formal sections of the first two and the method of the third only in outline; the pages say so). Changed in substance: [[proof-automation]] (two bullets: an agent's compiler proof that once weakened a statement, and R2C2), [[memory-safe-code]] (translation checked by proof), [[action-chunking]] (a split of slow meaning from fast actions). The second agent's fact check flagged 20 points on the three source pages and the concept additions, mostly hedges, wording and one contradiction with an appendix; all fixed. No question open.
+
+## [2026-12-03] ingest | 2016-heiser-l4-microkernels-lessons, 2016-w3c-25-years-ago
+
+Backlog, in the order of the rings (history and setting); the limit did not hold (one open needs-decision issue). 2017-tanenbaum-open-letter-intel was written but is held back, see the next entry. Created: two source pages. Changed in substance: [[sel4]] (family and history, 2013 IPC figures, the 2016 multicore options), [[pikeos]] (origin), [[drivers]], [[iommu]], [[wcet-analysis]], [[mixed-criticality]], and the pages on [[1993-liedtke-improving-ipc-kernel]] (the pending note on the 10 to 20 factor is resolved) and [[2009-klein-sel4-formal-verification]]. The fact check flagged 15 points, mostly lost hedges and attributions; all fixed.
+
+## [2026-12-03] ingest | 2017-tanenbaum-open-letter-intel (held back)
+
+Not worked in today. The letter's second note speaks of a "spy engine" and of people's control of their computers, which touches surveillance and an assessment of a company; under 'When to stop and ask' the question whether and how the page covers it goes to the team. The source stays unmarked in `rings.md`. A second question concerns the paper: Section 6 says the licence mattered for MINIX inside Intel's Management Engine, and the letter is more hedged.
+

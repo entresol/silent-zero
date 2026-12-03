@@ -1,9 +1,9 @@
 ---
 type: concept
 status: reviewed
-sources: [2025-vander-rust-android-move, 2026-xu-safel4-rethinking-safe]
+sources: [2025-vander-rust-android-move, 2026-xu-safel4-rethinking-safe, 2026-kim-translation-validation-llvm]
 short: Writing new code in Rust or another safe language
-updated: 2026-11-22
+updated: 2026-12-03
 ---
 
 # Memory-safe code
@@ -16,6 +16,7 @@ Writing new code in a language such as Rust that prevents memory errors, instead
 - The same post says memory-safe languages are one part of a defence in depth and that about 4 per cent of the Rust code sits in `unsafe` blocks, which the post says do not switch off most of Rust's safety checks ([[2025-vander-rust-android-move]]).
 - Rust in kernels: Android's 6.12 Linux kernel has Rust enabled and a first production Rust driver ([[2025-vander-rust-android-move]]). KataOS put Rust on seL4 in 2022 ([[kataos]]).
 - Research kernels go further and replace hardware isolation between domains with the language. safeL4, a Rust microkernel announced for ASPLOS 2027, uses Rust object capabilities for isolation and reports primitives 1.91 times faster than seL4's on average (geometric mean) on a Raspberry Pi 3B+; legacy code still runs in hardware-isolated tasks. It trusts the Rust toolchain, `unsafe` code (15.1 per cent of its kernel) and DMA-capable devices, has no [[iommu|IOMMU]] isolation yet, and is not described as formally verified ([[2026-xu-safel4-rethinking-safe]]).
+- Moving existing C to Rust is the other half of the route, and the authors of R2C2 say no existing translator has been formally verified. R2C2 checks single translations instead: an agent builds a Rocq proof that the Rust program refines the C program at the LLVM IR level, and Rocq checks it. On 519 small programs translated by a model it proved 486 and found three genuine errors, among them a length truncated to 32 bits; the programs average 13 lines, and the paper does not say whether any is driver or kernel code ([[2026-kim-translation-validation-llvm]], §7.2; a preprint).
 - Memory safety is not a proof of the program's behaviour. [[verus]] proves properties of Rust code, and [[proof-automation]] covers models that write such proofs.
 
 ## Related
