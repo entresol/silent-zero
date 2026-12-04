@@ -161,8 +161,8 @@ Foundations, history of the field, regulation, the robot. Needed for concept pag
 - [x] 2016-heiser-l4-microkernels-lessons
 - [x] 2016-w3c-25-years-ago
 - [ ] 2017-tanenbaum-open-letter-intel
-- [ ] 2012-felt-android-permissions-user
-- [ ] 2017-fonseca-empirical-study-correctness
+- [x] 2012-felt-android-permissions-user
+- [x] 2017-fonseca-empirical-study-correctness
 - [ ] nd-apple-xnu-kernel-source
 - [ ] 2025-anthropic-donating-model-context
 - [ ] 2025-leemhuis-zahlen-bitte-linux

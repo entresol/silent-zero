@@ -4,8 +4,8 @@ id: 2025-hu-vlsa-vision-language
 status: reviewed
 read: full
 kind: measurement
-sources: [2025-hu-vlsa-vision-language]
-updated: 2026-11-24
+sources: [2025-hu-vlsa-vision-language, 2026-fan-safevla-bench]
+updated: 2026-12-04
 ---
 
 # Hu et al. 2025: VLSA and AEGIS, a barrier-function layer for VLA policies
@@ -39,6 +39,7 @@ A careful reader adds:
 
 - [[2026-agarwal-multi-link-safety]]: **extends**. That preprint builds on AEGIS and reports it collided in 35.74 per cent of moving-hazard episodes; this source covers the static case.
 - [[2026-park-your-model-already]]: **extends**. Park et al. build a baseline "reflecting the design" of this source and argue that its obstacle choice goes stale when objects move.
+- [[2026-fan-safevla-bench]] (December 2026): touches. Its related-work table lists VLSA/AEGIS among safety efforts without a post-hoc layer, and marks its severity and thresholds as unspecified (Table 1). It does not evaluate the filter.
 - [[safety-path]] and [[control-barrier-functions]]: confirm that barrier filters exist for VLA policies, with the guarantee conditional on perception.
 
 ## For zOS

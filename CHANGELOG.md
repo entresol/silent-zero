@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-04 · Site
+
+Wiki: six sources worked in (the intent-to-execution integrity position paper, the AGATE provenance gate, Evolution Under Fire, SafeVLA-Bench, and from the backlog the Android permissions study and the correctness study of verified distributed systems), six source pages created, none held back as drafted. Changed in substance: the pages on prompt injection and information-flow control (what agent defences leave open and what they cost), AGATE (a second system of the same name), the safety path (task success says little about safety), and the notes on seams in the pages on functional correctness, the static system and drivers. No new lexicon terms.
+
 ## 2026-12-03 · Site
 
 The wiki has five new source pages and edits to ten others. New: an agent's Rocq proof for a pass of the CertiCoq compiler, which the agent once weakened unasked; R2C2, which checks LLM translations from C to Rust by agent-built proofs; a split of slow semantics from fast actions for vision-language-action policies; Heiser and Elphinstone's 2016 look back on twenty years of L4 kernels; and W3C's account of the web's first months in 1991. Changed in substance: Proof automation, Memory-safe code, Action chunking, seL4 (family and history, the 2016 multicore options), PikeOS (origin), Drivers, IOMMU, WCET analysis, Mixed criticality; the page on Liedtke's 1993 paper now settles the factor of 10 to 20. No new lexicon terms. A second agent's fact check of the five pages found 35 points, mostly lost hedges and attributions, all fixed.

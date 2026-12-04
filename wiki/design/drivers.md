@@ -1,8 +1,8 @@
 ---
 type: design
 status: reviewed
-sources: [2025-heiser-fast-secure-adaptable, 2022-parker-sel4-device-driver, 2026-tyler-smt-based-deductive, 2026-murphy-formalising-device-protocols, 2026-nguyen-booting-windows-x86-64, 2026-trustworthy-lionsos, 2026-heiser-mcs-safety-os, nd-sel4-microkit-user-manual, nd-sel4-verified-configurations, 2009-klein-sel4-formal-verification, 2019-markettos-thunderclap-exploring-vulnerabilities, 2024-trail-leftoverlocals-listening-llm, 2025-zhao-verifying-device-drivers, 2016-heiser-l4-microkernels-lessons]
-updated: 2026-12-03
+sources: [2025-heiser-fast-secure-adaptable, 2022-parker-sel4-device-driver, 2026-tyler-smt-based-deductive, 2026-murphy-formalising-device-protocols, 2026-nguyen-booting-windows-x86-64, 2026-trustworthy-lionsos, 2026-heiser-mcs-safety-os, nd-sel4-microkit-user-manual, nd-sel4-verified-configurations, 2009-klein-sel4-formal-verification, 2019-markettos-thunderclap-exploring-vulnerabilities, 2024-trail-leftoverlocals-listening-llm, 2025-zhao-verifying-device-drivers, 2016-heiser-l4-microkernels-lessons, 2017-fonseca-empirical-study-correctness]
+updated: 2026-12-04
 ---
 
 # Drivers
@@ -39,6 +39,7 @@ In zOS drivers run in user mode, each with access only to its own device. Legacy
 - The driver VM is cited to Heiser et al. 2025 ([[2025-heiser-fast-secure-adaptable]]), which shows a framebuffer, Ethernet, SD and sound driver in VMs. The paper's "above all graphics and AI accelerators" goes beyond that list: no accelerator appears there.
 
 - Section 6 says GPUs "have leaked memory between processes" with one flaw exposing about 181 MB per query (Trail of Bits 2024). [[2024-trail-leftoverlocals-listening-llm]] confirms it for AMD, Apple and Qualcomm GPUs from the authors' tests, and for some Imagination GPUs on Google's confirmation, as of January 2024; the 181 MB was measured on an AMD Radeon RX 7900 XT with a 7B model in llama.cpp. Our reading: the leak occurs inside the GPU, which the source does not relate to IOMMUs, so a driver VM that passes a GPU through would inherit whatever isolation the GPU itself gives.
+- A 2017 study of three verified distributed systems found most of its bugs in the shim between verified and unverified code, such as a `recv` call assumed to return a whole request ([[2017-fonseca-empirical-study-correctness]], through a blog summary). Our reading: a driver island and its IOMMU setup are such a seam in zOS; the study concerns no drivers or kernels.
 
 ## Open
 
