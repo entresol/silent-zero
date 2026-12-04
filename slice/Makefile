@@ -1,14 +1,15 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
-# make          builds build/loader.img (debug configuration; release prints nothing, and the tests read the console)
+# make          builds build/loader.img in the debug configuration, whose kernel prints to the console
 # make run      boots it in QEMU
-# make test     runs every scenario and every ablation (test/harness.py)
+# make test     runs every scenario and every ablation (test/harness.py) on the release kernel, which has no
+#               console and no debug system calls; the harness reads its evidence from the guest's memory
 #
 # The toolchain comes from fetch.sh into deps/.
 
 SDK := deps/microkit-sdk
 BOARD := qemu_virt_riscv64
-CONFIG := debug
+CONFIG ?= debug
 BUILD := build
 BOARD_DIR := $(SDK)/board/$(BOARD)/$(CONFIG)
 CROSS := deps/riscv-gcc/bin/riscv-none-elf-

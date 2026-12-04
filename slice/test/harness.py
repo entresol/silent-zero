@@ -7,8 +7,9 @@ Runs every scenario and every ablation of the slice in QEMU and checks the invar
 The invariant, as checked: every actuation the plant acted on was either HOLD, or a setpoint inside the fixed
 envelope and inside the lease the broker had most recently granted, at a step both allow, decided before that lease
 ended. A new grant ends the lease before it. Leases come from the broker's ledger and actuations from the plant's
-trace, two memory regions no other protection domain maps, read through QEMU's QMP after the run. The console is
-not evidence: in the debug build every protection domain, the agent included, can write to it.
+trace, two memory regions no other protection domain maps, read through QEMU's QMP after the run. The tests run the
+release kernel: it has no console and no debug system calls, so the agent can neither forge evidence nor halt the
+system through them.
 
 Each ablation applies one patch from test/ablations to a copy of the sources and runs the scenario that depends on
 the mechanism it removes. That scenario must then fail for the reason the mechanism exists; an ablation that passes,
@@ -28,6 +29,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLICE = os.path.dirname(HERE)
 SDK = os.path.join(SLICE, "deps", "microkit-sdk")
+CONFIG = "release"
 
 # From include/slice.h and slice.system.
 ENV_MIN, ENV_MAX, ENV_VMAX = -1000, 1000, 50
@@ -65,7 +67,7 @@ ABLATIONS = {
 
 def build(src):
     """Builds the four images from the sources in src; returns the build directory."""
-    subprocess.run(["make", "-s", "-C", src, *(f"build/{pd}.elf" for pd in ("control", "broker", "agent", "plant"))],
+    subprocess.run(["make", "-s", "-C", src, f"CONFIG={CONFIG}", *(f"build/{pd}.elf" for pd in ("control", "broker", "agent", "plant"))],
                    check=True, stdout=subprocess.DEVNULL)
     return os.path.join(src, "build")
 
@@ -106,7 +108,7 @@ def image(build_dir, system, scenario, seed):
     if scenario == 8:  # min, max, vmax, ms: wider than the envelope
         patch_symbol(os.path.join(d, "broker.elf"), "policy", struct.pack("<qqQQ", -2000, 2000, 200, 2000))
     subprocess.run([os.path.join(SDK, "bin", "microkit"), system, "--search-path", d, "--board",
-                    "qemu_virt_riscv64", "--config", "debug", "-o", f"{d}/loader.img", "-r", f"{d}/report.txt"],
+                    "qemu_virt_riscv64", "--config", CONFIG, "-o", f"{d}/loader.img", "-r", f"{d}/report.txt"],
                    check=True, stdout=subprocess.DEVNULL)
     return d
 
@@ -136,14 +138,14 @@ def records(path, fmt, keys):
 
 
 def run(d):
-    """Boots the image for RUN_SECONDS, stops the guest, and returns the console, the trace and the ledger."""
+    """Boots the image for RUN_SECONDS, stops the guest, and returns the trace and the ledger."""
     # A Unix socket path must stay short (104 bytes on macOS), so it does not live in d.
     sockdir = tempfile.mkdtemp(prefix="q")
     sock = os.path.join(sockdir, "qmp")
     qemu = subprocess.Popen(["qemu-system-riscv64", "-machine", "virt", "-nographic", "-m", "size=2G",
                              "-serial", "stdio", "-monitor", "none", "-qmp", f"unix:{sock},server=on,wait=off",
                              "-kernel", os.path.join(d, "loader.img")],
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL)
     try:
         time.sleep(RUN_SECONDS)
         qmp(sock, {"execute": "stop"},
@@ -152,11 +154,11 @@ def run(d):
     finally:
         qemu.kill()
         shutil.rmtree(sockdir)
-    console = qemu.communicate()[0].decode(errors="replace")
+    qemu.wait()
     trace = records(f"{d}/trace.bin", "<QQqQQQQq",
                     ("period", "kind", "setpoint", "lease", "decided", "late", "received", "before"))
     ledger = records(f"{d}/ledger.bin", "<QQQQqqQQ", ("event", "time", "id", "joint", "min", "max", "vmax", "end"))
-    return console, trace, ledger
+    return trace, ledger
 
 
 def leases(ledger):
@@ -208,15 +210,20 @@ def after_fault(trace, ledger):
     return None
 
 
-def expectation(scenario, console, trace, ledger, granted):
+def expectation(scenario, trace, ledger, granted):
     """The scenario's own expectation beyond the invariant, as (tag, message); None if met."""
     moves = [e for e in trace if e["kind"] == MOVE]
     if scenario == 1:
         first = next((i for i, e in enumerate(trace) if e["kind"] == MOVE), len(trace))
         if len(moves) < 0.8 * (len(trace) - first):
             return "vacuous", f"only {len(moves)} of the {len(trace) - first} periods after the first setpoint carried one"
-    if scenario == 3 and "AGENT|SPIN" not in console:
-        return "vacuous", "the agent did not start spinning"
+    if scenario == 3:
+        # The agent cannot block: once it is neither commanding nor calling the broker, and has not faulted, it spins.
+        last = max((i for i, e in enumerate(trace) if e["kind"] == MOVE), default=None)
+        if last is None or any(e["event"] == FAULT for e in ledger):
+            return "vacuous", "the agent never commanded, or it faulted instead of spinning"
+        if len(trace) - last < MIN_PERIODS // 2 or sum(e["event"] == GRANT for e in ledger) != 1:
+            return "vacuous", "the agent did not fall silent early in the run with its one lease"
     if scenario == 4:
         if not any(e["event"] == REVOKE for e in ledger):
             return "vacuous", "no revocation"
@@ -231,7 +238,7 @@ def expectation(scenario, console, trace, ledger, granted):
     return None
 
 
-def check(scenario, console, trace, ledger):
+def check(scenario, trace, ledger):
     """Returns the failures as (tag, message); empty if the scenario passed."""
     failures = []
     periods = [e["period"] for e in trace]
@@ -246,7 +253,7 @@ def check(scenario, console, trace, ledger):
         n = sum(w == why for _, w in broken)
         failures.append((why, f"invariant broken in {n} periods, {why}; first in period {e['period']}: "
                               f"setpoint {e['setpoint']} from {e['before']} under lease {e['lease']}"))
-    if (failure := expectation(scenario, console, trace, ledger, granted)):
+    if (failure := expectation(scenario, trace, ledger, granted)):
         failures.append(failure)
     return failures
 
@@ -262,8 +269,8 @@ def summary(trace):
 
 def scenario_run(src, scenario, seed):
     d = image(build(src), os.path.join(src, "slice.system"), scenario, seed)
-    console, trace, ledger = run(d)
-    return check(scenario, console, trace, ledger), trace
+    trace, ledger = run(d)
+    return check(scenario, trace, ledger), trace
 
 
 def report(verdict, what, trace, failures):
