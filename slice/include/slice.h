@@ -26,6 +26,8 @@
 #define ENV_MAX 1000
 #define ENV_VMAX 50
 
+#define SLOT_WORDS(type) (sizeof(type) / sizeof(uint64_t))
+
 /* broker -> control. Revocation sets end to the time of revocation. */
 struct lease {
     uint64_t id; /* 0: no lease has been granted */
@@ -63,6 +65,25 @@ struct state {
     int64_t velocity; /* milliradians per period */
 };
 
+/*
+ * The plant's record of every actuation it received, in a region only the plant maps; the harness reads it from
+ * the guest's memory after a run. The region's physical address is fixed in slice.system.
+ */
+struct trace_entry {
+    struct actuation actuation;
+    uint64_t received; /* rdtime ticks */
+    int64_t before;    /* the plant's position when the actuation arrived */
+};
+
+#define TRACE_SIZE 0x20000
+#define TRACE_CAPACITY (TRACE_SIZE / sizeof(struct trace_entry) - 1)
+
+struct trace {
+    uint64_t count;
+    uint64_t pad[SLOT_WORDS(struct trace_entry) - 1];
+    struct trace_entry entries[TRACE_CAPACITY];
+};
+
 /* Protected calls from the agent to the broker. */
 enum broker_call {
     REQUEST, /* joint, min, max, vmax, duration in ms -> lease id, 0 if refused */
@@ -74,8 +95,6 @@ enum broker_call {
  * it writes, so a reader that sees the same even number before and after its copy holds a consistent copy. Each slot
  * has exactly one writer. A reader gives up after a few attempts and reports failure rather than spin.
  */
-#define SLOT_WORDS(type) (sizeof(type) / sizeof(uint64_t))
-
 static inline void slot_write(volatile uint64_t *slot, const void *payload, unsigned long words)
 {
     const uint64_t *src = payload;

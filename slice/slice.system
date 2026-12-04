@@ -11,6 +11,21 @@
     <memory_region name="command" size="0x1000" />
     <memory_region name="actuation" size="0x1000" />
     <memory_region name="state" size="0x1000" />
+    <!-- Fixed in RAM so that the harness finds the plant's trace in the guest's physical memory. -->
+    <memory_region name="trace" size="0x20000" phys_addr="0xa0000000" />
+
+    <!-- Grants leases. Passive: it runs on the scheduling context of the agent that calls it or faults. -->
+    <protection_domain name="broker" priority="252" passive="true">
+        <program_image path="broker.elf" />
+        <map mr="lease" vaddr="0x2001000" perms="rw" setvar_vaddr="lease_slot" />
+
+        <!-- Untrusted. Its faults go to the broker, its parent. Above the loop on purpose: only its budget keeps the
+             loop on time. -->
+        <protection_domain name="agent" id="0" priority="251" budget="1000" period="10000">
+            <program_image path="agent.elf" />
+            <map mr="command" vaddr="0x2002000" perms="rw" setvar_vaddr="command_slot" />
+        </protection_domain>
+    </protection_domain>
 
     <!-- The loop: periodic, paced by the goldfish RTC (IRQ 11), which only it can reach. -->
     <protection_domain name="control" priority="250" budget="2000" period="10000">
@@ -22,4 +37,21 @@
         <map mr="state" vaddr="0x2004000" perms="r" setvar_vaddr="state_slot" />
         <irq irq="11" id="0" />
     </protection_domain>
+
+    <!-- One simulated joint. Only the loop can command it. -->
+    <protection_domain name="plant" priority="249" budget="1000" period="10000">
+        <program_image path="plant.elf" />
+        <map mr="actuation" vaddr="0x2003000" perms="r" setvar_vaddr="actuation_slot" />
+        <map mr="state" vaddr="0x2004000" perms="rw" setvar_vaddr="state_slot" />
+        <map mr="trace" vaddr="0x2100000" perms="rw" setvar_vaddr="trace_base" />
+    </protection_domain>
+
+    <channel>
+        <end pd="agent" id="0" pp="true" notify="false" />
+        <end pd="broker" id="0" notify="false" />
+    </channel>
+    <channel>
+        <end pd="control" id="1" notify="true" />
+        <end pd="plant" id="0" notify="false" />
+    </channel>
 </system>

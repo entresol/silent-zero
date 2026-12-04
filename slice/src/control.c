@@ -17,6 +17,7 @@
 #include "slice.h"
 
 #define RTC_IRQ 0
+#define PLANT 1
 
 #define RTC_TIME_LOW 0
 #define RTC_TIME_HIGH 1
@@ -92,6 +93,7 @@ static void decide(uint64_t late)
         a.lease = c.lease;
     }
     slot_write((volatile uint64_t *)actuation_slot, &a, SLOT_WORDS(a));
+    microkit_notify(PLANT);
 }
 
 void init(void)

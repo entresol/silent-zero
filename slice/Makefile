@@ -15,13 +15,13 @@ CROSS := deps/riscv-gcc/bin/riscv-none-elf-
 
 CC := $(CROSS)gcc
 LD := $(CROSS)ld
-CFLAGS := -nostdlib -ffreestanding -g -O2 -Wall -Wextra -Werror -march=rv64imafdc_zicsr_zifencei -mabi=lp64d \
+CFLAGS := -nostdlib -ffreestanding -g -O2 -Wall -Wextra -Wno-unused-parameter -Werror -march=rv64imafdc_zicsr_zifencei -mabi=lp64d \
 	-Iinclude -I$(BOARD_DIR)/include
-# The xPack linker defaults to 32-bit RISC-V.
+# Entry points have fixed signatures, hence -Wno-unused-parameter. The xPack linker defaults to 32-bit RISC-V.
 LDFLAGS := -m elf64lriscv -L$(BOARD_DIR)/lib
 LIBS := -lmicrokit -Tmicrokit.ld
 
-PDS := control
+PDS := control broker agent plant
 ELFS := $(PDS:%=$(BUILD)/%.elf)
 
 all: $(BUILD)/loader.img
