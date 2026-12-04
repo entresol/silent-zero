@@ -109,6 +109,7 @@ seL4_Bool fault(microkit_child child, microkit_msginfo msginfo, microkit_msginfo
     microkit_dbg_puts("BROKER|FAULT");
     log_kv("child", child);
     log_kv("label", microkit_msginfo_get_label(msginfo));
+    log_kv("time", rdtime());
     microkit_dbg_puts(" stopped\n");
     return seL4_False; /* no reply: the agent stays blocked for good */
 }

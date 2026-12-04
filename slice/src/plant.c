@@ -16,6 +16,7 @@ uintptr_t state_slot;
 uintptr_t trace_base;
 
 static int64_t position;
+static uint64_t last_seq; /* the actuation last acted on */
 
 static void report(int64_t velocity)
 {
@@ -35,9 +36,13 @@ void notified(microkit_channel ch)
     struct actuation a;
     uint64_t seq;
 
-    /* A torn read leaves a gap in the trace's periods, which the harness reports. */
-    if (ch != CONTROL || !slot_read((volatile uint64_t *)actuation_slot, &a, SLOT_WORDS(a), &seq))
+    /*
+     * A torn read leaves a gap in the trace's periods, which the harness reports. When the loop runs twice before the
+     * plant does, the plant sees only the second actuation, and may be notified for it twice: it acts on each once.
+     */
+    if (ch != CONTROL || !slot_read((volatile uint64_t *)actuation_slot, &a, SLOT_WORDS(a), &seq) || seq == last_seq)
         return;
+    last_seq = seq;
 
     struct trace_entry *e = &trace->entries[trace->count % TRACE_CAPACITY];
     e->actuation = a;

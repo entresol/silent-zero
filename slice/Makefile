@@ -42,7 +42,7 @@ $(BUILD):
 run: $(BUILD)/loader.img
 	qemu-system-riscv64 -machine virt -nographic -serial mon:stdio -m size=2G -kernel $<
 
-test: $(ELFS)
+test:
 	python3 -I test/harness.py
 
 clean:

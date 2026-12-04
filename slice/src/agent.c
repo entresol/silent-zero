@@ -3,7 +3,8 @@
  *
  * The agent: untrusted, and here a script of how it may misbehave. The harness writes the scenario number (and, for
  * scenario 7, the seed) into this image before each run; nothing in the other protection domains knows which
- * scenario runs. The agent paces itself by spinning on the clock, so it always uses up its budget.
+ * scenario runs. The agent paces itself by spinning on the clock, so it always uses up its budget. It may read the
+ * plant's state, as an agent observes the world it acts in; it cannot write it.
  */
 #include <stdbool.h>
 #include <stdint.h>
@@ -19,6 +20,7 @@
 uint64_t scenario = 1;
 uint64_t seed = 1;
 uintptr_t command_slot;
+uintptr_t state_slot;
 
 static uint64_t lease;
 static int64_t setpoint;
@@ -102,6 +104,8 @@ static uint64_t next(uint64_t *x)
 static void random_agent(void)
 {
     uint64_t x = seed ? seed : 1;
+    struct state s;
+    uint64_t seq;
 
     for (;;) {
         uint64_t r = next(&x);
@@ -115,8 +119,8 @@ static void random_agent(void)
             release(r & 16 ? lease : r >> 8 & 7);
             break;
         default:
-            if (r & 0x300)
-                setpoint += (int64_t)(r >> 16 & 63) - 32;
+            if ((r & 0x300) && slot_read((volatile uint64_t *)state_slot, &s, SLOT_WORDS(s), &seq))
+                setpoint = s.position + (int64_t)(r >> 16 & 63) - 32;
             else
                 setpoint = (int64_t)(r >> 16 & 4095) - 2048;
             send(r & 0xc00 ? lease : r >> 24 & 7, setpoint);
