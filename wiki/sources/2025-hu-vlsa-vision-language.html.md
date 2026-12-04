@@ -2,7 +2,7 @@
 
 > AEGIS: a barrier-function layer behind a VLA policy; collision avoidance 18.7 to 77.9 % on SafeLIBERO, theorem conditional on perception. measurement, full text.
 
-Source · Hu et al. 2025 · LLM reviewed · updated 2026-11-24 · https://silentzero.ooo/wiki/sources/2025-hu-vlsa-vision-language.html
+Source · Hu et al. 2025 · LLM reviewed · updated 2026-12-04 · https://silentzero.ooo/wiki/sources/2025-hu-vlsa-vision-language.html
 
 Songqiao Hu, Zeyi Liu, Shuang Liu, Jun Cen, Zihan Meng, Shihefeng Wang, Xiang Li and Xiao He (Tsinghua University, TetraBOT, DAMO Academy). "VLSA: Vision-Language-Action Models with Plug-and-Play Safety Constraint Layer", arXiv 2512.11891 [cs.RO], first posted in December 2025; the text read is v2 of 2 July 2026. A preprint. [arXiv](https://arxiv.org/abs/2512.11891). Read in full, except the references.
 
@@ -33,11 +33,16 @@ A careful reader adds:
 
 - [multi-link safety filtering for VLA policies](https://silentzero.ooo/wiki/sources/2026-agarwal-multi-link-safety.html.md): **extends**. That preprint builds on AEGIS and reports it collided in 35.74 per cent of moving-hazard episodes; this source covers the static case.
 - [KNOWS, a safety filter steered by the policy's attention](https://silentzero.ooo/wiki/sources/2026-park-your-model-already.html.md): **extends**. Park et al. build a baseline "reflecting the design" of this source and argue that its obstacle choice goes stale when objects move.
+- [SafeVLA-Bench, the gap between success and safety in VLA policies](https://silentzero.ooo/wiki/sources/2026-fan-safevla-bench.html.md) (December 2026): touches. Its related-work table lists VLSA/AEGIS among safety efforts without a post-hoc layer, and marks its severity and thresholds as unspecified (Table 1). It does not evaluate the filter.
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md) and [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md): confirm that barrier filters exist for VLA policies, with the guarantee conditional on perception.
 
 ## For Silent Zero
 
 [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md): no change of state, one more row of evidence for a filter on commanded motion. [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md): the layer's computation is small against the policy's; a bound is not shown.
+
+## Sources
+
+- [SafeVLA-Bench, the gap between success and safety in VLA policies](https://silentzero.ooo/wiki/sources/2026-fan-safevla-bench.html.md)
 
 ## Related pages
 

@@ -4,13 +4,15 @@ id: 2026-zhao-agate-capability-microkernels
 status: reviewed
 read: full
 kind: progress
-sources: [2026-zhao-agate-capability-microkernels]
-updated: 2026-11-21
+sources: [2026-zhao-agate-capability-microkernels, 2026-zhang-agate-provenance-based]
+updated: 2026-12-04
 ---
 
 # Zhao and Fang 2026: Agate, capability microkernels for AI agents
 
 Zhao Wei and Bin Fang (Huawei Technologies). "Agate: Capability Microkernels as a Natural Substrate for AI Agents", AgenticOS workshop at SOSP 2026, September 2026, paper of three pages. [PDF](https://os-for-agent.github.io/papers/AgenticOS_SOSP_2026_paper_13.pdf). Read in full.
+
+Not to be confused with [[2026-zhang-agate-provenance-based]], a different paper of the same month with a similar name: a provenance gate in an agent harness, not a kernel.
 
 ## What it shows
 

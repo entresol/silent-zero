@@ -4,8 +4,8 @@ id: 2026-tsinghua-libero-safety-comprehensive
 status: reviewed
 read: partial
 kind: measurement
-sources: [2026-tsinghua-libero-safety-comprehensive]
-updated: 2026-11-25
+sources: [2026-tsinghua-libero-safety-comprehensive, 2026-fan-safevla-bench]
+updated: 2026-12-04
 ---
 
 # Cui, Zhang et al. 2026: LIBERO-Safety, a benchmark for physical and semantic safety of VLA models
@@ -42,6 +42,7 @@ A careful reader adds:
 
 - [[2025-hu-vlsa-vision-language]]: **extends**. The paper's Table 1 lists the SafeLIBERO benchmark of that source as static, physical-safety only; LIBERO-Safety adds dynamic scenes, human proxies and a semantic track.
 - [[control-barrier-functions]]: **extends**. A fourth barrier filter for VLA policies, and the first here that works on a whole chunk; its evidence is a single demonstration.
+- [[2026-fan-safevla-bench]] (December 2026): **extends**. It scores LIBERO and RoboCasa-365 rollouts after the fact, keeps the host's success rate and reports unsafe successes separately; it names this benchmark's success rate as differing from the native one because it includes safety in its success condition (§2.2).
 - [[action-chunking]]: touches. The filter is tied to chunk boundaries.
 - [[2026-park-your-model-already]], [[2026-agarwal-multi-link-safety]]: no conflict; they evaluate filters on moving hazards, this paper does not.
 

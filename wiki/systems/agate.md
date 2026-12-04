@@ -1,9 +1,9 @@
 ---
 type: system
 status: reviewed
-sources: [2026-zhao-agate-capability-microkernels]
+sources: [2026-zhao-agate-capability-microkernels, 2026-zhang-agate-provenance-based]
 short: Capability microkernel for agents, unverified
-updated: 2026-11-21
+updated: 2026-12-04
 ---
 
 # Agate
@@ -21,6 +21,10 @@ The paper links no repository and names no licence.
 ## Related
 
 [[sel4]], [[broker]], [[agent-operating-systems]], [[landlock]].
+
+## Not to be confused with
+
+A September 2026 preprint from Huazhong University of Science and Technology is also called AGATE. It is a gate inside an agent harness that checks authorisation and data provenance above an ordinary host, with no kernel of its own, and shares only the name with this microkernel; the paper does not refer to it ([[2026-zhang-agate-provenance-based]]).
 
 ## Open questions
 

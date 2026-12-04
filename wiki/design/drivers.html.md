@@ -2,7 +2,7 @@
 
 > User-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits.
 
-Design · LLM reviewed · updated 2026-12-03 · 14 sources · https://silentzero.ooo/wiki/design/drivers.html
+Design · LLM reviewed · updated 2026-12-04 · 15 sources · https://silentzero.ooo/wiki/design/drivers.html
 
 In Silent Zero drivers run in user mode, each with access only to its own device. Legacy drivers, above all for graphics and AI accelerators, run in a Linux virtual machine on the agent's side. Where a device can write to memory directly and the IOMMU configuration is not proven, the driver joins the trusted base as *assumed* (paper, Section 3).
 
@@ -36,6 +36,7 @@ In Silent Zero drivers run in user mode, each with access only to its own device
 - The driver VM is cited to Heiser et al. 2025 ([Fast, Secure, Adaptable: LionsOS Design, Implementation and Performance](https://silentzero.ooo/wiki/sources/2025-heiser-fast-secure-adaptable.html.md)), which shows a framebuffer, Ethernet, SD and sound driver in VMs. The paper's "above all graphics and AI accelerators" goes beyond that list: no accelerator appears there.
 
 - Section 6 says GPUs "have leaked memory between processes" with one flaw exposing about 181 MB per query (Trail of Bits 2024). [LeftoverLocals](https://silentzero.ooo/wiki/sources/2024-trail-leftoverlocals-listening-llm.html.md) confirms it for AMD, Apple and Qualcomm GPUs from the authors' tests, and for some Imagination GPUs on Google's confirmation, as of January 2024; the 181 MB was measured on an AMD Radeon RX 7900 XT with a 7B model in llama.cpp. Our reading: the leak occurs inside the GPU, which the source does not relate to IOMMUs, so a driver VM that passes a GPU through would inherit whatever isolation the GPU itself gives.
+- A 2017 study of three verified distributed systems found most of its bugs in the shim between verified and unverified code, such as a `recv` call assumed to return a whole request ([an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md), through a blog summary). Our reading: a driver island and its IOMMU setup are such a seam in Silent Zero; the study concerns no drivers or kernels.
 
 ## Open
 
@@ -46,6 +47,7 @@ In Silent Zero drivers run in user mode, each with access only to its own device
 
 ## Sources
 
+- [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)
 - [Booting Windows on an x86-64 seL4-based VMM](https://silentzero.ooo/wiki/sources/2026-nguyen-booting-windows-x86-64.html.md)
 - [Fast, Secure, Adaptable: LionsOS Design, Implementation and Performance](https://silentzero.ooo/wiki/sources/2025-heiser-fast-secure-adaptable.html.md)
 - [Formalising device protocols for sDDF driver verification](https://silentzero.ooo/wiki/sources/2026-murphy-formalising-device-protocols.html.md)

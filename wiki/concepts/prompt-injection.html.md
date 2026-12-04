@@ -2,7 +2,7 @@
 
 > Instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component’s runtime feedback.
 
-Concept · LLM reviewed · updated 2026-12-02 · 17 sources · https://silentzero.ooo/wiki/concepts/prompt-injection.html
+Concept · LLM reviewed · updated 2026-12-04 · 20 sources · https://silentzero.ooo/wiki/concepts/prompt-injection.html
 
 An attacker places instructions in data that a language-model agent reads, such as an email, a document or a web page, so that the agent acts on them instead of on its user's request. A jailbreak, by contrast, is the user working against the model designer's intent ([The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md), §5). The *indirect* variant, with the instructions placed in data the application retrieves rather than typed by its user, was analysed in 2023 in what its authors present as the first systematic treatment, with demonstrations against Bing Chat and applications built on GPT-4 ([Indirect prompt injection](https://silentzero.ooo/wiki/sources/2023-greshake-not-what-you.html.md)).
 
@@ -23,25 +23,34 @@ Two further preprints bear on the defences around the model. ToolFence compiles 
 
 A September 2026 preprint, CaMeLoT, adds a static plan check on top of CaMeL that rejects plans violating temporal rules (ordering, approval, liveness) before any tool runs; it measures coverage and agreement with CaMeL, not attack success ([CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md)). PACE, a preprint, ran a reduced-scale adaptive search on one open model (30 out-of-authority AgentDojo goals, a mutator, 50 episodes each) and got 0 of 30 successes against PACE and 21 of 30 undefended; it did not attack goals inside the granted authority, and 59.6 per cent of AgentDojo pairs were out of authority already ([PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md), §5.2, E.2, F.2).
 
+A November 2026 preprint finds defences by search instead of by hand. Models evolve the code that wraps an agent, against injection texts that other models evolve, and keep only variants that preserve utility. On AgentDyn with GPT-4o-mini the selected harness cut attack success from 50.4 to 3.0 per cent with clean utility 45.0 to 46.7 per cent; applied unchanged to Qwen3.5-35B-A3B, from 32.1 to 0.9 per cent. Our reading: the harness was selected on the benchmark it is scored on. On the authors' own evolved stressors, the transferred balanced harness (h307) still let 15 of 82 through on Qwen3.5 (Table 6). The text read does not say what the harness does, and the authors claim no guarantee ([Evolution Under Fire, evolving agent safety harnesses](https://silentzero.ooo/wiki/sources/2026-wang-evolution-under-fire.html.md), §6.1, §6.6, Tables 1 and 6). Our reading: a tuned defence of the kind that page calls heuristic, with a stronger automated attacker than a fixed list and none of the human attacks of [The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md).
+
 Two more preprints bear on stored and private data. SPA, which labels results kept between queries, reports 0.0 and 0.2 per cent attack success against AgentDojo's `tool_knowledge` attack and a drop in baseline utility from 53.0 to 29.0 per cent; attack success was below 1 per cent also without its check, our reading: the figure shows what its check rejects and not what an adversary can do, and the authors call their attack a weak probe of the delayed-injection channel ([SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md), §7.4, §7.5). GAAP blocked every attack of its own suite, which guards confidentiality only, and leaves integrity to other systems ([GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md), §2, §6.2). Both are preprints.
 
 An October 2026 preprint, CARI, puts the injection into the runtime feedback of a component the agent must call, such as a backend, a test run or a CI job: it may report its state, and has no authority to act on the victim's files or credentials. In the authors' synthetic set-up (four languages, five models, ten attacks, 15 trials each) it succeeded in 2,845 of 3,000 trials, and, on the Python target, in 61.3 per cent for Codex and 58.7 per cent for Claude Code; less explicit wording restored success on payloads the products had stopped. For three actions in the authors' harness, the same payload succeeded in 8.9 per cent (GPT-5.4-mini) and 2.2 per cent (Claude Sonnet 4.5) as a static artifact and in 93.3 and 97.8 per cent as an action-triggered diagnostic. A generic warning in the system prompt gave limited protection (94.7 per cent success on Claude Sonnet 4.5, 66.0 on GPT-5.4-mini); an attack-aware policy cut it to 6.0 and 11.3 per cent and let benign tasks fall to 60.7 and 20.7 per cent, against non-adaptive attacks ([CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md)). The authors test no defence outside the model.
+
+A May 2026 position paper separates three harms from untrusted data: injected instructions, data crossing provenance boundaries, and judgment manipulation, where content with no command in it steers a decision (a paper-review agent swayed by self-praise in the paper). It reads CaMeL and Progent as leaving judgment open and calls it the least developed property; it measures nothing ([Securing LLM agents needs intent-to-execution integrity](https://silentzero.ooo/wiki/sources/2026-qu-securing-llm-agents.html.md), §2.2, §4).
+
+AGATE, a September 2026 preprint on a gate in an agent harness (not the microkernel Agate), measured what happens without it: 40 of 47 direct instructions led to tool invocation on OpenClaw, which the authors call invocation and not compromise. Its own tests show where the gate's checks fired and one bypass, a rewritten parameter that no longer matched the registered content; it gives no attack-success rate for runs with the gate on ([AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md), §6.2 to §6.4).
 
 ## Open questions
 
 - When the user asks the agent to follow instructions found in data, data becomes control; isolating the planner alone cannot stop it, and policies and capabilities have to carry the load ([Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md), §6.4).
 - Sequences of individually allowed steps may add up to a harmful one ([Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md), §9.3).
 - The Silent Zero paper treats prompt injection as a [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md) problem (Section 2.4) and limits what capabilities do against it (Section 6). See [The broker](https://silentzero.ooo/wiki/design/broker.html.md).
+- The paper's Section 6 also leans on people as gatekeepers, and the one study it cites for how little they read is [Android permissions, user attention, comprehension and behavior](https://silentzero.ooo/wiki/sources/2012-felt-android-permissions-user.html.md) (abstract only).
 
 ## Sources
 
 - [adaptive evaluation of out-of-band defenses](https://silentzero.ooo/wiki/sources/2026-narisetty-adaptive-evaluation-out.html.md)
+- [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
 - [breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md)
 - [CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md)
 - [Can CaMeLs Talk?](https://silentzero.ooo/wiki/sources/2026-peters-gill-can-camels.html.md)
 - [CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md)
 - [Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
+- [Evolution Under Fire, evolving agent safety harnesses](https://silentzero.ooo/wiki/sources/2026-wang-evolution-under-fire.html.md)
 - [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md)
 - [Indirect prompt injection](https://silentzero.ooo/wiki/sources/2023-greshake-not-what-you.html.md)
 - [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md)
@@ -49,6 +58,7 @@ An October 2026 preprint, CARI, puts the injection into the runtime feedback of 
 - [MOSAIC](https://silentzero.ooo/wiki/sources/2026-wu-mosaic-knowledge-guided.html.md)
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md)
 - [Securing AI agents with information-flow control](https://silentzero.ooo/wiki/sources/2025-costa-securing-ai-agents.html.md)
+- [Securing LLM agents needs intent-to-execution integrity](https://silentzero.ooo/wiki/sources/2026-qu-securing-llm-agents.html.md)
 - [SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md)
 - [The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md)
 - [ToolFence](https://silentzero.ooo/wiki/sources/2026-li-toolfence-fine-grained.html.md)
@@ -62,6 +72,7 @@ An October 2026 preprint, CARI, puts the injection into the runtime feedback of 
 - [Agent Operating Systems](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-systems.html.md)
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)
 - [AgentOS](https://silentzero.ooo/wiki/sources/2026-liu-agentos-application-silos.html.md)
+- [Android permissions, user attention, comprehension and behavior](https://silentzero.ooo/wiki/sources/2012-felt-android-permissions-user.html.md)
 - [LeftoverLocals](https://silentzero.ooo/wiki/sources/2024-trail-leftoverlocals-listening-llm.html.md)
 - [multi-link safety filtering for VLA policies](https://silentzero.ooo/wiki/sources/2026-agarwal-multi-link-safety.html.md)
 - [Quine](https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html.md)

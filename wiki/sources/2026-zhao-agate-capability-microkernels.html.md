@@ -2,9 +2,11 @@
 
 > Agate: capability microkernel with a trusted userspace broker and deadline scheduling for agents; no verification. progress, full text.
 
-Source · Zhao and Fang 2026 · LLM reviewed · updated 2026-11-21 · https://silentzero.ooo/wiki/sources/2026-zhao-agate-capability-microkernels.html
+Source · Zhao and Fang 2026 · LLM reviewed · updated 2026-12-04 · https://silentzero.ooo/wiki/sources/2026-zhao-agate-capability-microkernels.html
 
 Zhao Wei and Bin Fang (Huawei Technologies). "Agate: Capability Microkernels as a Natural Substrate for AI Agents", AgenticOS workshop at SOSP 2026, September 2026, paper of three pages. [PDF](https://os-for-agent.github.io/papers/AgenticOS_SOSP_2026_paper_13.pdf). Read in full.
+
+Not to be confused with [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md), a different paper of the same month with a similar name: a provenance gate in an agent harness, not a kernel.
 
 ## What it shows
 
@@ -31,6 +33,10 @@ A vision paper with a design, a list of mechanisms and a status report. No workl
 ## For Silent Zero
 
 Our reading: the closest neighbour in design so far. It pairs a capability kernel with a trusted userspace broker and has a deadline scheduler, and it has neither a proof nor a control loop; its deadlines are for waiting on a user, not for motors. The paper's Section 5 says none of the designs it names has real-time control as its aim; Agate has a deadline scheduler and its aim is user responsiveness, which is a different thing. The authors' own account of what a microkernel adds over hardened Linux is the narrow form of the paper's argument. See [Agate](https://silentzero.ooo/wiki/systems/agate.html.md).
+
+## Sources
+
+- [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
 
 ## Related pages
 

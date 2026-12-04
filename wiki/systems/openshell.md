@@ -1,9 +1,9 @@
 ---
 type: system
 status: reviewed
-sources: [nd-nvidia-openshell-overview, 2026-red-hat-beyond-container-boundaries, 2026-microsoft-execution-containers-policy-driven]
+sources: [nd-nvidia-openshell-overview, 2026-red-hat-beyond-container-boundaries, 2026-microsoft-execution-containers-policy-driven, 2026-qu-securing-llm-agents]
 short: Open-source sandbox runtime for agents
-updated: 2026-11-21
+updated: 2026-12-04
 ---
 
 # OpenShell
@@ -21,6 +21,10 @@ An open-source runtime that runs autonomous agents in sandboxes with kernel-leve
 - Four layers: filesystem and process rules fixed when the sandbox is created, network rules that can be reloaded at run time, and provider credentials that are opaque placeholders resolved only at profile-authorised endpoints ([[nd-nvidia-openshell-overview]]).
 - On Linux the enforcement rests on Landlock, seccomp, network namespaces and an Open Policy Agent engine that decides by destination, URL path, method and headers; outbound traffic is denied until a rule allows it ([[2026-red-hat-beyond-container-boundaries]]). See [[landlock]].
 - An agent can propose a rule that a person approves, or, for low-risk changes, that four automatic checks approve ([[2026-red-hat-beyond-container-boundaries]]).
+
+## Seen from outside
+
+A May 2026 position paper describes NemoClaw, NVIDIA's hardened runtime for the OpenClaw agent, as running it inside an OpenShell sandbox with Landlock, seccomp and network namespaces. It rates this as partial protection against malicious skills, because a sandbox cannot stop hidden effects inside the permissions it grants; the rating is the authors' reading of public descriptions, not a test ([[2026-qu-securing-llm-agents]], §3.2).
 
 ## Licence and code
 

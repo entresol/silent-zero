@@ -2,7 +2,7 @@
 
 > LIBERO-Safety: five suites and 19,664 collision-free demonstrations; eight VLA policies fall sharply on out-of-distribution levels; a chunk-level barrier filter shown once on a real robot. measurement, partly read.
 
-Source · Cui, Zhang et al. 2026 · LLM reviewed · updated 2026-11-25 · https://silentzero.ooo/wiki/sources/2026-tsinghua-libero-safety-comprehensive.html
+Source · Cui, Zhang et al. 2026 · LLM reviewed · updated 2026-12-04 · https://silentzero.ooo/wiki/sources/2026-tsinghua-libero-safety-comprehensive.html
 
 Rongxu Cui, Zongzheng Zhang, Jingrui Pang, Haohan Chi, Jinbang Guo, Saining Zhang, Shaoxuan Xie, Xin Jin, Yao Mu, Jiaolong Yang, Guocai Yao, Xianyuan Zhan, Ya-Qin Zhang and Hao Zhao (Institute for AI Industry Research, Tsinghua University, Beijing Academy of Artificial Intelligence and others). "LIBERO-Safety: A Comprehensive Benchmark for Physical and Semantic Safety in Vision-Language-Action Models", arXiv 2606.23686 [cs.RO]; the text read is v2 of 26 June 2026. A preprint; project page libero-safety.github.io. [arXiv](https://arxiv.org/abs/2606.23686). Read: the main text (§1 to §5), the appendices on a chunk-level barrier filter (D) and the limitations (E); the other appendices (training settings, suite details) not read, and no claim below rests on them.
 
@@ -36,12 +36,17 @@ A careful reader adds:
 
 - [VLSA and AEGIS, a barrier-function layer for VLA policies](https://silentzero.ooo/wiki/sources/2025-hu-vlsa-vision-language.html.md): **extends**. The paper's Table 1 lists the SafeLIBERO benchmark of that source as static, physical-safety only; LIBERO-Safety adds dynamic scenes, human proxies and a semantic track.
 - [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md): **extends**. A fourth barrier filter for VLA policies, and the first here that works on a whole chunk; its evidence is a single demonstration.
+- [SafeVLA-Bench, the gap between success and safety in VLA policies](https://silentzero.ooo/wiki/sources/2026-fan-safevla-bench.html.md) (December 2026): **extends**. It scores LIBERO and RoboCasa-365 rollouts after the fact, keeps the host's success rate and reports unsafe successes separately; it names this benchmark's success rate as differing from the native one because it includes safety in its success condition (§2.2).
 - [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md): touches. The filter is tied to chunk boundaries.
 - [KNOWS, a safety filter steered by the policy's attention](https://silentzero.ooo/wiki/sources/2026-park-your-model-already.html.md), [multi-link safety filtering for VLA policies](https://silentzero.ooo/wiki/sources/2026-agarwal-multi-link-safety.html.md): no conflict; they evaluate filters on moving hazards, this paper does not.
 
 ## For Silent Zero
 
 [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md): no change of state. Our reading: the benchmark could serve as a test bed for a filter that sits outside the policy, but nobody has run one on it. [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md): no timing figure for the filter.
+
+## Sources
+
+- [SafeVLA-Bench, the gap between success and safety in VLA policies](https://silentzero.ooo/wiki/sources/2026-fan-safevla-bench.html.md)
 
 ## Related pages
 
