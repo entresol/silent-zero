@@ -2,7 +2,7 @@
 
 > One description, one image: what Microkit checks, what is not proved, and the run-time swap in LionsOS, the kernel underneath.
 
-Design · LLM reviewed · updated 2026-11-03 · 6 sources · https://silentzero.ooo/wiki/design/static-system.html
+Design · LLM reviewed · updated 2026-12-04 · 7 sources · https://silentzero.ooo/wiki/design/static-system.html
 
 The layer between the kernel and the components. In Silent Zero one description declares which isolated programs exist, which of them may talk, and what memory they share; [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md) builds the bootable image from it, and "nothing is loaded into the core at run time" (paper, Section 3).
 
@@ -30,6 +30,7 @@ The layer between the kernel and the components. In Silent Zero one description 
 - LionsOS loads no components at run time, but can swap a component for one of the same type, to change a policy or to reboot a virtual machine with a new Linux kernel ([Trustworthy Systems: LionsOS](https://silentzero.ooo/wiki/sources/2026-trustworthy-lionsos.html.md)). Our reading: the VM case concerns the driver island, which the paper keeps outside the trusted base, so it does not conflict with "nothing is loaded into the core". Microkit's restart of a child runs code already in the image. What remains open is whether a policy component inside the trusted base may be swapped at run time, and who may trigger it; the paper's Section 5 already rejects services that agents replace at run time.
 
 - Microkit 2.4.0 (30 October, year inferred) fixed two leaks in the authority the layer hands out: reply capabilities no longer carry grant-reply permission, and a child no longer receives its parent's fault endpoint. In 2.3.1 a child could send its parent fake faults; in 2.3.0 and earlier it could receive and consume the parent's faults ([Microkit 2.4.0 release notes](https://silentzero.ooo/wiki/sources/2026-microkit-release-2-4-0.html.md)). Our reading: the authority a description declares was not, until then, all the authority a component held, which is why the generated-capabilities row above matters.
+- A study of three verified distributed systems found 11 of 16 bugs in the layer between verified and unverified code ([an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md), through a blog summary). Our reading: it is the reason to check what each seam in a Microkit system assumes, such as the generated capabilities above; the study does not concern Microkit.
 
 ## Open
 
@@ -40,6 +41,7 @@ The layer between the kernel and the components. In Silent Zero one description 
 
 ## Sources
 
+- [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [Microkit 2.4.0 release notes](https://silentzero.ooo/wiki/sources/2026-microkit-release-2-4-0.html.md)
 - [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)

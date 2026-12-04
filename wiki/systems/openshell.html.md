@@ -2,7 +2,7 @@
 
 > Open-source sandbox runtime for agents: Landlock, seccomp, network namespaces and a policy engine; outbound traffic denied by default; credentials as placeholders; a Developer Preview in OpenShift AI 3.5.
 
-System · LLM reviewed · updated 2026-11-21 · 3 sources · https://silentzero.ooo/wiki/systems/openshell.html
+System · LLM reviewed · updated 2026-12-04 · 4 sources · https://silentzero.ooo/wiki/systems/openshell.html
 
 An open-source runtime that runs autonomous agents in sandboxes with kernel-level isolation and a declarative YAML policy. NVIDIA documents it; Red Hat describes it as an industry collaboration backed by NVIDIA, Red Hat, Docker, GitHub, SAP, Google and Dell ([NVIDIA: Overview of OpenShell](https://silentzero.ooo/wiki/sources/nd-nvidia-openshell-overview.html.md), [Kernel-level agent security in OpenShift AI 3.5](https://silentzero.ooo/wiki/sources/2026-red-hat-beyond-container-boundaries.html.md)).
 
@@ -17,6 +17,10 @@ An open-source runtime that runs autonomous agents in sandboxes with kernel-leve
 - Four layers: filesystem and process rules fixed when the sandbox is created, network rules that can be reloaded at run time, and provider credentials that are opaque placeholders resolved only at profile-authorised endpoints ([NVIDIA: Overview of OpenShell](https://silentzero.ooo/wiki/sources/nd-nvidia-openshell-overview.html.md)).
 - On Linux the enforcement rests on Landlock, seccomp, network namespaces and an Open Policy Agent engine that decides by destination, URL path, method and headers; outbound traffic is denied until a rule allows it ([Kernel-level agent security in OpenShift AI 3.5](https://silentzero.ooo/wiki/sources/2026-red-hat-beyond-container-boundaries.html.md)). See [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md).
 - An agent can propose a rule that a person approves, or, for low-risk changes, that four automatic checks approve ([Kernel-level agent security in OpenShift AI 3.5](https://silentzero.ooo/wiki/sources/2026-red-hat-beyond-container-boundaries.html.md)).
+
+## Seen from outside
+
+A May 2026 position paper describes NemoClaw, NVIDIA's hardened runtime for the OpenClaw agent, as running it inside an OpenShell sandbox with Landlock, seccomp and network namespaces. It rates this as partial protection against malicious skills, because a sandbox cannot stop hidden effects inside the permissions it grants; the rating is the authors' reading of public descriptions, not a test ([Securing LLM agents needs intent-to-execution integrity](https://silentzero.ooo/wiki/sources/2026-qu-securing-llm-agents.html.md), §3.2).
 
 ## Licence and code
 
@@ -38,6 +42,7 @@ The pages read call it open source and do not name the licence. Red Hat's exampl
 - [Execution Containers, policy-driven containment for AI agents](https://silentzero.ooo/wiki/sources/2026-microsoft-execution-containers-policy-driven.html.md)
 - [Kernel-level agent security in OpenShift AI 3.5](https://silentzero.ooo/wiki/sources/2026-red-hat-beyond-container-boundaries.html.md)
 - [NVIDIA: Overview of OpenShell](https://silentzero.ooo/wiki/sources/nd-nvidia-openshell-overview.html.md)
+- [Securing LLM agents needs intent-to-execution integrity](https://silentzero.ooo/wiki/sources/2026-qu-securing-llm-agents.html.md)
 
 ## Related pages
 

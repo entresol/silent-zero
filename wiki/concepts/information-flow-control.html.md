@@ -2,7 +2,7 @@
 
 > Labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS; SPA and GAAP across tasks.
 
-Concept · LLM reviewed · updated 2026-12-02 · 10 sources · https://silentzero.ooo/wiki/concepts/information-flow-control.html
+Concept · LLM reviewed · updated 2026-12-04 · 12 sources · https://silentzero.ooo/wiki/concepts/information-flow-control.html
 
 Every piece of data carries labels for where it came from (integrity) and who may see it (confidentiality), and labels propagate with the data. A policy then decides from the labels whether an action may proceed, for instance whether an agent may send an email after reading an untrusted one ([Securing AI agents with information-flow control](https://silentzero.ooo/wiki/sources/2025-costa-securing-ai-agents.html.md), §1).
 
@@ -20,6 +20,10 @@ CaMeLoT turns CaMeL's provenance into a conservative static taint on the plan (a
 
 Two preprints of 2026 take the labels across more than one task. SPA labels every stored result with confidentiality and integrity, lets a later planner see only metadata about it, and runs one complete plan per query. With the check on, attack success was 0.0 and 0.2 per cent on AgentDojo and its multi-query extension, and baseline utility in its concrete mode fell from 53.0 to 29.0 and from 62.5 to 35.3 per cent; attack success was at most 0.4 and 0.6 per cent also with the check off, and the authors call their attack a weak probe ([SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md), abstract, §7.4, §7.5). GAAP tracks individual private data items, keeps a persistent log of what was disclosed to whom and treats later answers from that party as possibly carrying it; it guards confidentiality only and assumes no trust in the model or the prompt; its annotations of tool semantics are trusted because they are open to audit, and our reading adds that the guarantee therefore rests on them and on the user's answers ([GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md), §1.1, §4, §5.5).
 
+A May 2026 position paper names the limit of this family as scale: each new tool needs its policy written by hand, which it calls impractical for ecosystems with many third-party skills. It rates CaMeL as fully enforcing data flow integrity and Progent as full for data flow integrity, with guarantees relative to the policy ([Securing LLM agents needs intent-to-execution integrity](https://silentzero.ooo/wiki/sources/2026-qu-securing-llm-agents.html.md), §3.1, §4); a position paper, no tests.
+
+AGATE, a harness-level gate, matches content rather than carrying labels (our reading). It registers read content and paths and matches them against the fields of outgoing calls; a rewritten parameter broke the match in one of its cases, and six of eleven benign scenarios contained denials, five of the eight events from legitimate reuse of file content ([AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md), §6.2, §6.4).
+
 ## Authority is not information flow
 
 Our reading: capabilities limit what a component can reach; labels limit where data may go once it is reached. A deceived agent with narrow capabilities can still leak what it holds through a channel it is allowed to use. The Silent Zero paper makes the same point (Section 6) and cites [Securing AI agents with information-flow control](https://silentzero.ooo/wiki/sources/2025-costa-securing-ai-agents.html.md) for adding information-flow control.
@@ -34,6 +38,7 @@ Our reading: capabilities limit what a component can reach; labels limit where d
 ## Sources
 
 - [adaptive evaluation of out-of-band defenses](https://silentzero.ooo/wiki/sources/2026-narisetty-adaptive-evaluation-out.html.md)
+- [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
 - [Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md)
 - [AgenticOS](https://silentzero.ooo/wiki/sources/2026-zhao-agenticos-intent-oriented.html.md)
 - [CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md)
@@ -42,6 +47,7 @@ Our reading: capabilities limit what a component can reach; labels limit where d
 - [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md)
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md)
 - [Securing AI agents with information-flow control](https://silentzero.ooo/wiki/sources/2025-costa-securing-ai-agents.html.md)
+- [Securing LLM agents needs intent-to-execution integrity](https://silentzero.ooo/wiki/sources/2026-qu-securing-llm-agents.html.md)
 - [SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md)
 
 ## Related pages
