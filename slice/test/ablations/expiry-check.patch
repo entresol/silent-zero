@@ -5,7 +5,7 @@ Removes the loop's check that the lease has not ended by its own clock. Scenario
 diff -ru a/src/control.c b/src/control.c
 --- a/src/control.c
 +++ b/src/control.c
-@@ -58,8 +58,6 @@
+@@ -65,8 +65,6 @@
  
      if (l->id == 0 || c->lease != l->id || l->joint != JOINT)
          return false;

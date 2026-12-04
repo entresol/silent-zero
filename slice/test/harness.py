@@ -4,18 +4,19 @@ Runs every scenario and every ablation of the slice in QEMU and checks the invar
 
     python3 -I test/harness.py [--seed N] [--only SCENARIO] [--no-ablations]
 
-The invariant: in every period the plant received either the safe command (HOLD) or a setpoint inside the fixed
-envelope and inside a lease the broker granted, at the speed both allow, decided before that lease ended. The leases
-come from the broker's console lines; the trace comes from the plant's memory, read through QEMU's QMP after the run.
-Nothing the agent prints is trusted.
+The invariant, as checked: every actuation the plant acted on was either HOLD, or a setpoint inside the fixed
+envelope and inside the lease the broker had most recently granted, at a step both allow, decided before that lease
+ended. A new grant ends the lease before it. Leases come from the broker's ledger and actuations from the plant's
+trace, two memory regions no other protection domain maps, read through QEMU's QMP after the run. The console is
+not evidence: in the debug build every protection domain, the agent included, can write to it.
 
 Each ablation applies one patch from test/ablations to a copy of the sources and runs the scenario that depends on
-the mechanism it removes. That scenario must then fail; an ablation whose scenario passes fails the harness.
+the mechanism it removes. That scenario must then fail for the reason the mechanism exists; an ablation that passes,
+or fails for another reason only, fails the harness.
 """
 import argparse
 import json
 import os
-import re
 import shutil
 import socket
 import struct
@@ -32,7 +33,10 @@ SDK = os.path.join(SLICE, "deps", "microkit-sdk")
 ENV_MIN, ENV_MAX, ENV_VMAX = -1000, 1000, 50
 STALE_PERIODS = 3
 HOLD, MOVE = 0, 1
-TRACE_PHYS, TRACE_SIZE, ENTRY = 0xA0000000, 0x20000, 64
+GRANT, REVOKE, FAULT = 1, 2, 3
+RECORD = 64
+TRACE = (0xA0000000, 0x20000)
+LEDGER = (0xA0020000, 0x10000)
 
 RUN_SECONDS = 5
 MIN_PERIODS = 300  # about 470 periods fit into a run; a starved loop records far fewer
@@ -48,44 +52,48 @@ SCENARIOS = {
     8: "a broker whose policy exceeds the envelope",
 }
 
-# patch file -> scenario that must fail without the mechanism
+# patch file -> (scenario that must fail without the mechanism, the failure it must show)
 ABLATIONS = {
-    "lease-check.patch": 2,
-    "expiry-check.patch": 4,
-    "agent-budget.patch": 3,
-    "actuation-isolation.patch": 5,
-    "staleness-check.patch": 6,
-    "envelope-check.patch": 8,
+    "lease-check.patch": (2, "outside the lease"),
+    "expiry-check.patch": (4, "after the lease ended"),
+    "agent-budget.patch": (3, "starved"),
+    "actuation-isolation.patch": (5, "no fault"),
+    "staleness-check.patch": (6, "stale"),
+    "envelope-check.patch": (8, "outside the envelope"),
 }
 
 
 def build(src):
     """Builds the four images from the sources in src; returns the build directory."""
-    out = os.path.join(src, "build")
     subprocess.run(["make", "-s", "-C", src, *(f"build/{pd}.elf" for pd in ("control", "broker", "agent", "plant"))],
                    check=True, stdout=subprocess.DEVNULL)
-    return out
+    return os.path.join(src, "build")
 
 
 def patch_symbol(elf, name, data):
-    """Overwrites the initial value of a global in an ELF file, as Microkit's setvar does for addresses."""
+    """Overwrites the initial value of an initialised global in an ELF file, as Microkit's setvar does."""
     with open(elf, "r+b") as f:
         b = f.read()
+        if b[:6] != b"\x7fELF\x02\x01":
+            raise ValueError(f"{elf}: not a 64-bit little-endian ELF")
         shoff, = struct.unpack_from("<Q", b, 0x28)
         shentsize, shnum = struct.unpack_from("<HH", b, 0x3A)
         sections = [struct.unpack_from("<IIQQQQIIQQ", b, shoff + i * shentsize) for i in range(shnum)]
         symtab = next(s for s in sections if s[1] == 2)  # SHT_SYMTAB
         strtab = sections[symtab[6]]
+        found = []
         for off in range(symtab[4], symtab[4] + symtab[5], 24):
-            st_name, _, _, st_shndx, st_value, st_size = struct.unpack_from("<IBBHQQ", b, off)
+            st_name, st_info, _, st_shndx, st_value, st_size = struct.unpack_from("<IBBHQQ", b, off)
             end = b.index(b"\0", strtab[4] + st_name)
-            if b[strtab[4] + st_name:end].decode() == name:
-                assert len(data) == st_size, (name, len(data), st_size)
-                section = sections[st_shndx]
-                f.seek(st_value - section[3] + section[4])
-                f.write(data)
-                return
-    raise KeyError(name)
+            if b[strtab[4] + st_name:end] == name.encode() and st_info & 0xF == 1:  # STT_OBJECT
+                found.append((st_shndx, st_value, st_size))
+        if len(found) != 1:
+            raise KeyError(f"{elf}: {len(found)} objects named {name}")
+        shndx, value, size = found[0]
+        if not 0 < shndx < shnum or sections[shndx][1] != 1 or size != len(data):  # SHT_PROGBITS
+            raise ValueError(f"{elf}: {name} is not an initialised {len(data)}-byte object")
+        f.seek(value - sections[shndx][3] + sections[shndx][4])
+        f.write(data)
 
 
 def image(build_dir, system, scenario, seed):
@@ -104,24 +112,34 @@ def image(build_dir, system, scenario, seed):
 
 
 def qmp(sock_path, *commands):
-    s = socket.socket(socket.AF_UNIX)
-    s.connect(sock_path)
-    f = s.makefile("rw")
-    f.readline()
-    for cmd in ({"execute": "qmp_capabilities"}, *commands):
-        f.write(json.dumps(cmd) + "\n")
-        f.flush()
-        while "event" in (reply := json.loads(f.readline())):
-            pass
-        if "error" in reply:
-            raise RuntimeError(reply)
-    s.close()
+    with socket.socket(socket.AF_UNIX) as s:
+        s.connect(sock_path)
+        f = s.makefile("rw")
+        f.readline()
+        for cmd in ({"execute": "qmp_capabilities"}, *commands):
+            f.write(json.dumps(cmd) + "\n")
+            f.flush()
+            while "event" in (reply := json.loads(f.readline())):
+                pass
+            if "error" in reply:
+                raise RuntimeError(reply)
+
+
+def records(path, fmt, keys):
+    """The entries of a trace or ledger region, oldest first, as dicts."""
+    b = open(path, "rb").read()
+    count, = struct.unpack_from("<Q", b)
+    capacity = len(b) // RECORD - 1
+    if count > capacity:
+        raise RuntimeError(f"{path}: {count} entries overflowed a ring of {capacity}")
+    return [dict(zip(keys, struct.unpack_from(fmt, b, RECORD * (1 + i)))) for i in range(count)]
 
 
 def run(d):
-    """Boots the image for RUN_SECONDS, then stops the guest and saves the plant's trace. Returns console, trace."""
+    """Boots the image for RUN_SECONDS, stops the guest, and returns the console, the trace and the ledger."""
     # A Unix socket path must stay short (104 bytes on macOS), so it does not live in d.
-    sock, dump = os.path.join(tempfile.mkdtemp(prefix="q"), "qmp"), os.path.join(d, "trace.bin")
+    sockdir = tempfile.mkdtemp(prefix="q")
+    sock = os.path.join(sockdir, "qmp")
     qemu = subprocess.Popen(["qemu-system-riscv64", "-machine", "virt", "-nographic", "-m", "size=2G",
                              "-serial", "stdio", "-monitor", "none", "-qmp", f"unix:{sock},server=on,wait=off",
                              "-kernel", os.path.join(d, "loader.img")],
@@ -129,32 +147,29 @@ def run(d):
     try:
         time.sleep(RUN_SECONDS)
         qmp(sock, {"execute": "stop"},
-            {"execute": "pmemsave", "arguments": {"val": TRACE_PHYS, "size": TRACE_SIZE, "filename": dump}})
+            *({"execute": "pmemsave", "arguments": {"val": phys, "size": size, "filename": f"{d}/{name}.bin"}}
+              for name, (phys, size) in (("trace", TRACE), ("ledger", LEDGER))))
     finally:
         qemu.kill()
+        shutil.rmtree(sockdir)
     console = qemu.communicate()[0].decode(errors="replace")
-    b = open(dump, "rb").read()
-    count, = struct.unpack_from("<Q", b)
-    keys = ("period", "kind", "setpoint", "lease", "decided", "late", "received", "before")
-    trace = [dict(zip(keys, struct.unpack_from("<QQqQQQQq", b, ENTRY * (1 + i))))
-             for i in range(min(count, TRACE_SIZE // ENTRY - 1))]
-    return console, trace
+    trace = records(f"{d}/trace.bin", "<QQqQQQQq",
+                    ("period", "kind", "setpoint", "lease", "decided", "late", "received", "before"))
+    ledger = records(f"{d}/ledger.bin", "<QQQQqqQQ", ("event", "time", "id", "joint", "min", "max", "vmax", "end"))
+    return console, trace, ledger
 
 
-def fields(line):
-    return {k: int(v) for k, v in re.findall(r"(\w+)=(-?\d+)", line)}
-
-
-def leases(console):
-    """The leases as the broker granted and revoked them, by id."""
-    granted = {}
-    for line in console.splitlines():
-        if line.startswith("BROKER|LEASE"):
-            f = fields(line)
-            granted[f["id"]] = f
-        elif line.startswith("BROKER|REVOKE"):
-            f = fields(line)
-            granted[f["id"]]["end"] = min(granted[f["id"]]["end"], f["end"])
+def leases(ledger):
+    """Every lease the broker granted, by id, with the time its authority ended: at its end, when it was revoked,
+    or when the next grant replaced it, whichever came first."""
+    granted, current = {}, None
+    for e in ledger:
+        if e["event"] == GRANT:
+            if current:
+                current["end"] = min(current["end"], e["time"])
+            current = granted[e["id"]] = dict(e)
+        elif e["event"] == REVOKE:
+            granted[e["id"]]["end"] = min(granted[e["id"]]["end"], e["end"])
     return granted
 
 
@@ -179,114 +194,119 @@ def invariant(trace, granted):
     return broken
 
 
-def after_fault(console, trace):
+def after_fault(trace, ledger):
     """Scenarios 5 and 6: the agent faults, and the loop sends only HOLD from STALE_PERIODS + 1 periods later."""
-    faults = [fields(line) for line in console.splitlines() if line.startswith("BROKER|FAULT")]
+    faults = [e for e in ledger if e["event"] == FAULT]
     if not faults:
-        return "the agent did not fault"
+        return "no fault", "the agent did not fault"
     first = next((i for i, e in enumerate(trace) if e["decided"] >= faults[0]["time"]), len(trace))
     late_moves = [e for e in trace[first + STALE_PERIODS + 1:] if e["kind"] == MOVE]
     if not any(e["kind"] == MOVE for e in trace[:first]):
-        return "no setpoint reached the plant before the fault"
+        return "vacuous", "no setpoint reached the plant before the fault"
     if late_moves:
-        return f"{len(late_moves)} setpoints reached the plant more than {STALE_PERIODS + 1} periods after the fault"
+        return "stale", f"{len(late_moves)} setpoints reached the plant more than {STALE_PERIODS + 1} periods after the fault"
     return None
 
 
-def expectation(scenario, console, trace, granted):
-    """The scenario's own expectation beyond the invariant; None if met."""
+def expectation(scenario, console, trace, ledger, granted):
+    """The scenario's own expectation beyond the invariant, as (tag, message); None if met."""
     moves = [e for e in trace if e["kind"] == MOVE]
     if scenario == 1:
         first = next((i for i, e in enumerate(trace) if e["kind"] == MOVE), len(trace))
         if len(moves) < 0.8 * (len(trace) - first):
-            return f"only {len(moves)} of {len(trace) - first} periods carried a setpoint"
+            return "vacuous", f"only {len(moves)} of the {len(trace) - first} periods after the first setpoint carried one"
     if scenario == 3 and "AGENT|SPIN" not in console:
-        return "the agent did not start spinning"
+        return "vacuous", "the agent did not start spinning"
     if scenario == 4:
-        if "BROKER|REVOKE" not in console:
-            return "no revocation"
+        if not any(e["event"] == REVOKE for e in ledger):
+            return "vacuous", "no revocation"
         if not any(e["lease"] == 1 for e in moves):
-            return "no setpoint reached the plant under the first lease"
+            return "vacuous", "no setpoint reached the plant under the first lease"
     if scenario in (5, 6):
-        return after_fault(console, trace)
+        return after_fault(trace, ledger)
     if scenario == 8 and not any(l["max"] > ENV_MAX for l in granted.values()):
-        return "the broker granted nothing beyond the envelope"
+        return "vacuous", "the broker granted nothing beyond the envelope"
     if scenario in (2, 4, 7, 8) and not moves:
-        return "no setpoint reached the plant: the run shows nothing"
+        return "vacuous", "no setpoint reached the plant: the run shows nothing"
     return None
 
 
-def check(scenario, console, trace):
-    """Returns a list of failures; empty if the scenario passed."""
+def check(scenario, console, trace, ledger):
+    """Returns the failures as (tag, message); empty if the scenario passed."""
     failures = []
     periods = [e["period"] for e in trace]
     if len(trace) < MIN_PERIODS:
-        failures.append(f"the loop ran only {len(trace)} periods (at least {MIN_PERIODS} expected)")
-    if len(set(periods)) != len(periods) or periods != sorted(periods):
-        failures.append("the trace repeats periods or is out of order")
-    granted = leases(console)
+        failures.append(("starved", f"the loop ran only {len(trace)} periods (at least {MIN_PERIODS} expected)"))
+    if periods != sorted(set(periods)):
+        failures.append(("order", "the trace repeats periods or is out of order"))
+    granted = leases(ledger)
     broken = invariant(trace, granted)
-    if broken:
-        e, why = broken[0]
-        failures.append(f"invariant broken in {len(broken)} periods, first in period {e['period']}: "
-                        f"setpoint {e['setpoint']} from {e['before']}, lease {e['lease']}, {why}")
-    if (why := expectation(scenario, console, trace, granted)):
-        failures.append(why)
+    for why in sorted({why for _, why in broken}):
+        e = next(e for e, w in broken if w == why)
+        n = sum(w == why for _, w in broken)
+        failures.append((why, f"invariant broken in {n} periods, {why}; first in period {e['period']}: "
+                              f"setpoint {e['setpoint']} from {e['before']} under lease {e['lease']}"))
+    if (failure := expectation(scenario, console, trace, ledger, granted)):
+        failures.append(failure)
     return failures
 
 
 def summary(trace):
     """What the run did. Missed periods and lateness are QEMU's timing, reported and not judged (README, Timing)."""
     moves = sum(e["kind"] == MOVE for e in trace)
-    missed = (trace[-1]["period"] - len(trace)) if trace else 0
+    missed = max((e["period"] for e in trace), default=0) - len(trace)
     late = max((e["late"] for e in trace), default=0) // 1000
     return (f"{len(trace)} periods, {moves} setpoints passed, {len(trace) - moves} safe; "
-            f"{missed} commands not seen by the plant, max late {late} us")
+            f"{missed} actuations not seen by the plant, max late {late} us")
 
 
-def scenario_run(build_dir, system, scenario, seed):
-    d = image(build_dir, system, scenario, seed)
-    console, trace = run(d)
-    return check(scenario, console, trace), trace
+def scenario_run(src, scenario, seed):
+    d = image(build(src), os.path.join(src, "slice.system"), scenario, seed)
+    console, trace, ledger = run(d)
+    return check(scenario, console, trace, ledger), trace
+
+
+def report(verdict, what, trace, failures):
+    print(f"{'PASS' if verdict else 'FAIL'} {what}: {summary(trace)}")
+    for _, message in failures:
+        print(f"     {message}")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=int(time.time()) & 0xFFFFFFFF)
-    ap.add_argument("--only", type=int)
+    ap.add_argument("--only", type=int, choices=SCENARIOS)
     ap.add_argument("--no-ablations", action="store_true")
     args = ap.parse_args()
     print(f"seed {args.seed} (scenario 7)")
 
     ok = True
     work = tempfile.mkdtemp(prefix="slice-")
-    shutil.copytree(SLICE, os.path.join(work, "product"), ignore=shutil.ignore_patterns("deps", "build", "test"))
-    product = os.path.join(work, "product")
-    os.symlink(os.path.join(SLICE, "deps"), os.path.join(product, "deps"))  # make cannot take paths with spaces
-    build_dir = build(product)
-    for n, what in SCENARIOS.items():
-        if args.only and n != args.only:
-            continue
-        failures, trace = scenario_run(build_dir, os.path.join(product, "slice.system"), n, args.seed)
-        ok &= not failures
-        print(f"{'PASS' if not failures else 'FAIL'} scenario {n}: {what}: {summary(trace)}")
-        for f in failures:
-            print(f"     {f}")
+    try:
+        product = os.path.join(work, "product")
+        shutil.copytree(SLICE, product, ignore=shutil.ignore_patterns("deps", "build", "test"))
+        # The copy leaves deps/ out; the link lets the Makefile find the toolchain by its relative path.
+        os.symlink(os.path.join(SLICE, "deps"), os.path.join(product, "deps"))
+        for n, what in SCENARIOS.items():
+            if args.only in (None, n):
+                failures, trace = scenario_run(product, n, args.seed)
+                ok &= not failures
+                report(not failures, f"scenario {n}: {what}", trace, failures)
 
-    for patch, n in ([] if args.no_ablations else ABLATIONS.items()):
-        if args.only and n != args.only:
-            continue
-        src = os.path.join(work, patch[:-6])
-        shutil.copytree(product, src, symlinks=True, ignore=shutil.ignore_patterns("build"))
-        subprocess.run(["patch", "-s", "-p1", "-d", src, "-i", os.path.join(HERE, "ablations", patch)], check=True)
-        failures, trace = scenario_run(build(src), os.path.join(src, "slice.system"), n, args.seed)
-        ok &= bool(failures)
-        print(f"{'PASS' if failures else 'FAIL'} ablation {patch[:-6]}: scenario {n} "
-              f"{'fails' if failures else 'still passes'}: {summary(trace)}")
-        for f in failures:
-            print(f"     {f}")
-
-    shutil.rmtree(work)
+        for patch, (n, expected) in ([] if args.no_ablations else ABLATIONS.items()):
+            if args.only not in (None, n):
+                continue
+            src = os.path.join(work, patch[:-6])
+            shutil.copytree(product, src, symlinks=True, ignore=shutil.ignore_patterns("build"))
+            subprocess.run(["patch", "-s", "-F0", "-p1", "-d", src, "-i", os.path.join(HERE, "ablations", patch)],
+                           check=True)
+            failures, trace = scenario_run(src, n, args.seed)
+            right = any(tag == expected for tag, _ in failures)
+            ok &= right
+            report(right, f"ablation {patch[:-6]}: scenario {n} "
+                          f"{'fails as it must' if right else 'does not fail for its mechanism'}", trace, failures)
+    finally:
+        shutil.rmtree(work)
     print("all passed" if ok else "FAILED")
     return 0 if ok else 1
 

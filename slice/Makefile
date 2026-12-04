@@ -49,3 +49,5 @@ clean:
 	rm -rf $(BUILD)
 
 .PHONY: all run test clean
+.SECONDARY:
+.DELETE_ON_ERROR:

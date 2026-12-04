@@ -5,12 +5,12 @@ Removes the loop's check that the agent renewed its command within STALE_PERIODS
 diff -ru a/src/control.c b/src/control.c
 --- a/src/control.c
 +++ b/src/control.c
-@@ -84,7 +84,7 @@
+@@ -92,7 +92,7 @@
      } else if (command_age < STALE_PERIODS) {
          command_age++;
      }
 -    bool fresh = have_command && command_age < STALE_PERIODS;
 +    bool fresh = have_command;
  
-     a.decided = rdtime();
      if (have_lease && have_state && fresh && permitted(&l, &c, s.position, a.decided)) {
+         a.kind = MOVE;

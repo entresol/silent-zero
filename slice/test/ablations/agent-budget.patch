@@ -5,7 +5,7 @@ Gives the agent a full budget (budget = period). Scenario 3 must fail.
 diff -ru a/slice.system b/slice.system
 --- a/slice.system
 +++ b/slice.system
-@@ -21,7 +21,7 @@
+@@ -23,7 +23,7 @@
  
          <!-- Untrusted. Its faults go to the broker, its parent. Above the loop on purpose: only its budget keeps the
               loop on time. -->
@@ -13,4 +13,4 @@ diff -ru a/slice.system b/slice.system
 +        <protection_domain name="agent" id="0" priority="251" budget="10000" period="10000">
              <program_image path="agent.elf" />
              <map mr="command" vaddr="0x2002000" perms="rw" setvar_vaddr="command_slot" />
-         </protection_domain>
+             <map mr="state" vaddr="0x2004000" perms="r" setvar_vaddr="state_slot" />

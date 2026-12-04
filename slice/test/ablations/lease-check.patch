@@ -5,7 +5,7 @@ Removes the loop's check that the setpoint lies inside the lease, in range and s
 diff -ru a/src/control.c b/src/control.c
 --- a/src/control.c
 +++ b/src/control.c
-@@ -60,8 +60,6 @@
+@@ -67,8 +67,6 @@
          return false;
      if (now >= l->end)
          return false;

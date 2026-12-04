@@ -5,7 +5,7 @@ Removes the loop's check against the fixed envelope. Scenario 8 must fail.
 diff -ru a/src/control.c b/src/control.c
 --- a/src/control.c
 +++ b/src/control.c
-@@ -62,8 +62,6 @@
+@@ -69,8 +69,6 @@
          return false;
      if (c->setpoint < l->min || c->setpoint > l->max || step > l->vmax)
          return false;
