@@ -44,12 +44,12 @@ void notified(microkit_channel ch)
         return;
     last_seq = seq;
 
-    struct trace_entry *e = &trace->entries[trace->count % TRACE_CAPACITY];
+    struct trace_entry *e = &trace->entries[trace->header.count % TRACE_CAPACITY];
     e->actuation = a;
     e->received = rdtime();
     e->before = position;
     __atomic_thread_fence(__ATOMIC_SEQ_CST);
-    trace->count++;
+    trace->header.count++;
 
     if (a.kind == MOVE)
         position = a.setpoint;

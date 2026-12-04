@@ -65,9 +65,15 @@ struct state {
     int64_t velocity; /* milliradians per period */
 };
 
+_Static_assert(sizeof(struct lease) % 8 == 0 && sizeof(struct command) % 8 == 0 && sizeof(struct actuation) % 8 == 0
+                   && sizeof(struct state) % 8 == 0,
+               "slots are copied in 64-bit words");
+
 /*
- * The plant's record of every actuation it received, in a region only the plant maps; the harness reads it from
- * the guest's memory after a run. The region's physical address is fixed in slice.system.
+ * Records the harness reads from the guest's memory after a run, from regions at physical addresses fixed in
+ * slice.system: the plant's record of every actuation it acted on, and the broker's ledger of what it granted. No
+ * other protection domain maps them, so nothing the agent does can forge the evidence. Each region starts with a
+ * count, padded to one entry; the entries form a ring.
  */
 struct trace_entry {
     struct actuation actuation;
@@ -75,13 +81,41 @@ struct trace_entry {
     int64_t before;    /* the plant's position when the actuation arrived */
 };
 
+enum ledger_event {
+    GRANT = 1, /* a new lease, which replaces the current one */
+    REVOKE,    /* the current lease ended early */
+    FAULT,     /* the agent faulted and was stopped */
+};
+
+struct ledger_entry {
+    uint64_t event;
+    uint64_t time; /* rdtime ticks */
+    struct lease lease;
+};
+
+#define RECORD_SIZE 64
 #define TRACE_SIZE 0x20000
-#define TRACE_CAPACITY (TRACE_SIZE / sizeof(struct trace_entry) - 1)
+#define LEDGER_SIZE 0x10000
+
+_Static_assert(sizeof(struct trace_entry) == RECORD_SIZE, "the harness reads 64-byte trace entries");
+_Static_assert(sizeof(struct ledger_entry) == RECORD_SIZE, "the harness reads 64-byte ledger entries");
+
+struct record_header {
+    uint64_t count;
+    uint64_t reserved[RECORD_SIZE / sizeof(uint64_t) - 1];
+};
+
+#define TRACE_CAPACITY (TRACE_SIZE / RECORD_SIZE - 1)
+#define LEDGER_CAPACITY (LEDGER_SIZE / RECORD_SIZE - 1)
 
 struct trace {
-    uint64_t count;
-    uint64_t pad[SLOT_WORDS(struct trace_entry) - 1];
+    struct record_header header;
     struct trace_entry entries[TRACE_CAPACITY];
+};
+
+struct ledger {
+    struct record_header header;
+    struct ledger_entry entries[LEDGER_CAPACITY];
 };
 
 /* Protected calls from the agent to the broker. */

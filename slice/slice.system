@@ -11,13 +11,15 @@
     <memory_region name="command" size="0x1000" />
     <memory_region name="actuation" size="0x1000" />
     <memory_region name="state" size="0x1000" />
-    <!-- Fixed in RAM so that the harness finds the plant's trace in the guest's physical memory. -->
+    <!-- Fixed in RAM so that the harness finds the plant's trace and the broker's ledger in the guest's memory. -->
     <memory_region name="trace" size="0x20000" phys_addr="0xa0000000" />
+    <memory_region name="ledger" size="0x10000" phys_addr="0xa0020000" />
 
     <!-- Grants leases. Passive: it runs on the scheduling context of the agent that calls it or faults. -->
     <protection_domain name="broker" priority="252" passive="true">
         <program_image path="broker.elf" />
         <map mr="lease" vaddr="0x2001000" perms="rw" setvar_vaddr="lease_slot" />
+        <map mr="ledger" vaddr="0x2100000" perms="rw" setvar_vaddr="ledger_base" />
 
         <!-- Untrusted. Its faults go to the broker, its parent. Above the loop on purpose: only its budget keeps the
              loop on time. -->
