@@ -1,0 +1,16 @@
+SPDX-License-Identifier: BSD-2-Clause
+
+Removes the loop's check that the agent renewed its command within STALE_PERIODS. Scenario 6 must fail.
+
+diff -ru a/src/control.c b/src/control.c
+--- a/src/control.c
++++ b/src/control.c
+@@ -92,7 +92,7 @@
+     } else if (command_age < STALE_PERIODS) {
+         command_age++;
+     }
+-    bool fresh = have_command && command_age < STALE_PERIODS;
++    bool fresh = have_command;
+ 
+     if (have_lease && have_state && fresh && permitted(&l, &c, s.position, a.decided)) {
+         a.kind = MOVE;

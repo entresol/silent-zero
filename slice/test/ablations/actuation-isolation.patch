@@ -1,0 +1,15 @@
+SPDX-License-Identifier: BSD-2-Clause
+
+Maps the actuation slot into the agent, where scenario 5 writes. Scenario 5 must fail.
+
+diff -ru a/slice.system b/slice.system
+--- a/slice.system
++++ b/slice.system
+@@ -27,6 +27,7 @@
+             <program_image path="agent.elf" />
+             <map mr="command" vaddr="0x2002000" perms="rw" setvar_vaddr="command_slot" />
+             <map mr="state" vaddr="0x2004000" perms="r" setvar_vaddr="state_slot" />
++            <map mr="actuation" vaddr="0x3000000" perms="rw" />
+         </protection_domain>
+     </protection_domain>
+ 

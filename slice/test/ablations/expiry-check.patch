@@ -1,0 +1,16 @@
+SPDX-License-Identifier: BSD-2-Clause
+
+Removes the loop's check that the lease has not ended by its own clock. Scenario 4 must fail.
+
+diff -ru a/src/control.c b/src/control.c
+--- a/src/control.c
++++ b/src/control.c
+@@ -65,8 +65,6 @@
+ 
+     if (l->id == 0 || c->lease != l->id || l->joint != JOINT)
+         return false;
+-    if (now >= l->end)
+-        return false;
+     if (c->setpoint < l->min || c->setpoint > l->max || step > l->vmax)
+         return false;
+     if (c->setpoint < ENV_MIN || c->setpoint > ENV_MAX || step > ENV_VMAX)

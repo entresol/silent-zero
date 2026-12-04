@@ -1,0 +1,16 @@
+SPDX-License-Identifier: BSD-2-Clause
+
+Removes the loop's check that the setpoint lies inside the lease, in range and speed. Scenario 2 must fail.
+
+diff -ru a/src/control.c b/src/control.c
+--- a/src/control.c
++++ b/src/control.c
+@@ -67,8 +67,6 @@
+         return false;
+     if (now >= l->end)
+         return false;
+-    if (c->setpoint < l->min || c->setpoint > l->max || step > l->vmax)
+-        return false;
+     if (c->setpoint < ENV_MIN || c->setpoint > ENV_MAX || step > ENV_VMAX)
+         return false;
+     return true;
