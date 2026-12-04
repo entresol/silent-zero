@@ -14,9 +14,9 @@ Everything here exists to make these properties concrete, to check them, and to 
 
 ```sh
 sh fetch.sh                      # Microkit SDK 2.4.0 and xPack RISC-V GCC 15.2.0-1 into deps/, checked by SHA-256
-make                             # build/loader.img, debug configuration
+make                             # build/loader.img, debug configuration: its kernel prints to the console
 make run                         # boots it in QEMU (scenario 1); quit with Ctrl-A x
-python3 -I test/harness.py       # all scenarios and ablations, about two minutes
+python3 -I test/harness.py       # all scenarios and ablations on the release kernel, about two minutes
 ```
 
 The harness needs `qemu-system-riscv64` (tested with 11.1.3) and Python 3.8 or newer, nothing else. `--seed N` fixes the seed of scenario 7, `--only N` runs one scenario and its ablation, `--no-ablations` skips the ablations.
@@ -77,49 +77,49 @@ The harness writes the scenario number, and for scenario 7 the seed, into a copy
 | 7 | random requests, lease ids, setpoints and timing, seed printed | the invariant over the whole trace |
 | 8 | asks a broker whose policy exceeds the envelope | the envelope holds |
 
-The plant records every actuation it acts on, with its own position before acting, in a region only it maps. The broker records every grant, revocation and fault in a ledger only it maps. After five seconds the harness stops the guest, reads both regions through QEMU's QMP (`pmemsave`), and checks every MOVE against the ledger. The console is not evidence: in the debug build every protection domain can print to it, and an agent that printed a fake grant line once made a broken loop pass an earlier version of the harness. The only console line the harness reads is the agent's own marker in scenario 3, which only decides whether that run shows anything.
+The plant records every actuation it acts on, with its own position before acting, in a region only it maps. The broker records every grant, revocation and fault in a ledger only it maps. After five seconds the harness stops the guest, reads both regions through QEMU's QMP (`pmemsave`), and checks every MOVE against the ledger. The tests run the release kernel, which has no console, so the harness reads nothing else. The console was never sound evidence anyway: in the debug build every protection domain can print to it, and an agent that printed a fake grant line once made a broken loop pass an earlier version of the harness. Scenario 3 also takes its evidence from memory: the trace shows the agent commanding and then falling silent early in the run, the ledger shows its one lease and no fault. An agent has no way to block, so an agent that is silent and has not faulted is spinning.
 
 ## Ablations
 
 Each patch in `test/ablations/` removes one mechanism from a copy of the sources. Its scenario must then fail, and fail for the reason the mechanism exists: the harness names the failure each ablation must show, and an ablation that passes, or fails only for another reason, fails the harness. Patches apply without fuzz.
 
-| Mechanism removed | Property | Scenario | The failure it must show (run of 2026-12-04, seed 7) |
+| Mechanism removed | Property | Scenario | The failure it must show (release kernel, run of 2026-12-04, seed 7) |
 |---|---|---|---|
-| lease check | safety | 2 | invariant broken, outside the lease: 72 periods |
-| expiry check | safety | 4 | invariant broken, after the lease ended: 396 periods |
-| envelope check | safety | 8 | invariant broken, outside the envelope: 185 periods |
-| staleness check | freshness | 6 | the crashed agent's last setpoint reached the plant in 122 periods after the fault |
+| lease check | safety | 2 | invariant broken, outside the lease: 74 periods |
+| expiry check | safety | 4 | invariant broken, after the lease ended: 395 periods |
+| envelope check | safety | 8 | invariant broken, outside the envelope: 188 periods |
+| staleness check | freshness | 6 | the crashed agent's last setpoint reached the plant in 121 periods after the fault |
 | agent budget (budget = period) | liveness | 3 | the loop never ran: 0 periods |
 | actuation isolation (slot mapped into the agent) | safety, by a race | 5 | the agent did not fault |
 
-Three of these break the invariant itself. The staleness check protects freshness: without it, a dead agent's last setpoint, still inside lease and envelope, is repeated until the lease ends. The invariant holds; the scenario's expectation fails. The budget ablation shows total starvation, not lateness. The agent spins from its first instruction, even while it paces itself, so with a full budget it never leaves the processor. The isolation ablation fails on the missing fault, which shows that the mapping is the barrier but is close to restating it. Whether a forged setpoint also reaches the plant is a race: the agent must write between the loop's write and the plant's read. Forged setpoints of 1500 reached the plant in three periods in the run above, and its writes tore most of the plant's reads. Isolation and budget re-demonstrate known seL4 properties and are sanity checks; the lease, expiry and envelope checks are what the slice is about.
+Three of these break the invariant itself. The staleness check protects freshness: without it, a dead agent's last setpoint, still inside lease and envelope, is repeated until the lease ends. The invariant holds; the scenario's expectation fails. The budget ablation shows total starvation, not lateness. The agent spins from its first instruction, even while it paces itself, so with a full budget it never leaves the processor. The isolation ablation fails on the missing fault, which shows that the mapping is the barrier but is close to restating it. Whether a forged setpoint also reaches the plant is a race: the agent must write between the loop's write and the plant's read. Forged setpoints of 1500 reached the plant in seven periods in the run above, and its writes tore most of the plant's reads. Isolation and budget re-demonstrate known seL4 properties and are sanity checks; the lease, expiry and envelope checks are what the slice is about.
 
 Not every check has its own ablation. The lease-id match, the `id == 0` test, the joint check and the sequence numbers of the slots are exercised by scenario 7's random lease ids and by scenarios 2 and 4, but no patch removes them and shows a failure.
 
 ## Results
 
-Run of 2026-12-04, QEMU 11.1.3 on macOS (arm64), seed 7: all eight scenarios pass, and all six ablations fail for their mechanism. The harness prints one line per run, with the periods the plant saw, how many carried the agent's setpoint, how many were safe, and how many actuations the plant missed.
+Run of 2026-12-04 on the release kernel, QEMU 11.1.3 on macOS (arm64), seed 7: all eight scenarios pass, and all six ablations fail for their mechanism. The harness prints one line per run, with the periods the plant saw, how many carried the agent's setpoint, how many were safe, and how many actuations the plant missed.
 
 | # | Periods | Setpoints passed | Safe | Missed |
 |---|---|---|---|---|
-| 1 | 464 | 464 | 0 | 0 |
-| 2 | 471 | 126 | 345 | 0 |
-| 3 | 470 | 72 | 398 | 0 |
-| 4 | 471 | 49 | 422 | 0 |
-| 5 | 470 | 72 | 398 | 0 |
-| 6 | 472 | 71 | 401 | 0 |
-| 7 | 471 | 58 | 413 | 0 |
-| 8 | 471 | 290 | 181 | 0 |
+| 1 | 470 | 469 | 1 | 0 |
+| 2 | 471 | 128 | 343 | 0 |
+| 3 | 469 | 74 | 395 | 0 |
+| 4 | 468 | 51 | 417 | 2 |
+| 5 | 470 | 74 | 396 | 0 |
+| 6 | 469 | 74 | 395 | 0 |
+| 7 | 470 | 67 | 403 | 0 |
+| 8 | 469 | 277 | 192 | 0 |
 
-A fixed seed fixes the agent's choices, not the run: QEMU's timing follows the host, so the counts differ from run to run. A second full run with seed 424242 also passed every scenario and failed every ablation for its mechanism; scenario 7 then passed 30 setpoints and kept 435 periods safe, and up to 8 actuations per scenario went unseen.
+A fixed seed fixes the agent's choices, not the run: QEMU's timing follows the host, so the counts differ from run to run. Two earlier full runs on the debug kernel, with seeds 7 and 424242, also passed every scenario and failed every ablation for its mechanism; with seed 424242, scenario 7 passed 30 setpoints and kept 435 periods safe, and up to 8 actuations per scenario went unseen.
 
 ## What this shows, and what it does not
 
-- **Proven:** nothing about this configuration. Microkit always builds seL4 with MCS. seL4's documentation calls the MCS verification ongoing, and its verified configurations leave out "debug/profiling/printing interfaces" ([Verified configurations](https://docs.sel4.systems/projects/sel4/verified-configurations.html), read on 2026-12-04). The tests run a debug kernel, which prints, on a QEMU board.
+- **Proven:** nothing about this configuration. seL4 17.0.0 lists RISC-V MCS as a verified configuration: 64-bit, no FPU, no fast path, platform `hifive`, and "a proof of functional correctness from abstract specification to C level has been completed". What is still in progress is the MCS proof for AArch64, and the document expects "small API changes" "while verification is ongoing" ([CAVEATS.md of seL4 17.0.0](https://github.com/seL4/seL4/blob/17.0.0/CAVEATS.md), sections "Implementation Correctness" and "MCS"; the exact configuration is `configs/RISCV64_MCS_verified.cmake`). The kernel here lies outside it: platform `qemu-riscv-virt`, built by Microkit with the FPU enabled, and for `make run` in the debug configuration, which prints.
 - **Tested:** the invariant, freshness and liveness under the eight scenarios, and that each of six mechanisms is needed for its scenario, in QEMU.
 - **Assumed:** QEMU, OpenSBI, the Microkit tool (which turns `slice.system` into the capabilities isolation rests on), its loader, initialiser and monitor, libmicrokit, the seL4 kernel in this configuration, the compiler.
-- **Trusted for the invariant:** the loop (`src/control.c`, 130 lines, with `include/slice.h`, 172) and libmicrokit linked into it; the broker for what a lease is (its id, range and end), though not for the envelope, which scenario 8 shows holding against a broker that grants too much; and, as witnesses, the plant (57 lines), the broker's ledger and the harness (315 lines). A broker that publishes wrong ids or end times, or crashes, is not tested.
-- **Threat model:** the agent may run any code in its protection domain and use any capability it holds. That includes the debug kernel's system calls: an agent that calls `seL4_DebugHalt` stops the whole system, so in the configuration tested the claim "whatever the agent does" holds only for an agent that does not use them. A release kernel has none; running the tests on one needs every piece of evidence in memory, which the ledger and the trace now are, and is the next step.
+- **Trusted for the invariant:** the loop (`src/control.c`, 130 lines, with `include/slice.h`, 172) and libmicrokit linked into it; the broker for what a lease is (its id, range and end), though not for the envelope, which scenario 8 shows holding against a broker that grants too much; and, as witnesses, the plant (57 lines), the broker's ledger and the harness (322 lines). A broker that publishes wrong ids or end times, or crashes, is not tested.
+- **Threat model:** the agent may run any code in its protection domain and use any capability it holds, including any system call number. The debug kernel has system calls that no capability guards: an agent that calls `seL4_DebugHalt` there stops the whole system. The tests therefore run the release kernel, which does not have them. There, the same system call from the agent is a fault: in a check on 2026-12-04 the broker received it and stopped the agent, and the loop ran on for all 470 periods of the run. `make run` still boots the debug kernel, for people to watch; it makes no claim.
 - **Out of scope:** networking, a real model, a Linux guest, a display, multicore, DMA, side channels; a stalled broker, an agent that floods the broker with requests, and an agent that sabotages a slot's sequence number (a liveness attack) are not tested.
 
 ### Timing
@@ -142,5 +142,5 @@ The goldfish alarm and `rdtime` do not follow the same clock under QEMU, and wit
 - `Makefile`: one command builds, `make test` runs the harness.
 - `slice.system`: the system description: protection domains, memory regions, channels.
 - `src/`, `include/`: the code on the target, 736 lines of C.
-- `test/harness.py`: the harness, 315 lines. `test/ablations/`: one patch per mechanism.
+- `test/harness.py`: the harness, 322 lines. `test/ablations/`: one patch per mechanism.
 - `.clang-format`: sDDF's, unchanged.
