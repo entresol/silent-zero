@@ -1,8 +1,8 @@
 #!/bin/sh
 # SPDX-License-Identifier: BSD-2-Clause
-# Fetches what the slice is built with, at fixed versions, into deps/: the seL4 Microkit SDK, the xPack RISC-V GCC
-# and the sDDF sources. Tarballs are checked against their SHA-256, the sources against their commit. Nothing is
-# installed outside deps/ and nothing in deps/ is changed.
+# Fetches what the slice is built with, at fixed versions, into deps/: the seL4 Microkit SDK and the xPack RISC-V GCC.
+# Both tarballs are checked against their SHA-256. Nothing is installed outside deps/ and nothing in deps/ is
+# changed.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 deps="$here/deps"
@@ -32,20 +32,8 @@ tarball() {
 	echo "$1 $3"
 }
 
-# name, repository, commit
-source_at() {
-	dir="$deps/$1"
-	[ -d "$dir/.git" ] || { git init -q "$dir"; git -C "$dir" remote add origin "$2"; }
-	git -C "$dir" fetch -q --depth 1 origin "$3"
-	git -C "$dir" checkout -q --detach FETCH_HEAD
-	test "$(git -C "$dir" rev-parse HEAD)" = "$3" || { echo "$1: not at $3" >&2; exit 1; }
-	test -z "$(git -C "$dir" status --porcelain)" || { echo "$1: has local changes" >&2; exit 1; }
-	echo "$1 $3"
-}
-
 tarball microkit-sdk \
 	"https://github.com/seL4/microkit/releases/download/2.4.0/microkit-sdk-2.4.0-$sdk.tar.gz" "$sdk_sha"
 tarball riscv-gcc \
 	"https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases/download/v15.2.0-1/xpack-riscv-none-elf-gcc-15.2.0-1-$gcc.tar.gz" \
 	"$gcc_sha"
-source_at sddf https://github.com/au-ts/sddf.git 2b658c263cbc5e4746baeca21443c73eaba8780a
