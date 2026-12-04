@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: BSD-2-Clause
+#
+# make          builds build/loader.img (debug configuration; release prints nothing, and the tests read the console)
+# make run      boots it in QEMU
+# make test     runs every scenario and every ablation (test/harness.py)
+#
+# The toolchain comes from fetch.sh into deps/.
+
+SDK := deps/microkit-sdk
+BOARD := qemu_virt_riscv64
+CONFIG := debug
+BUILD := build
+BOARD_DIR := $(SDK)/board/$(BOARD)/$(CONFIG)
+CROSS := deps/riscv-gcc/bin/riscv-none-elf-
+
+CC := $(CROSS)gcc
+LD := $(CROSS)ld
+CFLAGS := -nostdlib -ffreestanding -g -O2 -Wall -Wextra -Werror -march=rv64imafdc_zicsr_zifencei -mabi=lp64d \
+	-Iinclude -I$(BOARD_DIR)/include
+# The xPack linker defaults to 32-bit RISC-V.
+LDFLAGS := -m elf64lriscv -L$(BOARD_DIR)/lib
+LIBS := -lmicrokit -Tmicrokit.ld
+
+PDS := control
+ELFS := $(PDS:%=$(BUILD)/%.elf)
+
+all: $(BUILD)/loader.img
+
+$(BUILD)/%.o: src/%.c include/*.h Makefile | $(BUILD)
+	$(CC) -c $(CFLAGS) $< -o $@
+
+$(BUILD)/%.elf: $(BUILD)/%.o
+	$(LD) $(LDFLAGS) $< $(LIBS) -o $@
+
+$(BUILD)/loader.img: $(ELFS) slice.system
+	$(SDK)/bin/microkit slice.system --search-path $(BUILD) --board $(BOARD) --config $(CONFIG) \
+		-o $@ -r $(BUILD)/report.txt
+
+$(BUILD):
+	mkdir -p $@
+
+run: $(BUILD)/loader.img
+	qemu-system-riscv64 -machine virt -nographic -serial mon:stdio -m size=2G -kernel $<
+
+test: $(ELFS)
+	python3 -I test/harness.py
+
+clean:
+	rm -rf $(BUILD)
+
+.PHONY: all run test clean

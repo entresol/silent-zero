@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     SPDX-License-Identifier: BSD-2-Clause
+
+     The slice on qemu_virt_riscv64. Each slot has one writer; the mappings below are the only way any protection
+     domain can reach another's data or the hardware.
+-->
+<system>
+    <memory_region name="rtc" size="0x1000" phys_addr="0x101000" />
+    <memory_region name="lease" size="0x1000" />
+    <memory_region name="command" size="0x1000" />
+    <memory_region name="actuation" size="0x1000" />
+    <memory_region name="state" size="0x1000" />
+
+    <!-- The loop: periodic, paced by the goldfish RTC (IRQ 11), which only it can reach. -->
+    <protection_domain name="control" priority="250" budget="2000" period="10000">
+        <program_image path="control.elf" />
+        <map mr="rtc" vaddr="0x2000000" perms="rw" cached="false" setvar_vaddr="rtc_base" />
+        <map mr="lease" vaddr="0x2001000" perms="r" setvar_vaddr="lease_slot" />
+        <map mr="command" vaddr="0x2002000" perms="r" setvar_vaddr="command_slot" />
+        <map mr="actuation" vaddr="0x2003000" perms="rw" setvar_vaddr="actuation_slot" />
+        <map mr="state" vaddr="0x2004000" perms="r" setvar_vaddr="state_slot" />
+        <irq irq="11" id="0" />
+    </protection_domain>
+</system>
