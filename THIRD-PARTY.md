@@ -26,9 +26,11 @@ seL4 licenses kernel code under GPL-2.0 and user-level code under BSD-2-Clause. 
 
 | Tool | Version | Licence | What for |
 | --- | --- | --- | --- |
-| QEMU | 11.1.3 | GPL-2.0 (QEMU's own terms) | the emulated HiFive Unleashed and `virt` machines |
+| QEMU | 11.1.3 | GPL-2.0 (QEMU's own terms) | the emulated HiFive Unleashed and `virt` machines; the slice and its tests |
 | OpenSBI | v1.8.1, as built into QEMU (`-bios default`) | BSD-2-Clause | firmware in machine mode before our loader; comes with QEMU, not with us |
-| xPack RISC-V GCC | 15.2.0-1 | GPL-3.0 with GCC runtime library exception | compiler and linker; `libgcc.a` is linked into the `virt` build of the loader, which the runtime library exception permits |
+| xPack RISC-V GCC | 15.2.0-1 | GPL-3.0 with GCC runtime library exception | compiler and linker; `libgcc.a` is linked into the `virt` build of the loader, which the runtime library exception permits; also builds the slice |
+| seL4 Microkit SDK | 2.4.0 (seL4 17.0.0), fetched by `slice/fetch.sh`, checked by SHA-256 | per file, as its SPDX header says: BSD-2-Clause for code, CC-BY-SA-4.0 for documentation, GPL-2.0-only for the seL4 kernel | building and booting the slice; not in this repository |
+| sDDF `.clang-format` | [github.com/au-ts/sddf](https://github.com/au-ts/sddf), copied unchanged to `slice/.clang-format`, copyright UNSW | BSD-2-Clause | the slice's code style |
 | CMake, Ninja, Python packages of the seL4 build | pinned in `loader/sel4-demo/requirements.txt` | their own | building seL4 |
 | pandoc, LaTeX, Pillow, fontTools, ffmpeg | as installed | their own | building the paper and the page, rasterising glyphs, rendering the video |
 

@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-04 · Project
+
+The first slice of the system runs, in `slice/`: four protection domains on seL4 Microkit in QEMU (RISC-V). An untrusted agent asks a broker for a lease, bounded authority over one simulated joint in range, speed and time, and writes setpoints. A periodic control loop has the last word: it passes a setpoint to the joint only while a lease it has checked against its own clock covers it and the fixed safety envelope allows it, and sends the safe command otherwise. A harness checks that invariant over the joint's own record in eight scenarios (among them an agent that spins, crashes, writes where it must not, or acts at random, and a broker that grants too much), and six ablations show that each mechanism is needed: with one removed, its scenario fails. Tested in QEMU, not proven; the kernel configuration Microkit builds is not the one the seL4 proofs cover, and QEMU says nothing about timing.
+
 ## 2026-12-04 · Site
 
 Wiki: six sources worked in (the intent-to-execution integrity position paper, the AGATE provenance gate, Evolution Under Fire, SafeVLA-Bench, and from the backlog the Android permissions study and the correctness study of verified distributed systems), six source pages created, none held back as drafted. Changed in substance: the pages on prompt injection and information-flow control (what agent defences leave open and what they cost), AGATE (a second system of the same name), the safety path (task success says little about safety), and the notes on seams in the pages on functional correctness, the static system and drivers. No new lexicon terms.
