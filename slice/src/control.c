@@ -37,6 +37,7 @@ static uint64_t deadline; /* RTC time at which the current period ends */
 static uint64_t period;
 static uint64_t command_seq;               /* sequence number of the newest command seen */
 static uint64_t command_age = STALE_PERIODS; /* periods since it changed */
+static struct actuation last;                /* the actuation sent in the previous period */
 
 static uint64_t rtc_now(void)
 {
@@ -51,10 +52,16 @@ static void rtc_arm(uint64_t at)
     rtc[RTC_ALARM_LOW] = (uint32_t)at; /* writing the low half sets the alarm */
 }
 
-/* May the setpoint pass, given the lease the broker published and the plant's position? */
+/*
+ * May the setpoint pass, given the lease the broker published and the plant's position? The plant may not yet have
+ * reported acting on the previous actuation, so a step is measured from both positions it can be in.
+ */
 static bool permitted(const struct lease *l, const struct command *c, int64_t position, uint64_t now)
 {
     uint64_t step = distance(c->setpoint, position);
+
+    if (last.kind == MOVE && distance(c->setpoint, last.setpoint) > step)
+        step = distance(c->setpoint, last.setpoint);
 
     if (l->id == 0 || c->lease != l->id || l->joint != JOINT)
         return false;
@@ -72,7 +79,8 @@ static void decide(uint64_t late)
     struct lease l;
     struct command c;
     struct state s;
-    struct actuation a = { .period = period, .kind = HOLD, .late = late };
+    /* The decision time comes first: a lease revoked after it was still valid when the loop decided. */
+    struct actuation a = { .period = period, .kind = HOLD, .decided = rdtime(), .late = late };
     uint64_t seq;
     bool have_lease = slot_read((volatile uint64_t *)lease_slot, &l, SLOT_WORDS(l), &seq);
     bool have_state = slot_read((volatile uint64_t *)state_slot, &s, SLOT_WORDS(s), &seq);
@@ -86,7 +94,6 @@ static void decide(uint64_t late)
     }
     bool fresh = have_command && command_age < STALE_PERIODS;
 
-    a.decided = rdtime();
     if (have_lease && have_state && fresh && permitted(&l, &c, s.position, a.decided)) {
         a.kind = MOVE;
         a.setpoint = c.setpoint;
@@ -94,6 +101,7 @@ static void decide(uint64_t late)
     }
     slot_write((volatile uint64_t *)actuation_slot, &a, SLOT_WORDS(a));
     microkit_notify(PLANT);
+    last = a;
 }
 
 void init(void)
