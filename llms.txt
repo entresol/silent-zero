@@ -34,7 +34,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 ## Concepts
 
 - [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md): slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison, a split of slow meaning from fast actions; no bound on delay.
-- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md): designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel.
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md): designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring.
 - [AI vulnerability discovery](https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html.md): AI models finding software flaws at scale: DARPA’s challenge and Anthropic’s figures, the bottleneck moving to patching.
 - [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md): a part that may fail in any way, lying included: what Lamport’s article proves and why Silent Zero does not answer with votes.
 - [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md): a program misusing one party’s authority for another’s request; capabilities as the remedy.
@@ -45,9 +45,9 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md): each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG’s PC layout.
 - [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md): new code in Rust instead of C: Android’s memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base.
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md): software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks.
-- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md): the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor’s guide to OWASP’s MCP list; a late-2025 survey; GAAP builds on its structure.
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md): the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor’s guide to OWASP’s MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025.
 - [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md): references that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model.
-- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md): instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component’s runtime feedback.
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md): instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component’s runtime feedback; a kernel-enforced limit on AgentDojo, 48 to 7 per cent.
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md): machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent’s compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent’s ANF proof for CertiCoq; R2C2’s translation proofs.
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md): the mechanism that checks every access: Anderson’s 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today’s agent proxies.
 - [RISC-V](https://silentzero.ooo/wiki/concepts/risc-v.html.md): the open instruction set: what is open (the ISA) and what need not be (cores, chips, boards); privilege levels and the SBI.
@@ -90,7 +90,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md): the Linux real-time configuration: preemptible kernel, threaded interrupts; no latency bound stated.
 - [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md): commercial microkernel RTOS, the safety side of Halos on IGX Thor; leader in an analyst’s ranking for robot safety.
 - [Raspberry Pi](https://silentzero.ooo/wiki/systems/raspberry-pi.html.md): the pib’s board: closed ROM and EEPROM boot, secure-boot key in OTP on the Pi 4, seL4 verified without MCS.
-- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): the verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases.
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): the verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator.
 - [SiFive and the HiFive boards](https://silentzero.ooo/wiki/systems/sifive-hifive.html.md): SiFive and its boards: the discontinued HiFive Unleashed with seL4’s MCS proof, the HiFive Premier P550 one can buy.
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md): vision of an OS that verifies AI-written logic before its intents run, above a verified kernel; no implementation reported.
 - [Trusted Firmware-A](https://silentzero.ooo/wiki/systems/tf-a.html.md): Arm’s reference firmware; BL31 stays resident at EL3 below the kernel.
@@ -130,6 +130,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [Anytime-valid monitoring of learned barrier certificates](https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html.md)
 - [Apple: boot process for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-boot-apple-silicon.html.md)
 - [Apple: Startup Disk security policy control for a Mac with Apple silicon](https://silentzero.ooo/wiki/sources/nd-apple-startup-disk-policy.html.md)
+- [Apple: the XNU kernel source, README](https://silentzero.ooo/wiki/sources/nd-apple-xnu-kernel-source.html.md)
 - [ARSENAL](https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html.md) (Lide 2026)
 - [asynchronous inference methods for VLAs, compared](https://silentzero.ooo/wiki/sources/2026-agouzoul-understanding-asynchronous-inference.html.md) (Agouzoul 2026)
 - [Atmosphere, practical verified kernels with Rust and Verus](https://silentzero.ooo/wiki/sources/2025-chen-atmosphere-practical-verified.html.md) (Chen et al. 2025)
@@ -141,6 +142,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [Caliptra](https://silentzero.ooo/wiki/sources/nd-caliptra.html.md)
 - [CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md) (Nikolaou et al. 2026)
 - [Can CaMeLs Talk?](https://silentzero.ooo/wiki/sources/2026-peters-gill-can-camels.html.md) (Peters-Gill et al. 2026)
+- [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md) (Lu et al. 2026)
 - [CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md)
 - [Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md) (Chinaei 2026)
 - [CHERI is being standardised](https://silentzero.ooo/wiki/sources/2026-moore-cheri-is-being.html.md) (Moore 2026)
@@ -160,6 +162,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md) (Debenedetti et al. 2025)
 - [Dennis and Van Horn: Programming Semantics for Multiprogrammed Computations (1966)](https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html.md)
 - [DICE\*, a Formally Verified Implementation of DICE Measured Boot](https://silentzero.ooo/wiki/sources/2021-tao-dice-formally-verified.html.md) (Tao et al. 2021)
+- [donating the Model Context Protocol to the Agentic AI Foundation](https://silentzero.ooo/wiki/sources/2025-anthropic-donating-model-context.html.md) (Anthropic 2025)
 - [Evolution Under Fire, evolving agent safety harnesses](https://silentzero.ooo/wiki/sources/2026-wang-evolution-under-fire.html.md) (Wang et al. 2026)
 - [Execution Containers, policy-driven containment for AI agents](https://silentzero.ooo/wiki/sources/2026-microsoft-execution-containers-policy-driven.html.md) (Microsoft 2026)
 - [Fast, Secure, Adaptable: LionsOS Design, Implementation and Performance](https://silentzero.ooo/wiki/sources/2025-heiser-fast-secure-adaptable.html.md) (Heiser et al. 2025)
@@ -190,6 +193,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [limitations on formal verification for AI safety](https://silentzero.ooo/wiki/sources/2024-dickson-limitations-formal-verification.html.md) (Dickson 2024)
 - [Linux kernel documentation: Landlock](https://silentzero.ooo/wiki/sources/nd-linux-landlock-unprivileged-access.html.md)
 - [Linux kernel documentation: real-time preemption](https://silentzero.ooo/wiki/sources/nd-linux-real-time-preemption.html.md)
+- [Linux, soon to weigh 40 million lines of code](https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html.md) (Leemhuis 2025)
 - [LinuxBoot: the project page](https://silentzero.ooo/wiki/sources/nd-linuxboot.html.md)
 - [m1n1: the Asahi Linux bootloader for Apple silicon](https://silentzero.ooo/wiki/sources/nd-asahi-m1n1.html.md)
 - [machine-generated proofs for a verified compiler](https://silentzero.ooo/wiki/sources/2026-paraskevopoulou-machine-generated-machine.html.md) (Paraskevopoulou 2026)
@@ -256,6 +260,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md)
 - [SYSGO: PikeOS safety certification](https://silentzero.ooo/wiki/sources/nd-sysgo-safety-certification.html.md)
 - [Systematic Prevention of On-Core Timing Channels](https://silentzero.ooo/wiki/sources/2022-wistoff-systematic-prevention-core.html.md) (Wistoff et al. 2022)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md) (Alhindi 2026)
 - [TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md)
 - [the AOS reference architecture](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system.html.md) (Sharma and Shah 2026)
 - [The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md) (Nasr et al. 2026)

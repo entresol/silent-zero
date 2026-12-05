@@ -1,14 +1,14 @@
 ---
 type: concept
 status: reviewed
-sources: [2026-shen-mcp-38-comprehensive, 2026-maloyan-breaking-protocol-security, 2026-huang-model-context-protocol, 2026-zhang-agent-libos-runtime, 2026-li-pace-provenance-aware, 2026-owasp-owasp-mcp-top, 2025-gaire-systematization-knowledge-security, 2026-stanley-ai-agent-execution]
+sources: [2026-shen-mcp-38-comprehensive, 2026-maloyan-breaking-protocol-security, 2026-huang-model-context-protocol, 2026-zhang-agent-libos-runtime, 2026-li-pace-provenance-aware, 2026-owasp-owasp-mcp-top, 2025-gaire-systematization-knowledge-security, 2026-stanley-ai-agent-execution, 2025-anthropic-donating-model-context]
 glossary: Model Context Protocol (MCP)
-updated: 2026-12-02
+updated: 2026-12-05
 ---
 
 # Model Context Protocol
 
-An open protocol, introduced by Anthropic in November 2024, with which an AI application connects to external tools and data. A client inside a host application manages connections to servers; a server offers tools, resources and prompts over JSON-RPC, on a local pipe or over HTTP. The model chooses tools from the free-text descriptions the servers supply ([[2026-maloyan-breaking-protocol-security]], §II; [[2026-huang-model-context-protocol]], §1; [[2026-shen-mcp-38-comprehensive]], §2.2). The paper says it has been governed by the Agentic AI Foundation under the Linux Foundation since December 2025, citing an announcement this wiki has not yet worked in (paper, Section 3 and the table in Section 5), and describes a humanoid robot's agent moving its joints through MCP tools (Section 7).
+An open protocol, introduced by Anthropic in November 2024, with which an AI application connects to external tools and data. A client inside a host application manages connections to servers; a server offers tools, resources and prompts over JSON-RPC, on a local pipe or over HTTP. The model chooses tools from the free-text descriptions the servers supply ([[2026-maloyan-breaking-protocol-security]], §II; [[2026-huang-model-context-protocol]], §1; [[2026-shen-mcp-38-comprehensive]], §2.2). The paper says it has been governed by the Agentic AI Foundation under the Linux Foundation since December 2025, citing an announcement this wiki has not yet worked in (paper, Section 3 and the table in Section 5), and describes a humanoid robot's agent moving its joints through MCP tools (Section 7). Anthropic donated it in December 2025 to the Agentic AI Foundation, a directed fund under the Linux Foundation; the announcement says the governance model stays unchanged, and that the specification release of 25 November 2025 added server identity, asynchronous operations and statelessness ([[2025-anthropic-donating-model-context]], a vendor announcement).
 
 ## What the sources say about its security, November 2026
 

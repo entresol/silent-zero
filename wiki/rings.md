@@ -163,9 +163,9 @@ Foundations, history of the field, regulation, the robot. Needed for concept pag
 - [ ] 2017-tanenbaum-open-letter-intel
 - [x] 2012-felt-android-permissions-user
 - [x] 2017-fonseca-empirical-study-correctness
-- [ ] nd-apple-xnu-kernel-source
-- [ ] 2025-anthropic-donating-model-context
-- [ ] 2025-leemhuis-zahlen-bitte-linux
+- [x] nd-apple-xnu-kernel-source
+- [x] 2025-anthropic-donating-model-context
+- [x] 2025-leemhuis-zahlen-bitte-linux
 - [ ] 2023-eu-machinery-regulation-2023-1230
 - [ ] 2025-iso-iso-10218-2025
 - [ ] nd-tinkerforge-servo-bricklet-2

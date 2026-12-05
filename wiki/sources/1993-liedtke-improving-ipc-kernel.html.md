@@ -47,6 +47,7 @@ No design page is touched. The source is the performance background for the pape
 ## Related pages
 
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Apple: the XNU kernel source, README](https://silentzero.ooo/wiki/sources/nd-apple-xnu-kernel-source.html.md)
 - [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
 - [the Tanenbaum–Torvalds debate](https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html.md)
 - [Torvalds: the posting to comp.os.minix of 25 August 1991](https://silentzero.ooo/wiki/sources/1991-torvalds-posting-comp-os.html.md)

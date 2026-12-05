@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # zOS wiki
@@ -9,7 +9,7 @@ The catalogue of every page, with one line each. Read this first.
 
 ## zOS
 
-- [[kernel]] · seL4 with MCS as the zOS kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027. 22 sources.
+- [[kernel]] · seL4 with MCS as the zOS kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027. 26 sources.
 - [[static-system]] · one description, one image: what Microkit checks, what is not proved, and the run-time swap in LionsOS, the kernel underneath. 7 sources.
 - [[broker]] · the only component that hands out authority: capability patterns, CaMeL and FIDES, why model-based defences fail, three agent-OS designs for the same job, CaMeL between agents; nothing proven yet; the industry's agent sandboxes grant by resource; IntentCap and Agate are the nearest published neighbours; a budget for cumulative irreversible exposure. 35 sources.
 - [[real-time-loops]] · the loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, no proven bound yet. 21 sources.
@@ -24,8 +24,8 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 
 ## Systems
 
-- [[sel4]] · the verified microkernel zOS builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases. 18 sources.
-- [[microkit]] · the build system for static seL4 systems: protection domains, channels, budgets, one image. 7 sources.
+- [[sel4]] · the verified microkernel zOS builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator. 21 sources.
+- [[microkit]] · the build system for static seL4 systems: protection domains, channels, budgets, one image. 8 sources.
 - [[lionsos]] · static OS from small components on seL4 and Microkit; first driver verified; Summit 2026 talks on x86-64 VMs and driver specifications. 9 sources.
 - [[coreboot]] · open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot; Open Firmware and the TCG's PC profile. 13 sources.
 - [[heads]] · coreboot plus a Linux payload that measures into a TPM and checks boot files signed with the user's keys; tamper-evident, not tamper-proof. 2 sources.
@@ -72,7 +72,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[reference-monitor]] · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies. 3 sources.
 - [[byzantine-faults]] · a part that may fail in any way, lying included: what Lamport's article proves and why zOS does not answer with votes. 1 source.
 - [[confused-deputy]] · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources.
-- [[prompt-injection]] · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback. 20 sources.
+- [[prompt-injection]] · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback; a kernel-enforced limit on AgentDojo, 48 to 7 per cent. 21 sources.
 - [[verified-boot]] · each stage checks the next against a key the attacker cannot change; proofs about boot code so far. 6 sources.
 - [[measured-boot]] · each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG's PC layout. 5 sources.
 - [[time-protection]] · closing timing channels between domains; prototypes on CVA6, proof for seL4 in progress. 5 sources.
@@ -83,8 +83,8 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[proof-automation]] · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs. 18 sources.
 - [[memory-safe-code]] · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base. 3 sources.
 - [[mixed-criticality]] · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.
-- [[model-context-protocol]] · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure. 8 sources.
-- [[agent-operating-systems]] · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel. 20 sources.
+- [[model-context-protocol]] · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025. 9 sources.
+- [[agent-operating-systems]] · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring. 21 sources.
 - [[control-barrier-functions]] · a filter that keeps a robot's commanded motion inside a safe set; five VLA filters and a monitor of the certificate, guarantees conditional on perception or on modelled geometry. 7 sources.
 - [[safety-certification]] · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA's aim for Linux. 6 sources.
 
@@ -275,4 +275,9 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2026-wang-evolution-under-fire]] · harnesses evolved by model search against evolved injections: AgentDyn attack success 50.4 to 3.0 % with GPT-4o-mini, selected on the benchmark it is scored on; 82.6 to 62.0 % on Agent-SafetyBench. measurement, full text.
 - [[2026-fan-safevla-bench]] · SafeVLA-Bench: STL safety scoring of VLA policies on LIBERO and RoboCasa-365; tabletop policies above 90 % success still have 18 to 28 % unsafe episodes. measurement, full text.
 - [[2017-fonseca-empirical-study-correctness]] · 16 bugs in three verified distributed systems, 11 in the shim between verified and unverified code, two in specifications; known through a blog summary. report, partial.
+- [[2026-alhindi-taming-ai-agents]] · Taming AI Agents with seL4: each agent and tool in its own Microkit domain, capabilities checked by the kernel, a team read from capDL before boot; AgentDojo attacks 48 to 7 per cent. test, full text.
+- [[2026-lu-capbuddy-efficient-physical]] · CapBuddy: a user-level buddy allocator on the seL4 library OS, 20 to 54.5 times faster than seL4's own. measurement, partly read.
+- [[nd-apple-xnu-kernel-source]] · XNU README: Apple's hybrid of Mach and FreeBSD components with the IOKit driver API. report, full text.
+- [[2025-anthropic-donating-model-context]] · MCP donated to the Agentic AI Foundation under the Linux Foundation, December 2025; vendor figures on adoption. report, full text.
+- [[2025-leemhuis-zahlen-bitte-linux]] · Linux 6.13 at 39,819,522 lines, about 25 million in drivers; most of it never loaded. report, full text.
 - [[2012-felt-android-permissions-user]] · 17 % of Android users paid attention to install-time permissions, 3 % of survey respondents answered all three comprehension questions; abstract page only. survey, partial.

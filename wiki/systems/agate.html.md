@@ -39,3 +39,4 @@ A September 2026 preprint from Huazhong University of Science and Technology is 
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)

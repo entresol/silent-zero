@@ -1,14 +1,16 @@
 # seL4
 
-> The verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases.
+> The verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator.
 
-System · LLM reviewed · updated 2026-12-03 · 19 sources · https://silentzero.ooo/wiki/systems/sel4.html
+System · LLM reviewed · updated 2026-12-05 · 21 sources · https://silentzero.ooo/wiki/systems/sel4.html
 
 A microkernel of the L4 family whose C implementation has a machine-checked proof of [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md), first completed in 2009 for ARMv6 ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)). It provides a minimal set of mechanisms: threads, capabilities, virtual address spaces, IPC, notifications and interrupt delivery ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md), §3.1). Drivers run in user mode, except the kernel's timer ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), §3.3, §3.4). Its proofs are in Isabelle/HOL in the `seL4/l4v` repository ([seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)).
 
 ## Family and history
 
 seL4 belongs to the L4 family of microkernels, which grew out of Liedtke's L3 at GMD, built in the mid-1980s; the name L4 dates from the V2 interface of 1995 (§2.1). The authors of a 2016 retrospective, who worked on seL4, say they wrote it from scratch for verification and that it follows the family's principles of minimality, generality and fast IPC. Its Table II lists 10.2 thousand lines for the ARMv6 kernel, and the text says the kernel stayed about the size of the early versions ([L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md), §2.1, §3.1). The same article lists what the line dropped on the way, among them long IPC, IPC timeouts and clans and chiefs, and what it added: notifications (Table IV) and user-level control of kernel memory (§3.4.3). It calls the kernel memory model seL4's main contribution to OS design (§3.4.3). For the origin of the speed claim see [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md).
+
+Apple's XNU, according to its README, combines the Mach kernel with FreeBSD components and the IOKit driver API; the README does not say how much of Mach remains ([Apple: the XNU kernel source, README](https://silentzero.ooo/wiki/sources/nd-apple-xnu-kernel-source.html.md)).
 
 ## Proofs, October 2026
 
@@ -51,6 +53,8 @@ Under DARPA's HACMS programme, seL4 carried the mission computer of Boeing's Unm
 
 Round-trip IPC on Intel Skylake: 986 cycles, against 2,717 for Fiasco.OC and 8,157 for Zircon, from Mi et al. 2019 as cited in [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md). One-way IPC in 2013, by the authors of the 2016 retrospective: 188 cycles on an ARM11, 316 on a Cortex A9 and 301 on a Haswell Core i7 (Table I); they report the ARM11 figure as about 10 per cent better than the fastest kernel they had measured on that hardware (§4.7). The two sets differ in kind (one-way against round trip, other hardware) and are not compared here ([L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)).
 
+Memory allocation above the kernel pays for the capability system too: a November 2026 preprint measures the seL4 library OS's user-level buddy allocator as 33.4 times slower than Linux's (metric not named in the introduction), and a redesign that moves capability bookkeeping off the request path, in its best variant, is 40.1 per cent slower than Linux on single-page allocation on a Raspberry Pi 3B+, the authors' own measurement ([CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md), §1, §6.1). Not a kernel measurement and not a bound.
+
 ## Not yet in the wiki
 
 CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roadmap](https://silentzero.ooo/wiki/sources/nd-sel4-sel4-roadmap.html.md). In 2016 the authors of [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md) (§5.2) described a big kernel lock or a multikernel as the multicore options, and a hybrid they were then exploring, a clustered multikernel; for the hybrid they said some formal guarantees would be kept under some assumptions and no longer cover the entire system, and the uniprocessor proof would be retained with small modifications; they made no strong claims. See also [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md); systems built on seL4: [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md), [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md), [KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md), [Cohesix](https://silentzero.ooo/wiki/systems/cohesix.html.md).
@@ -58,6 +62,8 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 ## Sources
 
 - [Announcing KataOS and Sparrow](https://silentzero.ooo/wiki/sources/2022-google-announcing-kataos-sparrow.html.md)
+- [Apple: the XNU kernel source, README](https://silentzero.ooo/wiki/sources/nd-apple-xnu-kernel-source.html.md)
+- [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
 - [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md)
@@ -109,11 +115,13 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 - [Fast, Secure, Adaptable: LionsOS Design, Implementation and Performance](https://silentzero.ooo/wiki/sources/2025-heiser-fast-secure-adaptable.html.md)
 - [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
 - [Inside Halos for Robotics](https://silentzero.ooo/wiki/sources/2026-nvidia-inside-halos-robotics.html.md)
+- [Linux, soon to weigh 40 million lines of code](https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html.md)
 - [OSVBench](https://silentzero.ooo/wiki/sources/2025-li-osvbench-benchmarking-llms.html.md)
 - [Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md)
 - [safeL4, a Rust microkernel without hardware isolation between its domains](https://silentzero.ooo/wiki/sources/2026-xu-safel4-rethinking-safe.html.md)
 - [seL4 Foundation: Development roadmap](https://silentzero.ooo/wiki/sources/nd-sel4-sel4-roadmap.html.md)
 - [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)
 - [Systematic Prevention of On-Core Timing Channels](https://silentzero.ooo/wiki/sources/2022-wistoff-systematic-prevention-core.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [Trustworthy Systems: LionsOS](https://silentzero.ooo/wiki/sources/2026-trustworthy-lionsos.html.md)
 - [Verifying Device Drivers with Pancake](https://silentzero.ooo/wiki/sources/2025-zhao-verifying-device-drivers.html.md)
