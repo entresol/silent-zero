@@ -1,9 +1,9 @@
 ---
 type: system
 status: reviewed
-sources: [nd-sel4-microkit-user-manual, 2026-trustworthy-lionsos, 2018-klein-formally-verified-software, 2026-microkit-release-2-4-0, 2026-heiser-trustworthy-systems-update, 2026-sison-two-interfaces-sel4, 2026-sel4-sel4-16-0]
+sources: [nd-sel4-microkit-user-manual, 2026-trustworthy-lionsos, 2018-klein-formally-verified-software, 2026-microkit-release-2-4-0, 2026-heiser-trustworthy-systems-update, 2026-sison-two-interfaces-sel4, 2026-sel4-sel4-16-0, 2026-alhindi-taming-ai-agents]
 glossary: Microkit
-updated: 2026-11-22
+updated: 2026-12-05
 ---
 
 # Microkit
@@ -24,6 +24,8 @@ Version 2.3.0 came with seL4 16.0.0 on 22 July 2026 with new features and breaki
 - On Arm and RISC-V the tool checks at build time that the generated specification can be set up on the board.
 
 All from [[nd-sel4-microkit-user-manual]].
+
+A third-party preprint builds teams of agents on Microkit 2.3.1 and LionsOS under QEMU, one protection domain per agent and tool, with a generator that turns a policy file into the system description and a read of the capDL report before boot; it notes that verifying Microkit's setup code is under way ([[2026-alhindi-taming-ai-agents]], §2.2, §3.1, §5).
 
 ## Licence and code
 
