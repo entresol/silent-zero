@@ -33,3 +33,4 @@ The mechanism that checks every access a running program makes against what is a
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)

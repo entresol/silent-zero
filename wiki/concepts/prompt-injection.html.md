@@ -1,8 +1,8 @@
 # Prompt injection
 
-> Instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component’s runtime feedback.
+> Instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component’s runtime feedback; a kernel-enforced limit on AgentDojo, 48 to 7 per cent.
 
-Concept · LLM reviewed · updated 2026-12-04 · 20 sources · https://silentzero.ooo/wiki/concepts/prompt-injection.html
+Concept · LLM reviewed · updated 2026-12-05 · 21 sources · https://silentzero.ooo/wiki/concepts/prompt-injection.html
 
 An attacker places instructions in data that a language-model agent reads, such as an email, a document or a web page, so that the agent acts on them instead of on its user's request. A jailbreak, by contrast, is the user working against the model designer's intent ([The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md), §5). The *indirect* variant, with the instructions placed in data the application retrieves rather than typed by its user, was analysed in 2023 in what its authors present as the first systematic treatment, with demonstrations against Bing Chat and applications built on GPT-4 ([Indirect prompt injection](https://silentzero.ooo/wiki/sources/2023-greshake-not-what-you.html.md)).
 
@@ -33,6 +33,8 @@ A May 2026 position paper separates three harms from untrusted data: injected in
 
 AGATE, a September 2026 preprint on a gate in an agent harness (not the microkernel Agate), measured what happens without it: 40 of 47 direct instructions led to tool invocation on OpenClaw, which the authors call invocation and not compromise. Its own tests show where the gate's checks fired and one bypass, a rewritten parameter that no longer matched the registered content; it gives no attack-success rate for runs with the gate on ([AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md), §6.2 to §6.4).
 
+A November 2026 preprint puts the limit in the kernel instead of the harness. On AgentDojo (banking and slack suites, gpt-4o-mini) an agent in an seL4 protection domain that holds channels only for the functions its task needs saw attacks succeed in 7 per cent of cases (52 of 747 case runs, each of 249 cases run three times), against 48 per cent (358 of 747) when the same domain held every function, with the model shown every function in both. The kernel refused all 2,095 calls the fooled model made to functions the domain did not hold. What got through used only functions the task holds, about half of it `send_money` with the attacker as recipient: a capability names the function and not the argument, so the author proposes argument or data-flow policies on top. A scripted attacker in full control of the domain was stopped in 181 of the 248 attacks that succeed when the domain holds every function (73 per cent) ([Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md), §4.3, §5). One model, two suites, and a task-specific wiring taken from each task's reference solution, which the author calls a best case; tasks done fell from 68 to 58 per cent without attack, a drop the authors call not significant; a preprint, not an adaptive-attack test.
+
 ## Open questions
 
 - When the user asks the agent to follow instructions found in data, data becomes control; isolating the planner alone cannot stop it, and policies and capabilities have to carry the load ([Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md), §6.4).
@@ -60,6 +62,7 @@ AGATE, a September 2026 preprint on a gate in an agent harness (not the microker
 - [Securing AI agents with information-flow control](https://silentzero.ooo/wiki/sources/2025-costa-securing-ai-agents.html.md)
 - [Securing LLM agents needs intent-to-execution integrity](https://silentzero.ooo/wiki/sources/2026-qu-securing-llm-agents.html.md)
 - [SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md)
 - [ToolFence](https://silentzero.ooo/wiki/sources/2026-li-toolfence-fine-grained.html.md)
 
@@ -73,6 +76,7 @@ AGATE, a September 2026 preprint on a gate in an agent harness (not the microker
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)
 - [AgentOS](https://silentzero.ooo/wiki/sources/2026-liu-agentos-application-silos.html.md)
 - [Android permissions, user attention, comprehension and behavior](https://silentzero.ooo/wiki/sources/2012-felt-android-permissions-user.html.md)
+- [donating the Model Context Protocol to the Agentic AI Foundation](https://silentzero.ooo/wiki/sources/2025-anthropic-donating-model-context.html.md)
 - [LeftoverLocals](https://silentzero.ooo/wiki/sources/2024-trail-leftoverlocals-listening-llm.html.md)
 - [multi-link safety filtering for VLA policies](https://silentzero.ooo/wiki/sources/2026-agarwal-multi-link-safety.html.md)
 - [Quine](https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html.md)

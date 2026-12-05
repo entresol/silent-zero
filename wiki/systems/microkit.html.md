@@ -2,7 +2,7 @@
 
 > The build system for static seL4 systems: protection domains, channels, budgets, one image.
 
-System · LLM reviewed · updated 2026-11-22 · 7 sources · https://silentzero.ooo/wiki/systems/microkit.html
+System · LLM reviewed · updated 2026-12-05 · 8 sources · https://silentzero.ooo/wiki/systems/microkit.html
 
 A small operating system on [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) for systems whose structure is fixed at build time. One XML description declares the protection domains, memory regions, channels and interrupts, and the Microkit tool turns it into a single bootable image on Arm and RISC-V ([seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)). [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md) is built with it ([Trustworthy Systems: LionsOS](https://silentzero.ooo/wiki/sources/2026-trustworthy-lionsos.html.md)).
 
@@ -21,6 +21,8 @@ Version 2.3.0 came with seL4 16.0.0 on 22 July 2026 with new features and breaki
 
 All from [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md).
 
+A third-party preprint builds teams of agents on Microkit 2.3.1 and LionsOS under QEMU, one protection domain per agent and tool, with a generator that turns a policy file into the system description and a read of the capDL report before boot; it notes that verifying Microkit's setup code is under way ([Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md), §2.2, §3.1, §5).
+
 ## Licence and code
 
 Not yet covered by the wiki's sources.
@@ -37,6 +39,7 @@ Not yet covered by the wiki's sources.
 - [Microkit 2.4.0 release notes](https://silentzero.ooo/wiki/sources/2026-microkit-release-2-4-0.html.md)
 - [seL4 Foundation: the news page, January to October 2026](https://silentzero.ooo/wiki/sources/2026-sel4-sel4-16-0.html.md)
 - [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [Trustworthy Systems R&D update](https://silentzero.ooo/wiki/sources/2026-heiser-trustworthy-systems-update.html.md)
 - [Trustworthy Systems: LionsOS](https://silentzero.ooo/wiki/sources/2026-trustworthy-lionsos.html.md)
 - [two interfaces for seL4 kernel verification](https://silentzero.ooo/wiki/sources/2026-sison-two-interfaces-sel4.html.md)

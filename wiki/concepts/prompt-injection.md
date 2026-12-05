@@ -1,9 +1,9 @@
 ---
 type: concept
 status: reviewed
-sources: [2026-nasr-attacker-moves-second, 2025-debenedetti-defeating-prompt-injections, 2023-greshake-not-what-you, 2025-costa-securing-ai-agents, 2026-shen-mcp-38-comprehensive, 2026-wu-mosaic-knowledge-guided, 2026-peters-gill-can-camels, 2026-li-toolfence-fine-grained, 2026-chinaei-causality-laundering-denial, 2026-narisetty-adaptive-evaluation-out, 2026-maloyan-breaking-protocol-security, 2026-huang-model-context-protocol, 2026-nikolaou-camelot-camel-orchestrated, 2026-li-pace-provenance-aware, 2026-fu-cari-cross-boundary, 2026-girrens-spa-securing-persistent, 2026-stanley-ai-agent-execution, 2026-qu-securing-llm-agents, 2026-zhang-agate-provenance-based, 2026-wang-evolution-under-fire]
+sources: [2026-nasr-attacker-moves-second, 2025-debenedetti-defeating-prompt-injections, 2023-greshake-not-what-you, 2025-costa-securing-ai-agents, 2026-shen-mcp-38-comprehensive, 2026-wu-mosaic-knowledge-guided, 2026-peters-gill-can-camels, 2026-li-toolfence-fine-grained, 2026-chinaei-causality-laundering-denial, 2026-narisetty-adaptive-evaluation-out, 2026-maloyan-breaking-protocol-security, 2026-huang-model-context-protocol, 2026-nikolaou-camelot-camel-orchestrated, 2026-li-pace-provenance-aware, 2026-fu-cari-cross-boundary, 2026-girrens-spa-securing-persistent, 2026-stanley-ai-agent-execution, 2026-qu-securing-llm-agents, 2026-zhang-agate-provenance-based, 2026-wang-evolution-under-fire, 2026-alhindi-taming-ai-agents]
 glossary: Prompt injection
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Prompt injection
@@ -36,6 +36,8 @@ An October 2026 preprint, CARI, puts the injection into the runtime feedback of 
 A May 2026 position paper separates three harms from untrusted data: injected instructions, data crossing provenance boundaries, and judgment manipulation, where content with no command in it steers a decision (a paper-review agent swayed by self-praise in the paper). It reads CaMeL and Progent as leaving judgment open and calls it the least developed property; it measures nothing ([[2026-qu-securing-llm-agents]], §2.2, §4).
 
 AGATE, a September 2026 preprint on a gate in an agent harness (not the microkernel Agate), measured what happens without it: 40 of 47 direct instructions led to tool invocation on OpenClaw, which the authors call invocation and not compromise. Its own tests show where the gate's checks fired and one bypass, a rewritten parameter that no longer matched the registered content; it gives no attack-success rate for runs with the gate on ([[2026-zhang-agate-provenance-based]], §6.2 to §6.4).
+
+A November 2026 preprint puts the limit in the kernel instead of the harness. On AgentDojo (banking and slack suites, gpt-4o-mini) an agent in an seL4 protection domain that holds channels only for the functions its task needs saw attacks succeed in 7 per cent of cases (52 of 747 case runs, each of 249 cases run three times), against 48 per cent (358 of 747) when the same domain held every function, with the model shown every function in both. The kernel refused all 2,095 calls the fooled model made to functions the domain did not hold. What got through used only functions the task holds, about half of it `send_money` with the attacker as recipient: a capability names the function and not the argument, so the author proposes argument or data-flow policies on top. A scripted attacker in full control of the domain was stopped in 181 of the 248 attacks that succeed when the domain holds every function (73 per cent) ([[2026-alhindi-taming-ai-agents]], §4.3, §5). One model, two suites, and a task-specific wiring taken from each task's reference solution, which the author calls a best case; tasks done fell from 68 to 58 per cent without attack, a drop the authors call not significant; a preprint, not an adaptive-attack test.
 
 ## Open questions
 
