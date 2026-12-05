@@ -98,6 +98,10 @@ Not every check has its own ablation. The lease-id match, the `id == 0` test, th
 
 ## Results
 
+![Joint position over the loop's periods in three runs: a lease expires and a second is revoked, and the loop holds from that period on; the same run without the expiry check, where the joint keeps moving; a broker granting beyond the envelope, where the joint stops at the envelope](figure/lease.svg)
+
+The figure is drawn from the same evidence the harness checks: the plant's trace and the broker's ledger, read from the guest's memory. `python3 -I test/figure.py run` repeats the three runs (release kernel, seed 7) into `figure/runs.json` and draws `figure/lease.svg`; `render` redraws it from the JSON without QEMU. Its horizontal axis counts periods, for the reasons under Timing.
+
 Run of 2026-12-04 on the release kernel, QEMU 11.1.3 on macOS (arm64), seed 7: all eight scenarios pass, and all six ablations fail for their mechanism. The harness prints one line per run, with the periods the plant saw, how many carried the agent's setpoint, how many were safe, and how many actuations the plant missed.
 
 | # | Periods | Setpoints passed | Safe | Missed |
@@ -142,5 +146,6 @@ The goldfish alarm and `rdtime` do not follow the same clock under QEMU, and wit
 - `Makefile`: one command builds, `make test` runs the harness.
 - `slice.system`: the system description: protection domains, memory regions, channels.
 - `src/`, `include/`: the code on the target, 736 lines of C.
+- `test/figure.py`, `figure/`: the figure above, its script and the data of its three runs.
 - `test/harness.py`: the harness, 322 lines. `test/ablations/`: one patch per mechanism.
 - `.clang-format`: sDDF's, unchanged.
