@@ -6,6 +6,10 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-05 · Site
 
+The start page names the first slice of the architecture beside the bootloader, with a chart and its code: an untrusted agent acts under a lease while a loop keeps the last word. The chart, in `slice/figure/`, shows what the joint received in three runs, drawn from the evidence the slice's tests check: a lease that expires and one that is revoked, after which the loop holds; the same run without the loop's expiry check, where the joint keeps moving; and a broker that grants beyond the envelope, where the joint stops at the envelope. Its axis counts the loop's periods, since QEMU says nothing about time. All five languages of the header.
+
+## 2026-12-05 · Site
+
 Wiki: five sources worked in, five source pages, none held back as drafted. Two came from today's pool additions (a preprint that runs agent teams on seL4 with each agent and tool in its own protection domain and measures attacks on AgentDojo, and CapBuddy, a user-level memory allocator on the seL4 library OS) and three from the backlog (Apple's XNU README, Anthropic's announcement that MCP moves to the Agentic AI Foundation, and Leemhuis on the size of the Linux kernel). Changed in substance: the pages on agent operating systems and prompt injection, seL4, the kernel design page (how the paper uses Leemhuis and the XNU README) and MCP. No new lexicon terms. A second agent's fact check of the pages found 24 points, mostly lost hedges, a misread sum and unmarked inferences, all fixed.
 
 ## 2026-12-04 · Project

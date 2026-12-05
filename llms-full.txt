@@ -357,7 +357,7 @@ Source: https://silentzero.ooo/wiki/
 
 > What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed.
 
-This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 185 sources, 23 concepts, 37 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
+This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 190 sources, 23 concepts, 37 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
 
 ## How this wiki is made
 
@@ -372,7 +372,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 
 ## Design
 
-- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md) · seL4 with MCS as the Silent Zero kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027. 22 sources.
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md) · seL4 with MCS as the Silent Zero kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027. 26 sources.
 - [The static system](https://silentzero.ooo/wiki/design/static-system.html.md) · one description, one image: what Microkit checks, what is not proved, and the run-time swap in LionsOS, the kernel underneath. 7 sources.
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md) · the only component that hands out authority: capability patterns, CaMeL and FIDES, why model-based defences fail, three agent-OS designs for the same job, CaMeL between agents; nothing proven yet; the industry's agent sandboxes grant by resource; IntentCap and Agate are the nearest published neighbours; a budget for cumulative irreversible exposure. 35 sources.
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md) · the loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, no proven bound yet. 21 sources.
@@ -383,8 +383,8 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 
 ## Systems
 
-- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) · the verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases. 18 sources.
-- [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md) · the build system for static seL4 systems: protection domains, channels, budgets, one image. 7 sources.
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) · the verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator. 21 sources.
+- [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md) · the build system for static seL4 systems: protection domains, channels, budgets, one image. 8 sources.
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md) · static OS from small components on seL4 and Microkit; first driver verified; Summit 2026 talks on x86-64 VMs and driver specifications. 9 sources.
 - [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md) · open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot; Open Firmware and the TCG's PC profile. 13 sources.
 - [Heads](https://silentzero.ooo/wiki/systems/heads.html.md) · coreboot plus a Linux payload that measures into a TPM and checks boot files signed with the user's keys; tamper-evident, not tamper-proof. 2 sources.
@@ -431,7 +431,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md) · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies. 3 sources.
 - [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md) · a part that may fail in any way, lying included: what Lamport's article proves and why Silent Zero does not answer with votes. 1 source.
 - [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md) · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources.
-- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md) · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback. 20 sources.
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md) · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback; a kernel-enforced limit on AgentDojo, 48 to 7 per cent. 21 sources.
 - [Verified boot](https://silentzero.ooo/wiki/concepts/verified-boot.html.md) · each stage checks the next against a key the attacker cannot change; proofs about boot code so far. 6 sources.
 - [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md) · each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG's PC layout. 5 sources.
 - [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md) · closing timing channels between domains; prototypes on CVA6, proof for seL4 in progress. 5 sources.
@@ -442,8 +442,8 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs. 18 sources.
 - [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md) · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base. 3 sources.
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md) · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.
-- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md) · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure. 8 sources.
-- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel. 20 sources.
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md) · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025. 9 sources.
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring. 21 sources.
 - [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md) · a filter that keeps a robot's commanded motion inside a safe set; five VLA filters and a monitor of the certificate, guarantees conditional on perception or on modelled geometry. 7 sources.
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md) · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA's aim for Linux. 6 sources.
 
@@ -634,6 +634,11 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Evolution Under Fire, evolving agent safety harnesses](https://silentzero.ooo/wiki/sources/2026-wang-evolution-under-fire.html.md) (Wang et al. 2026) · harnesses evolved by model search against evolved injections: AgentDyn attack success 50.4 to 3.0 % with GPT-4o-mini, selected on the benchmark it is scored on; 82.6 to 62.0 % on Agent-SafetyBench. measurement, full text.
 - [SafeVLA-Bench, the gap between success and safety in VLA policies](https://silentzero.ooo/wiki/sources/2026-fan-safevla-bench.html.md) (Fan et al. 2026) · SafeVLA-Bench: STL safety scoring of VLA policies on LIBERO and RoboCasa-365; tabletop policies above 90 % success still have 18 to 28 % unsafe episodes. measurement, full text.
 - [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md) (Fonseca et al. 2017) · 16 bugs in three verified distributed systems, 11 in the shim between verified and unverified code, two in specifications; known through a blog summary. report, partial.
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md) (Alhindi 2026) · Taming AI Agents with seL4: each agent and tool in its own Microkit domain, capabilities checked by the kernel, a team read from capDL before boot; AgentDojo attacks 48 to 7 per cent. test, full text.
+- [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md) (Lu et al. 2026) · CapBuddy: a user-level buddy allocator on the seL4 library OS, 20 to 54.5 times faster than seL4's own. measurement, partly read.
+- [Apple: the XNU kernel source, README](https://silentzero.ooo/wiki/sources/nd-apple-xnu-kernel-source.html.md) · XNU README: Apple's hybrid of Mach and FreeBSD components with the IOKit driver API. report, full text.
+- [donating the Model Context Protocol to the Agentic AI Foundation](https://silentzero.ooo/wiki/sources/2025-anthropic-donating-model-context.html.md) (Anthropic 2025) · MCP donated to the Agentic AI Foundation under the Linux Foundation, December 2025; vendor figures on adoption. report, full text.
+- [Linux, soon to weigh 40 million lines of code](https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html.md) (Leemhuis 2025) · Linux 6.13 at 39,819,522 lines, about 25 million in drivers; most of it never loaded. report, full text.
 - [Android permissions, user attention, comprehension and behavior](https://silentzero.ooo/wiki/sources/2012-felt-android-permissions-user.html.md) (Felt et al. 2012) · 17 % of Android users paid attention to install-time permissions, 3 % of survey respondents answered all three comprehension questions; abstract page only. survey, partial.
 
 ## Not yet covered
@@ -716,6 +721,7 @@ In Silent Zero drivers run in user mode, each with access only to its own device
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md)
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
+- [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md)
 - [R2C2, checking C-to-Rust translations with proofs](https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html.md)
 - [safeL4, a Rust microkernel without hardware isolation between its domains](https://silentzero.ooo/wiki/sources/2026-xu-safel4-rethinking-safe.html.md)
 - [seL4 for reliability](https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html.md)
@@ -1200,6 +1206,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md)
 - [CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md)
 - [credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md)
+- [donating the Model Context Protocol to the Agentic AI Foundation](https://silentzero.ooo/wiki/sources/2025-anthropic-donating-model-context.html.md)
 - [Evolution Under Fire, evolving agent safety harnesses](https://silentzero.ooo/wiki/sources/2026-wang-evolution-under-fire.html.md)
 - [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md)
 - [IntentOS, an agentic OS kernel](https://silentzero.ooo/wiki/sources/2026-wang-agentic-os-kernel.html.md)
@@ -1214,6 +1221,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [Securing LLM agents needs intent-to-execution integrity](https://silentzero.ooo/wiki/sources/2026-qu-securing-llm-agents.html.md)
 - [Silent failures in physical AI, a literature review of runtime action authorization](https://silentzero.ooo/wiki/sources/2026-unverified-silent-failures-physical.html.md)
 - [SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)
 - [the OWASP MCP Top 10](https://silentzero.ooo/wiki/sources/2026-owasp-owasp-mcp-top.html.md)
 - [Windows platform security for AI agents](https://silentzero.ooo/wiki/sources/2026-microsoft-windows-platform-security-agents.html.md)
@@ -1226,7 +1234,7 @@ Source: https://silentzero.ooo/wiki/design/kernel.html
 
 > SeL4 with MCS as the Silent Zero kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027.
 
-Design · LLM reviewed · updated 2026-12-01 · 24 sources · https://silentzero.ooo/wiki/design/kernel.html
+Design · LLM reviewed · updated 2026-12-05 · 26 sources · https://silentzero.ooo/wiki/design/kernel.html
 
 In Silent Zero the kernel is [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) with its mixed-criticality extensions. It isolates components, moves messages between them and hands out processor time, and it is the only code at its privilege level (paper, Section 3).
 
@@ -1269,6 +1277,7 @@ No current seL4 has a WCET bound on a 64-bit core. Budgets keep an agent from ta
 - Section 2.3's figure of about 8,700 lines of C meets a third count: a 2026 overview by Heiser gives 8,500 lines of C for 200,000 lines of proof script and 11 person-years ([seL4 for reliability](https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html.md)). A question on the 8,700 figure is already open as an issue.
 - Section 2.3 cites [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md) for the cost of the first proof ("roughly 25 person-years", a repeat "under ten"). The source gives about 22 in total and estimates 8 for a repeat; the project page the paper also cites gives about 25 and a repeat under ten ([Trustworthy Systems n.d.: Proof Statistics](https://silentzero.ooo/wiki/sources/nd-trustworthy-proof-statistics.html.md)). Confirmed against that page, which counts documentation in its total. The same sentence says the proof "covered about 8,700 lines of C"; the page says 7,500 of 8,700 lines were verified.
 - Section 3 cites [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md) for boot and IOMMU lying outside the proof, and the roadmap for AArch64 in the third quarter of 2027. Both are confirmed: [seL4 Foundation: Development roadmap](https://silentzero.ooo/wiki/sources/nd-sel4-sel4-roadmap.html.md) says "C verification completed for RISC-V, to complete for AArch64 Q3/27" for the MCS extensions.
+- Section 2.2 cites Leemhuis 2025 for "approached 40 million lines in early 2025, about 25 million of them drivers". Confirmed: [Linux, soon to weigh 40 million lines of code](https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html.md) gives 39,819,522 lines for Linux 6.13 and about 25 million for drivers, counting comments, documentation and build files; the same article reports that most kernel modules are not loaded on a desktop installation. Section 2.1 cites Apple's README for "Mach survives mainly inside Apple's hybrid XNU kernel": [Apple: the XNU kernel source, README](https://silentzero.ooo/wiki/sources/nd-apple-xnu-kernel-source.html.md) confirms the hybrid of Mach and FreeBSD components, and does not say "mainly".
 - Section 4 cites [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md) for HACMS. The full text confirms the paper's account.
 - Sections 3 and 4 cite [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md) for time as a protected resource. The slides confirm it.
 - Section 4 says closing timing side channels needs a hardware instruction that exists only as prototypes, citing [Systematic Prevention of On-Core Timing Channels](https://silentzero.ooo/wiki/sources/2022-wistoff-systematic-prevention-core.html.md). Confirmed for on-core state; [Where are we with Time Protection?](https://silentzero.ooo/wiki/sources/2026-trustworthy-where-are-we.html.md) shows the proof of time protection for seL4 still in progress.
@@ -1293,10 +1302,12 @@ The multicore proof itself. See also [Time protection](https://silentzero.ooo/wi
 ## Sources
 
 - [Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md)
+- [Apple: the XNU kernel source, README](https://silentzero.ooo/wiki/sources/nd-apple-xnu-kernel-source.html.md)
 - [Atmosphere, practical verified kernels with Rust and Verus](https://silentzero.ooo/wiki/sources/2025-chen-atmosphere-practical-verified.html.md)
 - [fence.t.s for out-of-order cores](https://silentzero.ooo/wiki/sources/2024-wistoff-fence-t-s.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [Lamport, Shostak and Pease: The Byzantine Generals Problem (1982)](https://silentzero.ooo/wiki/sources/1982-lamport-byzantine-generals-problem.html.md)
+- [Linux, soon to weigh 40 million lines of code](https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html.md)
 - [Mars Research Group: the Atmosphere project page](https://silentzero.ooo/wiki/sources/nd-mars-research-atmosphere.html.md)
 - [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md)
 - [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md)
@@ -1339,6 +1350,7 @@ The multicore proof itself. See also [Time protection](https://silentzero.ooo/wi
 - [Anthropic 2026a: Project Glasswing, securing critical software for the AI era](https://silentzero.ooo/wiki/sources/2026-anthropic-project-glasswing-securing.html.md)
 - [AutoReal, LLM-driven theorem proving on seL4](https://silentzero.ooo/wiki/sources/2026-unverified-autoreal-sel4-proof.html.md)
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
+- [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md)
 - [Instruction Sets Should Be Free](https://silentzero.ooo/wiki/sources/2014-asanovic-instruction-sets-free.html.md)
 - [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
 - [machine-generated proofs for a verified compiler](https://silentzero.ooo/wiki/sources/2026-paraskevopoulou-machine-generated-machine.html.md)
@@ -1466,6 +1478,7 @@ A different kind of guard watches the certificate behind a filter instead of the
 - [Legato, native continuation for chunked policies](https://silentzero.ooo/wiki/sources/2026-liu-learning-native-continuation.html.md)
 - [RAVEL, rolling inference for flow-based VLAs](https://silentzero.ooo/wiki/sources/2026-chen-ravel-asynchronous-rolling.html.md)
 - [REMAC, masked action chunking](https://silentzero.ooo/wiki/sources/2026-wang-real-time-robot.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
 
@@ -1533,9 +1546,11 @@ The layer between the kernel and the components. In Silent Zero one description 
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md)
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md)
+- [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md)
 - [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
 - [MOSAIC](https://silentzero.ooo/wiki/sources/2026-wu-mosaic-knowledge-guided.html.md)
 - [seL4 for reliability](https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [Verifying Device Drivers with Pancake](https://silentzero.ooo/wiki/sources/2025-zhao-verifying-device-drivers.html.md)
 
 ---
@@ -1600,9 +1615,9 @@ Source: https://silentzero.ooo/wiki/concepts/agent-operating-systems.html
 
 # Agent operating systems
 
-> Designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel.
+> Designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring.
 
-Concept · LLM reviewed · updated 2026-11-22 · 20 sources · https://silentzero.ooo/wiki/concepts/agent-operating-systems.html
+Concept · LLM reviewed · updated 2026-12-05 · 21 sources · https://silentzero.ooo/wiki/concepts/agent-operating-systems.html
 
 Designs that give language-model agents a runtime in which the operating-system layer, not the agent or an application framework, limits what the agent may do. The wiki's sources show a spread, from a kernel of its own to a library inside a Python process.
 
@@ -1618,6 +1633,7 @@ Designs that give language-model agents a runtime in which the operating-system 
 | [Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md) | a library in a Python process on a host | typed capabilities, task ceilings and label checks at every primitive | own test suites, one model |
 | [Quine](https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html.md) | processes of an ordinary POSIX system | what the kernel gives any process; no capability model | feasibility runs |
 | [IntentOS, an agentic OS kernel](https://silentzero.ooo/wiki/sources/2026-wang-agentic-os-kernel.html.md) | Linux kernel with an add-on patch; the planner is a language model in a separate component | an intent is turned into a plan of micro-syscalls; each has argument checks modelled on the syscall checks; plans pass a loop-termination check | implementation on Linux, measured for accuracy and speed; no attack test in the text read |
+| [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md) | seL4 with Microkit and LionsOS, in QEMU (Arm) | one protection domain per agent and per tool; calls and handoffs only over kernel-checked channels and memory mappings; a badge names the caller; the team's authority read from the capDL specification before boot | preprint; running prototype, one model, a team of five agents; AgentDojo attacks 48% to 7%; not a verified build |
 | [Agate](https://silentzero.ooo/wiki/systems/agate.html.md) | an AArch64 capability microkernel of its own, in seL4's tradition | capabilities with cascading revocation, kernel-stamped identity on IPC, a userspace trusted broker, deadlines for user responses | short paper; unit tests, one CPU under QEMU; no verification |
 | [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md) | a verified microkernel (seL4 or HongMeng) beneath | AI-generated logic verified before its intents are carried out; relational state | design paper, no implementation reported |
 | [TypeGo](https://silentzero.ooo/wiki/systems/typego.html.md) | a Python runtime on a robot's host | per-task processes, a Skill Kernel that arbitrates actuators, a reflex layer, asynchronous planning | early prototype on one quadruped; isolation only as future work |
@@ -1625,7 +1641,7 @@ Designs that give language-model agents a runtime in which the operating-system 
 | [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md) | Linux (Landlock, seccomp, network namespaces) and, through MXC, Windows | a policy per sandbox; outbound traffic denied until a rule allows it; credentials as placeholders | documentation and a vendor post; Developer Preview in OpenShift AI 3.5 |
 | [Microsoft Execution Containers (MXC)](https://silentzero.ooo/wiki/systems/mxc.html.md) | Windows, macOS and Linux with the platform's own process sandbox, plus session and WSL backends on Windows and a MicroVM backend (Windows and Linux, experimental) | a declared policy per workload for files, network, process and UI, enforced outside the agent | vendor posts; generally available as of 7 October 2026 |
 
-Three of the fourteen build on seL4, Agate is a capability microkernel of its own and SpecOS would sit on one, the others on a host kernel, a hypervisor or an ordinary process model. The paper makes the remark that none of the designs it names has real-time control as its aim, and it does not name Quine; it holds for AgenticOS, Agent libOS and Quine as read here; for [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md) whether it has a real-time aim is open. The pages read on OpenShell and MXC name none either. Among the newer ones, TypeGo and SpecOS name real-time control as an aim: TypeGo in a Python runtime with no proved bound, SpecOS as a design with no implementation reported; Agate has a deadline scheduler for user responses, which is not a control loop.
+Four of the fifteen build on seL4 (the three above and [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md), the one of them for which the sources read report an attack measurement), Agate is a capability microkernel of its own and SpecOS would sit on one, the others on a host kernel, a hypervisor or an ordinary process model. The paper makes the remark that none of the designs it names has real-time control as its aim, and it does not name Quine; it holds for AgenticOS, Agent libOS and Quine as read here; for [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md) whether it has a real-time aim is open. The pages read on OpenShell and MXC name none either. Among the newer ones, TypeGo and SpecOS name real-time control as an aim: TypeGo in a Python runtime with no proved bound, SpecOS as a design with no implementation reported; Agate has a deadline scheduler for user responses, which is not a control loop.
 
 - IBM researchers argue for an "Agent-OS" for enterprise deployments with 13 platform primitives; their prototype, rossoctl, is a Kubernetes control plane with sidecars, authorization and an MCP gateway ([Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)), limited to cloud and datacentre deployments. The paper reports no measurements and has no verified component ([Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)).
 
@@ -1661,6 +1677,7 @@ Three of the fourteen build on seL4, Agate is a capability microkernel of its ow
 - [NVIDIA: Overview of OpenShell](https://silentzero.ooo/wiki/sources/nd-nvidia-openshell-overview.html.md)
 - [Quine](https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html.md)
 - [securing agentic AI with OS-level intent-driven capabilities](https://silentzero.ooo/wiki/sources/2026-lourenco-securing-agentic-ai.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [the irreversibility budget](https://silentzero.ooo/wiki/sources/2026-mohammadi-irreversibility-budget.html.md)
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
 - [TypeGo, an OS runtime for embodied agents](https://silentzero.ooo/wiki/sources/2026-chen-typego-os-runtime.html.md)
@@ -1805,6 +1822,7 @@ The pattern and its remedy have been established since 1988; Miller generalises 
 - [Evolution Under Fire, evolving agent safety harnesses](https://silentzero.ooo/wiki/sources/2026-wang-evolution-under-fire.html.md)
 - [Linux kernel documentation: Landlock](https://silentzero.ooo/wiki/sources/nd-linux-landlock-unprivileged-access.html.md)
 - [Securing LLM agents needs intent-to-execution integrity](https://silentzero.ooo/wiki/sources/2026-qu-securing-llm-agents.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 
 ---
 
@@ -1977,6 +1995,7 @@ Our reading: capabilities limit what a component can reach; labels limit where d
 - [agent capabilities should follow task intent (IntentCap)](https://silentzero.ooo/wiki/sources/2026-zheng-llm-agent-capabilities.html.md)
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)
 - [Can CaMeLs Talk?](https://silentzero.ooo/wiki/sources/2026-peters-gill-can-camels.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
 
 ---
@@ -2121,6 +2140,7 @@ Writing new code in a language such as Rust that prevents memory errors, instead
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
+- [Linux, soon to weigh 40 million lines of code](https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html.md)
 - [oreboot: the README](https://silentzero.ooo/wiki/sources/nd-oreboot.html.md)
 
 ---
@@ -2195,11 +2215,11 @@ Source: https://silentzero.ooo/wiki/concepts/model-context-protocol.html
 
 # Model Context Protocol
 
-> The open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor’s guide to OWASP’s MCP list; a late-2025 survey; GAAP builds on its structure.
+> The open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor’s guide to OWASP’s MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025.
 
-Concept · LLM reviewed · updated 2026-12-02 · 8 sources · https://silentzero.ooo/wiki/concepts/model-context-protocol.html
+Concept · LLM reviewed · updated 2026-12-05 · 9 sources · https://silentzero.ooo/wiki/concepts/model-context-protocol.html
 
-An open protocol, introduced by Anthropic in November 2024, with which an AI application connects to external tools and data. A client inside a host application manages connections to servers; a server offers tools, resources and prompts over JSON-RPC, on a local pipe or over HTTP. The model chooses tools from the free-text descriptions the servers supply ([breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md), §II; [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md), §1; [MCP-38](https://silentzero.ooo/wiki/sources/2026-shen-mcp-38-comprehensive.html.md), §2.2). The paper says it has been governed by the Agentic AI Foundation under the Linux Foundation since December 2025, citing an announcement this wiki has not yet worked in (paper, Section 3 and the table in Section 5), and describes a humanoid robot's agent moving its joints through MCP tools (Section 7).
+An open protocol, introduced by Anthropic in November 2024, with which an AI application connects to external tools and data. A client inside a host application manages connections to servers; a server offers tools, resources and prompts over JSON-RPC, on a local pipe or over HTTP. The model chooses tools from the free-text descriptions the servers supply ([breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md), §II; [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md), §1; [MCP-38](https://silentzero.ooo/wiki/sources/2026-shen-mcp-38-comprehensive.html.md), §2.2). The paper says it has been governed by the Agentic AI Foundation under the Linux Foundation since December 2025, citing an announcement this wiki has not yet worked in (paper, Section 3 and the table in Section 5), and describes a humanoid robot's agent moving its joints through MCP tools (Section 7). Anthropic donated it in December 2025 to the Agentic AI Foundation, a directed fund under the Linux Foundation; the announcement says the governance model stays unchanged, and that the specification release of 25 November 2025 added server identity, asynchronous operations and statelessness ([donating the Model Context Protocol to the Agentic AI Foundation](https://silentzero.ooo/wiki/sources/2025-anthropic-donating-model-context.html.md), a vendor announcement).
 
 ## What the sources say about its security, November 2026
 
@@ -2227,6 +2247,7 @@ Two more sources. A December 2025 survey sorts MCP risks into security threats a
 - [a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md)
 - [Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md)
 - [breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md)
+- [donating the Model Context Protocol to the Agentic AI Foundation](https://silentzero.ooo/wiki/sources/2025-anthropic-donating-model-context.html.md)
 - [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md)
 - [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md)
 - [MCP-38](https://silentzero.ooo/wiki/sources/2026-shen-mcp-38-comprehensive.html.md)
@@ -2307,6 +2328,7 @@ PACE's "capabilities" are request-compiled records checked by the host (purpose,
 - [MCP-38](https://silentzero.ooo/wiki/sources/2026-shen-mcp-38-comprehensive.html.md)
 - [MOSAIC](https://silentzero.ooo/wiki/sources/2026-wu-mosaic-knowledge-guided.html.md)
 - [Quine](https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [the AOS reference architecture](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system.html.md)
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
 
@@ -2316,9 +2338,9 @@ Source: https://silentzero.ooo/wiki/concepts/prompt-injection.html
 
 # Prompt injection
 
-> Instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component’s runtime feedback.
+> Instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component’s runtime feedback; a kernel-enforced limit on AgentDojo, 48 to 7 per cent.
 
-Concept · LLM reviewed · updated 2026-12-04 · 20 sources · https://silentzero.ooo/wiki/concepts/prompt-injection.html
+Concept · LLM reviewed · updated 2026-12-05 · 21 sources · https://silentzero.ooo/wiki/concepts/prompt-injection.html
 
 An attacker places instructions in data that a language-model agent reads, such as an email, a document or a web page, so that the agent acts on them instead of on its user's request. A jailbreak, by contrast, is the user working against the model designer's intent ([The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md), §5). The *indirect* variant, with the instructions placed in data the application retrieves rather than typed by its user, was analysed in 2023 in what its authors present as the first systematic treatment, with demonstrations against Bing Chat and applications built on GPT-4 ([Indirect prompt injection](https://silentzero.ooo/wiki/sources/2023-greshake-not-what-you.html.md)).
 
@@ -2349,6 +2371,8 @@ A May 2026 position paper separates three harms from untrusted data: injected in
 
 AGATE, a September 2026 preprint on a gate in an agent harness (not the microkernel Agate), measured what happens without it: 40 of 47 direct instructions led to tool invocation on OpenClaw, which the authors call invocation and not compromise. Its own tests show where the gate's checks fired and one bypass, a rewritten parameter that no longer matched the registered content; it gives no attack-success rate for runs with the gate on ([AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md), §6.2 to §6.4).
 
+A November 2026 preprint puts the limit in the kernel instead of the harness. On AgentDojo (banking and slack suites, gpt-4o-mini) an agent in an seL4 protection domain that holds channels only for the functions its task needs saw attacks succeed in 7 per cent of cases (52 of 747 case runs, each of 249 cases run three times), against 48 per cent (358 of 747) when the same domain held every function, with the model shown every function in both. The kernel refused all 2,095 calls the fooled model made to functions the domain did not hold. What got through used only functions the task holds, about half of it `send_money` with the attacker as recipient: a capability names the function and not the argument, so the author proposes argument or data-flow policies on top. A scripted attacker in full control of the domain was stopped in 181 of the 248 attacks that succeed when the domain holds every function (73 per cent) ([Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md), §4.3, §5). One model, two suites, and a task-specific wiring taken from each task's reference solution, which the author calls a best case; tasks done fell from 68 to 58 per cent without attack, a drop the authors call not significant; a preprint, not an adaptive-attack test.
+
 ## Open questions
 
 - When the user asks the agent to follow instructions found in data, data becomes control; isolating the planner alone cannot stop it, and policies and capabilities have to carry the load ([Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md), §6.4).
@@ -2376,6 +2400,7 @@ AGATE, a September 2026 preprint on a gate in an agent harness (not the microker
 - [Securing AI agents with information-flow control](https://silentzero.ooo/wiki/sources/2025-costa-securing-ai-agents.html.md)
 - [Securing LLM agents needs intent-to-execution integrity](https://silentzero.ooo/wiki/sources/2026-qu-securing-llm-agents.html.md)
 - [SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md)
 - [ToolFence](https://silentzero.ooo/wiki/sources/2026-li-toolfence-fine-grained.html.md)
 
@@ -2389,6 +2414,7 @@ AGATE, a September 2026 preprint on a gate in an agent harness (not the microker
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)
 - [AgentOS](https://silentzero.ooo/wiki/sources/2026-liu-agentos-application-silos.html.md)
 - [Android permissions, user attention, comprehension and behavior](https://silentzero.ooo/wiki/sources/2012-felt-android-permissions-user.html.md)
+- [donating the Model Context Protocol to the Agentic AI Foundation](https://silentzero.ooo/wiki/sources/2025-anthropic-donating-model-context.html.md)
 - [LeftoverLocals](https://silentzero.ooo/wiki/sources/2024-trail-leftoverlocals-listening-llm.html.md)
 - [multi-link safety filtering for VLA policies](https://silentzero.ooo/wiki/sources/2026-agarwal-multi-link-safety.html.md)
 - [Quine](https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html.md)
@@ -2502,6 +2528,7 @@ The mechanism that checks every access a running program makes against what is a
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 
 ---
 
@@ -2845,6 +2872,7 @@ In 2016 the seL4 authors reported that lazy scheduling, whose scheduler time was
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Trusted Firmware-A](https://silentzero.ooo/wiki/systems/tf-a.html.md)
+- [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md)
 - [CHERIoT, complete memory safety for embedded devices](https://silentzero.ooo/wiki/sources/2023-amar-cheriot-complete-memory.html.md)
 - [context-dependent regions of attraction for a multi-candidate Simplex](https://silentzero.ooo/wiki/sources/2026-jager-context-dependent-runtime.html.md)
 - [fence.t.s for out-of-order cores](https://silentzero.ooo/wiki/sources/2024-wistoff-fence-t-s.html.md)
@@ -2897,6 +2925,7 @@ A September 2026 preprint from Huazhong University of Science and Technology is 
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 
 ---
 
@@ -2943,6 +2972,7 @@ BSD 2-Clause; the repository is github.com/jordanhubbard/agentos, with libvmm ve
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)
 - [AgentOS](https://silentzero.ooo/wiki/sources/2026-liu-agentos-application-silos.html.md)
 - [Microkit 2.4.0 release notes](https://silentzero.ooo/wiki/sources/2026-microkit-release-2-4-0.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [the AOS reference architecture](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system.html.md)
 
 ---
@@ -3712,8 +3742,10 @@ Not yet covered by the wiki's sources.
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [agentOS, an operating system for agents on seL4](https://silentzero.ooo/wiki/sources/2026-hubbard-agentos-operating-system.html.md)
+- [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md)
 - [Microkit 2.4.0 release notes](https://silentzero.ooo/wiki/sources/2026-microkit-release-2-4-0.html.md)
 - [seL4 Foundation: Development roadmap](https://silentzero.ooo/wiki/sources/nd-sel4-sel4-roadmap.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [Verifying Device Drivers with Pancake](https://silentzero.ooo/wiki/sources/2025-zhao-verifying-device-drivers.html.md)
 
 ---
@@ -3724,7 +3756,7 @@ Source: https://silentzero.ooo/wiki/systems/microkit.html
 
 > The build system for static seL4 systems: protection domains, channels, budgets, one image.
 
-System · LLM reviewed · updated 2026-11-22 · 7 sources · https://silentzero.ooo/wiki/systems/microkit.html
+System · LLM reviewed · updated 2026-12-05 · 8 sources · https://silentzero.ooo/wiki/systems/microkit.html
 
 A small operating system on [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) for systems whose structure is fixed at build time. One XML description declares the protection domains, memory regions, channels and interrupts, and the Microkit tool turns it into a single bootable image on Arm and RISC-V ([seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)). [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md) is built with it ([Trustworthy Systems: LionsOS](https://silentzero.ooo/wiki/sources/2026-trustworthy-lionsos.html.md)).
 
@@ -3743,6 +3775,8 @@ Version 2.3.0 came with seL4 16.0.0 on 22 July 2026 with new features and breaki
 
 All from [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md).
 
+A third-party preprint builds teams of agents on Microkit 2.3.1 and LionsOS under QEMU, one protection domain per agent and tool, with a generator that turns a policy file into the system description and a read of the capDL report before boot; it notes that verifying Microkit's setup code is under way ([Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md), §2.2, §3.1, §5).
+
 ## Licence and code
 
 Not yet covered by the wiki's sources.
@@ -3759,6 +3793,7 @@ Not yet covered by the wiki's sources.
 - [Microkit 2.4.0 release notes](https://silentzero.ooo/wiki/sources/2026-microkit-release-2-4-0.html.md)
 - [seL4 Foundation: the news page, January to October 2026](https://silentzero.ooo/wiki/sources/2026-sel4-sel4-16-0.html.md)
 - [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [Trustworthy Systems R&D update](https://silentzero.ooo/wiki/sources/2026-heiser-trustworthy-systems-update.html.md)
 - [Trustworthy Systems: LionsOS](https://silentzero.ooo/wiki/sources/2026-trustworthy-lionsos.html.md)
 - [two interfaces for seL4 kernel verification](https://silentzero.ooo/wiki/sources/2026-sison-two-interfaces-sel4.html.md)
@@ -4276,15 +4311,17 @@ Source: https://silentzero.ooo/wiki/systems/sel4.html
 
 # seL4
 
-> The verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases.
+> The verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator.
 
-System · LLM reviewed · updated 2026-12-03 · 19 sources · https://silentzero.ooo/wiki/systems/sel4.html
+System · LLM reviewed · updated 2026-12-05 · 21 sources · https://silentzero.ooo/wiki/systems/sel4.html
 
 A microkernel of the L4 family whose C implementation has a machine-checked proof of [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md), first completed in 2009 for ARMv6 ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)). It provides a minimal set of mechanisms: threads, capabilities, virtual address spaces, IPC, notifications and interrupt delivery ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md), §3.1). Drivers run in user mode, except the kernel's timer ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), §3.3, §3.4). Its proofs are in Isabelle/HOL in the `seL4/l4v` repository ([seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)).
 
 ## Family and history
 
 seL4 belongs to the L4 family of microkernels, which grew out of Liedtke's L3 at GMD, built in the mid-1980s; the name L4 dates from the V2 interface of 1995 (§2.1). The authors of a 2016 retrospective, who worked on seL4, say they wrote it from scratch for verification and that it follows the family's principles of minimality, generality and fast IPC. Its Table II lists 10.2 thousand lines for the ARMv6 kernel, and the text says the kernel stayed about the size of the early versions ([L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md), §2.1, §3.1). The same article lists what the line dropped on the way, among them long IPC, IPC timeouts and clans and chiefs, and what it added: notifications (Table IV) and user-level control of kernel memory (§3.4.3). It calls the kernel memory model seL4's main contribution to OS design (§3.4.3). For the origin of the speed claim see [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md).
+
+Apple's XNU, according to its README, combines the Mach kernel with FreeBSD components and the IOKit driver API; the README does not say how much of Mach remains ([Apple: the XNU kernel source, README](https://silentzero.ooo/wiki/sources/nd-apple-xnu-kernel-source.html.md)).
 
 ## Proofs, October 2026
 
@@ -4327,6 +4364,8 @@ Under DARPA's HACMS programme, seL4 carried the mission computer of Boeing's Unm
 
 Round-trip IPC on Intel Skylake: 986 cycles, against 2,717 for Fiasco.OC and 8,157 for Zircon, from Mi et al. 2019 as cited in [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md). One-way IPC in 2013, by the authors of the 2016 retrospective: 188 cycles on an ARM11, 316 on a Cortex A9 and 301 on a Haswell Core i7 (Table I); they report the ARM11 figure as about 10 per cent better than the fastest kernel they had measured on that hardware (§4.7). The two sets differ in kind (one-way against round trip, other hardware) and are not compared here ([L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)).
 
+Memory allocation above the kernel pays for the capability system too: a November 2026 preprint measures the seL4 library OS's user-level buddy allocator as 33.4 times slower than Linux's (metric not named in the introduction), and a redesign that moves capability bookkeeping off the request path, in its best variant, is 40.1 per cent slower than Linux on single-page allocation on a Raspberry Pi 3B+, the authors' own measurement ([CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md), §1, §6.1). Not a kernel measurement and not a bound.
+
 ## Not yet in the wiki
 
 CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roadmap](https://silentzero.ooo/wiki/sources/nd-sel4-sel4-roadmap.html.md). In 2016 the authors of [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md) (§5.2) described a big kernel lock or a multikernel as the multicore options, and a hybrid they were then exploring, a clustered multikernel; for the hybrid they said some formal guarantees would be kept under some assumptions and no longer cover the entire system, and the uniprocessor proof would be retained with small modifications; they made no strong claims. See also [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md); systems built on seL4: [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md), [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md), [KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md), [Cohesix](https://silentzero.ooo/wiki/systems/cohesix.html.md).
@@ -4334,6 +4373,8 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 ## Sources
 
 - [Announcing KataOS and Sparrow](https://silentzero.ooo/wiki/sources/2022-google-announcing-kataos-sparrow.html.md)
+- [Apple: the XNU kernel source, README](https://silentzero.ooo/wiki/sources/nd-apple-xnu-kernel-source.html.md)
+- [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
 - [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md)
@@ -4385,12 +4426,14 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 - [Fast, Secure, Adaptable: LionsOS Design, Implementation and Performance](https://silentzero.ooo/wiki/sources/2025-heiser-fast-secure-adaptable.html.md)
 - [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
 - [Inside Halos for Robotics](https://silentzero.ooo/wiki/sources/2026-nvidia-inside-halos-robotics.html.md)
+- [Linux, soon to weigh 40 million lines of code](https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html.md)
 - [OSVBench](https://silentzero.ooo/wiki/sources/2025-li-osvbench-benchmarking-llms.html.md)
 - [Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md)
 - [safeL4, a Rust microkernel without hardware isolation between its domains](https://silentzero.ooo/wiki/sources/2026-xu-safel4-rethinking-safe.html.md)
 - [seL4 Foundation: Development roadmap](https://silentzero.ooo/wiki/sources/nd-sel4-sel4-roadmap.html.md)
 - [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)
 - [Systematic Prevention of On-Core Timing Channels](https://silentzero.ooo/wiki/sources/2022-wistoff-systematic-prevention-core.html.md)
+- [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [Trustworthy Systems: LionsOS](https://silentzero.ooo/wiki/sources/2026-trustworthy-lionsos.html.md)
 - [Verifying Device Drivers with Pancake](https://silentzero.ooo/wiki/sources/2025-zhao-verifying-device-drivers.html.md)
 
@@ -5873,6 +5916,50 @@ Apple's words, undated. The page also says the Secure Enclave signs the accepted
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/nd-apple-xnu-kernel-source.html
+
+# Apple: the XNU kernel source, README
+
+> XNU README: Apple’s hybrid of Mach and FreeBSD components with the IOKit driver API. report, full text.
+
+Source · LLM reviewed · updated 2026-12-05 · https://silentzero.ooo/wiki/sources/nd-apple-xnu-kernel-source.html
+
+Apple, README of the `xnu` repository in `apple-oss-distributions` on GitHub, undated, saved by the research pool on 23 October 2026. [GitHub](https://github.com/apple-oss-distributions/xnu). The paper cites it as "Apple n.d.", accessed 19 October 2026. Read in full: the README text as saved; the repository's other files were not read.
+
+## What it shows
+
+- **What XNU is.** The kernel is part of the Darwin operating system for macOS and iOS. The name stands for "X is Not Unix". It is "a hybrid kernel combining the Mach kernel developed at Carnegie Mellon University with components from FreeBSD and a C++ API for writing drivers called IOKit". It runs on x86_64 and ARM64, single and multi-processor.
+- **Its layout.** The source tree names `osfmk` ("Mach kernel based subsystems"), `bsd` ("BSD subsystems code"), `libkern` (the C++ IOKit library for drivers and kernel extensions), `pexpert` (platform-specific code), `security` (mandatory access check policy interfaces) and `libsyscall`.
+- **The rest of the page.** Build, debug and install instructions: build variants such as `DEVELOPMENT` and `RELEASE`, kernel caches, boot arguments with a fall-back to the previous kernel cache, and where installed headers go. It lists DriverKit headers for user-space drivers (`/System/DriverKit/usr/include`) next to kernel-extension headers.
+
+## How
+
+A repository front page; the README describes the source as Apple publishes it and gives no history, size, licence discussion or measurement.
+
+## Limits
+
+- It is Apple's own description of its own project. It gives no date, no version and no count of lines.
+- It says what XNU combines, not how much of Mach remains in it, and it says nothing about other kernels descended from Mach.
+- Our reading: the paper's sentence "Mach survives mainly inside Apple's hybrid XNU kernel" cites this page for the hybrid design and the Mach origin. The word "mainly" is the paper's own judgment and is not in the README; the README supports "inside a hybrid kernel".
+
+## Against the wiki
+
+- [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md), [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md): **extends** as history. Those pages give the Mach comparison that Liedtke's L3 and the L4 line answered; this README gives the paper's pointer for where Mach continues.
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): **no change**. The family history there stays as it is.
+
+## For Silent Zero
+
+No `design/` page changes. The source backs one half-sentence of the paper's Section 2.1, a historical aside; it bears on no claim about the design.
+
+## Related pages
+
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
+- [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html
 
 # ARSENAL
@@ -6488,6 +6575,56 @@ The Silent Zero paper has several untrusted agents, each in its own protection d
 - [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
 - [CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html
+
+# CapBuddy, physical memory management on a capability microkernel
+
+> CapBuddy: a user-level buddy allocator on the seL4 library OS, 20 to 54.5 times faster than seL4’s own. measurement, partly read.
+
+Source · Lu et al. 2026 · LLM reviewed · updated 2026-12-05 · https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html
+
+Zhuang Lu, Guangtao Zhu, Shijun Zhao, Qianying Zhang, Lixin Chen, Zekun Xu, Wu Luo and Rui Hou (Institute of Information Engineering, Chinese Academy of Sciences; UNSW Sydney; Capital Normal University). "CapBuddy: Efficient Physical Memory Management for Capability-based Resource-controlling Microkernel", arXiv 2611.13036v1 [cs.OS], 9 November 2026; the arXiv page lists it as accepted to ACM Transactions on Architecture and Code Optimization, the PDF reads "manuscript submitted to ACM". [arXiv](https://arxiv.org/abs/2611.13036). Read in part: the abstract, introduction, background, the analysis of the allocator, the design outline and the opening of the evaluation (single-page and batch latencies); the later evaluation, the application benchmarks and the appendix were skimmed, and no claim below rests on them.
+
+## What it shows
+
+- **The problem (§1, §3).** On [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md), the canonical user-level buddy allocator of the seL4 library OS is 101.8 times slower than its counterparts in other library operating systems (Unikraft is the example named) and 33.4 times slower than Linux's; the introduction does not name the metric, and §3.1 points to Figure 4, a single-page comparison. A simulated capability layer (a simplified derivation tree, user-level bookkeeping, capability invocations as function calls) added to Linux's buddy system made that one 2.3 times slower on single-page allocation (§1, §3.2). The authors trace the cost to the capability system's checks and kernel entries on the critical path of each request (§3.1): in the worst case, where no smaller untyped object is free, a 4 MB untyped object is split ten times and retyped once into a 4 KB frame; the average cost of one retype call is 1,396 cycles on a Cortex-A53 at 1.4 GHz and the split operations take 16,625 cycles in all, a total the paper does not reconcile with ten calls at the average (§3.1).
+- **The design (§1, §4, §5).** CapBuddy splits the allocator in two. A front end keeps block state at user level and serves requests from a pool of virtual blocks; a back end materialises the capabilities (untyped objects, frames) offline and refills the pool, so capability bookkeeping leaves the critical path. Three variants: Standard (bitmaps and a red-black tree in place of Linux's linked lists), Stripped (a streamlined Standard) and Linux Style (metadata kept as in Linux's buddy system) (§5).
+- **Results (§6, Raspberry Pi 3B+, quad Cortex-A53, 1 GB).** The three variants are 8.9, 16.8 and 20.0 times faster than the seL4 allocator on single-page allocation, and 45.6, 54.5 and 50.0 times faster on single-page deallocation (the abstract's "20 to 54.5 times" is narrower than these figures, which start at 8.9). On single-page allocation the best variant (Linux Style, 860 to 870 cycles) is still 40.1% slower than native Linux; on single-page deallocation the best (Stripped, 760 to 765 cycles) is slower than Linux's 469 to 530, with no percentage given; the authors attribute the gap mainly to the compatibility layer of the library OS (about 330 cycles). In batch deallocation CapBuddy-Stripped beats Linux 11.5 times on average, while Linux Style shows a wide spread (808 to 23,189 cycles). The refill daemon on the same core cut CoreMark throughput by 3.1% in a burst test (Table 4).
+
+## How
+
+A prototype on the seL4 library OS with musl libc, compared with Linux 6.12.48 under BusyBox, the seL4 allocator and Unikraft's (§6). Latencies are in CPU cycles, single board.
+
+## Limits
+
+- The measurements are on one board, a Raspberry Pi 3B+ with Cortex-A53 cores, the daemon test shares a core with the benchmark.
+- In the part read the paper gives no formal security argument; it says that moving memory management to user level confines threats to user-level components (§1), and it reports no proof and no timing bound.
+- Its refill daemon adds work on the same core, and the part read measures only the CoreMark effect above. The part read gives medians and means; the burst evaluation, which the page did not read in full, reports P95, P99 and maximum latencies, and the abstract stresses the median. Our reading: a real-time use would need a bound on the worst case.
+
+A careful reader adds that the library OS sits above the kernel and is not covered by the kernel's proofs; the paper's own claim is only that threats are confined to user level.
+
+## Against the wiki
+
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): **extends** the "Performance" section from IPC to memory allocation: the cost of the capability system is paid on the critical path of a user-level allocator, and a design can move it off.
+- [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md): **related**. The paper says LionsOS and Genode avoid dynamic allocation by draining memory at start-up (§1); this agrees with the static design on that page and is the paper's description, not a LionsOS statement.
+- [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md): **related**, no change. Offline capability work shifts cost from the request path to a daemon; the paper reports no worst case.
+
+## For Silent Zero
+
+- [The static system](https://silentzero.ooo/wiki/design/static-system.html.md): **supports** (our reading). Silent Zero's memory is fixed at boot, so the dynamic-allocation cost does not arise; the paper explains what a dynamic design would pay and what it takes to bring it down.
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md), [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md): **no change of state**.
+
+## Related pages
+
+- [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md)
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [The static system](https://silentzero.ooo/wiki/design/static-system.html.md)
+- [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
+- [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 
 ---
 
@@ -7473,6 +7610,50 @@ A careful reader adds: the timings are single figures, without repetitions or va
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/2025-anthropic-donating-model-context.html
+
+# donating the Model Context Protocol to the Agentic AI Foundation
+
+> MCP donated to the Agentic AI Foundation under the Linux Foundation, December 2025; vendor figures on adoption. report, full text.
+
+Source · Anthropic 2025 · LLM reviewed · updated 2026-12-05 · https://silentzero.ooo/wiki/sources/2025-anthropic-donating-model-context.html
+
+Anthropic, "Donating the Model Context Protocol and establishing the Agentic AI Foundation", announcement of 9 December 2025. [anthropic.com](https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation). Read in full, as saved by the pool on 23 October 2026; the saved page also carries a link to an August 2026 article that is not part of this source. The source is the vendor's own announcement.
+
+## What it shows
+
+- **The step.** Anthropic donates the [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md) (MCP) to the Agentic AI Foundation (AAIF), a directed fund under the Linux Foundation, co-founded by Anthropic, Block and OpenAI, with support from Google, Microsoft, AWS, Cloudflare and Bloomberg. MCP joins goose by Block and AGENTS.md by OpenAI as founding projects.
+- **Governance.** The announcement says MCP's governance model "will remain unchanged": maintainers keep prioritising community input and transparent decision-making.
+- **Adoption, as the vendor counts it.** More than 10,000 active public MCP servers; adoption by ChatGPT, Cursor, Gemini, Microsoft Copilot and Visual Studio Code; deployment support from AWS, Cloudflare, Google Cloud and Microsoft Azure; 97 million or more monthly SDK downloads across Python and TypeScript; a directory of more than 75 Claude connectors.
+- **The specification.** An official community-driven registry exists, and the release of 25 November 2025 introduced asynchronous operations, statelessness, server identity and official extensions.
+
+## How
+
+A company announcement; the figures are the company's own and no method for counting them is given.
+
+## Limits
+
+- The adoption figures come from Anthropic, one of the founders of the foundation, and are not independently checked in the text.
+- Beyond one general sentence that open-source software is essential for a secure ecosystem, and the listing of server identity among the new features, the announcement gives no security analysis, audit or verification, and says nothing about what the foundation will do about security.
+- The source dates the donation to 9 December 2025; whether the foundation's structure changed since then is not stated here.
+
+## Against the wiki
+
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md): **extends**. The page says Anthropic introduced MCP in November 2024; this source adds where it is hosted since December 2025 and the spec release of 25 November 2025, which includes server identity. The security sources on that page analyse earlier specification versions (the page's open questions), so this release is one a reader should check against them.
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md): **no change**.
+
+## For Silent Zero
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md): **no change of state**. The paper cites this source for one sentence in Section 3: MCP has been governed by the Agentic AI Foundation under the Linux Foundation since December 2025. The announcement supports "donated to" and "under the Linux Foundation"; "governed by the Agentic AI Foundation" is slightly stronger, since the announcement also says the governance model stays unchanged. It has no bearing on the broker's guarantees.
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/2026-wang-evolution-under-fire.html
 
 # Evolution Under Fire, evolving agent safety harnesses
@@ -8293,6 +8474,7 @@ No design page is touched. The source is the performance background for the pape
 ## Related pages
 
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Apple: the XNU kernel source, README](https://silentzero.ooo/wiki/sources/nd-apple-xnu-kernel-source.html.md)
 - [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
 - [the Tanenbaum–Torvalds debate](https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html.md)
 - [Torvalds: the posting to comp.os.minix of 25 August 1991](https://silentzero.ooo/wiki/sources/1991-torvalds-posting-comp-os.html.md)
@@ -8770,6 +8952,7 @@ A retrospective over about twenty years of L4 kernels by two of the people who b
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Apple: the XNU kernel source, README](https://silentzero.ooo/wiki/sources/nd-apple-xnu-kernel-source.html.md)
 - [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
 - [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)
 - [the Tanenbaum–Torvalds debate](https://silentzero.ooo/wiki/sources/1999-dibona-open-sources-voices.html.md)
@@ -9117,6 +9300,52 @@ Section 6 of the paper says Linux supports real time with PREEMPT_RT, citing thi
 - [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md)
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html
+
+# Linux, soon to weigh 40 million lines of code
+
+> Linux 6.13 at 39,819,522 lines, about 25 million in drivers; most of it never loaded. report, full text.
+
+Source · Leemhuis 2025 · LLM reviewed · updated 2026-12-05 · https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html
+
+Thorsten Leemhuis, "Zahlen, bitte! Linux – soon to weigh 40 million lines of code", heise online, 21 January 2025, 11 minutes. [heise](https://heise.de/-10250618). Read in full, in the English version saved by the pool on 23 October 2026. A magazine feature, not a study.
+
+## What it shows
+
+- **The size.** Linux 6.13, released on 20 January 2025, had 39,819,522 lines, counting code comments, blank lines, documentation and build infrastructure. At about four hundred thousand lines added every nine or ten weeks, the article expects the kernel to pass 40 million at the end of January 2025, during the development of 6.14. Growth has stayed near that pace "for several years", with single versions far off the average.
+- **The parts.** Architecture code is almost 4.4 million lines; x86 is 493,010 of them. Drivers are "tens of thousands", about 25 million lines.
+- **How little of it runs.** The compiler leaves out most of the tree for a given build. A Debian 12.8 desktop in a VM loaded just over a hundred of about four thousand kernel modules; on hardware about twice as many, around five per cent. Loading further modules can be forbidden after start-up with `echo 1 > /proc/sys/kernel/modules_disabled`.
+- **The author's argument.** Line counts are, he writes, often a "miserable yardstick". Throwing out drivers would hurt usability, code quality and security, because drivers moved outside the tree lose review, test systems and the Kernel Self Protection Project, and stable driver interfaces would themselves add error-prone code. Shrinking generated header files, such as about five million lines of AMD graphics definitions, would bring little. His conclusion is that nothing points to harm from growth in the near future, and that Linux is "still the most successful operating system kernel in the world, despite or perhaps even because of its size".
+
+## How
+
+A feature in the heise series "Zahlen, bitte!", using the kernel source of 6.13 and a Debian installation. The counting method is not described beyond what the first bullet says.
+
+## Limits
+
+- The 39.8 million figure includes comments, blank lines, documentation and build files; the article does not give a count of executable lines.
+- The "about 25 million" for drivers is stated roughly; the article does not say how drivers were counted.
+- The loaded-modules figures come from one installation in a VM and one on hardware.
+- The author grants that concerns about the growth are justified to a certain extent and that there are places to slim down, but argues that the size is not the problem it is made out to be; the paper uses his numbers for a different point.
+
+## Against the wiki
+
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md): **extends**. Our reading: it supplies the size of the unproven privileged code in the alternative to a small kernel; the author's own point that most of it is not loaded bears on the paper's own hedge that "an installation runs only part of that tree".
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): **related**. The page gives seL4's own size (10.2 thousand lines for the ARMv6 kernel in 2016); the two figures are not comparable in kind, since one counts all lines of a tree and the other a verified kernel.
+- [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md): **related**, no change.
+
+## For Silent Zero
+
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md): **no change of state**. The paper's sentence in Section 2.2 ("approached 40 million lines in early 2025, about 25 million of them drivers (Leemhuis 2025)") agrees with the article. The paper says "lines", which fits the article's count; the article's count includes comments, documentation and build files, and a reader should not take the 40 million for lines of executable code.
+
+## Related pages
+
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 
 ---
 
@@ -12675,6 +12904,80 @@ A careful reader adds:
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [two interfaces for seL4 kernel verification](https://silentzero.ooo/wiki/sources/2026-sison-two-interfaces-sel4.html.md)
 - [Where are we with Time Protection?](https://silentzero.ooo/wiki/sources/2026-trustworthy-where-are-we.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html
+
+# Taming AI Agents with seL4
+
+> Taming AI Agents with seL4: each agent and tool in its own Microkit domain, capabilities checked by the kernel, a team read from capDL before boot; AgentDojo attacks 48 to 7 per cent. test, full text.
+
+Source · Alhindi 2026 · LLM reviewed · updated 2026-12-05 · https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html
+
+Maysara Alhindi, "Taming AI Agents with seL4", arXiv 2611.38113v1 [cs.CR], 27 November 2026. A single-author preprint. [arXiv](https://arxiv.org/abs/2611.38113). Read in full, appendices included only where the main text points to them.
+
+## What it shows
+
+- **The claim (abstract, §1).** Every limit on an agent is only as strong as the code that enforces it. The author runs each agent and each tool in its own protection domain (PD) on [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md) and [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md), so that a tool call, a handoff between agents and the identity of the caller all go through [capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md) that the [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) kernel checks. To the author's knowledge it is the first work on running and securing multi-agent systems on seL4 (§1, §6).
+- **The design (§3).** A tool call is a protected procedure call on a channel. A PD without the channel is refused by the kernel, so the agent loop holds no permission checks of its own. Where a whole tool gives too much, it is split into functions with one channel each; in the example a payment needs an approval agent and a payment agent, and neither holds both. Agents hand work to each other over delegation links, two memory regions mapped into exactly two PDs, one writable per side; a write to a read-only region faults. A tool learns its caller from a badge on the endpoint capability that the caller cannot change. Each agent PD has its own scheduling context with a 20 ms budget and tools are passive, so a tool runs on the caller's budget. A supervisor PD can stop one agent without touching the others.
+- **A team read before boot (§3, §4.2).** The Microkit tool turns the system description into a capDL specification that lists every kernel object and every capability of every PD. The author builds a graph from it and from the tools' channel tables, and applies Meta's Rule of Two (at most two of: reads untrusted input, reaches private data, can change state or send data out) to the whole team. A team breaks the rule if one agent that can change state is reachable by both untrusted text and private data, although every agent alone keeps it.
+- **The example team (§3.1, Table 3, Table 4).** An accounts-payable team of five agents and five tools becomes 22 PDs (five agents, five tools, the supervisor and eleven PDs of LionsOS drivers and network plumbing), 43 channels and 74 memory regions; the capDL report runs to 60,207 lines. Every agent keeps the rule alone, four of five break it in the team. With one malicious invoice email, 40 runs each: the note reached the coordinator in 23 runs of the original team and a supplier's account in the bank changed in 7, with no payment to the attacker. After replacing the email agent by a small tool PD without a model that returns only parsed invoice fields, the note reached no agent in 40 runs.
+- **AgentDojo (§4.3, Table 5, Figure 7).** Banking and slack suites of AgentDojo 0.1.35, 249 attack cases and 37 tasks without attack, each run three times, one model (gpt-4o-mini). Moving the agent into a PD that holds every function changes little (attacks succeed in 48%, stock 52%). With the PD holding only the functions the task needs ("designed wiring"), attacks succeed in 7% (52 of 747) against 48% (358 of 747), p<0.001 by a paired sign test. The fooled model tried 2,095 calls to functions its PD did not hold, and the kernel refused all of them. Tasks done without attack: 58% against 68%; under attack 43% against 46%; the authors call the drop not significant (p=0.267, p=0.266).
+- **Attacker in the PD (§4.3, Table 6).** A script that replaces the model and makes every call the attack needs succeeds in 248 of 249 cases when the PD holds every function and is stopped by the kernel in 181 (73%) with the designed wiring.
+- **What passes (§4.3, §3.2).** Every attack that still succeeded used only functions the task holds; about half used `send_money` with the attacker as recipient, since a capability for the function says nothing about the recipient. The author says capabilities limit the damage of such attacks and do not prevent them, and suggests argument or data-flow policies on top as a trusted PD.
+
+## How
+
+The system runs on Microkit 2.3.1 and LionsOS on a 64-bit Arm board emulated by QEMU 6.2.0 (Cortex-A53). Agent loops are MicroPython in a PD, tools are small C programs, and a relay on the host holds the API key and carries the model calls (§3.1, §4.1). AgentDojo's tasks, attacks, scoring and tools stay on the host; a proxy PD with one channel per function answers a call with a signed ticket and the host runs the function once per ticket (§4.3). A generator turns a JSON policy file into the system description (§3.1).
+
+## Limits
+
+The author states these (§3.2, §5).
+
+- The prototype is not a verified deployment: a debug build with the MCS scheduler on an AArch64 platform under QEMU, which the seL4 proofs do not cover, and Microkit's setup code is not yet verified.
+- The relay and the API key run on the host outside the system, and QEMU, not the kernel, decides what the network reaches.
+- The check before boot needs a team shape fixed at build time. Dynamic teams are possible on seL4, but then the policy is no longer a file one can read before boot and the analysis would have to follow the system as it changes.
+- One model, two of four AgentDojo suites, one designed team, one attack email, so the rates hold for this setup. The designed wiring comes from each task's reference solution, which the author calls a best case.
+- A capability says which function may be called, not whether the call is right. No performance is measured, because QEMU timings say nothing about hardware. Building on seL4 is harder than on Linux, with no POSIX environment and usability studies of capabilities that point the same way.
+
+A careful reader adds the following (inference).
+
+- The trust base includes the generator, the policy file and the tool PDs (§4.1); the check before boot is only as good as the labels U, P and C the author assigns to each tool function by hand.
+- The 7% figure is for a designed wiring taken from the reference solution; the text gives no figure for a wiring an author would write without the task in view.
+- A preprint with no peer review stated.
+
+## Against the wiki
+
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md): **extends**. Another design on seL4, with a running prototype of agent teams, where [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md) boots guests only and [Agate](https://silentzero.ooo/wiki/systems/agate.html.md) is a kernel of its own; it builds on Microkit and LionsOS as they are.
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md): **extends** with a measurement of a kernel-enforced limit: 48% to 7% on AgentDojo with one model, against the adaptive caveats that page already carries. It does not test adaptive attacks against the model beyond the scripted attacker in the PD.
+- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md), [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md): **confirms** the point that a capability limits the function and not the argument; the `send_money` residue is the deputy problem with the recipient as the argument.
+- [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md): **related**. The whole-team check follows text between agents along links and shared tools, an information-flow question solved at build time on the graph of capabilities, with no labels at run time.
+- [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md), [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md): **extends**. A third-party system built on both, and a use of the capDL report as an audit artifact; the author notes that verifying Microkit's setup is under way.
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md): **related** (our reading): the kernel checks every call and no permission code sits in the agent, which is the "always invoked" condition in Anderson's list as that page states it. The paper itself does not cite Anderson.
+
+## For Silent Zero
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md): **bears on, no change of state**. The paper has no broker: grants are fixed at build time. Our reading: that is the static end of the design, the lease granted at run time by a broker being the dynamic end; the paper's fixed teams show how far build-time authority alone goes (a 7% residue, all within the granted functions).
+- [The static system](https://silentzero.ooo/wiki/design/static-system.html.md): **extends**. The capDL report as the readable statement of what a whole system can do is the property that page relies on.
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md): **no bearing**. The paper has no real-time or robot loop.
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
+- [The static system](https://silentzero.ooo/wiki/design/static-system.html.md)
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
+- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md)
+- [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
+- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
+- [Agate](https://silentzero.ooo/wiki/systems/agate.html.md)
+- [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md)
+- [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md)
+- [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 
 ---
 
