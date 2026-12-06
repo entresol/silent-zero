@@ -2,7 +2,7 @@
 
 > Simplex in Silent Zero: the agent proposes, the loop disposes; tested, not proven; the paper’s 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry.
 
-Design · LLM reviewed · updated 2026-12-04 · 24 sources · https://silentzero.ooo/wiki/design/safety-path.html
+Design · LLM reviewed · updated 2026-12-06 · 27 sources · https://silentzero.ooo/wiki/design/safety-path.html
 
 In Silent Zero the agent and its action model play the complex controller of a [Simplex architecture](https://silentzero.ooo/wiki/concepts/simplex.html.md) architecture: powerful, unproven, isolated and lower in criticality. The safety controller and the switching logic play the simple one; they are small, run at the highest criticality and are candidates for proof. "The agent may suggest any motion. Only the loop moves the motor." (paper, Section 4).
 
@@ -48,6 +48,8 @@ A different kind of guard watches the certificate behind a filter instead of the
 ## The paper and its sources
 
 - Section 6 names the alternative of hardened Linux with a separate safety controller for the motors and cites the ELISA project. [NVIDIA joins as a premier member](https://silentzero.ooo/wiki/sources/2026-elisa-enabling-linux-safety.html.md) shows that the project exists and aims at certifying Linux-based safety systems; it names no certificate (see [ELISA](https://silentzero.ooo/wiki/systems/elisa.html.md)).
+- The paper's reference list cites the Machinery Regulation at Annex I, Part A, point 5. [Regulation 2023/1230 on machinery](https://silentzero.ooo/wiki/sources/2023-eu-machinery-regulation-2023-1230.html.md) confirms that point: safety components with self-evolving, machine-learning behaviour that ensure safety functions are listed there, and a recital calls for a third-party assessment of them. It also says its third-party provisions should not apply to software "incapable of learning or evolving". Our reading: that carve-out is the nearest text to the paper's fixed safety loop, and the text read does not say whether a regulator would apply it to a Simplex split. The 2025 revision of ISO 10218 adds cybersecurity and listed safety functions ([ISO 10218:2025](https://silentzero.ooo/wiki/sources/2025-iso-iso-10218-2025.html.md), from a certification body's summary).
+- The first-robot sketch in Section 7 relies on servo controllers with their own open firmware; [Tinkerforge: Servo Bricklet 2.0 firmware](https://silentzero.ooo/wiki/sources/nd-tinkerforge-servo-bricklet-2.html.md) shows public firmware source and hardware files for one such controller, and says nothing about the limits it enforces.
 - Section 4 cites Sha 2001 and dates the pattern "twenty-five years ago"; Table 1 says "Established since 2001", and the Epilogue "the Simplex pattern from 2001". [The Use of the Simplex Architecture to Enhance Safety in Deep-Learning-Powered Autonomous Systems](https://silentzero.ooo/wiki/sources/2025-nesti-use-simplex-architecture.html.md) traces Simplex to Sha, Rajkumar and Gagliardi 1994. Our reading: the pattern is older than the paper says. Sha 2001 itself is not covered here; for the design of Silent Zero the pattern matters, not its first source.
 - Section 4's "Most of the engineering lies in deciding what it can reliably detect, for one robot and one task" matches Nesti et al.: the switching rule "requires to be designed for each use case".
 - The abstract and Section 4 speak of a "verified loop", while Section 4 also calls the safety controller and switching logic "candidates for proof". Our reading: the paper should keep one of the two; the sources support only the second.
@@ -69,6 +71,7 @@ A different kind of guard watches the certificate behind a filter instead of the
 - [Gemini Robotics-ER 1.5](https://silentzero.ooo/wiki/sources/2025-google-building-next-generation.html.md)
 - [Halos for Robotics, the announcement](https://silentzero.ooo/wiki/sources/2026-nvidia-announces-halos-robotics.html.md)
 - [Inside Halos for Robotics](https://silentzero.ooo/wiki/sources/2026-nvidia-inside-halos-robotics.html.md)
+- [ISO 10218:2025](https://silentzero.ooo/wiki/sources/2025-iso-iso-10218-2025.html.md)
 - [KNOWS, a safety filter steered by the policy's attention](https://silentzero.ooo/wiki/sources/2026-park-your-model-already.html.md)
 - [LIBERO-Safety, a benchmark for physical and semantic safety of VLA models](https://silentzero.ooo/wiki/sources/2026-tsinghua-libero-safety-comprehensive.html.md)
 - [limitations on formal verification for AI safety](https://silentzero.ooo/wiki/sources/2024-dickson-limitations-formal-verification.html.md)
@@ -77,6 +80,7 @@ A different kind of guard watches the certificate behind a filter instead of the
 - [QNX and NVIDIA deepen their collaboration](https://silentzero.ooo/wiki/sources/2026-qnx-nvidia-deepen-collaboration.html.md)
 - [ranking of real-time operating systems for robotics safety](https://silentzero.ooo/wiki/sources/2026-abi-research-rtos-robotics-ranking.html.md)
 - [Real-Time Execution of Action Chunking Flow Policies](https://silentzero.ooo/wiki/sources/2025-black-real-time-execution.html.md)
+- [Regulation 2023/1230 on machinery](https://silentzero.ooo/wiki/sources/2023-eu-machinery-regulation-2023-1230.html.md)
 - [Safe-Night VLA, thermal perception and a barrier filter on a Franka arm](https://silentzero.ooo/wiki/sources/2026-yu-safe-night-vla.html.md)
 - [SafeVLA-Bench, the gap between success and safety in VLA policies](https://silentzero.ooo/wiki/sources/2026-fan-safevla-bench.html.md)
 - [Silent failures in physical AI, a literature review of runtime action authorization](https://silentzero.ooo/wiki/sources/2026-unverified-silent-failures-physical.html.md)
@@ -84,6 +88,7 @@ A different kind of guard watches the certificate behind a filter instead of the
 - [SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md)
 - [SYSGO: PikeOS safety certification](https://silentzero.ooo/wiki/sources/nd-sysgo-safety-certification.html.md)
 - [The Use of the Simplex Architecture to Enhance Safety in Deep-Learning-Powered Autonomous Systems](https://silentzero.ooo/wiki/sources/2025-nesti-use-simplex-architecture.html.md)
+- [Tinkerforge: Servo Bricklet 2.0 firmware](https://silentzero.ooo/wiki/sources/nd-tinkerforge-servo-bricklet-2.html.md)
 - [VLSA and AEGIS, a barrier-function layer for VLA policies](https://silentzero.ooo/wiki/sources/2025-hu-vlsa-vision-language.html.md)
 
 ## Related pages
@@ -101,6 +106,7 @@ A different kind of guard watches the certificate behind a filter instead of the
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 - [AutoReal, LLM-driven theorem proving on seL4](https://silentzero.ooo/wiki/sources/2026-unverified-autoreal-sel4-proof.html.md)
+- [CoreFi](https://silentzero.ooo/wiki/sources/2026-liu-corefi-core-calculus.html.md)
 - [credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md)
 - [Evolution Under Fire, evolving agent safety harnesses](https://silentzero.ooo/wiki/sources/2026-wang-evolution-under-fire.html.md)
 - [fence.t.s for out-of-order cores](https://silentzero.ooo/wiki/sources/2024-wistoff-fence-t-s.html.md)

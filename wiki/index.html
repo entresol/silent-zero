@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Silent Zero OS: Bare minimum. Verified. Real-time. An OS for the AI era.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://silentzero.ooo/wiki/#page", "url": "https://silentzero.ooo/wiki/", "name": "Silent Zero wiki", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/#crumbs"}, "description": "What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed.", "dateModified": "2026-12-05"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Silent Zero wiki", "item": "https://silentzero.ooo/wiki/"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://silentzero.ooo/wiki/#page", "url": "https://silentzero.ooo/wiki/", "name": "Silent Zero wiki", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/#crumbs"}, "description": "What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed.", "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Silent Zero wiki", "item": "https://silentzero.ooo/wiki/"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
 <link rel="alternate" type="text/markdown" href="/wiki/index.html.md">
 <link rel="icon" href="/favicon.ico?v=227f1130" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v=227f1130" type="image/svg+xml">
@@ -497,7 +497,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <div class="titleblock">
       <h1 class="name">Wiki</h1>
       <p class="sub">What the sources behind the paper show, page by page.</p>
-      <p class="ver">258 pages · updated 5 Dec 2026 · <a href="#how">How this wiki is made</a></p>
+      <p class="ver">263 pages · updated 6 Dec 2026 · <a href="#how">How this wiki is made</a></p>
     </div>
   </div>
 </header>
@@ -505,7 +505,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <div class="layout">
   <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li><a href="#top">↑ Top</a></li><li><a href="#how">How this wiki is made</a></li><li><a href="#design">Design</a></li><li><a href="#systems">Systems</a></li><li><a href="#concepts">Concepts</a></li><li><a href="#sources">Sources</a></li><li><a href="#not-yet-covered">Not yet covered</a></li></ol></nav>
   <article>
-<p>This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 190 sources, 23 concepts, 37 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.</p>
+<p>This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 195 sources, 23 concepts, 37 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.</p>
 <h2 id="how">How this wiki is made</h2>
 <p>A language model writes the wiki and keeps it up to date from the sources in the project’s research pool, after Andrej Karpathy’s idea of a wiki that a language model maintains. A daily run adds new sources and works older ones in.</p>
 <ul>
@@ -528,7 +528,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <h2 id="systems">Systems</h2>
 <ul>
 <li><a href="/wiki/systems/sel4.html">seL4</a> · the verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator. 21 sources.</li>
-<li><a href="/wiki/systems/microkit.html">Microkit</a> · the build system for static seL4 systems: protection domains, channels, budgets, one image. 8 sources.</li>
+<li><a href="/wiki/systems/microkit.html">Microkit</a> · the build system for static seL4 systems: protection domains, channels, budgets, one image; a third-party process-calculus model with deadlock-freedom and determinism proofs. 9 sources.</li>
 <li><a href="/wiki/systems/lionsos.html">LionsOS</a> · static OS from small components on seL4 and Microkit; first driver verified; Summit 2026 talks on x86-64 VMs and driver specifications. 9 sources.</li>
 <li><a href="/wiki/systems/coreboot.html">coreboot</a> · open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot; Open Firmware and the TCG’s PC profile. 13 sources.</li>
 <li><a href="/wiki/systems/heads.html">Heads</a> · coreboot plus a Linux payload that measures into a TPM and checks boot files signed with the user’s keys; tamper-evident, not tamper-proof. 2 sources.</li>
@@ -587,9 +587,9 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <li><a href="/wiki/concepts/memory-safe-code.html">Memory-safe code</a> · new code in Rust instead of C: Android’s memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base. 3 sources.</li>
 <li><a href="/wiki/concepts/mixed-criticality.html">Mixed criticality</a> · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.</li>
 <li><a href="/wiki/concepts/model-context-protocol.html">Model Context Protocol</a> · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor’s guide to OWASP’s MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025. 9 sources.</li>
-<li><a href="/wiki/concepts/agent-operating-systems.html">Agent operating systems</a> · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring. 21 sources.</li>
+<li><a href="/wiki/concepts/agent-operating-systems.html">Agent operating systems</a> · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host. 22 sources.</li>
 <li><a href="/wiki/concepts/control-barrier-functions.html">Control barrier functions</a> · a filter that keeps a robot’s commanded motion inside a safe set; five VLA filters and a monitor of the certificate, guarantees conditional on perception or on modelled geometry. 7 sources.</li>
-<li><a href="/wiki/concepts/safety-certification.html">Safety certification</a> · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA’s aim for Linux. 6 sources.</li>
+<li><a href="/wiki/concepts/safety-certification.html">Safety certification</a> · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA’s aim for Linux; EU Machinery Regulation on learned safety functions; the 2025 revision of ISO 10218. 8 sources.</li>
 </ul>
 <h2 id="sources">Sources</h2>
 <ul>
@@ -784,6 +784,11 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <li><a href="/wiki/sources/2025-anthropic-donating-model-context.html">donating the Model Context Protocol to the Agentic AI Foundation</a> (Anthropic 2025) · MCP donated to the Agentic AI Foundation under the Linux Foundation, December 2025; vendor figures on adoption. report, full text.</li>
 <li><a href="/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html">Linux, soon to weigh 40 million lines of code</a> (Leemhuis 2025) · Linux 6.13 at 39,819,522 lines, about 25 million in drivers; most of it never loaded. report, full text.</li>
 <li><a href="/wiki/sources/2012-felt-android-permissions-user.html">Android permissions, user attention, comprehension and behavior</a> (Felt et al. 2012) · 17 % of Android users paid attention to install-time permissions, 3 % of survey respondents answered all three comprehension questions; abstract page only. survey, partial.</li>
+<li><a href="/wiki/sources/2026-liu-corefi-core-calculus.html">CoreFi</a> (Liu and Potanin 2026) · CoreFi: a CSP-derived calculus for Microkit components over bounded buffers that drop when full; deadlock freedom and determinism proved for acyclic systems, in Lean 4. proof, read in part.</li>
+<li><a href="/wiki/sources/2026-zhao-aegis-os-transactional.html">Aegis OS</a> (Zhao 2026) · Aegis OS: copy-on-write shadow workspaces, a commit gate and an egress proxy for coding agents; prompts 45–57% to under 4%, 80 own attacks 100% to 0%. test, read in part.</li>
+<li><a href="/wiki/sources/2023-eu-machinery-regulation-2023-1230.html">Regulation 2023/1230 on machinery</a> (EU 2023) · Regulation 2023/1230: third-party assessment for safety functions with self-evolving machine learning; control systems must resist malicious attempts and keep safety limits from being changed where that could lead to a hazard. report, read in part.</li>
+<li><a href="/wiki/sources/2025-iso-iso-10218-2025.html">ISO 10218:2025</a> (TÜV Rheinland 2025) · ISO 10218:2025 as a certification body describes it: robot classes, listed safety functions with performance levels, cybersecurity; the standard not read. report, full text of the page.</li>
+<li><a href="/wiki/sources/nd-tinkerforge-servo-bricklet-2.html">Tinkerforge: Servo Bricklet 2.0 firmware</a> · Servo Bricklet 2.0: open firmware (C, Arm toolchain) and KiCad hardware files; README only, no licence named. report, read in part.</li>
 </ul>
 <h2 id="not-yet-covered">Not yet covered</h2>
 <p>The Silent Zero part <em>agents</em> has no page yet; <a href="/wiki/concepts/agent-operating-systems.html">Agent operating systems</a> covers the designs that touch it. Also not yet covered: the multicore proof, the ratification status of CHERI for RISC-V after April 2026 (the sources here stop there), the seams between proven parts and the driver island.</p>
