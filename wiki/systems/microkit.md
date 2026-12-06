@@ -1,9 +1,9 @@
 ---
 type: system
 status: reviewed
-sources: [nd-sel4-microkit-user-manual, 2026-trustworthy-lionsos, 2018-klein-formally-verified-software, 2026-microkit-release-2-4-0, 2026-heiser-trustworthy-systems-update, 2026-sison-two-interfaces-sel4, 2026-sel4-sel4-16-0, 2026-alhindi-taming-ai-agents]
+sources: [2026-liu-corefi-core-calculus, nd-sel4-microkit-user-manual, 2026-trustworthy-lionsos, 2018-klein-formally-verified-software, 2026-microkit-release-2-4-0, 2026-heiser-trustworthy-systems-update, 2026-sison-two-interfaces-sel4, 2026-sel4-sel4-16-0, 2026-alhindi-taming-ai-agents]
 glossary: Microkit
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Microkit
@@ -26,6 +26,8 @@ Version 2.3.0 came with seL4 16.0.0 on 22 July 2026 with new features and breaki
 All from [[nd-sel4-microkit-user-manual]].
 
 A third-party preprint builds teams of agents on Microkit 2.3.1 and LionsOS under QEMU, one protection domain per agent and tool, with a generator that turns a policy file into the system description and a read of the capDL report before boot; it notes that verifying Microkit's setup code is under way ([[2026-alhindi-taming-ai-agents]], §2.2, §3.1, §5).
+
+A formal model of Microkit systems by third parties treats protection domains, channels and memory regions as components of a process calculus with bounded buffers that drop when full. For systems with acyclic dependencies and partitioned guarded choices it proves deadlock freedom (in an open-system form) and determinism, resting on Microkit's own guarantees, and leaves the compiler and the link to running code open; it is a preprint ([[2026-liu-corefi-core-calculus]], §4.2, §5, §8).
 
 ## Licence and code
 

@@ -166,9 +166,9 @@ Foundations, history of the field, regulation, the robot. Needed for concept pag
 - [x] nd-apple-xnu-kernel-source
 - [x] 2025-anthropic-donating-model-context
 - [x] 2025-leemhuis-zahlen-bitte-linux
-- [ ] 2023-eu-machinery-regulation-2023-1230
-- [ ] 2025-iso-iso-10218-2025
-- [ ] nd-tinkerforge-servo-bricklet-2
+- [x] 2023-eu-machinery-regulation-2023-1230
+- [x] 2025-iso-iso-10218-2025
+- [x] nd-tinkerforge-servo-bricklet-2
 - [ ] 2026-pib-pib-backend-software
 
 ## Outside the pool

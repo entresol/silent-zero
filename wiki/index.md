@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # zOS wiki
@@ -25,7 +25,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 ## Systems
 
 - [[sel4]] · the verified microkernel zOS builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator. 21 sources.
-- [[microkit]] · the build system for static seL4 systems: protection domains, channels, budgets, one image. 8 sources.
+- [[microkit]] · the build system for static seL4 systems: protection domains, channels, budgets, one image; a third-party process-calculus model with deadlock-freedom and determinism proofs. 9 sources.
 - [[lionsos]] · static OS from small components on seL4 and Microkit; first driver verified; Summit 2026 talks on x86-64 VMs and driver specifications. 9 sources.
 - [[coreboot]] · open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot; Open Firmware and the TCG's PC profile. 13 sources.
 - [[heads]] · coreboot plus a Linux payload that measures into a TPM and checks boot files signed with the user's keys; tamper-evident, not tamper-proof. 2 sources.
@@ -84,9 +84,9 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[memory-safe-code]] · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base. 3 sources.
 - [[mixed-criticality]] · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.
 - [[model-context-protocol]] · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025. 9 sources.
-- [[agent-operating-systems]] · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring. 21 sources.
+- [[agent-operating-systems]] · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host. 22 sources.
 - [[control-barrier-functions]] · a filter that keeps a robot's commanded motion inside a safe set; five VLA filters and a monitor of the certificate, guarantees conditional on perception or on modelled geometry. 7 sources.
-- [[safety-certification]] · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA's aim for Linux. 6 sources.
+- [[safety-certification]] · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA's aim for Linux; EU Machinery Regulation on learned safety functions; the 2025 revision of ISO 10218. 8 sources.
 
 ## Sources
 
@@ -281,3 +281,8 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2025-anthropic-donating-model-context]] · MCP donated to the Agentic AI Foundation under the Linux Foundation, December 2025; vendor figures on adoption. report, full text.
 - [[2025-leemhuis-zahlen-bitte-linux]] · Linux 6.13 at 39,819,522 lines, about 25 million in drivers; most of it never loaded. report, full text.
 - [[2012-felt-android-permissions-user]] · 17 % of Android users paid attention to install-time permissions, 3 % of survey respondents answered all three comprehension questions; abstract page only. survey, partial.
+- [[2026-liu-corefi-core-calculus]] · CoreFi: a CSP-derived calculus for Microkit components over bounded buffers that drop when full; deadlock freedom and determinism proved for acyclic systems, in Lean 4. proof, read in part.
+- [[2026-zhao-aegis-os-transactional]] · Aegis OS: copy-on-write shadow workspaces, a commit gate and an egress proxy for coding agents; prompts 45–57% to under 4%, 80 own attacks 100% to 0%. test, read in part.
+- [[2023-eu-machinery-regulation-2023-1230]] · Regulation 2023/1230: third-party assessment for safety functions with self-evolving machine learning; control systems must resist malicious attempts and keep safety limits from being changed where that could lead to a hazard. report, read in part.
+- [[2025-iso-iso-10218-2025]] · ISO 10218:2025 as a certification body describes it: robot classes, listed safety functions with performance levels, cybersecurity; the standard not read. report, full text of the page.
+- [[nd-tinkerforge-servo-bricklet-2]] · Servo Bricklet 2.0: open firmware (C, Arm toolchain) and KiCad hardware files; README only, no licence named. report, read in part.

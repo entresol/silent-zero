@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-06 · Site
+
+Wiki: five sources worked in, with a second agent's fact check. From the arXiv sweep, CoreFi (a calculus for Microkit components with deadlock-freedom and determinism proofs) and Aegis OS (a transactional sandbox runtime for coding agents on a conventional host); from the backlog, the EU Machinery Regulation 2023/1230, the 2025 revision of ISO 10218 as a certification body describes it, and the Servo Bricklet 2.0 firmware. Five source pages created, all `reviewed`. Changed in substance: Agent operating systems (a row for Aegis OS), Safety certification (the regulation's rules for learned safety functions, the robot standard), Microkit (the formal model), Safety path (the paper's reference to the regulation). No new lexicon terms.
+
 ## 2026-12-05 · Site
 
 The start page names the first slice of the architecture beside the bootloader, with a chart and its code: an untrusted agent acts under a lease while a loop keeps the last word. The chart, in `slice/figure/`, shows what the joint received in three runs, drawn from the evidence the slice's tests check: a lease that expires and one that is revoked, after which the loop holds; the same run without the loop's expiry check, where the joint keeps moving; and a broker that grants beyond the envelope, where the joint stops at the envelope. Its axis counts the loop's periods, since QEMU says nothing about time. All five languages of the header.
