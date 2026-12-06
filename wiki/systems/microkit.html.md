@@ -1,8 +1,8 @@
 # Microkit
 
-> The build system for static seL4 systems: protection domains, channels, budgets, one image.
+> The build system for static seL4 systems: protection domains, channels, budgets, one image; a third-party process-calculus model with deadlock-freedom and determinism proofs.
 
-System · LLM reviewed · updated 2026-12-05 · 8 sources · https://silentzero.ooo/wiki/systems/microkit.html
+System · LLM reviewed · updated 2026-12-06 · 9 sources · https://silentzero.ooo/wiki/systems/microkit.html
 
 A small operating system on [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) for systems whose structure is fixed at build time. One XML description declares the protection domains, memory regions, channels and interrupts, and the Microkit tool turns it into a single bootable image on Arm and RISC-V ([seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)). [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md) is built with it ([Trustworthy Systems: LionsOS](https://silentzero.ooo/wiki/sources/2026-trustworthy-lionsos.html.md)).
 
@@ -23,6 +23,8 @@ All from [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/source
 
 A third-party preprint builds teams of agents on Microkit 2.3.1 and LionsOS under QEMU, one protection domain per agent and tool, with a generator that turns a policy file into the system description and a read of the capDL report before boot; it notes that verifying Microkit's setup code is under way ([Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md), §2.2, §3.1, §5).
 
+A formal model of Microkit systems by third parties treats protection domains, channels and memory regions as components of a process calculus with bounded buffers that drop when full. For systems with acyclic dependencies and partitioned guarded choices it proves deadlock freedom (in an open-system form) and determinism, resting on Microkit's own guarantees, and leaves the compiler and the link to running code open; it is a preprint ([CoreFi](https://silentzero.ooo/wiki/sources/2026-liu-corefi-core-calculus.html.md), §4.2, §5, §8).
+
 ## Licence and code
 
 Not yet covered by the wiki's sources.
@@ -35,6 +37,7 @@ Not yet covered by the wiki's sources.
 
 ## Sources
 
+- [CoreFi](https://silentzero.ooo/wiki/sources/2026-liu-corefi-core-calculus.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [Microkit 2.4.0 release notes](https://silentzero.ooo/wiki/sources/2026-microkit-release-2-4-0.html.md)
 - [seL4 Foundation: the news page, January to October 2026](https://silentzero.ooo/wiki/sources/2026-sel4-sel4-16-0.html.md)

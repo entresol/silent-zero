@@ -2,7 +2,7 @@
 
 > What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed.
 
-This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 190 sources, 23 concepts, 37 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
+This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 195 sources, 23 concepts, 37 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
 
 ## How this wiki is made
 
@@ -29,7 +29,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 ## Systems
 
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) · the verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator. 21 sources.
-- [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md) · the build system for static seL4 systems: protection domains, channels, budgets, one image. 8 sources.
+- [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md) · the build system for static seL4 systems: protection domains, channels, budgets, one image; a third-party process-calculus model with deadlock-freedom and determinism proofs. 9 sources.
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md) · static OS from small components on seL4 and Microkit; first driver verified; Summit 2026 talks on x86-64 VMs and driver specifications. 9 sources.
 - [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md) · open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot; Open Firmware and the TCG's PC profile. 13 sources.
 - [Heads](https://silentzero.ooo/wiki/systems/heads.html.md) · coreboot plus a Linux payload that measures into a TPM and checks boot files signed with the user's keys; tamper-evident, not tamper-proof. 2 sources.
@@ -88,9 +88,9 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md) · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base. 3 sources.
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md) · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.
 - [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md) · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025. 9 sources.
-- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring. 21 sources.
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host. 22 sources.
 - [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md) · a filter that keeps a robot's commanded motion inside a safe set; five VLA filters and a monitor of the certificate, guarantees conditional on perception or on modelled geometry. 7 sources.
-- [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md) · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA's aim for Linux. 6 sources.
+- [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md) · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA's aim for Linux; EU Machinery Regulation on learned safety functions; the 2025 revision of ISO 10218. 8 sources.
 
 ## Sources
 
@@ -285,6 +285,11 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [donating the Model Context Protocol to the Agentic AI Foundation](https://silentzero.ooo/wiki/sources/2025-anthropic-donating-model-context.html.md) (Anthropic 2025) · MCP donated to the Agentic AI Foundation under the Linux Foundation, December 2025; vendor figures on adoption. report, full text.
 - [Linux, soon to weigh 40 million lines of code](https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html.md) (Leemhuis 2025) · Linux 6.13 at 39,819,522 lines, about 25 million in drivers; most of it never loaded. report, full text.
 - [Android permissions, user attention, comprehension and behavior](https://silentzero.ooo/wiki/sources/2012-felt-android-permissions-user.html.md) (Felt et al. 2012) · 17 % of Android users paid attention to install-time permissions, 3 % of survey respondents answered all three comprehension questions; abstract page only. survey, partial.
+- [CoreFi](https://silentzero.ooo/wiki/sources/2026-liu-corefi-core-calculus.html.md) (Liu and Potanin 2026) · CoreFi: a CSP-derived calculus for Microkit components over bounded buffers that drop when full; deadlock freedom and determinism proved for acyclic systems, in Lean 4. proof, read in part.
+- [Aegis OS](https://silentzero.ooo/wiki/sources/2026-zhao-aegis-os-transactional.html.md) (Zhao 2026) · Aegis OS: copy-on-write shadow workspaces, a commit gate and an egress proxy for coding agents; prompts 45–57% to under 4%, 80 own attacks 100% to 0%. test, read in part.
+- [Regulation 2023/1230 on machinery](https://silentzero.ooo/wiki/sources/2023-eu-machinery-regulation-2023-1230.html.md) (EU 2023) · Regulation 2023/1230: third-party assessment for safety functions with self-evolving machine learning; control systems must resist malicious attempts and keep safety limits from being changed where that could lead to a hazard. report, read in part.
+- [ISO 10218:2025](https://silentzero.ooo/wiki/sources/2025-iso-iso-10218-2025.html.md) (TÜV Rheinland 2025) · ISO 10218:2025 as a certification body describes it: robot classes, listed safety functions with performance levels, cybersecurity; the standard not read. report, full text of the page.
+- [Tinkerforge: Servo Bricklet 2.0 firmware](https://silentzero.ooo/wiki/sources/nd-tinkerforge-servo-bricklet-2.html.md) · Servo Bricklet 2.0: open firmware (C, Arm toolchain) and KiCad hardware files; README only, no licence named. report, read in part.
 
 ## Not yet covered
 

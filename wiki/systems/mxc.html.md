@@ -46,4 +46,5 @@ The October post points to an MXC repository on GitHub with the SDK, schema, doc
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md)
+- [Aegis OS](https://silentzero.ooo/wiki/sources/2026-zhao-aegis-os-transactional.html.md)
 - [NVIDIA: Overview of OpenShell](https://silentzero.ooo/wiki/sources/nd-nvidia-openshell-overview.html.md)

@@ -1,9 +1,9 @@
 ---
 type: concept
 status: reviewed
-sources: [nd-sel4-proofs-certification, nd-sysgo-safety-certification, 2026-nvidia-announces-halos-robotics, 2026-nvidia-inside-halos-robotics, 2024-dickson-limitations-formal-verification, 2026-elisa-enabling-linux-safety]
+sources: [2023-eu-machinery-regulation-2023-1230, 2025-iso-iso-10218-2025, nd-sel4-proofs-certification, nd-sysgo-safety-certification, 2026-nvidia-announces-halos-robotics, 2026-nvidia-inside-halos-robotics, 2024-dickson-limitations-formal-verification, 2026-elisa-enabling-linux-safety]
 short: Assessing a system against a safety standard
-updated: 2026-11-24
+updated: 2026-12-06
 ---
 
 # Safety certification
@@ -17,6 +17,8 @@ Certification is "a process to assess a system against a pre-existing standard",
 - **seL4 has proofs and no certificate named.** The seL4 Foundation argues that its proofs go beyond what Common Criteria EAL 7 and ISO 26262 ASIL-D require and fit DO-178C Level A evidence. Its page names no certificate or certified product and does not mention IEC 61508. It says Isabelle/HOL has, to its knowledge, not been qualified for DO-178C ([[nd-sel4-proofs-certification]], [[sel4]]).
 - **A limit on proofs about the world.** An essay argues that proofs about AI systems in the physical world will stay approximate; it expects formal verification to help through proofs about approximate models ([[2024-dickson-limitations-formal-verification]]).
 
+- **EU law sets a third-party assessment for learned safety functions.** Regulation 2023/1230 puts safety components, and embedded systems, "with fully or partially self-evolving behaviour using machine learning approaches ensuring safety functions" into Annex I Part A, where a recital calls for a third-party assessment; it says those provisions should not apply to software "incapable of learning or evolving". It also asks that control systems resist reasonably foreseeable malicious attempts and not allow the machine or its operators to change safety limits, even while learning, where that could lead to a hazard. The text read does not say how a proof counts as evidence ([[2023-eu-machinery-regulation-2023-1230]], recitals 54 and 55, Annex III 1.2.1).
+- **The robot standard was revised in 2025.** A certification body's summary says ISO 10218-1 and -2:2025 list safety functions with performance levels per EN ISO 13849, add robot classes, absorb ISO/TS 15066 and add cybersecurity requirements; the standard itself was not read ([[2025-iso-iso-10218-2025]]).
 - **An open Linux effort aims at certification.** The Linux Foundation's ELISA project says it wants to give companies shared elements, processes and tools to develop and certify Linux-based safety systems; its February 2026 release names no standard and no certified result ([[2026-elisa-enabling-linux-safety]], [[elisa]]).
 
 ## Related
@@ -25,6 +27,7 @@ Certification is "a process to assess a system against a pre-existing standard",
 
 ## Open questions
 
+- Whether a fixed, trained policy that does not learn on the robot counts as "self-evolving" in the sense of the regulation; the text read gives no definition.
 - How a proof becomes evidence that a certification body accepts for a robot: the seL4 page argues the strength of the proofs standard by standard but states no accepted case for IEC 61508 or ISO 13849.
 - Whether any seL4-based product holds a safety certificate; none appears in the wiki's sources.
 - How a small open-source project would carry a certificate; none of the sources discusses it.

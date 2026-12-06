@@ -61,3 +61,4 @@ Generating the proofs of a formal verification by machine instead of by hand. A 
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
+- [CoreFi](https://silentzero.ooo/wiki/sources/2026-liu-corefi-core-calculus.html.md)
