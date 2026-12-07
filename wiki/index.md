@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # zOS wiki
@@ -66,10 +66,11 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 
 - [[risc-v]] · the open instruction set: what is open (the ISA) and what need not be (cores, chips, boards); privilege levels and the SBI. 12 sources.
 - [[iommu]] · the memory management unit for devices: what it limits, and the 2019 attacks that worked although it was on. 3 sources.
+- [[translation-validation]] · checking each result of a translator instead of proving it: loop bounds carried to the seL4 binary, credible compilation, Trivet, CompCert's validated register allocator. 6 sources.
 - [[wcet-analysis]] · upper bounds on execution time, what they need, and where seL4 stands. 7 sources.
 - [[functional-correctness]] · what seL4's refinement proof gives, what it assumes, where it holds. 6 sources.
 - [[object-capabilities]] · references that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model. 8 sources.
-- [[reference-monitor]] · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies. 3 sources.
+- [[reference-monitor]] · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies; a verified HTTP gate on seL4. 4 sources.
 - [[byzantine-faults]] · a part that may fail in any way, lying included: what Lamport's article proves and why zOS does not answer with votes. 1 source.
 - [[confused-deputy]] · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources.
 - [[prompt-injection]] · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback; a kernel-enforced limit on AgentDojo, 48 to 7 per cent. 21 sources.
@@ -80,7 +81,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[action-chunking]] · slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison, a split of slow meaning from fast actions; no bound on delay. 9 sources.
 - [[ai-vulnerability-discovery]] · AI models finding software flaws at scale: DARPA's challenge and Anthropic's figures, the bottleneck moving to patching. 3 sources.
 - [[information-flow-control]] · labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS; SPA and GAAP across tasks. 12 sources.
-- [[proof-automation]] · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs. 18 sources.
+- [[proof-automation]] · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs; CompCert's port to Lean. 19 sources.
 - [[memory-safe-code]] · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base. 3 sources.
 - [[mixed-criticality]] · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.
 - [[model-context-protocol]] · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025. 9 sources.
@@ -286,3 +287,5 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2023-eu-machinery-regulation-2023-1230]] · Regulation 2023/1230: third-party assessment for safety functions with self-evolving machine learning; control systems must resist malicious attempts and keep safety limits from being changed where that could lead to a hazard. report, read in part.
 - [[2025-iso-iso-10218-2025]] · ISO 10218:2025 as a certification body describes it: robot classes, listed safety functions with performance levels, cybersecurity; the standard not read. report, full text of the page.
 - [[nd-tinkerforge-servo-bricklet-2]] · Servo Bricklet 2.0: open firmware (C, Arm toolchain) and KiCad hardware files; README only, no licence named. report, read in part.
+- [[2026-iammongkol-access-control-verified]] · an EverParse-verified gate that accepts a request exactly when a bounded access-control function does, on an eight-component CAmkES system on seL4; the seL4 configuration is not the verified one. proof, read in part.
+- [[2026-wang-compcert4lean-porting-verified]] · CompCert's verified core ported from Rocq to Lean in about six weeks by one expert directing agents; 4,908 obligations closed, 1,091 erased statements caught by audit. measurement, read in part.
