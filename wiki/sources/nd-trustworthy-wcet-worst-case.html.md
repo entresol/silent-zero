@@ -43,6 +43,7 @@ The page does not say on which processor graph-to-graph was used.
 ## Related pages
 
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md)
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [CVA6](https://silentzero.ooo/wiki/systems/cva6.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)

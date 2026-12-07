@@ -58,6 +58,7 @@ The layer between the kernel and the components. In Silent Zero one description 
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md)
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md)
+- [access control as verified parse constraints](https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html.md)
 - [Aegis OS](https://silentzero.ooo/wiki/sources/2026-zhao-aegis-os-transactional.html.md)
 - [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md)
 - [CoreFi](https://silentzero.ooo/wiki/sources/2026-liu-corefi-core-calculus.html.md)

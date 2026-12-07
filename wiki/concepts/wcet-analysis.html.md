@@ -13,7 +13,7 @@ Static analysis of the binary, so that nothing has to be assumed about the compi
 Three inputs decide whether the bound is sound and useful:
 
 - **Instruction latencies.** They come from the processor vendor or from the hardware design. Arm stopped publishing them when it moved to out-of-order cores, which ended seL4's analysis on Arm, and later resumed for its in-order cores ([Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md), footnote 1). On an open core such as [CVA6](https://silentzero.ooo/wiki/systems/cva6.html.md) they can be derived from the design itself.
-- **Loop bounds.** A loop whose iteration count the analysis cannot see needs a bound from outside. For seL4 these were eventually proved on the C code and carried to the binary by translation validation ([WCET analysis of seL4](https://silentzero.ooo/wiki/sources/nd-trustworthy-wcet-worst-case.html.md)).
+- **Loop bounds.** A loop whose iteration count the analysis cannot see needs a bound from outside. For seL4 these were eventually proved on the C code and carried to the binary by [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md) ([WCET analysis of seL4](https://silentzero.ooo/wiki/sources/nd-trustworthy-wcet-worst-case.html.md)).
 - **Infeasible paths.** Paths that can never run, for example behind mutually exclusive conditions, inflate the bound unless they are refuted.
 
 The cache adds pessimism. On ARM11 the sound bound for seL4 was about four times the worst observed time, and much of that came from the cache analysis, because the random replacement policy of its L1 cache forces a pessimistic model ([WCET analysis of seL4](https://silentzero.ooo/wiki/sources/nd-trustworthy-wcet-worst-case.html.md)).
@@ -58,6 +58,7 @@ In 2016 the seL4 authors reported that lazy scheduling, whose scheduler time was
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)
+- [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md)
 - [CHERIoT](https://silentzero.ooo/wiki/systems/cheriot.html.md)
 - [CVA6](https://silentzero.ooo/wiki/systems/cva6.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)

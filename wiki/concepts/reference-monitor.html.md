@@ -1,8 +1,8 @@
 # Reference monitor
 
-> The mechanism that checks every access: Anderson’s 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today’s agent proxies.
+> The mechanism that checks every access: Anderson’s 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today’s agent proxies; a verified HTTP gate on seL4.
 
-Concept · LLM reviewed · updated 2026-12-01 · 3 sources · https://silentzero.ooo/wiki/concepts/reference-monitor.html
+Concept · LLM reviewed · updated 2026-12-07 · 4 sources · https://silentzero.ooo/wiki/concepts/reference-monitor.html
 
 The mechanism that checks every access a running program makes against what is authorized. Anderson's 1972 study for the U.S. Air Force defines it, drawing on earlier capability work, and sets three conditions: tamper proof, always invoked, and small enough to be analysed and tested ([Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md), §3.4). The implementation, in his words the reference validation mechanism, combines hardware and software.
 
@@ -16,6 +16,7 @@ The mechanism that checks every access a running program makes against what is a
 
 - The three conditions are the reason the paper keeps the trusted part small (Section 1). Our reading: [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) is a kernel whose size allowed a proof of [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md); [The broker](https://silentzero.ooo/wiki/design/broker.html.md) is the place where the same demand falls on Silent Zero's decisions about authority.
 - The term is now used for defences around language-model agents. A 2026 systematization reads CaMeL, FIDES, Progent and others as reference monitors, integrity labels and least privilege ([adaptive evaluation of out-of-band defenses](https://silentzero.ooo/wiki/sources/2026-narisetty-adaptive-evaluation-out.html.md)). Another 2026 paper proposes an "Agentic Reference Monitor" as a proxy on every tool call ([Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md)). Our reading: these proxies meet "always invoked" only if the agent has no other path to the tools; the sources on those pages say what they test.
+- A verified gate in front of an application, deployed on [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md), applies the idea to HTTP requests: a generated validator accepts a request exactly when a small decision function does (a statement that rests on unverified glue and a partly paper proof), and seL4 confines the unverified parts. The authors state that the seL4 configuration is not the fully verified one, and that they prove faithful enforcement of a policy, not that the policy is itself secure ([access control as verified parse constraints](https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html.md), Table 6, §5). Our reading: it meets "small enough to be analysed" for a narrow policy language only.
 
 ## Open questions
 
@@ -23,6 +24,7 @@ The mechanism that checks every access a running program makes against what is a
 
 ## Sources
 
+- [access control as verified parse constraints](https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html.md)
 - [adaptive evaluation of out-of-band defenses](https://silentzero.ooo/wiki/sources/2026-narisetty-adaptive-evaluation-out.html.md)
 - [Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md)
 - [Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md)
