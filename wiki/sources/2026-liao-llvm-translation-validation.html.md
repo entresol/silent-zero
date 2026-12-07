@@ -32,6 +32,7 @@ Context only. No `design/` page changes. [The kernel](https://silentzero.ooo/wik
 
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md)
 - [credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md)
 - [R2C2, checking C-to-Rust translations with proofs](https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html.md)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)

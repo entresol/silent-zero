@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-07 · Site
+
+Wiki: two sources worked in, an EverParse-verified access-control gate deployed on seL4 and the CompCert4Lean port of a verified compiler to Lean. Created: two source pages and the concept page translation validation (lexicon: translation validation). Changed in substance: proof automation (a migration case), reference monitor (a verified HTTP gate), WCET analysis (a link). The lint found one concept used on ten pages without a page and fixed it. The backlog was held back by the limit on open decisions.
+
 ## 2026-12-06 · Site
 
 Wiki: five sources worked in, with a second agent's fact check. From the arXiv sweep, CoreFi (a calculus for Microkit components with deadlock-freedom and determinism proofs) and Aegis OS (a transactional sandbox runtime for coding agents on a conventional host); from the backlog, the EU Machinery Regulation 2023/1230, the 2025 revision of ISO 10218 as a certification body describes it, and the Servo Bricklet 2.0 firmware. Five source pages created, all `reviewed`. Changed in substance: Agent operating systems (a row for Aegis OS), Safety certification (the regulation's rules for learned safety functions, the robot standard), Microkit (the formal model), Safety path (the paper's reference to the regulation). No new lexicon terms.
