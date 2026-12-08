@@ -2,7 +2,7 @@
 
 > What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed.
 
-This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 197 sources, 24 concepts, 37 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
+This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 198 sources, 24 concepts, 37 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
 
 ## How this wiki is made
 
@@ -255,7 +255,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Agate, capability microkernels for AI agents](https://silentzero.ooo/wiki/sources/2026-zhao-agate-capability-microkernels.html.md) (Zhao and Fang 2026) · Agate: capability microkernel with a trusted userspace broker and deadline scheduling for agents; no verification. progress, full text.
 - [Formal methods as the harness for AIOS (SpecOS)](https://silentzero.ooo/wiki/sources/2026-li-formal-methods-harness.html.md) (Li et al. 2026) · SpecOS: relational state, lambdas, intents held back until a two-phase check passes. design, full text.
 - [TypeGo, an OS runtime for embodied agents](https://silentzero.ooo/wiki/sources/2026-chen-typego-os-runtime.html.md) (Chen, Schott and Zhong 2026) · TypeGo: asynchronous OS-style runtime for a quadruped robot, 50 per cent lower per-step delay. progress, partly read.
-- [the irreversibility budget](https://silentzero.ooo/wiki/sources/2026-mohammadi-irreversibility-budget.html.md) (Mohammadi and Bindschaedler 2026) · a cumulative account of irreversible exposure, charged below the agents; fleets overdraw by up to 48 times without it. design, partly read.
+- [the irreversibility budget](https://silentzero.ooo/wiki/sources/2026-mohammadi-irreversibility-budget.html.md) (Mohammadi and Bindschaedler 2026) · a cumulative account of irreversible exposure, charged below the agents; fleets overdraw by up to 48 times without it; simulation, mispricing and liveness costs. design, full text.
 - [agent capabilities should follow task intent (IntentCap)](https://silentzero.ooo/wiki/sources/2026-zheng-llm-agent-capabilities.html.md) (Zheng, Zhang and Mao 2026) · IntentCap: single-use leases from four context sources, a deterministic checker, zero unsafe accepts in 3,746 replayed events. test, full text.
 - [securing agentic AI with OS-level intent-driven capabilities](https://silentzero.ooo/wiki/sources/2026-lourenco-securing-agentic-ai.html.md) (Lourenço et al. 2026) · intent-driven capabilities enforced at the system-call boundary; challenges listed. design, full text.
 - [seL4 Foundation: the news page, January to October 2026](https://silentzero.ooo/wiki/sources/2026-sel4-sel4-16-0.html.md) · the seL4 news page for 2026: releases 15.0.0, 16.0.0 and 17.0.0 with their breaking changes, the AArch64 confidentiality item, Foundation members. report, full text.
@@ -293,6 +293,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Tinkerforge: Servo Bricklet 2.0 firmware](https://silentzero.ooo/wiki/sources/nd-tinkerforge-servo-bricklet-2.html.md) · Servo Bricklet 2.0: open firmware (C, Arm toolchain) and KiCad hardware files; README only, no licence named. report, read in part.
 - [access control as verified parse constraints](https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html.md) (Iammongkol, Huang and Eyers 2026) · an EverParse-verified gate that accepts a request exactly when a bounded access-control function does, on an eight-component CAmkES system on seL4; the seL4 configuration is not the verified one. proof, read in part.
 - [CompCert4Lean](https://silentzero.ooo/wiki/sources/2026-wang-compcert4lean-porting-verified.html.md) (Wang, Chen, Long and Rinard 2026) · CompCert's verified core ported from Rocq to Lean in about six weeks by one expert directing agents; 4,908 obligations closed, 1,091 erased statements caught by audit. measurement, read in part.
+- [RAIN](https://silentzero.ooo/wiki/sources/2026-zhou-rain-agentic-proof.html.md) (Zhou and co-authors 2026) · RAIN, an agent for Rocq proofs: 91 of 100 library theorems in one run, close to general coding agents at lower cost; short proofs, no seL4. measurement, full text.
 
 ## Not yet covered
 

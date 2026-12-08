@@ -229,6 +229,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [QNX and NVIDIA deepen their collaboration](https://silentzero.ooo/wiki/sources/2026-qnx-nvidia-deepen-collaboration.html.md) (QNX 2026)
 - [Quine](https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html.md) (Ke 2026)
 - [R2C2, checking C-to-Rust translations with proofs](https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html.md) (Kim, Ryu and Hong 2026)
+- [RAIN](https://silentzero.ooo/wiki/sources/2026-zhou-rain-agentic-proof.html.md) (Zhou and co-authors 2026)
 - [ranking of real-time operating systems for robotics safety](https://silentzero.ooo/wiki/sources/2026-abi-research-rtos-robotics-ranking.html.md) (ABI Research 2026)
 - [Raspberry Pi documentation: boot](https://silentzero.ooo/wiki/sources/nd-raspberrypi-boot.html.md)
 - [RAVEL, rolling inference for flow-based VLAs](https://silentzero.ooo/wiki/sources/2026-chen-ravel-asynchronous-rolling.html.md) (Chen et al. 2026)
