@@ -251,7 +251,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2026-zhao-agate-capability-microkernels]] · Agate: capability microkernel with a trusted userspace broker and deadline scheduling for agents; no verification. progress, full text.
 - [[2026-li-formal-methods-harness]] · SpecOS: relational state, lambdas, intents held back until a two-phase check passes. design, full text.
 - [[2026-chen-typego-os-runtime]] · TypeGo: asynchronous OS-style runtime for a quadruped robot, 50 per cent lower per-step delay. progress, partly read.
-- [[2026-mohammadi-irreversibility-budget]] · a cumulative account of irreversible exposure, charged below the agents; fleets overdraw by up to 48 times without it. design, partly read.
+- [[2026-mohammadi-irreversibility-budget]] · a cumulative account of irreversible exposure, charged below the agents; fleets overdraw by up to 48 times without it; simulation, mispricing and liveness costs. design, full text.
 - [[2026-zheng-llm-agent-capabilities]] · IntentCap: single-use leases from four context sources, a deterministic checker, zero unsafe accepts in 3,746 replayed events. test, full text.
 - [[2026-lourenco-securing-agentic-ai]] · intent-driven capabilities enforced at the system-call boundary; challenges listed. design, full text.
 - [[2026-sel4-sel4-16-0]] · the seL4 news page for 2026: releases 15.0.0, 16.0.0 and 17.0.0 with their breaking changes, the AArch64 confidentiality item, Foundation members. report, full text.
@@ -289,3 +289,4 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[nd-tinkerforge-servo-bricklet-2]] · Servo Bricklet 2.0: open firmware (C, Arm toolchain) and KiCad hardware files; README only, no licence named. report, read in part.
 - [[2026-iammongkol-access-control-verified]] · an EverParse-verified gate that accepts a request exactly when a bounded access-control function does, on an eight-component CAmkES system on seL4; the seL4 configuration is not the verified one. proof, read in part.
 - [[2026-wang-compcert4lean-porting-verified]] · CompCert's verified core ported from Rocq to Lean in about six weeks by one expert directing agents; 4,908 obligations closed, 1,091 erased statements caught by audit. measurement, read in part.
+- [[2026-zhou-rain-agentic-proof]] · RAIN, an agent for Rocq proofs: 91 of 100 library theorems in one run, close to general coding agents at lower cost; short proofs, no seL4. measurement, full text.
