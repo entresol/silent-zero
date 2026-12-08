@@ -497,7 +497,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <div class="titleblock">
       <h1 class="name">Wiki</h1>
       <p class="sub">What the sources behind the paper show, page by page.</p>
-      <p class="ver">266 pages · updated 7 Dec 2026 · <a href="#how">How this wiki is made</a></p>
+      <p class="ver">267 pages · updated 7 Dec 2026 · <a href="#how">How this wiki is made</a></p>
     </div>
   </div>
 </header>
@@ -505,7 +505,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <div class="layout">
   <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li><a href="#top">↑ Top</a></li><li><a href="#how">How this wiki is made</a></li><li><a href="#design">Design</a></li><li><a href="#systems">Systems</a></li><li><a href="#concepts">Concepts</a></li><li><a href="#sources">Sources</a></li><li><a href="#not-yet-covered">Not yet covered</a></li></ol></nav>
   <article>
-<p>This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 197 sources, 24 concepts, 37 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.</p>
+<p>This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 198 sources, 24 concepts, 37 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.</p>
 <h2 id="how">How this wiki is made</h2>
 <p>A language model writes the wiki and keeps it up to date from the sources in the project’s research pool, after Andrej Karpathy’s idea of a wiki that a language model maintains. A daily run adds new sources and works older ones in.</p>
 <ul>
@@ -754,7 +754,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <li><a href="/wiki/sources/2026-zhao-agate-capability-microkernels.html">Agate, capability microkernels for AI agents</a> (Zhao and Fang 2026) · Agate: capability microkernel with a trusted userspace broker and deadline scheduling for agents; no verification. progress, full text.</li>
 <li><a href="/wiki/sources/2026-li-formal-methods-harness.html">Formal methods as the harness for AIOS (SpecOS)</a> (Li et al. 2026) · SpecOS: relational state, lambdas, intents held back until a two-phase check passes. design, full text.</li>
 <li><a href="/wiki/sources/2026-chen-typego-os-runtime.html">TypeGo, an OS runtime for embodied agents</a> (Chen, Schott and Zhong 2026) · TypeGo: asynchronous OS-style runtime for a quadruped robot, 50 per cent lower per-step delay. progress, partly read.</li>
-<li><a href="/wiki/sources/2026-mohammadi-irreversibility-budget.html">the irreversibility budget</a> (Mohammadi and Bindschaedler 2026) · a cumulative account of irreversible exposure, charged below the agents; fleets overdraw by up to 48 times without it. design, partly read.</li>
+<li><a href="/wiki/sources/2026-mohammadi-irreversibility-budget.html">the irreversibility budget</a> (Mohammadi and Bindschaedler 2026) · a cumulative account of irreversible exposure, charged below the agents; fleets overdraw by up to 48 times without it; simulation, mispricing and liveness costs. design, full text.</li>
 <li><a href="/wiki/sources/2026-zheng-llm-agent-capabilities.html">agent capabilities should follow task intent (IntentCap)</a> (Zheng, Zhang and Mao 2026) · IntentCap: single-use leases from four context sources, a deterministic checker, zero unsafe accepts in 3,746 replayed events. test, full text.</li>
 <li><a href="/wiki/sources/2026-lourenco-securing-agentic-ai.html">securing agentic AI with OS-level intent-driven capabilities</a> (Lourenço et al. 2026) · intent-driven capabilities enforced at the system-call boundary; challenges listed. design, full text.</li>
 <li><a href="/wiki/sources/2026-sel4-sel4-16-0.html">seL4 Foundation: the news page, January to October 2026</a> · the seL4 news page for 2026: releases 15.0.0, 16.0.0 and 17.0.0 with their breaking changes, the AArch64 confidentiality item, Foundation members. report, full text.</li>
@@ -792,6 +792,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <li><a href="/wiki/sources/nd-tinkerforge-servo-bricklet-2.html">Tinkerforge: Servo Bricklet 2.0 firmware</a> · Servo Bricklet 2.0: open firmware (C, Arm toolchain) and KiCad hardware files; README only, no licence named. report, read in part.</li>
 <li><a href="/wiki/sources/2026-iammongkol-access-control-verified.html">access control as verified parse constraints</a> (Iammongkol, Huang and Eyers 2026) · an EverParse-verified gate that accepts a request exactly when a bounded access-control function does, on an eight-component CAmkES system on seL4; the seL4 configuration is not the verified one. proof, read in part.</li>
 <li><a href="/wiki/sources/2026-wang-compcert4lean-porting-verified.html">CompCert4Lean</a> (Wang, Chen, Long and Rinard 2026) · CompCert’s verified core ported from Rocq to Lean in about six weeks by one expert directing agents; 4,908 obligations closed, 1,091 erased statements caught by audit. measurement, read in part.</li>
+<li><a href="/wiki/sources/2026-zhou-rain-agentic-proof.html">RAIN</a> (Zhou and co-authors 2026) · RAIN, an agent for Rocq proofs: 91 of 100 library theorems in one run, close to general coding agents at lower cost; short proofs, no seL4. measurement, full text.</li>
 </ul>
 <h2 id="not-yet-covered">Not yet covered</h2>
 <p>The Silent Zero part <em>agents</em> has no page yet; <a href="/wiki/concepts/agent-operating-systems.html">Agent operating systems</a> covers the designs that touch it. Also not yet covered: the multicore proof, the ratification status of CHERI for RISC-V after April 2026 (the sources here stop there), the seams between proven parts and the driver island.</p>

@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-08 · Site
+
+Wiki: one source worked in, RAIN, an agent for Rocq proofs, and the irreversibility budget paper read again in full from its arXiv version. Created: one source page. Changed in substance: the irreversibility-budget source page (evaluation, guarantee and limits now from the full text) and proof automation (a bullet on RAIN). The backlog was held back by the limit on open decisions.
+
 ## 2026-12-07 · Site
 
 Wiki: two sources worked in, an EverParse-verified access-control gate deployed on seL4 and the CompCert4Lean port of a verified compiler to Lean. Created: two source pages and the concept page translation validation (lexicon: translation validation). Changed in substance: proof automation (a migration case), reference monitor (a verified HTTP gate), WCET analysis (a link). The lint found one concept used on ten pages without a page and fixed it. The backlog was held back by the limit on open decisions.

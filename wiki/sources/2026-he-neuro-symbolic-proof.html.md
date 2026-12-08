@@ -51,3 +51,4 @@ Section 2.3 of the paper: "A neuro-symbolic method, for instance, proves 77.6 pe
 - [neuro-symbolic proof generation, OSDI version](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof-osdi.html.md)
 - [OSVBench](https://silentzero.ooo/wiki/sources/2025-li-osvbench-benchmarking-llms.html.md)
 - [PROMISE](https://silentzero.ooo/wiki/sources/2026-ahn-promise-proof-automation.html.md)
+- [RAIN](https://silentzero.ooo/wiki/sources/2026-zhou-rain-agentic-proof.html.md)
