@@ -1,8 +1,8 @@
 # seL4
 
-> The verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator.
+> The verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects.
 
-System · LLM reviewed · updated 2026-12-05 · 21 sources · https://silentzero.ooo/wiki/systems/sel4.html
+System · LLM reviewed · updated 2026-12-11 · 22 sources · https://silentzero.ooo/wiki/systems/sel4.html
 
 A microkernel of the L4 family whose C implementation has a machine-checked proof of [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md), first completed in 2009 for ARMv6 ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)). It provides a minimal set of mechanisms: threads, capabilities, virtual address spaces, IPC, notifications and interrupt delivery ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md), §3.1). Drivers run in user mode, except the kernel's timer ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), §3.3, §3.4). Its proofs are in Isabelle/HOL in the `seL4/l4v` repository ([seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)).
 
@@ -47,7 +47,7 @@ The seL4 Foundation argues that the proofs go beyond what Common Criteria EAL 7 
 
 ## In use
 
-Under DARPA's HACMS programme, seL4 carried the mission computer of Boeing's Unmanned Little Bird, which stayed safe under a mid-flight cyberattack in 2017 ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)). A 2026 talk abstract describes a project for Army ground vehicles that is building ROS 2 on seL4 as a separation kernel; it reports proofs of concept for two configurations, and the security services are planned ([ARSENAL](https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html.md)).
+Under DARPA's HACMS programme, seL4 carried the mission computer of Boeing's Unmanned Little Bird, which stayed safe under a mid-flight cyberattack in 2017 ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)). A 2026 talk describes a project for Army ground vehicles that is building [ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md) on seL4 as a separation kernel: its slides show RTI Connext DDS Micro running natively in a CAmkES component and ROS 2 nodes on seL4 that reach DDS through a proxy in a Linux guest, with the integration of the two under way and the security services planned ([ARSENAL](https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html.md)). An earlier project, presented in 2024, ran a robotic vehicle's software in Linux VMs on seL4, which a red team did not break, then ported micro-ROS and Micro-XRCE-DDS to seL4 and moved several ROS nodes onto native seL4 threads; both projects name DDS and C++ support as the remaining gaps ([securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md)).
 
 ## Performance
 
@@ -71,6 +71,7 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 - [Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md)
 - [release 17.0.0](https://silentzero.ooo/wiki/sources/2026-sel4-release-17.html.md)
 - [Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md)
+- [securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md)
 - [security proofs complete on AArch64](https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html.md)
 - [seL4 for reliability](https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html.md)
 - [seL4 Foundation: seL4 proofs and certification](https://silentzero.ooo/wiki/sources/nd-sel4-proofs-certification.html.md)
@@ -99,11 +100,13 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 - [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md)
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
 - [Cohesix](https://silentzero.ooo/wiki/systems/cohesix.html.md)
+- [DDS](https://silentzero.ooo/wiki/systems/dds.html.md)
 - [KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md)
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md)
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md)
 - [NVIDIA Halos for Robotics](https://silentzero.ooo/wiki/systems/nvidia-halos.html.md)
 - [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md)
+- [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [access control as verified parse constraints](https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html.md)
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)

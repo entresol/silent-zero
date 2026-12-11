@@ -2,7 +2,7 @@
 
 > Commercial separation kernel and hypervisor; IEC 61508 SIL 3 and ISO 26262 ASIL D listed by the vendor; untrusted ROS 2 beside certified control.
 
-System · LLM reviewed · updated 2026-12-03 · 4 sources · https://silentzero.ooo/wiki/systems/pikeos.html
+System · LLM reviewed · updated 2026-12-11 · 4 sources · https://silentzero.ooo/wiki/systems/pikeos.html
 
 A commercial separation kernel and hypervisor from SYSGO, sold with certification kits and services, for avionics, space, rail, automotive, industrial and medical systems, and now offered for robots and humanoids ([SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md), [SYSGO: PikeOS safety certification](https://silentzero.ooo/wiki/sources/nd-sysgo-safety-certification.html.md)).
 
@@ -23,7 +23,7 @@ A commercial product; the sources give no licence terms or source access.
 
 ## Related
 
-[QNX](https://silentzero.ooo/wiki/systems/qnx.html.md), [NVIDIA Halos for Robotics](https://silentzero.ooo/wiki/systems/nvidia-halos.html.md), [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md), [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md), [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md), [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md).
+[ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md), [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md), [NVIDIA Halos for Robotics](https://silentzero.ooo/wiki/systems/nvidia-halos.html.md), [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md), [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md), [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md), [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md).
 
 ## Open questions
 
@@ -44,4 +44,5 @@ A commercial product; the sources give no licence terms or source access.
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
 - [NVIDIA Halos for Robotics](https://silentzero.ooo/wiki/systems/nvidia-halos.html.md)
 - [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md)
+- [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)

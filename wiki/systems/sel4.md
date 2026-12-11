@@ -1,9 +1,9 @@
 ---
 type: system
 status: reviewed
-sources: [2009-klein-sel4-formal-verification, 2018-klein-formally-verified-software, nd-sel4-verified-configurations, 2026-sel4-functional-correctness-proof, 2026-heiser-mcs-safety-os, 2026-trustworthy-guaranteeing-timeliness-mcs, nd-trustworthy-wcet-worst-case, 2026-sillitoe-resurrecting-sel4-wcet, 2026-sel4-release-17, 2026-he-neuro-symbolic-proof, 2022-google-announcing-kataos-sparrow, nd-trustworthy-proof-statistics, 2026-proofcraft-sel4-security-proofs, 2026-heiser-sel4-operating-systems, 2026-heiser-trustworthy-systems-update, 2026-sison-two-interfaces-sel4, nd-sel4-proofs-certification, 2026-sel4-sel4-16-0, 2016-heiser-l4-microkernels-lessons, 2026-lu-capbuddy-efficient-physical, nd-apple-xnu-kernel-source]
+sources: [2009-klein-sel4-formal-verification, 2018-klein-formally-verified-software, nd-sel4-verified-configurations, 2026-sel4-functional-correctness-proof, 2026-heiser-mcs-safety-os, 2026-trustworthy-guaranteeing-timeliness-mcs, nd-trustworthy-wcet-worst-case, 2026-sillitoe-resurrecting-sel4-wcet, 2026-sel4-release-17, 2026-he-neuro-symbolic-proof, 2022-google-announcing-kataos-sparrow, nd-trustworthy-proof-statistics, 2026-proofcraft-sel4-security-proofs, 2026-heiser-sel4-operating-systems, 2026-heiser-trustworthy-systems-update, 2026-sison-two-interfaces-sel4, nd-sel4-proofs-certification, 2026-sel4-sel4-16-0, 2016-heiser-l4-microkernels-lessons, 2026-lu-capbuddy-efficient-physical, nd-apple-xnu-kernel-source, 2024-studer-securing-ros-sel4]
 glossary: seL4
-updated: 2026-12-05
+updated: 2026-12-11
 ---
 
 # seL4
@@ -51,7 +51,7 @@ The seL4 Foundation argues that the proofs go beyond what Common Criteria EAL 7 
 
 ## In use
 
-Under DARPA's HACMS programme, seL4 carried the mission computer of Boeing's Unmanned Little Bird, which stayed safe under a mid-flight cyberattack in 2017 ([[2018-klein-formally-verified-software]]). A 2026 talk abstract describes a project for Army ground vehicles that is building ROS 2 on seL4 as a separation kernel; it reports proofs of concept for two configurations, and the security services are planned ([[2026-lide-arsenal-assured-robotics]]).
+Under DARPA's HACMS programme, seL4 carried the mission computer of Boeing's Unmanned Little Bird, which stayed safe under a mid-flight cyberattack in 2017 ([[2018-klein-formally-verified-software]]). A 2026 talk describes a project for Army ground vehicles that is building [[ros|ROS 2]] on seL4 as a separation kernel: its slides show RTI Connext DDS Micro running natively in a CAmkES component and ROS 2 nodes on seL4 that reach DDS through a proxy in a Linux guest, with the integration of the two under way and the security services planned ([[2026-lide-arsenal-assured-robotics]]). An earlier project, presented in 2024, ran a robotic vehicle's software in Linux VMs on seL4, which a red team did not break, then ported micro-ROS and Micro-XRCE-DDS to seL4 and moved several ROS nodes onto native seL4 threads; both projects name DDS and C++ support as the remaining gaps ([[2024-studer-securing-ros-sel4]]).
 
 ## Performance
 

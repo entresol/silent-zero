@@ -3,7 +3,7 @@ type: system
 status: reviewed
 sources: [nd-sysgo-robotics-humanoids, nd-sysgo-safety-certification, 2026-abi-research-rtos-robotics-ranking, 2016-heiser-l4-microkernels-lessons]
 short: Commercial separation kernel and hypervisor
-updated: 2026-12-03
+updated: 2026-12-11
 ---
 
 # PikeOS
@@ -27,7 +27,7 @@ A commercial product; the sources give no licence terms or source access.
 
 ## Related
 
-[[qnx]], [[nvidia-halos]], [[sel4]], [[mixed-criticality]], [[safety-path]], [[safety-certification]].
+[[ros]], [[qnx]], [[nvidia-halos]], [[sel4]], [[mixed-criticality]], [[safety-path]], [[safety-certification]].
 
 ## Open questions
 

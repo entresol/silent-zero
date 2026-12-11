@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-11 · Site
+
+Wiki: ROS, the robot middleware, worked in from ten sources: the ROS 2 review by its makers, a response-time analysis of its executor, a model-checking study that broke its security tools, a study of the ROS ecosystem, the project's 2025 usage figures, the FAQ on its governance since 2024, a vendor's account of certifying a cut-down fork to ISO 26262 ASIL D, a 2024 port of micro-ROS to seL4, and two agents that drive robots through ROS (ROSA, ROSClaw). The slides of the ARSENAL talk were read as well. Created: ten source pages and the system pages ROS and DDS. Changed in substance: seL4, ARSENAL, real-time loops, safety path, safety certification and reference monitor. New lexicon terms: ROS 2, DDS.
+
 ## 2026-12-08 · Site
 
 Wiki: one source worked in, RAIN, an agent for Rocq proofs, and the irreversibility budget paper read again in full from its arXiv version. Created: one source page. Changed in substance: the irreversibility-budget source page (evaluation, guarantee and limits now from the full text) and proof automation (a bullet on RAIN). The backlog was held back by the limit on open decisions.
