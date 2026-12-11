@@ -39,4 +39,5 @@ See [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md) and [Safety cer
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
+- [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [SYSGO: PikeOS safety certification](https://silentzero.ooo/wiki/sources/nd-sysgo-safety-certification.html.md)

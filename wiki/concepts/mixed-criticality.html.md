@@ -2,7 +2,7 @@
 
 > Software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks.
 
-Concept · LLM reviewed · updated 2026-12-03 · 8 sources · https://silentzero.ooo/wiki/concepts/mixed-criticality.html
+Concept · LLM reviewed · updated 2026-12-11 · 8 sources · https://silentzero.ooo/wiki/concepts/mixed-criticality.html
 
 A mixed-criticality system runs software of different criticality on one platform, from safety-critical to non-critical. Criticality is set by the impact of a failure, from loss of life to inconvenience. The certification of a critical component must not depend on how less critical components behave, so the OS has to prevent interference in space and in time ([MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md)).
 
@@ -21,7 +21,7 @@ In 2016 the authors of an L4 retrospective named principled, policy-free control
 
 ## Commercial systems
 
-Two vendors' pages describe it with partitions under a separation kernel or hypervisor and a real-time kernel on the safety side. SYSGO's [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md) offers partitions with Linux or ROS 2 as an untrusted guest ([SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md)). In one of its two configurations on the IGX Thor board, NVIDIA's Halos Core puts a Linux VM for AI and a QNX VM for safety-critical functions under a hypervisor; the other configuration is Linux only ([Inside Halos for Robotics](https://silentzero.ooo/wiki/sources/2026-nvidia-inside-halos-robotics.html.md), [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md)). An analyst names mixed-criticality designs with a hypervisor and deterministic scheduling as a trend in robot operating systems ([ranking of real-time operating systems for robotics safety](https://silentzero.ooo/wiki/sources/2026-abi-research-rtos-robotics-ranking.html.md)). Our reading: these separate by partitioning and a hypervisor, while seL4's MCS makes processor time a capability inside one kernel; the sources give no comparison.
+Two vendors' pages describe it with partitions under a separation kernel or hypervisor and a real-time kernel on the safety side. SYSGO's [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md) offers partitions with Linux or [ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md) as an untrusted guest ([SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md)). In one of its two configurations on the IGX Thor board, NVIDIA's Halos Core puts a Linux VM for AI and a QNX VM for safety-critical functions under a hypervisor; the other configuration is Linux only ([Inside Halos for Robotics](https://silentzero.ooo/wiki/sources/2026-nvidia-inside-halos-robotics.html.md), [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md)). An analyst names mixed-criticality designs with a hypervisor and deterministic scheduling as a trend in robot operating systems ([ranking of real-time operating systems for robotics safety](https://silentzero.ooo/wiki/sources/2026-abi-research-rtos-robotics-ranking.html.md)). Our reading: these separate by partitioning and a hypervisor, while seL4's MCS makes processor time a capability inside one kernel; the sources give no comparison.
 
 ## Open questions
 
@@ -51,6 +51,7 @@ Two vendors' pages describe it with partitions under a separation kernel or hype
 - [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
 - [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md)
+- [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Atmosphere, practical verified kernels with Rust and Verus](https://silentzero.ooo/wiki/sources/2025-chen-atmosphere-practical-verified.html.md)
 - [context-dependent regions of attraction for a multi-candidate Simplex](https://silentzero.ooo/wiki/sources/2026-jager-context-dependent-runtime.html.md)

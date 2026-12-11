@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-12-07
+updated: 2026-12-11
 ---
 
 # zOS wiki
@@ -24,7 +24,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 
 ## Systems
 
-- [[sel4]] · the verified microkernel zOS builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator. 21 sources.
+- [[sel4]] · the verified microkernel zOS builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects. 22 sources.
 - [[microkit]] · the build system for static seL4 systems: protection domains, channels, budgets, one image; a third-party process-calculus model with deadlock-freedom and determinism proofs. 9 sources.
 - [[lionsos]] · static OS from small components on seL4 and Microkit; first driver verified; Summit 2026 talks on x86-64 VMs and driver specifications. 9 sources.
 - [[coreboot]] · open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot; Open Firmware and the TCG's PC profile. 13 sources.
@@ -54,6 +54,8 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[nvidia-halos]] · NVIDIA's safety stack for robots: IGX Thor with a safety island, Halos Core with Linux or Linux plus QNX; inspected for certification readiness, no robotics certificate claimed. 3 sources.
 - [[qnx]] · commercial microkernel RTOS, the safety side of Halos on IGX Thor; leader in an analyst's ranking for robot safety. 3 sources.
 - [[pikeos]] · commercial separation kernel and hypervisor; IEC 61508 SIL 3 and ISO 26262 ASIL D listed by the vendor; untrusted ROS 2 beside certified control. 3 sources.
+- [[ros]] · ROS and ROS 2: an SDK and middleware on a host OS, not an operating system; downloads, ecosystem, governance since the sale of the OSRF's for-profit arm, its executor's timing, broken SROS2, a certified fork cut to 24 packages, partial ports to seL4, LLM agents acting through it. 12 sources.
+- [[dds]] · the OMG's publish-subscribe standard under ROS 2; DDS-Security; two partial ports to seL4. 4 sources.
 - [[openshell]] · open-source sandbox runtime for agents: Landlock, seccomp, network namespaces and a policy engine; outbound traffic denied by default; credentials as placeholders; a Developer Preview in OpenShift AI 3.5. 4 sources.
 - [[atmosphere]] · microkernel in Rust verified with Verus (SOSP 2025): functional correctness, one noninterference proof, 3.32 lines of proof per line of code; big lock; no time budgets described. 2 sources.
 - [[agate]] · capability microkernel for agents with a userspace broker and user-response deadlines; unit-tested, not verified. 2 sources.
@@ -206,7 +208,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2026-nguyen-booting-windows-x86-64]] · seL4 Summit 2026 talk: libvmm boots unmodified Windows 11 on x86-64 through UEFI; APICv cuts the boot from over ten minutes to 60 seconds; no isolation claim. report, partly read.
 - [[2026-li-toolfence-fine-grained]] · ToolFence: a typed authorization blueprint from the user's request, a deterministic monitor and a model judge for gaps; 0.20 % attack success on AgentDojo with Qwen3-max; preprint. measurement, partly read.
 - [[2026-chinaei-causality-laundering-denial]] · causality laundering: a denied tool call leaks what exists; a monitor that records denials; three constructed scenarios, single author. design, partly read.
-- [[2026-lide-arsenal-assured-robotics]] · ARSENAL, seL4 Summit 2026 talk abstract: ROS 2 on seL4 for Army ground vehicles, two configurations, a proof of concept each; security services planned. report, abstract only.
+- [[2026-lide-arsenal-assured-robotics]] · ARSENAL, seL4 Summit 2026 talk: ROS 2 on seL4 for Army ground vehicles; native RTI DDS and native ROS 2 nodes via a proxy in a Linux guest, integration under way; security services planned. progress, abstract and slides.
 - [[2026-steinder-towards-agent-operating]] · IBM position paper: an Agent-OS with 13 primitives on a Kubernetes control plane; no measurements. position, full text.
 - [[2026-yu-safe-night-vla]] · thermal perception for a VLA plus a joint-space barrier filter on modelled boundaries; mirror rejection 4 to 15 of 20 with the filter. measurement, full text.
 - [[2026-cao-anytime-valid-runtime]] · a sequential test that audits a learned barrier certificate from closed-loop runs; a protective stop on alarm cut unsafe VLA rollouts from 46.11 to 10.56 per cent in simulation. test, read in part.
@@ -290,3 +292,13 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2026-iammongkol-access-control-verified]] · an EverParse-verified gate that accepts a request exactly when a bounded access-control function does, on an eight-component CAmkES system on seL4; the seL4 configuration is not the verified one. proof, read in part.
 - [[2026-wang-compcert4lean-porting-verified]] · CompCert's verified core ported from Rocq to Lean in about six weeks by one expert directing agents; 4,908 obligations closed, 1,091 erased statements caught by audit. measurement, read in part.
 - [[2026-zhou-rain-agentic-proof]] · RAIN, an agent for Rocq proofs: 91 of 100 library theorems in one run, close to general coding agents at lower cost; short proofs, no seL4. measurement, full text.
+- [[2022-macenski-ros2-design-architecture]] · ROS 2 described by its makers: an SDK on DDS, layers rcl and rmw, quality levels, latency on Linux, five case studies. survey, full text.
+- [[2019-casini-ros2-response-time]] · the ROS 2 executor as a non-preemptive scheduler with polling points and priority inversion; a response-time analysis under reservations, on move_base. proof, full text.
+- [[2022-deng-insecurity-secure-ros2]] · four vulnerabilities in SROS2 found by model checking and exploited on robot testbeds; a defence by broadcast encryption. test, full text.
+- [[2020-kolak-ros-ecosystem-village]] · the ROS 1 ecosystem: a few foundational working groups carry more than 80 per cent of dependencies while their membership grows little. measurement, full text.
+- [[2024-studer-securing-ros-sel4]] · seL4 under a robotic vehicle's ROS software in Linux VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.
+- [[2026-osrf-ros-metrics-report]] · the project's own 2025 figures: 984 million package downloads, 1.3 million unique IPs a month, ROS 2 at 91.2 per cent. report, announcement only.
+- [[2024-osrf-osra-faq]] · why ROS moved to a paid-membership alliance after the OSRF sold its for-profit arm, whose engineers worked on ROS, to Intrinsic in 2022. report, full text.
+- [[2021-pangercic-apex-ros2-iso26262]] · a vendor's fork of ROS 2 certified to ISO 26262 ASIL D: 24 packages, static memory, full MC/DC coverage. report, slides only.
+- [[2024-royce-rosa-robot-agent]] · ROSA, NASA JPL: an LLM agent that operates ROS robots, with blacklists and validation in its own runtime. design, full text.
+- [[2026-cardenas-rosclaw-agentic-control]] · ROSClaw: a validator hook between foundation models and ROS 2 robots; models differ up to 4.8 times in forbidden proposals. test, full text.

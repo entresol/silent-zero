@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ARSENAL · Silent Zero wiki</title>
-<meta name="description" content="ARSENAL, seL4 Summit 2026 talk abstract: ROS 2 on seL4 for Army ground vehicles, two configurations, a proof of concept each; security services planned. report, abstract only.">
+<meta name="description" content="ARSENAL, seL4 Summit 2026 talk: ROS 2 on seL4 for Army ground vehicles; native RTI DDS and native ROS 2 nodes via a proxy in a Linux guest, integration under way; security services planned. progress, abstract and slides.">
 <link rel="canonical" href="https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html">
 <meta property="og:site_name" content="Silent Zero OS">
 <meta property="og:title" content="ARSENAL · Silent Zero wiki">
-<meta property="og:description" content="ARSENAL, seL4 Summit 2026 talk abstract: ROS 2 on seL4 for Army ground vehicles, two configurations, a proof of concept each; security services planned. report, abstract only.">
+<meta property="og:description" content="ARSENAL, seL4 Summit 2026 talk: ROS 2 on seL4 for Army ground vehicles; native RTI DDS and native ROS 2 nodes via a proxy in a Linux guest, integration under way; security services planned. progress, abstract and slides.">
 <meta property="og:image" content="https://silentzero.ooo/assets/og.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Silent Zero OS: Bare minimum. Verified. Real-time. An OS for the AI era.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html#page", "url": "https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html", "headline": "ARSENAL", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html#crumbs"}, "description": "ARSENAL, seL4 Summit 2026 talk abstract: ROS 2 on seL4 for Army ground vehicles, two configurations, a proof of concept each; security services planned. report, abstract only.", "dateModified": "2026-11-19"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "ARSENAL", "item": "https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html#page", "url": "https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html", "headline": "ARSENAL", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html#crumbs"}, "description": "ARSENAL, seL4 Summit 2026 talk: ROS 2 on seL4 for Army ground vehicles; native RTI DDS and native ROS 2 nodes via a proxy in a Linux guest, integration under way; security services planned. progress, abstract and slides.", "dateModified": "2026-12-11"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "ARSENAL", "item": "https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
 <link rel="alternate" type="text/markdown" href="/wiki/sources/2026-lide-arsenal-assured-robotics.html.md">
 <link rel="icon" href="/favicon.ico?v=227f1130" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v=227f1130" type="image/svg+xml">
@@ -496,8 +496,8 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <p class="crumbs"><a href="/">Silent Zero OS</a> · <a href="/wiki/">Wiki</a></p>
     <div class="titleblock">
       <h1 class="name">ARSENAL</h1>
-      <p class="sub">ARSENAL, seL4 Summit 2026 talk abstract: ROS 2 on seL4 for Army ground vehicles, two configurations, a proof of concept each; security services planned. report, abstract only.</p>
-      <p class="ver">Source · Lide 2026 · <a href="/wiki/#how">LLM reviewed</a> · updated 19 Nov 2026</p>
+      <p class="sub">ARSENAL, seL4 Summit 2026 talk: ROS 2 on seL4 for Army ground vehicles; native RTI DDS and native ROS 2 nodes via a proxy in a Linux guest, integration under way; security services planned. progress, abstract and slides.</p>
+      <p class="ver">Source · Lide 2026 · <a href="/wiki/#how">Draft</a> · updated 11 Dec 2026</p>
     </div>
   </div>
 </header>
@@ -505,36 +505,43 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <div class="layout">
   <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li class="toc-back"><a href="/wiki/">← Wiki index</a></li><li><a href="#top">↑ Top</a></li><li><a href="#what-it-shows">What it shows</a></li><li><a href="#how">How</a></li><li><a href="#limits">Limits</a></li><li><a href="#against-the-wiki">Against the wiki</a></li><li><a href="#for-zos">For Silent Zero</a></li><li><a href="#related-pages">Related pages</a></li></ol></nav>
   <article>
-<p>David Lide (Trusted Science and Technology). “Assured Robotics Embedded Systems and Applications in Ground Vehicles (ARSENAL)”, a talk of 15 minutes at the seL4 Summit 2026, Vancouver, on 2 September 2026, in the track “seL4 In Use”. <a href="https://sel4summit2026.sched.com/event/2Prpd" rel="noopener" target="_blank">Session page</a>. Read: the abstract and speaker line on the session page. The attached slides were not read.</p>
-<p>The talk concerns a project for military ground vehicles, a field the schema asks the team about before a source is worked in. The team decided on 2026-11-19 to work it in with this note. The page states what the abstract says and judges neither the use nor the project.</p>
+<p>David Lide (Trusted Science and Technology). “Assured Robotics Embedded Systems and Applications in Ground Vehicles (ARSENAL)”, a talk of 15 minutes at the seL4 Summit 2026, Vancouver, on 2 September 2026, in the track “seL4 In Use”. <a href="https://sel4summit2026.sched.com/event/2Prpd" rel="noopener" target="_blank">Session page</a>. Read: the abstract and speaker line on the session page, and since 2026-12-11 the slides, titled “Autonomous Vehicles with ROS2 using seL4”, released for public distribution (<a href="https://sel4.systems/Summit/2026/slides/assured-robotics.pdf" rel="noopener" target="_blank">slides</a>). No recording was read. Until 2026-12-11 this page rested on the abstract alone and was of kind <code>report</code>; the slides report work done, so it is now <code>progress</code>.</p>
+<p>The talk concerns a project for military ground vehicles, a field the schema asks the team about before a source is worked in. The team decided on 2026-11-19 to work it in with this note. The page states what the talk says and judges neither the use nor the project.</p>
 <h2 id="what-it-shows">What it shows</h2>
+<p>From the abstract:</p>
 <ul>
 <li><strong>The problem as stated.</strong> ROS, the Robot Operating System, was not designed for the performance and determinism, or the safety and security, that critical missions require. The Robotic Technology Kernel is a ROS-based autonomy library for Army platforms. The abstract says its stack of RTK over ROS over Linux carries Linux’s large resource overhead and attack surface, so that an attacker may use a known Ubuntu vulnerability to gain a footing on a vehicle.</li>
 <li><strong>The plan.</strong> ARSENAL is to give a modular, open ROS 2 stack on military embedded platforms, with seL4 as a separation kernel. Two configurations: Option 1 keeps the usual ROS 2 with DDS, the data distribution service, on a minimized Linux kernel on seL4; Option 2 runs DDS and ROS 2 on seL4, to run mission applications with minimal platform resource requirements.</li>
 <li><strong>Planned services.</strong> Memory separation and process isolation, a data-flow monitor, intrusion detection and policy enforcement, and encryption of data exchanged between applications and between platforms, with TLS on the open transport layer. The abstract introduces them as capabilities the effort will have.</li>
-<li><strong>State.</strong> The authors have analysed the design and made decisions, and have built a proof of concept for each option. Four thrusts remain: integrating DDS and ROS 2 on seL4, security capabilities, a move of the tooling from CAmkES to Microkit, and a capability demonstration.</li>
+</ul>
+<p>From the slides:</p>
+<ul>
+<li><strong>Two paths.</strong> Porting RTI Connext DDS and porting ROS 2 to seL4 each proved “quite challenging and time-consuming”, so the team split the work (slide 4). Bottom-up: RTI Connext DDS Micro in a CAmkES component on seL4, with the picoTCP network stack built into the component and a virtual Ethernet link to the Linux guest’s driver, exchanging a test topic with an external PC (slides 6 and 7). Timers, threads and semaphores came from CAmkES (a 10 ms tick from its time server, pools of threads and semaphores declared in the assembly); a separate TCP/IP server component was dropped for performance (slide 8). Top-down: ROS 2 nodes run in a seL4 component and reach DDS through a micro-ROS proxy in the Linux guest; ROS 2’s tools in the guest see the native nodes (slides 9 to 13).</li>
+<li><strong>State.</strong> Both paths reached their goal; their integration is “Work in Progress”. A C layer between ROS 2 and RTI DDS has to be written, and an initial integration lets a native seL4 ROS 2 node use full RTI Connext DDS (slides 14 and 15). Still to do: C++ ROS 2 applications (“C++ stdlib !!!”), upgrades from ROS 2 Foxy to Humble and of CAmkES, seL4, the guest and RTI DDS, and the security design (slide 15).</li>
 </ul>
 <h2 id="how">How</h2>
-<p>A conference abstract, written to propose the talk. It reports no measurements, no latencies and no proofs.</p>
+<p>A conference abstract and slides with screenshots of nodes exchanging messages. No measurements, latencies or proofs are reported.</p>
 <h2 id="limits">Limits</h2>
 <p>A careful reader adds:</p>
 <ul>
-<li><strong>Plans, not results.</strong> The security services are presented as planned capabilities, and one of the four remaining thrusts is developing them. The abstract says ARSENAL “will provide unprecedented, holistic security and resilience”.</li>
-<li><strong>No timing figure.</strong> It names latency as an example of mission requirements and says nothing about deadlines or determinism achieved.</li>
-<li><strong>Which kernel.</strong> It does not say which seL4 configuration, whether MCS, or which hardware.</li>
-<li><strong>Slides unread.</strong> The attached presentation may say more.</li>
+<li><strong>Plans, not results, for security.</strong> The security services are planned; the slides list their design as work still to do (slide 15).</li>
+<li><strong>No timing figure.</strong> The abstract names latency as an example of mission requirements; neither abstract nor slides report deadlines or determinism achieved.</li>
+<li><strong>Which kernel.</strong> Neither says which seL4 configuration, whether MCS, beyond an industrial PC.</li>
+<li><strong>Still leans on Linux.</strong> The native DDS component uses the guest’s Ethernet driver, and the native ROS 2 nodes reach full DDS through a proxy in the guest (slides 6, 9).</li>
 </ul>
 <h2 id="against-the-wiki">Against the wiki</h2>
 <ul>
-<li><a href="/wiki/systems/sel4.html">seL4</a>: an example of seL4 as a separation kernel under a robot stack, in a project that moves from CAmkES to <a href="/wiki/systems/microkit.html">Microkit</a>.</li>
-<li><a href="/wiki/design/real-time-loops.html">Real-time loops</a>: no change. The abstract names determinism as a need and gives no figure.</li>
+<li><a href="/wiki/systems/sel4.html">seL4</a>: an example of seL4 as a separation kernel under a robot stack; the abstract names a later move from CAmkES to <a href="/wiki/systems/microkit.html">Microkit</a>.</li>
+<li><a href="/wiki/sources/2024-studer-securing-ros-sel4.html">securing ROS systems with seL4</a>: an earlier, independent port of micro-ROS and XRCE-DDS to seL4, with the same gaps (DDS, C++).</li>
+<li><a href="/wiki/systems/ros.html">ROS and ROS 2</a>, <a href="/wiki/systems/dds.html">DDS</a>: what running ROS 2 on seL4 has required so far.</li>
+<li><a href="/wiki/design/real-time-loops.html">Real-time loops</a>: no change.</li>
 </ul>
 <h2 id="for-zos">For Silent Zero</h2>
-<p>Sections 2.4 and 5 of the paper: “a project for US Army unmanned ground vehicles has built proofs of concept that run ROS 2, the common robot middleware, on seL4 (Lide 2026)”, and the table row “ROS 2 on seL4: proofs of concept for Army ground vehicles”. Confirmed as far as the abstract goes: it reports a proof of concept for each of two configurations, which it defines as ROS 2 on seL4 (Option 1 with a minimized Linux kernel, Option 2 natively), and says integrating DDS and ROS 2 on seL4 is still to be completed. Our reading: the step from a proof of concept “of running ROS2 in reduced OS” to one on seL4 rests on those definitions. The abstract speaks of the Army and of DoD use cases, so “US” is the paper’s wording. Section 6 cites the talk, with seL4’s helicopter test, for ROS 2 on seL4 “being developed for US Army ground vehicles”, which the abstract supports. The abstract names teleoperation, autonomy and swarm use cases and says nothing about weapons. No <code>design/</code> page changes state.</p>
+<p>Sections 2.4 and 5 of the paper: “a project for US Army unmanned ground vehicles has built proofs of concept that run ROS 2, the common robot middleware, on seL4 (Lide 2026)”, and the table row “ROS 2 on seL4: proofs of concept for Army ground vehicles”. Confirmed by the abstract and, more concretely, by the slides: a native DDS and native ROS 2 nodes on seL4 were each shown, the latter through a proxy in a Linux guest, and their integration is under way. Our reading: “run ROS 2 on seL4” holds for C nodes with help from the guest, not yet for a full ROS 2 stack alone on seL4. The abstract speaks of the Army and of DoD use cases, so “US” is the paper’s wording. Section 6 cites the talk, with seL4’s helicopter test, for ROS 2 on seL4 “being developed for US Army ground vehicles”, which abstract and slides support. Neither names weapons. No <code>design/</code> page changes state.</p>
 
 <h2 id="related-pages">Related pages</h2>
 <p class="links-note">Pages this one links to, and pages that link here.</p>
-<ul class="linked-from"><li><a href="/wiki/design/real-time-loops.html">Real-time loops</a> <span class="kind">Design</span></li><li><a href="/wiki/systems/microkit.html">Microkit</a> <span class="kind">System</span></li><li><a href="/wiki/systems/sel4.html">seL4</a> <span class="kind">System</span></li></ul>
+<ul class="linked-from"><li><a href="/wiki/design/real-time-loops.html">Real-time loops</a> <span class="kind">Design</span></li><li><a href="/wiki/systems/dds.html">DDS</a> <span class="kind">System</span></li><li><a href="/wiki/systems/microkit.html">Microkit</a> <span class="kind">System</span></li><li><a href="/wiki/systems/ros.html">ROS and ROS 2</a> <span class="kind">System</span></li><li><a href="/wiki/systems/sel4.html">seL4</a> <span class="kind">System</span></li><li><a href="/wiki/sources/2024-studer-securing-ros-sel4.html">securing ROS systems with seL4</a> <span class="kind">Source</span></li></ul>
   </article>
 </div>
 <footer><div><span class="about"><span>Silent Zero OS</span><span class="sep"> · </span><span>Wiki</span><span class="sep"> · </span><span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></span><span class="links"><a href="/">Paper</a> <a href="https://github.com/entresol/silent-zero/tree/main/wiki">GitHub</a> <a href="https://unwritten.studio/impressum">Imprint</a></span></div></footer>

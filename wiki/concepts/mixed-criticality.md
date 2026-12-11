@@ -3,7 +3,7 @@ type: concept
 status: reviewed
 sources: [2026-heiser-mcs-safety-os, 2026-trustworthy-guaranteeing-timeliness-mcs, 2026-sel4-functional-correctness-proof, nd-sysgo-robotics-humanoids, 2026-nvidia-inside-halos-robotics, 2026-qnx-nvidia-deepen-collaboration, 2026-abi-research-rtos-robotics-ranking, 2016-heiser-l4-microkernels-lessons]
 glossary: Mixed criticality (MCS)
-updated: 2026-12-03
+updated: 2026-12-11
 ---
 
 # Mixed criticality
@@ -25,7 +25,7 @@ In 2016 the authors of an L4 retrospective named principled, policy-free control
 
 ## Commercial systems
 
-Two vendors' pages describe it with partitions under a separation kernel or hypervisor and a real-time kernel on the safety side. SYSGO's [[pikeos]] offers partitions with Linux or ROS 2 as an untrusted guest ([[nd-sysgo-robotics-humanoids]]). In one of its two configurations on the IGX Thor board, NVIDIA's Halos Core puts a Linux VM for AI and a QNX VM for safety-critical functions under a hypervisor; the other configuration is Linux only ([[2026-nvidia-inside-halos-robotics]], [[qnx]]). An analyst names mixed-criticality designs with a hypervisor and deterministic scheduling as a trend in robot operating systems ([[2026-abi-research-rtos-robotics-ranking]]). Our reading: these separate by partitioning and a hypervisor, while seL4's MCS makes processor time a capability inside one kernel; the sources give no comparison.
+Two vendors' pages describe it with partitions under a separation kernel or hypervisor and a real-time kernel on the safety side. SYSGO's [[pikeos]] offers partitions with Linux or [[ros|ROS 2]] as an untrusted guest ([[nd-sysgo-robotics-humanoids]]). In one of its two configurations on the IGX Thor board, NVIDIA's Halos Core puts a Linux VM for AI and a QNX VM for safety-critical functions under a hypervisor; the other configuration is Linux only ([[2026-nvidia-inside-halos-robotics]], [[qnx]]). An analyst names mixed-criticality designs with a hypervisor and deterministic scheduling as a trend in robot operating systems ([[2026-abi-research-rtos-robotics-ranking]]). Our reading: these separate by partitioning and a hypervisor, while seL4's MCS makes processor time a capability inside one kernel; the sources give no comparison.
 
 ## Open questions
 

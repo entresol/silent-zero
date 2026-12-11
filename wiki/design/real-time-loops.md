@@ -1,8 +1,8 @@
 ---
 type: design
 status: reviewed
-sources: [2025-black-real-time-execution, 2025-nesti-use-simplex-architecture, 2026-sel4-functional-correctness-proof, 2026-heiser-mcs-safety-os, 2022-wistoff-systematic-prevention-core, nd-sel4-microkit-user-manual, 2025-google-building-next-generation, nd-linux-real-time-preemption, 2026-jiang-futurertc-real-time, 2026-agarwal-multi-link-safety, 2024-wistoff-fence-t-s, 2026-wang-real-time-robot, 2026-liu-learning-native-continuation, 2026-chen-ravel-asynchronous-rolling, 2026-lu-faster-rethinking-real, 2026-agouzoul-understanding-asynchronous-inference, 2026-jager-context-dependent-runtime, 2026-park-your-model-already, 2025-hu-vlsa-vision-language, 2026-chen-typego-os-runtime, 2026-li-formal-methods-harness]
-updated: 2026-11-28
+sources: [2025-black-real-time-execution, 2025-nesti-use-simplex-architecture, 2026-sel4-functional-correctness-proof, 2026-heiser-mcs-safety-os, 2022-wistoff-systematic-prevention-core, nd-sel4-microkit-user-manual, 2025-google-building-next-generation, nd-linux-real-time-preemption, 2026-jiang-futurertc-real-time, 2026-agarwal-multi-link-safety, 2024-wistoff-fence-t-s, 2026-wang-real-time-robot, 2026-liu-learning-native-continuation, 2026-chen-ravel-asynchronous-rolling, 2026-lu-faster-rethinking-real, 2026-agouzoul-understanding-asynchronous-inference, 2026-jager-context-dependent-runtime, 2026-park-your-model-already, 2025-hu-vlsa-vision-language, 2026-chen-typego-os-runtime, 2026-li-formal-methods-harness, 2019-casini-ros2-response-time]
+updated: 2026-12-11
 ---
 
 # Real-time loops
@@ -46,6 +46,8 @@ Two barrier filters give per-step costs. AEGIS's constraint layer took 0.356 ms 
 - Section 6 names PREEMPT_RT as Linux's route to real time. [[nd-linux-real-time-preemption]] confirms that it makes the kernel largely preemptible; the chapters read state no latency bound, and warn that shared caches, memory and buses can disturb deterministic handling. See [[preempt-rt]].
 
 - [[typego]] keeps the language model off the critical path with layered asynchronous loops in a Python runtime on a quadruped: planning overlapped with motion, a reflex layer and a scheduler. Its authors report 50 per cent lower per-step delay and about 200 ms and 50 ms of scheduling and reflex overhead; no proved bound, and isolation only as future work ([[2026-chen-typego-os-runtime]]). [[specos]] proposes control loops at 100 Hz and above on static topologies verified offline and planning at 3 to 10 Hz verified at run time; no implementation is reported ([[2026-li-formal-methods-harness]]).
+
+- A robot's ROS 2 graph has a scheduler of its own above the kernel's: the ROS 2 executor runs callbacks non-preemptively and looks for new work only at polling points, which causes priority inversion; a response-time analysis for its processing chains needs a reservation scheduler below and was shown on one navigation component ([[2019-casini-ros2-response-time]], §3, §5). Our reading: a motion loop inside ROS would have its timing shaped by both schedulers; zOS keeps the loop in its own protection domain, below any ROS graph. No state changes. See [[ros]].
 
 ## Open
 
