@@ -497,7 +497,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <div class="titleblock">
       <h1 class="name">ROSA, the Robot Operating System Agent</h1>
       <p class="sub">ROSA, NASA JPL: an LLM agent that operates ROS robots, with blacklists and validation in its own runtime. design, full text.</p>
-      <p class="ver">Source · Royce et al. 2024 · <a href="/wiki/#how">Draft</a> · updated 11 Dec 2026</p>
+      <p class="ver">Source · Royce et al. 2024 · <a href="/wiki/#how">LLM reviewed</a> · updated 11 Dec 2026</p>
     </div>
   </div>
 </header>
@@ -509,16 +509,16 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <h2 id="what-it-shows">What it shows</h2>
 <ul>
 <li><strong>An agent at the ROS interface.</strong> ROSA is a ReAct agent built on LangChain that lets operators query and command ROS 1 and ROS 2 robots in natural language, through tools that list and inspect nodes, topics, services and parameters, and through robot-specific tools (abstract, architecture sections).</li>
-<li><strong>Its safety mechanisms.</strong> Parameter validation and “constraint enforcement” (abstract); a blacklist parameter that hides nodes, topics or services from the agent, injected into every tool by a decorator; prompts that describe the robot’s identity, environment and constraints; and, in an example dialogue, the agent asking the operator to confirm a motion.</li>
+<li><strong>Its safety mechanisms.</strong> Parameter validation and “constraint enforcement” (abstract); a blacklist parameter that hides nodes, topics or services from the agent, injected into every tool by a decorator; prompts that describe the robot’s identity, environment and constraints; and, in an example dialogue, the agent asking the operator to confirm a motion. Out of the box ROSA ships only observation (“downlink”) tools; actuation is left to developers. The authors say ROSA-based systems “can (and should)” be integrated with external e-stops, and that command multiplexers or hardware interlocks can halt all high-level commands; they recommend these and do not enforce them (safety discussion).</li>
 <li><strong>Demonstrations.</strong> Mock-up operations in JPL’s Mars Yard, a laboratory and a simulation, with three robots, among them a Spot quadruped.</li>
-<li><strong>Risks the authors name.</strong> Language models give hallucinated answers, a risk amplified in high-stakes operations; mitigations such as human verification and rule-based filters “can reduce but not entirely eliminate these risks”; the difficulty of explaining LLM decisions “can complicate system certification and operator trust”.</li>
+<li><strong>Risks the authors name.</strong> “There is no absolute technical barrier to misuse” if an operator writes modules that issue harmful commands, and ROSA alone “cannot guarantee” safety without sensing and hardware safety features. Language models give hallucinated answers, a risk amplified in high-stakes operations; mitigations such as human verification and rule-based filters “can reduce but not entirely eliminate these risks”; the difficulty of explaining LLM decisions “can complicate system certification and operator trust”.</li>
 </ul>
 <h2 id="how">How</h2>
 <p>A software design with demonstrations; no quantitative evaluation of safety.</p>
 <h2 id="limits">Limits</h2>
-<p>The authors’ own caution is quoted above. A careful reader adds:</p>
+<p>The authors’ own caution is quoted above, including that the guards sit in the agent. A careful reader adds:</p>
 <ul>
-<li><strong>The guard is inside the agent.</strong> Blacklists and validation run in the agent’s own Python process and prompts. Nothing below the agent stops a tool call the code permits.</li>
+<li><strong>The guard is inside the agent.</strong> Blacklists and validation run in the agent’s own Python process and prompts. Anything below the agent is left to the integrator, recommended and not enforced.</li>
 <li><strong>A blacklist is a deny list.</strong> What is not listed is reachable.</li>
 </ul>
 <h2 id="against-the-wiki">Against the wiki</h2>

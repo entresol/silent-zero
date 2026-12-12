@@ -497,7 +497,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <div class="titleblock">
       <h1 class="name">how Apex.AI certified ROS 2</h1>
       <p class="sub">a vendor’s fork of ROS 2 certified to ISO 26262 ASIL D: 24 packages, static memory, full MC/DC coverage. report, slides only.</p>
-      <p class="ver">Source · Pangercic 2021 · <a href="/wiki/#how">Draft</a> · updated 11 Dec 2026</p>
+      <p class="ver">Source · Pangercic 2021 · <a href="/wiki/#how">LLM reviewed</a> · updated 11 Dec 2026</p>
     </div>
   </div>
 </header>
@@ -505,11 +505,11 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <div class="layout">
   <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li class="toc-back"><a href="/wiki/">← Wiki index</a></li><li><a href="#top">↑ Top</a></li><li><a href="#what-it-shows">What it shows</a></li><li><a href="#how">How</a></li><li><a href="#limits">Limits</a></li><li><a href="#against-the-wiki">Against the wiki</a></li><li><a href="#for-zos">For Silent Zero</a></li><li><a href="#related-pages">Related pages</a></li></ol></nav>
   <article>
-<p>Dejan Pangercic (Apex.AI). “How Apex.AI Certified ROS 2 According to ISO 26262 ASIL D”, a talk to the technical steering committee of the Autoware Foundation, April 2021. Read: the slides. They are a vendor’s account; the certificate itself was not read.</p>
+<p>Dejan Pangercic (Apex.AI). “How Apex.AI Certified ROS 2 According to ISO 26262 ASIL D”, a talk to the technical steering committee of the Autoware Foundation, April 2021 (venue and date from the pool). Read: the slides. They are a vendor’s account; the certificate itself was not read.</p>
 <h2 id="what-it-shows">What it shows</h2>
 <ul>
 <li><strong>What was certified is a fork.</strong> The talk describes the certification of Apex.OS Cert, Apex.AI’s fork of ROS 2, to ISO 26262 up to ASIL D; the slides list ISO 26262 as a Safety Element out of Context and name TÜV in the evidence step. The talk’s own words: “the process of certification improved the quality of Apex.AI fork of ROS2”.</li>
-<li><strong>What it took, per package.</strong> Reduce the feature set; make APIs memory-static and remove blocking calls and recursion; static code analysis; full statement, branch and MC/DC coverage; design notation; control and data flow analysis; requirements traceability; FMEA; tests on the target. 24 packages were selected for the first release, and “close to 100 safety artifacts” were produced for the certification body.</li>
+<li><strong>What it took, per package.</strong> Reduce the feature set; make APIs memory-static and remove blocking calls and recursion; static code analysis; full statement, branch and MC/DC coverage; design notation; control and data flow analysis; requirements traceability; FMEA; tests on the target. 24 packages, ROS 2’s and Apex.OS’s own, were selected for the first release, and “close to 100 safety artifacts” were produced for the certification body.</li>
 <li><strong>Coverage.</strong> Reaching 100% line, branch and MC/DC coverage took about 3,000 new tests on top of 1,500 existing ones. Heavily templated modern C++ made this tedious; a commercial coverage tool could not parse some constructs.</li>
 <li><strong>Real-time gaps of ROS 2, as the vendor lists them.</strong> Memory allocated at run time through standard containers and exceptions; no control over thread priorities, scheduling and pinning; blocking calls and a risk of deadlocks; and scheduling “based on readiness of data (executor)”. Apex.OS replaces these with its own containers, threads and a real-time DDS.</li>
 </ul>
@@ -518,7 +518,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <h2 id="limits">Limits</h2>
 <p>A careful reader adds:</p>
 <ul>
-<li><strong>The vendor’s word.</strong> No certificate number, scope or date is shown; the current status of the product was not checked.</li>
+<li><strong>The vendor’s word.</strong> No certificate number or date is shown, though a slide gives the scope of the first round: about 65,000 lines of code, 14 person-years, and TÜV NORD as auditor; the current status of the product was not checked.</li>
 <li><strong>Not ROS 2 as people install it.</strong> The certified artefact is a reduced fork with its own containers, threading and middleware, not the open ROS 2 distribution.</li>
 <li><strong>Safety element out of context.</strong> An SEooC certificate states assumptions about the system it will sit in; the integrator still has to meet them.</li>
 </ul>
@@ -529,7 +529,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <li><a href="/wiki/systems/ros.html">ROS and ROS 2</a>: the gap between ROS 2 and a certifiable subset.</li>
 </ul>
 <h2 id="for-zos">For Silent Zero</h2>
-<p>Our reading: to certify ROS 2, a company cut it down to 24 packages with static memory and no blocking calls, a minimum of the middleware, far from the ecosystem people install. That supports keeping safety functions out of the ROS graph and letting a small, separate loop carry them, as <a href="/wiki/design/safety-path.html">The safety path</a> does. No state changes.</p>
+<p>Our reading: to certify ROS 2, a company cut it down to 24 packages, ROS 2’s and its own, with static memory and no blocking calls, a minimum of the middleware, far from the ecosystem people install. That supports keeping safety functions out of the ROS graph and letting a small, separate loop carry them, as <a href="/wiki/design/safety-path.html">The safety path</a> does. No state changes.</p>
 
 <h2 id="related-pages">Related pages</h2>
 <p class="links-note">Pages this one links to, and pages that link here.</p>

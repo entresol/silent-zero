@@ -54,7 +54,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[nvidia-halos]] · NVIDIA's safety stack for robots: IGX Thor with a safety island, Halos Core with Linux or Linux plus QNX; inspected for certification readiness, no robotics certificate claimed. 3 sources.
 - [[qnx]] · commercial microkernel RTOS, the safety side of Halos on IGX Thor; leader in an analyst's ranking for robot safety. 3 sources.
 - [[pikeos]] · commercial separation kernel and hypervisor; IEC 61508 SIL 3 and ISO 26262 ASIL D listed by the vendor; untrusted ROS 2 beside certified control. 3 sources.
-- [[ros]] · ROS and ROS 2: an SDK and middleware on a host OS, not an operating system; downloads, ecosystem, governance since the sale of the OSRF's for-profit arm, its executor's timing, broken SROS2, a certified fork cut to 24 packages, partial ports to seL4, LLM agents acting through it. 12 sources.
+- [[ros]] · ROS and ROS 2: an SDK and middleware on a host OS, not an operating system; downloads, ecosystem, governance since the sale of the OSRF's for-profit arm, its executor's timing, broken SROS2, a certified fork of 24 packages, partial ports to seL4, LLM agents acting through it. 12 sources.
 - [[dds]] · the OMG's publish-subscribe standard under ROS 2; DDS-Security; two partial ports to seL4. 4 sources.
 - [[openshell]] · open-source sandbox runtime for agents: Landlock, seccomp, network namespaces and a policy engine; outbound traffic denied by default; credentials as placeholders; a Developer Preview in OpenShift AI 3.5. 4 sources.
 - [[atmosphere]] · microkernel in Rust verified with Verus (SOSP 2025): functional correctness, one noninterference proof, 3.32 lines of proof per line of code; big lock; no time budgets described. 2 sources.
@@ -296,8 +296,8 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2019-casini-ros2-response-time]] · the ROS 2 executor as a non-preemptive scheduler with polling points and priority inversion; a response-time analysis under reservations, on move_base. proof, full text.
 - [[2022-deng-insecurity-secure-ros2]] · four vulnerabilities in SROS2 found by model checking and exploited on robot testbeds; a defence by broadcast encryption. test, full text.
 - [[2020-kolak-ros-ecosystem-village]] · the ROS 1 ecosystem: a few foundational working groups carry more than 80 per cent of dependencies while their membership grows little. measurement, full text.
-- [[2024-studer-securing-ros-sel4]] · seL4 under a robotic vehicle's ROS software in Linux VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.
-- [[2026-osrf-ros-metrics-report]] · the project's own 2025 figures: 984 million package downloads, 1.3 million unique IPs a month, ROS 2 at 91.2 per cent. report, announcement only.
+- [[2024-studer-securing-ros-sel4]] · seL4 under a robotic vehicle's ROS software in VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.
+- [[2026-osrf-ros-metrics-report]] · the project's own 2025 figures: 984 million package downloads, 1.3 million unique IPs in October 2025, ROS 2 at 91.2 per cent. report, announcement only.
 - [[2024-osrf-osra-faq]] · why ROS moved to a paid-membership alliance after the OSRF sold its for-profit arm, whose engineers worked on ROS, to Intrinsic in 2022. report, full text.
 - [[2021-pangercic-apex-ros2-iso26262]] · a vendor's fork of ROS 2 certified to ISO 26262 ASIL D: 24 packages, static memory, full MC/DC coverage. report, slides only.
 - [[2024-royce-rosa-robot-agent]] · ROSA, NASA JPL: an LLM agent that operates ROS robots, with blacklists and validation in its own runtime. design, full text.

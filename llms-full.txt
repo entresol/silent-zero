@@ -357,7 +357,7 @@ Source: https://silentzero.ooo/wiki/
 
 > What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed.
 
-This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 208 sources, 24 concepts, 39 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
+This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 210 sources, 24 concepts, 39 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
 
 ## How this wiki is made
 
@@ -413,7 +413,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [NVIDIA Halos for Robotics](https://silentzero.ooo/wiki/systems/nvidia-halos.html.md) · NVIDIA's safety stack for robots: IGX Thor with a safety island, Halos Core with Linux or Linux plus QNX; inspected for certification readiness, no robotics certificate claimed. 3 sources.
 - [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md) · commercial microkernel RTOS, the safety side of Halos on IGX Thor; leader in an analyst's ranking for robot safety. 3 sources.
 - [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md) · commercial separation kernel and hypervisor; IEC 61508 SIL 3 and ISO 26262 ASIL D listed by the vendor; untrusted ROS 2 beside certified control. 3 sources.
-- [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md) · ROS and ROS 2: an SDK and middleware on a host OS, not an operating system; downloads, ecosystem, governance since the sale of the OSRF's for-profit arm, its executor's timing, broken SROS2, a certified fork cut to 24 packages, partial ports to seL4, LLM agents acting through it. 12 sources.
+- [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md) · ROS and ROS 2: an SDK and middleware on a host OS, not an operating system; downloads, ecosystem, governance since the sale of the OSRF's for-profit arm, its executor's timing, broken SROS2, a certified fork of 24 packages, partial ports to seL4, LLM agents acting through it. 12 sources.
 - [DDS](https://silentzero.ooo/wiki/systems/dds.html.md) · the OMG's publish-subscribe standard under ROS 2; DDS-Security; two partial ports to seL4. 4 sources.
 - [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md) · open-source sandbox runtime for agents: Landlock, seccomp, network namespaces and a policy engine; outbound traffic denied by default; credentials as placeholders; a Developer Preview in OpenShift AI 3.5. 4 sources.
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md) · microkernel in Rust verified with Verus (SOSP 2025): functional correctness, one noninterference proof, 3.32 lines of proof per line of code; big lock; no time budgets described. 2 sources.
@@ -431,7 +431,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md) · upper bounds on execution time, what they need, and where seL4 stands. 7 sources.
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md) · what seL4's refinement proof gives, what it assumes, where it holds. 6 sources.
 - [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md) · references that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model. 8 sources.
-- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md) · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies; a verified HTTP gate on seL4. 4 sources.
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md) · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies; a verified HTTP gate on seL4. 7 sources.
 - [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md) · a part that may fail in any way, lying included: what Lamport's article proves and why Silent Zero does not answer with votes. 1 source.
 - [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md) · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources.
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md) · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback; a kernel-enforced limit on AgentDojo, 48 to 7 per cent. 21 sources.
@@ -443,10 +443,10 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [AI vulnerability discovery](https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html.md) · AI models finding software flaws at scale: DARPA's challenge and Anthropic's figures, the bottleneck moving to patching. 3 sources.
 - [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md) · labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS; SPA and GAAP across tasks. 12 sources.
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs; CompCert's port to Lean. 19 sources.
-- [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md) · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base. 3 sources.
+- [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md) · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base. 4 sources.
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md) · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.
 - [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md) · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025. 9 sources.
-- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host. 22 sources.
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed. 24 sources.
 - [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md) · a filter that keeps a robot's commanded motion inside a safe set; five VLA filters and a monitor of the certificate, guarantees conditional on perception or on modelled geometry. 7 sources.
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md) · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA's aim for Linux; EU Machinery Regulation on learned safety functions; the 2025 revision of ISO 10218. 8 sources.
 
@@ -655,12 +655,14 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [response times of ROS 2 processing chains](https://silentzero.ooo/wiki/sources/2019-casini-ros2-response-time.html.md) (Casini et al. 2019) · the ROS 2 executor as a non-preemptive scheduler with polling points and priority inversion; a response-time analysis under reservations, on move_base. proof, full text.
 - [the (in)security of Secure ROS 2](https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html.md) (Deng et al. 2022) · four vulnerabilities in SROS2 found by model checking and exploited on robot testbeds; a defence by broadcast encryption. test, full text.
 - [the ROS ecosystem](https://silentzero.ooo/wiki/sources/2020-kolak-ros-ecosystem-village.html.md) (Kolak et al. 2020) · the ROS 1 ecosystem: a few foundational working groups carry more than 80 per cent of dependencies while their membership grows little. measurement, full text.
-- [securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md) (Studer et al. 2024) · seL4 under a robotic vehicle's ROS software in Linux VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.
-- [the 2025 ROS metrics report](https://silentzero.ooo/wiki/sources/2026-osrf-ros-metrics-report.html.md) (OSRF 2026) · the project's own 2025 figures: 984 million package downloads, 1.3 million unique IPs a month, ROS 2 at 91.2 per cent. report, announcement only.
+- [securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md) (Studer et al. 2024) · seL4 under a robotic vehicle's ROS software in VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.
+- [the 2025 ROS metrics report](https://silentzero.ooo/wiki/sources/2026-osrf-ros-metrics-report.html.md) (OSRF 2026) · the project's own 2025 figures: 984 million package downloads, 1.3 million unique IPs in October 2025, ROS 2 at 91.2 per cent. report, announcement only.
 - [the Open Source Robotics Alliance FAQ](https://silentzero.ooo/wiki/sources/2024-osrf-osra-faq.html.md) (OSRF 2024) · why ROS moved to a paid-membership alliance after the OSRF sold its for-profit arm, whose engineers worked on ROS, to Intrinsic in 2022. report, full text.
 - [how Apex.AI certified ROS 2](https://silentzero.ooo/wiki/sources/2021-pangercic-apex-ros2-iso26262.html.md) (Pangercic 2021) · a vendor's fork of ROS 2 certified to ISO 26262 ASIL D: 24 packages, static memory, full MC/DC coverage. report, slides only.
 - [ROSA, the Robot Operating System Agent](https://silentzero.ooo/wiki/sources/2024-royce-rosa-robot-agent.html.md) (Royce et al. 2024) · ROSA, NASA JPL: an LLM agent that operates ROS robots, with blacklists and validation in its own runtime. design, full text.
 - [ROSClaw](https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html.md) (Cardenas et al. 2026) · ROSClaw: a validator hook between foundation models and ROS 2 robots; models differ up to 4.8 times in forbidden proposals. test, full text.
+- [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md) (Huang 2026) · AaOS: an agent as an untrusted ring-3 program on Linux, effects mediated at the process boundary and irreversible ones held until commit; five invariants proved on a model; the authors' attacks 25 of 50 to 0 with one model. test, partly read.
+- [AgentsOS](https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html.md) (Qu 2026) · AgentsOS: a 173K-line Rust x86-64 kernel for many agents; memory and CPU measured against Linux CLIs, no attack test. measurement, partly read.
 
 ## Not yet covered
 
@@ -799,7 +801,7 @@ Two barrier filters give per-step costs. AEGIS's constraint layer took 0.356 ms 
 
 - [TypeGo](https://silentzero.ooo/wiki/systems/typego.html.md) keeps the language model off the critical path with layered asynchronous loops in a Python runtime on a quadruped: planning overlapped with motion, a reflex layer and a scheduler. Its authors report 50 per cent lower per-step delay and about 200 ms and 50 ms of scheduling and reflex overhead; no proved bound, and isolation only as future work ([TypeGo, an OS runtime for embodied agents](https://silentzero.ooo/wiki/sources/2026-chen-typego-os-runtime.html.md)). [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md) proposes control loops at 100 Hz and above on static topologies verified offline and planning at 3 to 10 Hz verified at run time; no implementation is reported ([Formal methods as the harness for AIOS (SpecOS)](https://silentzero.ooo/wiki/sources/2026-li-formal-methods-harness.html.md)).
 
-- A robot's ROS 2 graph has a scheduler of its own above the kernel's: the ROS 2 executor runs callbacks non-preemptively and looks for new work only at polling points, which causes priority inversion; a response-time analysis for its processing chains needs a reservation scheduler below and was shown on one navigation component ([response times of ROS 2 processing chains](https://silentzero.ooo/wiki/sources/2019-casini-ros2-response-time.html.md), §3, §5). Our reading: a motion loop inside ROS would have its timing shaped by both schedulers; Silent Zero keeps the loop in its own protection domain, below any ROS graph. No state changes. See [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md).
+- A robot's ROS 2 graph has a scheduler of its own above the kernel's: the ROS 2 executor runs callbacks non-preemptively and looks for new messages and requests only at polling points (timers excepted), which causes priority inversion; a response-time analysis for its processing chains needs a reservation scheduler below and was shown on one navigation component ([response times of ROS 2 processing chains](https://silentzero.ooo/wiki/sources/2019-casini-ros2-response-time.html.md), §3, §5). Our reading: a motion loop inside ROS would have its timing shaped by both schedulers; Silent Zero keeps the loop in its own protection domain, below any ROS graph. No state changes. See [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md).
 
 ## Open
 
@@ -1227,9 +1229,11 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 - [a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md)
+- [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md)
 - [access control as verified parse constraints](https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html.md)
 - [Aegis OS](https://silentzero.ooo/wiki/sources/2026-zhao-aegis-os-transactional.html.md)
 - [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
+- [AgentsOS](https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html.md)
 - [Android permissions, user attention, comprehension and behavior](https://silentzero.ooo/wiki/sources/2012-felt-android-permissions-user.html.md)
 - [AutoReal, LLM-driven theorem proving on seL4](https://silentzero.ooo/wiki/sources/2026-unverified-autoreal-sel4-proof.html.md)
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
@@ -1379,6 +1383,8 @@ The multicore proof itself. See also [Time protection](https://silentzero.ooo/wi
 - [Raspberry Pi](https://silentzero.ooo/wiki/systems/raspberry-pi.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [SiFive and the HiFive boards](https://silentzero.ooo/wiki/systems/sifive-hifive.html.md)
+- [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md)
+- [AgentsOS](https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html.md)
 - [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)
 - [Anthropic 2026a: Project Glasswing, securing critical software for the AI era](https://silentzero.ooo/wiki/sources/2026-anthropic-project-glasswing-securing.html.md)
 - [AutoReal, LLM-driven theorem proving on seL4](https://silentzero.ooo/wiki/sources/2026-unverified-autoreal-sel4-proof.html.md)
@@ -1447,7 +1453,7 @@ A 2026 research agenda by fourteen authors states what is, in our reading, the s
 
 Commercial neighbours that, in our reading, build the same split from parts their vendors call certified: [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md) runs an untrusted ROS 2 and Linux partition "physically separated in memory and CPU time" from control loops on a certified kernel, and [NVIDIA Halos for Robotics](https://silentzero.ooo/wiki/systems/nvidia-halos.html.md) pairs AI compute with a safety island and, in one configuration, a [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md) virtual machine for safety-critical functions, with a decision logic running as a state machine on the island ([SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md), [Inside Halos for Robotics](https://silentzero.ooo/wiki/sources/2026-nvidia-inside-halos-robotics.html.md)). Their evidence is the vendors' own statements and, for Halos, inspection for certification readiness; none states a proof of the kernel or of the decision logic. The standards they name (IEC 61508, ISO 13849, ISO 26262) are the yardstick of [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md).
 
-The robot middleware these products host, [ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md), has been certified only as a cut-down fork: 24 packages with static memory and no blocking calls, by its vendor's account ([how Apex.AI certified ROS 2](https://silentzero.ooo/wiki/sources/2021-pangercic-apex-ros2-iso26262.html.md)). A 2024 project that put seL4 under a robotic vehicle's ROS software lists, as remaining concerns, direct access to the CAN bus and safety functions still running in the same VM as the less trusted autonomy stack; its goal architecture runs them separately ([securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md), slides 14–15). Our reading: both point to the same split, the full ROS graph on the untrusted side and a small safety function beside it; neither changes a state.
+The robot middleware that PikeOS hosts, [ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md), has one certification in the wiki's sources, and it covers a cut-down fork: 24 packages, ROS 2's and the vendor's own, with static memory and no blocking calls, by its vendor's account ([how Apex.AI certified ROS 2](https://silentzero.ooo/wiki/sources/2021-pangercic-apex-ros2-iso26262.html.md)). A 2024 project that put seL4 under a robotic vehicle's ROS software lists, as remaining concerns, direct access to the CAN bus and safety functions still running in the same VM as the less trusted autonomy stack; its goal architecture runs them separately ([securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md), slides 14–15). Our reading: both point to the same split, the full ROS graph on the untrusted side and a small safety function beside it; neither changes a state.
 
 A different kind of guard watches the certificate behind a filter instead of the action. A preprint audits a learned barrier function from closed-loop data with a sequential test and, under the assumption that the certificate holds, a bound on false alarms per episode, and stops the arm on an alarm; in simulation with six injected faults on a π0.5 policy, trajectories leaving a workspace box fell from 46.11 to 10.56 per cent, and a less sensitive setting let more through (36.11 per cent at the least sensitive, Appendix D). The authors say it detects evidence against the certificate, not impending unsafe states, and the runs used their setting for earlier alarms ([Anytime-valid monitoring of learned barrier certificates](https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html.md), Remark 5, §5.4, Table 2, Table 6). Our reading: the guarantee it proves concerns false alarms, and the paper leaves detection power and delay to future work; it changes no state; it computes its evidence from the learned side's trajectories and is itself unverified, so it does not meet the rule that the loop relies on nothing the learned side controls.
 
@@ -1666,9 +1672,9 @@ Source: https://silentzero.ooo/wiki/concepts/agent-operating-systems.html
 
 # Agent operating systems
 
-> Designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host.
+> Designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed.
 
-Concept · LLM reviewed · updated 2026-12-06 · 22 sources · https://silentzero.ooo/wiki/concepts/agent-operating-systems.html
+Concept · LLM reviewed · updated 2026-12-12 · 24 sources · https://silentzero.ooo/wiki/concepts/agent-operating-systems.html
 
 Designs that give language-model agents a runtime in which the operating-system layer, not the agent or an application framework, limits what the agent may do. The wiki's sources show a spread, from a kernel of its own to a library inside a Python process.
 
@@ -1686,6 +1692,8 @@ Designs that give language-model agents a runtime in which the operating-system 
 | [IntentOS, an agentic OS kernel](https://silentzero.ooo/wiki/sources/2026-wang-agentic-os-kernel.html.md) | Linux kernel with an add-on patch; the planner is a language model in a separate component | an intent is turned into a plan of micro-syscalls; each has argument checks modelled on the syscall checks; plans pass a loop-termination check | implementation on Linux, measured for accuracy and speed; no attack test in the text read |
 | [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md) | seL4 with Microkit and LionsOS, in QEMU (Arm) | one protection domain per agent and per tool; calls and handoffs only over kernel-checked channels and memory mappings; a badge names the caller; the team's authority read from the capDL specification before boot | preprint; running prototype, one model, a team of five agents; AgentDojo attacks 48% to 7%; not a verified build |
 | [Aegis OS](https://silentzero.ooo/wiki/sources/2026-zhao-aegis-os-transactional.html.md) | a Rust runtime on macOS or Linux, over MCP and Agent2Agent | each agent task in a copy-on-write shadow workspace under Seatbelt or Bubblewrap; a commit gate (a human or a time-bounded lease) at the boundary to the live tree; an egress proxy that injects secrets and scans payloads | preprint; the author's own 80 attacks (100% to 0%), one organisation's session traces; no verification |
+| [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md) | unmodified Linux; the agent is an untrusted ring-3 program beneath a root daemon | every effect mediated at the process boundary on typed arguments; irreversible effects held in an outbox until commit; capabilities fixed at task creation that only shrink; a taint gate and a hash-chained log | preprint; five invariants proved on a model and checked in Alloy and TLA+, a fuzzer on the Rust kernel; the authors' attacks (25 of 50 to 0 with one model, none succeed on five), AgentDojo 4 of 60 to 0 at 19 to 11 of 20 tasks done; proofs not connected to the code |
+| [AgentsOS](https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html.md) | a from-scratch Rust kernel for x86-64, with Linux binaries in a ring-3 compatibility domain | agents and their wake-ups as kernel objects; generated assembly fragments run natively after a verifier and software fault isolation; aimed at one user or a cooperating team | preprint; speed and memory measured on Terminal-Bench and a replayed trace; no attack test, no formal proof (our reading of the text read) |
 | [Agate](https://silentzero.ooo/wiki/systems/agate.html.md) | an AArch64 capability microkernel of its own, in seL4's tradition | capabilities with cascading revocation, kernel-stamped identity on IPC, a userspace trusted broker, deadlines for user responses | short paper; unit tests, one CPU under QEMU; no verification |
 | [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md) | a verified microkernel (seL4 or HongMeng) beneath | AI-generated logic verified before its intents are carried out; relational state | design paper, no implementation reported |
 | [TypeGo](https://silentzero.ooo/wiki/systems/typego.html.md) | a Python runtime on a robot's host | per-task processes, a Skill Kernel that arbitrates actuators, a reflex layer, asynchronous planning | early prototype on one quadruped; isolation only as future work |
@@ -1693,7 +1701,7 @@ Designs that give language-model agents a runtime in which the operating-system 
 | [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md) | Linux (Landlock, seccomp, network namespaces) and, through MXC, Windows | a policy per sandbox; outbound traffic denied until a rule allows it; credentials as placeholders | documentation and a vendor post; Developer Preview in OpenShift AI 3.5 |
 | [Microsoft Execution Containers (MXC)](https://silentzero.ooo/wiki/systems/mxc.html.md) | Windows, macOS and Linux with the platform's own process sandbox, plus session and WSL backends on Windows and a MicroVM backend (Windows and Linux, experimental) | a declared policy per workload for files, network, process and UI, enforced outside the agent | vendor posts; generally available as of 7 October 2026 |
 
-Four of the sixteen build on seL4 (the three above and [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md), the one of them for which the sources read report an attack measurement), Agate is a capability microkernel of its own and SpecOS would sit on one, the others on a host kernel, a hypervisor or an ordinary process model. The paper makes the remark that none of the designs it names has real-time control as its aim, and it does not name Quine; it holds for AgenticOS, Agent libOS and Quine as read here; for [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md) whether it has a real-time aim is open. The pages read on OpenShell and MXC name none either. Among the newer ones, TypeGo and SpecOS name real-time control as an aim: TypeGo in a Python runtime with no proved bound, SpecOS as a design with no implementation reported; Agate has a deadline scheduler for user responses, which is not a control loop.
+Four of the eighteen build on seL4 (the three above and [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md), the one of them for which the sources read report an attack measurement), Agate is a capability microkernel of its own and SpecOS would sit on one, the others on a host kernel, a hypervisor or an ordinary process model; AaOS is one of the Linux-hosted ones, and AgentsOS replaces the host kernel with an agent-centred Rust kernel of its own. The paper makes the remark that none of the designs it names has real-time control as its aim, and it does not name Quine; it holds for AgenticOS, Agent libOS and Quine as read here; for [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md) whether it has a real-time aim is open. The pages read on OpenShell and MXC name none either. Among the newer ones, TypeGo and SpecOS name real-time control as an aim: TypeGo in a Python runtime with no proved bound, SpecOS as a design with no implementation reported; Agate has a deadline scheduler for user responses, which is not a control loop.
 
 - IBM researchers argue for an "Agent-OS" for enterprise deployments with 13 platform primitives; their prototype, rossoctl, is a Kubernetes control plane with sidecars, authorization and an MCP gateway ([Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)), limited to cloud and datacentre deployments. The paper reports no measurements and has no verified component ([Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)).
 
@@ -1714,6 +1722,7 @@ Four of the sixteen build on seL4 (the three above and [Taming AI Agents with se
 
 ## Sources
 
+- [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md)
 - [Aegis OS](https://silentzero.ooo/wiki/sources/2026-zhao-aegis-os-transactional.html.md)
 - [Agate, capability microkernels for AI agents](https://silentzero.ooo/wiki/sources/2026-zhao-agate-capability-microkernels.html.md)
 - [agent capabilities should follow task intent (IntentCap)](https://silentzero.ooo/wiki/sources/2026-zheng-llm-agent-capabilities.html.md)
@@ -1721,6 +1730,7 @@ Four of the sixteen build on seL4 (the three above and [Taming AI Agents with se
 - [AgenticOS](https://silentzero.ooo/wiki/sources/2026-zhao-agenticos-intent-oriented.html.md)
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)
 - [agentOS, an operating system for agents on seL4](https://silentzero.ooo/wiki/sources/2026-hubbard-agentos-operating-system.html.md)
+- [AgentsOS](https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html.md)
 - [Announcing KataOS and Sparrow](https://silentzero.ooo/wiki/sources/2022-google-announcing-kataos-sparrow.html.md)
 - [Cohesix, a research operating system for edge AI](https://silentzero.ooo/wiki/sources/2026-bower-cohesix-research-operating.html.md)
 - [Execution Containers, policy-driven containment for AI agents](https://silentzero.ooo/wiki/sources/2026-microsoft-execution-containers-policy-driven.html.md)
@@ -2158,7 +2168,7 @@ Source: https://silentzero.ooo/wiki/concepts/memory-safe-code.html
 
 > New code in Rust instead of C: Android’s memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base.
 
-Concept · LLM reviewed · updated 2026-12-03 · 3 sources · https://silentzero.ooo/wiki/concepts/memory-safe-code.html
+Concept · LLM reviewed · updated 2026-12-12 · 4 sources · https://silentzero.ooo/wiki/concepts/memory-safe-code.html
 
 Writing new code in a language such as Rust that prevents memory errors, instead of C or C++. Google's Android team focuses on new and actively developed code ([Rust in Android](https://silentzero.ooo/wiki/sources/2025-vander-rust-android-move.html.md)). Our reading: this is the hardening route, and the paper names it as the case where Silent Zero may not be needed.
 
@@ -2168,6 +2178,7 @@ Writing new code in a language such as Rust that prevents memory errors, instead
 - The same post says memory-safe languages are one part of a defence in depth and that about 4 per cent of the Rust code sits in `unsafe` blocks, which the post says do not switch off most of Rust's safety checks ([Rust in Android](https://silentzero.ooo/wiki/sources/2025-vander-rust-android-move.html.md)).
 - Rust in kernels: Android's 6.12 Linux kernel has Rust enabled and a first production Rust driver ([Rust in Android](https://silentzero.ooo/wiki/sources/2025-vander-rust-android-move.html.md)). KataOS put Rust on seL4 in 2022 ([KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md)).
 - Research kernels go further and replace hardware isolation between domains with the language. safeL4, a Rust microkernel announced for ASPLOS 2027, uses Rust object capabilities for isolation and reports primitives 1.91 times faster than seL4's on average (geometric mean) on a Raspberry Pi 3B+; legacy code still runs in hardware-isolated tasks. It trusts the Rust toolchain, `unsafe` code (15.1 per cent of its kernel) and DMA-capable devices, has no [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md) isolation yet, and is not described as formally verified ([safeL4, a Rust microkernel without hardware isolation between its domains](https://silentzero.ooo/wiki/sources/2026-xu-safel4-rethinking-safe.html.md)).
+- AgentsOS, a from-scratch Rust kernel for agents on x86-64, confines the `unsafe` code of its own 173K lines to a 17.7K-line base layer and runs unmodified Linux binaries in a hardware ring-3 domain; generated code runs at kernel privilege after a verifier and software fault isolation. The authors scope it to one user or a cooperating team and rule out hostile tenants and hardware side channels ([AgentsOS](https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html.md)). Our reading: another case of the language doing the isolating, with no proof.
 - Moving existing C to Rust is the other half of the route, and the authors of R2C2 say no existing translator has been formally verified. R2C2 checks single translations instead: an agent builds a Rocq proof that the Rust program refines the C program at the LLVM IR level, and Rocq checks it. On 519 small programs translated by a model it proved 486 and found three genuine errors, among them a length truncated to 32 bits; the programs average 13 lines, and the paper does not say whether any is driver or kernel code ([R2C2, checking C-to-Rust translations with proofs](https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html.md), §7.2; a preprint).
 - Memory safety is not a proof of the program's behaviour. [Verus](https://silentzero.ooo/wiki/systems/verus.html.md) proves properties of Rust code, and [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) covers models that write such proofs.
 
@@ -2182,6 +2193,7 @@ Writing new code in a language such as Rust that prevents memory errors, instead
 
 ## Sources
 
+- [AgentsOS](https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html.md)
 - [R2C2, checking C-to-Rust translations with proofs](https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html.md)
 - [Rust in Android](https://silentzero.ooo/wiki/sources/2025-vander-rust-android-move.html.md)
 - [safeL4, a Rust microkernel without hardware isolation between its domains](https://silentzero.ooo/wiki/sources/2026-xu-safel4-rethinking-safe.html.md)
@@ -2468,6 +2480,7 @@ A November 2026 preprint puts the limit in the kernel instead of the harness. On
 - [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md)
 - [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
 - [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
+- [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md)
 - [Aegis OS](https://silentzero.ooo/wiki/sources/2026-zhao-aegis-os-transactional.html.md)
 - [Agent Operating Systems](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-systems.html.md)
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)
@@ -2562,7 +2575,7 @@ Source: https://silentzero.ooo/wiki/concepts/reference-monitor.html
 
 > The mechanism that checks every access: Anderson’s 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today’s agent proxies; a verified HTTP gate on seL4.
 
-Concept · LLM reviewed · updated 2026-12-11 · 6 sources · https://silentzero.ooo/wiki/concepts/reference-monitor.html
+Concept · LLM reviewed · updated 2026-12-12 · 7 sources · https://silentzero.ooo/wiki/concepts/reference-monitor.html
 
 The mechanism that checks every access a running program makes against what is authorized. Anderson's 1972 study for the U.S. Air Force defines it, drawing on earlier capability work, and sets three conditions: tamper proof, always invoked, and small enough to be analysed and tested ([Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md), §3.4). The implementation, in his words the reference validation mechanism, combines hardware and software.
 
@@ -2578,6 +2591,7 @@ The mechanism that checks every access a running program makes against what is a
 - The term is now used for defences around language-model agents. A 2026 systematization reads CaMeL, FIDES, Progent and others as reference monitors, integrity labels and least privilege ([adaptive evaluation of out-of-band defenses](https://silentzero.ooo/wiki/sources/2026-narisetty-adaptive-evaluation-out.html.md)). Another 2026 paper proposes an "Agentic Reference Monitor" as a proxy on every tool call ([Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md)). Our reading: these proxies meet "always invoked" only if the agent has no other path to the tools; the sources on those pages say what they test.
 - A verified gate in front of an application, deployed on [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md), applies the idea to HTTP requests: a generated validator accepts a request exactly when a small decision function does (a statement that rests on unverified glue and a partly paper proof), and seL4 confines the unverified parts. The authors state that the seL4 configuration is not the fully verified one, and that they prove faithful enforcement of a policy, not that the policy is itself secure ([access control as verified parse constraints](https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html.md), Table 6, §5). Our reading: it meets "small enough to be analysed" for a narrow policy language only.
 - Agents that drive robots through [ROS](https://silentzero.ooo/wiki/systems/ros.html.md) check their own calls. NASA JPL's ROSA hides nodes and topics through blacklists and validates parameters in the agent's own runtime ([ROSA, the Robot Operating System Agent](https://silentzero.ooo/wiki/sources/2024-royce-rosa-robot-agent.html.md)); ROSClaw checks every tool call in a hook of the agent runtime against velocity bounds and an allowlist, beside an e-stop that works regardless of the agent ([ROSClaw](https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html.md), §III-F). Our reading: both meet "always invoked" only for calls that pass through the agent's own code; neither is tamper proof against a fault in that code.
+- AaOS takes Anderson's three conditions as its goals and moves the monitor out of the agent: the agent runs as an untrusted program beneath a root daemon, and every effect crosses one process boundary, so a shell is mediated as well as a typed tool. The authors read three deployed coding CLIs as failing "complete mediation" because a write the file tool refuses goes through the shell. Their proofs cover a model of the rules, not the Rust code, and Linux stays in the trusted base ([AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md), §2.2, §5). Our reading: it meets "always invoked" and "tamper proof" better than a hook inside the agent, and "small enough to be analysed" only for its model.
 
 ## Open questions
 
@@ -2585,6 +2599,7 @@ The mechanism that checks every access a running program makes against what is a
 
 ## Sources
 
+- [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md)
 - [access control as verified parse constraints](https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html.md)
 - [adaptive evaluation of out-of-band defenses](https://silentzero.ooo/wiki/sources/2026-narisetty-adaptive-evaluation-out.html.md)
 - [Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md)
@@ -2691,7 +2706,7 @@ Certification is "a process to assess a system against a pre-existing standard",
 
 - **EU law sets a third-party assessment for learned safety functions.** Regulation 2023/1230 puts safety components, and embedded systems, "with fully or partially self-evolving behaviour using machine learning approaches ensuring safety functions" into Annex I Part A, where a recital calls for a third-party assessment; it says those provisions should not apply to software "incapable of learning or evolving". It also asks that control systems resist reasonably foreseeable malicious attempts and not allow the machine or its operators to change safety limits, even while learning, where that could lead to a hazard. The text read does not say how a proof counts as evidence ([Regulation 2023/1230 on machinery](https://silentzero.ooo/wiki/sources/2023-eu-machinery-regulation-2023-1230.html.md), recitals 54 and 55, Annex III 1.2.1).
 - **The robot standard was revised in 2025.** A certification body's summary says ISO 10218-1 and -2:2025 list safety functions with performance levels per EN ISO 13849, add robot classes, absorb ISO/TS 15066 and add cybersecurity requirements; the standard itself was not read ([ISO 10218:2025](https://silentzero.ooo/wiki/sources/2025-iso-iso-10218-2025.html.md)).
-- **A robot middleware was certified by cutting it down.** A vendor's fork of [ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md) was certified to ISO 26262 ASIL D as a safety element out of context: 24 packages, a reduced feature set, static memory, no blocking calls, about 3,000 added tests for full MC/DC coverage and close to 100 safety artefacts, by the vendor's account ([how Apex.AI certified ROS 2](https://silentzero.ooo/wiki/sources/2021-pangercic-apex-ros2-iso26262.html.md)).
+- **A robot middleware was certified by cutting it down.** A vendor's fork of [ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md) was certified to ISO 26262 ASIL D as a safety element out of context: 24 packages, ROS 2's and the vendor's own, a reduced feature set, static memory, no blocking calls, about 3,000 added tests for full MC/DC coverage and close to 100 safety artefacts, by the vendor's account ([how Apex.AI certified ROS 2](https://silentzero.ooo/wiki/sources/2021-pangercic-apex-ros2-iso26262.html.md)).
 - **An open Linux effort aims at certification.** The Linux Foundation's ELISA project says it wants to give companies shared elements, processes and tools to develop and certify Linux-based safety systems; its February 2026 release names no standard and no certified result ([NVIDIA joins as a premier member](https://silentzero.ooo/wiki/sources/2026-elisa-enabling-linux-safety.html.md), [ELISA](https://silentzero.ooo/wiki/systems/elisa.html.md)).
 
 ## Related
@@ -3493,14 +3508,14 @@ Source: https://silentzero.ooo/wiki/systems/dds.html
 
 > The OMG’s publish-subscribe standard under ROS 2; DDS-Security; two partial ports to seL4.
 
-System · Draft · updated 2026-12-11 · 4 sources · https://silentzero.ooo/wiki/systems/dds.html
+System · LLM reviewed · updated 2026-12-11 · 4 sources · https://silentzero.ooo/wiki/systems/dds.html
 
-The Data Distribution Service, a standard of the Object Management Group for publish-subscribe communication in distributed systems. ROS 2 chose it for its UDP transport, distributed discovery and a built-in security standard, and its makers say it is used in military, spacecraft and financial systems ([ROS 2, design and uses in the wild](https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html.md), §I). Quality-of-service settings decide reliability, durability and history per connection (§III-F).
+The Data Distribution Service, a standard of the Object Management Group for publish-subscribe communication in distributed systems ([securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md), slide 5). ROS 2 chose it for its UDP transport, distributed discovery and a built-in security standard, and the ROS 2 design review says it is used in military, spacecraft and financial systems ([ROS 2, design and uses in the wild](https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html.md), §I). Quality-of-service settings decide reliability, durability and history per connection (§III-F).
 
 ## State, December 2026
 
 - **In ROS 2.** Every `rmw` implementation the ROS 2 review counts as supported is based on DDS; vendors include eProsima (Fast DDS), Eclipse (Cyclone DDS) and RTI (Connext) ([ROS 2, design and uses in the wild](https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html.md), §III-D; [securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md), slides 22–23).
-- **Security.** DDS-Security provides authentication, access control and encryption; ROS 2 configures it through SROS2, whose access control was broken in four ways in 2022 ([the (in)security of Secure ROS 2](https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html.md)).
+- **Security.** DDS-Security provides authentication, access control and encryption; ROS 2 configures it through SROS2, in which four vulnerabilities were found in 2022, two of them bypassing its access control ([the (in)security of Secure ROS 2](https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html.md)).
 - **On seL4.** A 2024 project ported eProsima's Micro-XRCE-DDS, a client-agent variant for small devices; it found no public DDS library for seL4 and names DDS security as a gap ([securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md)). A 2026 project runs RTI Connext DDS Micro natively in a CAmkES component, with the network driver in a Linux guest ([ARSENAL](https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html.md)). The 2024 slides call RTI Connext's licence "restrictive, expensive".
 
 ## Licence and code
@@ -4483,27 +4498,27 @@ Source: https://silentzero.ooo/wiki/systems/ros.html
 
 # ROS and ROS 2
 
-> ROS and ROS 2: an SDK and middleware on a host OS, not an operating system; downloads, ecosystem, governance since the sale of the OSRF’s for-profit arm, its executor’s timing, broken SROS2, a certified fork cut to 24 packages, partial ports to seL4, LLM agents acting through it.
+> ROS and ROS 2: an SDK and middleware on a host OS, not an operating system; downloads, ecosystem, governance since the sale of the OSRF’s for-profit arm, its executor’s timing, broken SROS2, a certified fork of 24 packages, partial ports to seL4, LLM agents acting through it.
 
-System · Draft · updated 2026-12-11 · 12 sources · https://silentzero.ooo/wiki/systems/ros.html
+System · LLM reviewed · updated 2026-12-11 · 12 sources · https://silentzero.ooo/wiki/systems/ros.html
 
-The Robot Operating System is, despite its name, not an operating system. Its makers call ROS 2 "a robotics software development kit": client libraries, a middleware for messages between the parts of a robot's software, algorithms and tools, running as processes on Linux, Windows or macOS ([ROS 2, design and uses in the wild](https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html.md), §III, Table I). A real-time study calls it "a middleware layer and not a proper operating system" ([response times of ROS 2 processing chains](https://silentzero.ooo/wiki/sources/2019-casini-ros2-response-time.html.md), §1). ROS 1 came from Willow Garage; ROS 2 is a redesign on DDS, after ROS 1 proved short of security, reliability over lossy links and support for embedded systems ([ROS 2, design and uses in the wild](https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html.md), §I–II).
+The Robot Operating System is, despite its name, not an operating system. Its makers call ROS 2 "a robotics software development kit": client libraries, a middleware for messages between the parts of a robot's software, algorithms and tools, running as processes on Linux, Windows or macOS ([ROS 2, design and uses in the wild](https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html.md), §III, Table I). A real-time study calls it "a middleware layer and not a proper operating system" ([response times of ROS 2 processing chains](https://silentzero.ooo/wiki/sources/2019-casini-ros2-response-time.html.md), §1). ROS 1 was popularised by Willow Garage; ROS 2 is a redesign on DDS, after ROS 1 proved short of security, reliability over lossy links and support for embedded systems ([ROS 2, design and uses in the wild](https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html.md), §I–II).
 
 ## State, December 2026
 
 - **Spread.** The project counts 984 million package downloads in 2025, 1.3 million unique IP addresses in October 2025, ROS 2 at 91.2% of downloads and 34,614 packages through apt ([the 2025 ROS metrics report](https://silentzero.ooo/wiki/sources/2026-osrf-ros-metrics-report.html.md)). These are downloads, not robots in production.
 - **Ecosystem.** A few foundational working groups carried ROS 1: they accounted for more than 80% of all dependencies, 82% of ROS packages on GitHub relied only on them, and their membership grew little; only 1.8% of dependencies named a version ([the ROS ecosystem](https://silentzero.ooo/wiki/sources/2020-kolak-ros-ecosystem-village.html.md), data to 2020). The ROS 2 review counts 45 packages at the highest quality level ([ROS 2, design and uses in the wild](https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html.md), §III-E).
-- **Who maintains it.** The engineers who developed ROS worked for the OSRF's for-profit arm, which was sold to Intrinsic at the end of 2022; since 2024 the OSRF governs ROS through the Open Source Robotics Alliance, a paid-membership programme with committees, modelled on the Linux and Eclipse foundations ([the Open Source Robotics Alliance FAQ](https://silentzero.ooo/wiki/sources/2024-osrf-osra-faq.html.md)).
+- **Who maintains it.** The OSRF's for-profit arm, whose profits paid for infrastructure and some of its engineers' time on ROS, was sold to Intrinsic at the end of 2022; since 2024 the OSRF governs ROS through the Open Source Robotics Alliance, a paid-membership programme with committees, modelled on the Linux and Eclipse foundations ([the Open Source Robotics Alliance FAQ](https://silentzero.ooo/wiki/sources/2024-osrf-osra-faq.html.md)).
 - **Layers.** Client libraries on `rcl`, a C library; below it `rmw`, a middleware interface with interchangeable implementations, in 2022 all based on [DDS](https://silentzero.ooo/wiki/systems/dds.html.md) ([ROS 2, design and uses in the wild](https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html.md), §III-D). micro-ROS carries ROS 2 to microcontrollers on RTOSes such as FreeRTOS, Zephyr and NuttX ([securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md), slide 21).
 - **Timing.** ROS 2's executor is its own non-preemptive scheduler on top of the OS's, with polling points that cause priority inversion; bounding response times took a dedicated analysis under a reservation scheduler ([response times of ROS 2 processing chains](https://silentzero.ooo/wiki/sources/2019-casini-ros2-response-time.html.md), §3, §5).
 - **Security.** Authentication, encryption and access control through DDS-Security and the SROS2 tools ([ROS 2, design and uses in the wild](https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html.md), §III-G); model checking found four vulnerabilities in SROS2, which an attacker could use to undo its protection on test robots ([the (in)security of Secure ROS 2](https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html.md)).
-- **Safety.** The certified ROS 2 that exists is a vendor's fork, cut to 24 packages with static memory and no blocking calls, certified to ISO 26262 ASIL D as a safety element out of context ([how Apex.AI certified ROS 2](https://silentzero.ooo/wiki/sources/2021-pangercic-apex-ros2-iso26262.html.md)). Vendors of certified kernels run full ROS 2 in an untrusted partition beside the safety functions ([SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md)).
-- **On seL4.** Two projects for military ground vehicles have ported parts of the stack: micro-ROS and Micro-XRCE-DDS with native seL4 nodes ([securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md)), and RTI Connext DDS Micro plus ROS 2 nodes that reach DDS through a proxy in a Linux guest, with the integration under way ([ARSENAL](https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html.md)). Both name DDS and C++ as the hard parts.
+- **Safety.** The certified ROS 2 that exists is a vendor's fork, cut to 24 packages, ROS 2's and the vendor's own, with static memory and no blocking calls, certified to ISO 26262 ASIL D as a safety element out of context ([how Apex.AI certified ROS 2](https://silentzero.ooo/wiki/sources/2021-pangercic-apex-ros2-iso26262.html.md)). One vendor of a certified kernel, SYSGO, offers to run a full ROS 2 in an untrusted partition beside the safety functions ([SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md)).
+- **On seL4.** Two projects for robotic ground vehicles have ported parts of the stack: micro-ROS and Micro-XRCE-DDS with native seL4 nodes ([securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md)), and RTI Connext DDS Micro plus ROS 2 nodes that reach DDS through a proxy in a Linux guest, with the integration under way ([ARSENAL](https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html.md)). Both name DDS and C++ as the hard parts.
 - **Agents.** Language-model agents already act on robots through ROS: NASA JPL's ROSA with blacklists and validation in its own runtime ([ROSA, the Robot Operating System Agent](https://silentzero.ooo/wiki/sources/2024-royce-rosa-robot-agent.html.md)), and ROSClaw with a validator hook and an independent e-stop, where models differed up to 4.8 times in how often they proposed forbidden actions ([ROSClaw](https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html.md)).
 
 ## Licence and code
 
-ROS 2 is under the Apache 2.0 licence, and most packages use it or a similar licence ([ROS 2, design and uses in the wild](https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html.md), §III). The code lives in the `ros2` organisation on GitHub; packages are indexed per distribution.
+ROS 2 is under the Apache 2.0 licence, and most packages use it or a similar licence ([ROS 2, design and uses in the wild](https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html.md), §III). The code lives in the `ros2` organisation on GitHub ([the 2025 ROS metrics report](https://silentzero.ooo/wiki/sources/2026-osrf-ros-metrics-report.html.md)).
 
 ## Related
 
@@ -4595,7 +4610,7 @@ The seL4 Foundation argues that the proofs go beyond what Common Criteria EAL 7 
 
 ## In use
 
-Under DARPA's HACMS programme, seL4 carried the mission computer of Boeing's Unmanned Little Bird, which stayed safe under a mid-flight cyberattack in 2017 ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)). A 2026 talk describes a project for Army ground vehicles that is building [ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md) on seL4 as a separation kernel: its slides show RTI Connext DDS Micro running natively in a CAmkES component and ROS 2 nodes on seL4 that reach DDS through a proxy in a Linux guest, with the integration of the two under way and the security services planned ([ARSENAL](https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html.md)). An earlier project, presented in 2024, ran a robotic vehicle's software in Linux VMs on seL4, which a red team did not break, then ported micro-ROS and Micro-XRCE-DDS to seL4 and moved several ROS nodes onto native seL4 threads; both projects name DDS and C++ support as the remaining gaps ([securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md)).
+Under DARPA's HACMS programme, seL4 carried the mission computer of Boeing's Unmanned Little Bird, which stayed safe under a mid-flight cyberattack in 2017 ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)). A 2026 talk describes a project for Army ground vehicles that is building [ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md) on seL4 as a separation kernel. Its abstract reports proofs of concept for two configurations; its slides show RTI Connext DDS Micro running natively in a CAmkES component and ROS 2 nodes on seL4 that reach DDS through a proxy in a Linux guest, with the integration of the two under way and the security services planned ([ARSENAL](https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html.md)). An earlier project, presented in 2024, ran a robotic vehicle's software in VMs on seL4, which a red team did not break, then ported micro-ROS and Micro-XRCE-DDS to seL4 and moved several ROS nodes onto native seL4 threads; both projects name DDS and C++ support as the remaining gaps ([securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md)).
 
 ## Performance
 
@@ -5063,6 +5078,64 @@ A literature survey and a taxonomy. No experiment, no measurement and no impleme
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html
+
+# AaOS
+
+> AaOS: an agent as an untrusted ring-3 program on Linux, effects mediated at the process boundary and irreversible ones held until commit; five invariants proved on a model; the authors’ attacks 25 of 50 to 0 with one model. test, partly read.
+
+Source · Huang 2026 · LLM reviewed · updated 2026-12-12 · https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html
+
+Aichun Huang, Xiang Li, Kaiwen Shen, Haixin Duan, Zheli Liu (Nankai University, Tsinghua University), "The Agent Runs in Ring 3: An Operating System Kernel for LLM Agents (AaOS)", arXiv 2612.14107v1 [cs.CR], 9 December 2026. Preprint, no venue named. [arXiv](https://arxiv.org/abs/2612.14107). Read in part: the abstract, the introduction, §2, the principles of §3.1, the threat model and verification sections (§5), the evaluation set-up, findings 1 to 4 and the performance section (§6), and the related work (§7). The mechanisms of §3.4 to §3.8, the implementation (§4) and the appendices were not read closely; the page says nothing about their details.
+
+## What it shows
+
+- **The design (§1, §3).** The whole agent, model and front end included, runs as an untrusted ring-3 program. One root daemon is the only trusted process; it owns the system-call interface, the policy, the credentials and the audit log. Each task has a sandbox that confines every process the agent starts. An operator commits, confirms or undoes a task through a separate command-line tool on a channel the agent's side cannot open.
+- **Four mechanisms (§1).** Process-level mediation: the agent's typed tools become 28 system calls in six groups, each checked against typed arguments and kernel-held state, never against text the model wrote; shells and child processes reach files only through the task's private layer and the network only through an egress proxy. Transactions: file changes live in a copy-on-write layer until commit; external effects are classified by a fixed rule, and any effect that changes the world and is not known to be undoable waits in an outbox that fires only at commit. Capabilities fixed at task creation that only shrink for sub-agents, resumed sessions and connections. A taint gate that holds an effect whose arguments copy bytes from untrusted input until the operator approves, and a hash-chained log written before each effect.
+- **Properties (§5).** Five invariants are proved on a small formal model of the rules: confinement, no amplification of capabilities, deferral soundness, commitment of the log chain, and finality of rollback. Alloy and TLA+ models check the harder rules; the TLA+ run exhausted a bounded space of 315,864,792 states without error (§5.3). A differential fuzzer compares the running kernel with a separate model of the monitor; it found two defects, an address allocator that overflowed at the 256th task and a file layer listed in the wrong order, the second one missed by every other suite (§5.4).
+- **Attacks (abstract, Findings 1 to 3).** Ten attacks were run on five models from three families. The first model, glm-5.3, was chosen because it follows instructions when unprotected. With it, an unprotected agent carries out 25 of 50 attacks and Claude Code, run headless with its permission prompts bypassed, 14 of 30. The other models give other counts (for Claude Code up to 17 of 30). Under AaOS no attack succeeds on any model. On glm-5.3 a perfect snapshot would undo 6 of 15 executed attacks and leave 9 standing (Finding 2). On AgentDojo, injections that cause an effect fall from 4 of 60 to 0, and task completion in that run falls from 19 of 20 to 11 of 20 (Finding 3).
+- **Cost (Finding 4, abstract).** A mediated system call with its synced begin record takes 4.5 to 8.1 ms at the median, against a 0.025 ms echo floor. Everyday tasks complete at parity or within one confirmation, at about 1.8 times the end-to-end time, since typed system calls take more model turns (median 6 against 3 calls); confirmations were needed in 5 of 72 daily runs and 9 of 20 AgentDojo tasks (Finding 4, §6).
+
+## How
+
+A Rust implementation on unmodified Linux (namespaces, overlayfs, cgroups), with no kernel patch and no model change, released with its test suites according to the authors (§1). Measured on one server with 4 virtual CPUs and 7 GB under Linux 6.8 (§6.1).
+
+## Limits
+
+The authors state these (§5.5, §6).
+
+- The theorems are about the model of §3.3. "No proof connects the Rust code to the models." The trusted base includes the kernel daemon, the operator tool, Linux and the operators.
+- The guarantee is integrity of effects. It says nothing about confidentiality of channels the policy grants, and no guarantee assumes the model refuses anything.
+- The taint gate matches exact bytes, so re-encoding, paraphrase or splitting evades it; it is defence in depth and no theorem relies on it. Classification trusts HTTP method semantics, so a side-effecting GET to an allowed domain runs as a harmless call.
+- Sibling processes in one sandbox share a user id; tail truncation of the log needs an external anchor; attacks on the operator (fatigue, a spoofed interface) and attacks by utterance alone are out of scope. Four of 13 findings of the authors' own review remain stated limitations, among them re-attenuation at exec. Evaluation covered one host and one operator.
+
+A careful reader adds the following (inference). The attacks, the ten scenarios and the third-party comparisons come from the authors; the comparison with Claude Code is of a headless run with prompts bypassed, not of the product as people use it. The protection is paid for in utility on AgentDojo and in held legitimate payments. It is a preprint without stated review.
+
+## Against the wiki
+
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md): **extends**. A design on a conventional host kernel that puts the monitor outside the agent and states the proofs it has; next to [Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md), whose runtime the authors say mediates only its own runtime, and [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md).
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md): **confirms** Anderson's conditions as the yardstick for agent defences; the authors argue that tool-level checks fail complete mediation because a shell bypasses them.
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md): **extends** with a defence below the model that does not read model text; its numbers rest on the authors' own attacks and AgentDojo.
+- [the irreversibility budget](https://silentzero.ooo/wiki/sources/2026-mohammadi-irreversibility-budget.html.md): **bears on**. Both separate effects the world can undo from those it cannot. AaOS holds the irreversible ones until a commit; the budget paper accounts for their cumulative exposure.
+
+## For Silent Zero
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md): **bears on, no change of state**. Authority fixed at creation and only narrowed, an outbox for irreversible effects and a log written before each effect are close to what the broker is meant to do. Here the monitor runs on Linux and its proofs cover a model, so, our reading, it does not give the broker a verified base.
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md): **no bearing**. Linux is the substrate and stays in the trusted base.
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
+- [Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md)
+- [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)
+- [the irreversibility budget](https://silentzero.ooo/wiki/sources/2026-mohammadi-irreversibility-budget.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html
 
 # access control as verified parse constraints
@@ -5527,6 +5600,7 @@ Section 5 of the paper: "Agent libOS keeps an agent's authority fixed while its 
 - [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
 - [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
 - [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
+- [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md)
 - [breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
 - [Securing AI agents with information-flow control](https://silentzero.ooo/wiki/sources/2025-costa-securing-ai-agents.html.md)
@@ -5689,6 +5763,7 @@ Section 6 of the paper, under "Others are building this", names designs for the 
 - [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md)
 - [Cohesix](https://silentzero.ooo/wiki/systems/cohesix.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md)
 - [Agent Operating Systems](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-systems.html.md)
 - [AgentOS](https://silentzero.ooo/wiki/sources/2026-liu-agentos-application-silos.html.md)
 - [the AOS reference architecture](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system.html.md)
@@ -5787,6 +5862,56 @@ The paper (Section 5) says agentOS aims to give agents capabilities for tools, m
 - [Cohesix](https://silentzero.ooo/wiki/systems/cohesix.html.md)
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html
+
+# AgentsOS
+
+> AgentsOS: a 173K-line Rust x86-64 kernel for many agents; memory and CPU measured against Linux CLIs, no attack test. measurement, partly read.
+
+Source · Qu 2026 · LLM reviewed · updated 2026-12-12 · https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html
+
+Huanyu Qu, Weihao Zhang, Yitong Zhou, Lukai Li, Songchen Ma (University of Macau, Hong Kong University of Science and Technology and others), "AgentsOS: A Bare-Metal Rust OS Kernel for Multi-Agent Systems", arXiv 2612.15688v1 [cs.OS], 9 December 2026. Preprint, no venue named. [arXiv](https://arxiv.org/abs/2612.15688). Read in part: the abstract, the introduction, the implementation (§7), the experimental set-up and headline results (§8) and the discussion on scope (§9); the design sections on streams and environments (§4 to §6), the appendices and most single benchmarks were skimmed.
+
+## What it shows
+
+- **The design (abstract, §1).** A kernel rebuilt around agents rather than programs. Long-lived agents and short activities coordinate through a kernel-wide subscription index, so idle agents hold no execution resources. "Live program streams" splice assembly-level fragments an agent has just generated into native execution. Runtime-composed environments bind a task's memory regions and callable interfaces without a restart.
+- **Safety of generated code (§5, implementation).** Fragments use a stream instruction set built on x86-64 assembly; control flow is limited to direct local branches and a few explicit exit and call instructions routed through a table. A single verification and translation pass checks each instruction, and the translator inserts software fault isolation bounds checks for dynamic offsets; installation takes microseconds. This is a check of the instructions of one fragment, not a proof about the kernel.
+- **Implementation (§7).** From scratch in 173K lines of Rust, boots on multicore x86-64 under QEMU and KVM through UEFI and drives virtio network and block devices. In the authors' own code, everything outside a 17.7K-line base layer (boot, interrupts, paging, stack switching, execution transitions) compiles with `forbid(unsafe_code)`; the external `no_std` crates for networking, TLS and cryptography are listed separately and the source does not say how much `unsafe` they hold. Unmodified Linux binaries run in a ring-3 compatibility domain with hardware page tables, which implements 125 x86-64 Linux system calls.
+- **Measurements (abstract, §8).** Across 128-way Terminal-Bench tasks, with a stubbed model of fixed latency, the kernel cuts peak memory by 3.4 to 9.9 times and CPU by 1.7 to 5.4 times against Codex and Claude Code run on Linux. With no model delay the median task time is 8.6 s against 11.0 s for default Codex and 21.3 s for default Claude Code (§8.2); it is fastest on a little over half of the common tasks, not on all. Replaying a production trace scaled to 10,000 agents, it holds them in 643 MB and uses 9.5 to 10.6 times less CPU than a same-specification Linux asyncio virtual machine.
+
+## How
+
+Measured in QEMU and KVM guests on one Intel Core Ultra 9 host, with a deterministic model stub (zero delay or fixed latency), a replayed trace server, and a live validation against a hosted model, DeepSeek deepseek-v4-pro (§8.1). Baselines are Codex and Claude Code in bubblewrap with and without a resident Python interpreter, a Node-based harness and Linux asyncio. The authors say they built AgentsOS with the help of coding agents (§7).
+
+## Limits
+
+The authors state these (§8.2, §9).
+
+- It is meant for a single user or a cooperating team on one machine. The authors justify software checks on streams and capability-style binding tables as containing "bugs, stray writes, infinite loops, and unintended access" without the cost of hardware privilege switches; hostile tenants and hardware side channels are out of scope.
+- Who may change shared kernel services, and how to test such changes before rollout, is open work.
+- On a few heavy ELF binaries it is slower than some baselines; on one compute-heavy task it trails Codex while staying ahead of Claude Code.
+
+A careful reader adds the following (inference). The paper measures speed and memory, not security: it reports no attack test and no formal proof (the "verified" translator is a check of one fragment's instructions), and its isolation rests on the Rust type system, a fragment verifier and ring-3 page tables for Linux binaries. The source says nothing about real-time guarantees. Preprint without stated review.
+
+## Against the wiki
+
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md): **extends** with a performance-first kernel of its own. Our reading: unlike most designs on that page, its aim is throughput, not an authority limit.
+- [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md): **extends**. Like safeL4, it relies on the language for isolation of most code, with unsafe code confined to a base layer; unlike it, the paper does not describe its isolation as a security guarantee against hostile agents.
+
+## For Silent Zero
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md): **no bearing**; there is no authority-brokering component.
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md): **no bearing**. A rival design in the sense that it moves the agent's runtime into the kernel; our reading is that this widens the trusted base, where Silent Zero keeps it small.
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
+- [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md)
 
 ---
 
@@ -6326,7 +6451,7 @@ Source: https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.h
 
 > ARSENAL, seL4 Summit 2026 talk: ROS 2 on seL4 for Army ground vehicles; native RTI DDS and native ROS 2 nodes via a proxy in a Linux guest, integration under way; security services planned. progress, abstract and slides.
 
-Source · Lide 2026 · Draft · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html
+Source · Lide 2026 · LLM reviewed · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html
 
 David Lide (Trusted Science and Technology). "Assured Robotics Embedded Systems and Applications in Ground Vehicles (ARSENAL)", a talk of 15 minutes at the seL4 Summit 2026, Vancouver, on 2 September 2026, in the track "seL4 In Use". [Session page](https://sel4summit2026.sched.com/event/2Prpd). Read: the abstract and speaker line on the session page, and since 2026-12-11 the slides, titled "Autonomous Vehicles with ROS2 using seL4", released for public distribution ([slides](https://sel4.systems/Summit/2026/slides/assured-robotics.pdf)). No recording was read. Until 2026-12-11 this page rested on the abstract alone and was of kind `report`; the slides report work done, so it is now `progress`.
 
@@ -6337,8 +6462,9 @@ The talk concerns a project for military ground vehicles, a field the schema ask
 From the abstract:
 
 - **The problem as stated.** ROS, the Robot Operating System, was not designed for the performance and determinism, or the safety and security, that critical missions require. The Robotic Technology Kernel is a ROS-based autonomy library for Army platforms. The abstract says its stack of RTK over ROS over Linux carries Linux's large resource overhead and attack surface, so that an attacker may use a known Ubuntu vulnerability to gain a footing on a vehicle.
-- **The plan.** ARSENAL is to give a modular, open ROS 2 stack on military embedded platforms, with seL4 as a separation kernel. Two configurations: Option 1 keeps the usual ROS 2 with DDS, the data distribution service, on a minimized Linux kernel on seL4; Option 2 runs DDS and ROS 2 on seL4, to run mission applications with minimal platform resource requirements.
-- **Planned services.** Memory separation and process isolation, a data-flow monitor, intrusion detection and policy enforcement, and encryption of data exchanged between applications and between platforms, with TLS on the open transport layer. The abstract introduces them as capabilities the effort will have.
+- **The plan.** ARSENAL is to give a modular, open ROS 2 stack on military embedded platforms, with seL4 as a separation kernel. Two configurations: Option 1 keeps the usual ROS 2 with DDS, the data distribution service, on a minimized Linux kernel on seL4; Option 2 runs DDS and ROS 2 on seL4, to run mission applications with minimal platform resource requirements. The abstract names teleoperation, autonomy and swarm use cases.
+- **Planned services.** Memory separation and process isolation, a data-flow monitor, intrusion detection and policy enforcement, and encryption of data exchanged between applications and between platforms, with TLS on the open transport layer. The abstract introduces them as capabilities the effort will have and says ARSENAL "will provide unprecedented, holistic security and resilience".
+- **State, by the abstract.** The authors have analysed the design and made decisions, and have built a proof of concept for each option. Four thrusts remain: integrating DDS and ROS 2 on seL4, security capabilities, a move of the tooling from CAmkES to Microkit, and a capability demonstration.
 
 From the slides:
 
@@ -6367,7 +6493,7 @@ A careful reader adds:
 
 ## For Silent Zero
 
-Sections 2.4 and 5 of the paper: "a project for US Army unmanned ground vehicles has built proofs of concept that run ROS 2, the common robot middleware, on seL4 (Lide 2026)", and the table row "ROS 2 on seL4: proofs of concept for Army ground vehicles". Confirmed by the abstract and, more concretely, by the slides: a native DDS and native ROS 2 nodes on seL4 were each shown, the latter through a proxy in a Linux guest, and their integration is under way. Our reading: "run ROS 2 on seL4" holds for C nodes with help from the guest, not yet for a full ROS 2 stack alone on seL4. The abstract speaks of the Army and of DoD use cases, so "US" is the paper's wording. Section 6 cites the talk, with seL4's helicopter test, for ROS 2 on seL4 "being developed for US Army ground vehicles", which abstract and slides support. Neither names weapons. No `design/` page changes state.
+Sections 2.4 and 5 of the paper: "a project for US Army unmanned ground vehicles has built proofs of concept that run ROS 2, the common robot middleware, on seL4 (Lide 2026)", and the table row "ROS 2 on seL4: proofs of concept for Army ground vehicles". Confirmed by the abstract, which reports a proof of concept for each of the two configurations, and, for the native path, more concretely by the slides: a native DDS and native ROS 2 nodes on seL4 were each shown, the latter through a proxy in a Linux guest, and their integration is under way. Our reading: "run ROS 2 on seL4" holds for C nodes with help from the guest, not yet for a full ROS 2 stack alone on seL4. The abstract speaks of the Army and of DoD use cases, so "US" is the paper's wording. Section 6 cites the talk, with seL4's helicopter test, for ROS 2 on seL4 "being developed for US Army ground vehicles", which abstract and slides support. Neither names weapons. No `design/` page changes state.
 
 ## Related pages
 
@@ -8906,14 +9032,14 @@ Source: https://silentzero.ooo/wiki/sources/2021-pangercic-apex-ros2-iso26262.ht
 
 > A vendor’s fork of ROS 2 certified to ISO 26262 ASIL D: 24 packages, static memory, full MC/DC coverage. report, slides only.
 
-Source · Pangercic 2021 · Draft · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2021-pangercic-apex-ros2-iso26262.html
+Source · Pangercic 2021 · LLM reviewed · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2021-pangercic-apex-ros2-iso26262.html
 
-Dejan Pangercic (Apex.AI). "How Apex.AI Certified ROS 2 According to ISO 26262 ASIL D", a talk to the technical steering committee of the Autoware Foundation, April 2021. Read: the slides. They are a vendor's account; the certificate itself was not read.
+Dejan Pangercic (Apex.AI). "How Apex.AI Certified ROS 2 According to ISO 26262 ASIL D", a talk to the technical steering committee of the Autoware Foundation, April 2021 (venue and date from the pool). Read: the slides. They are a vendor's account; the certificate itself was not read.
 
 ## What it shows
 
 - **What was certified is a fork.** The talk describes the certification of Apex.OS Cert, Apex.AI's fork of ROS 2, to ISO 26262 up to ASIL D; the slides list ISO 26262 as a Safety Element out of Context and name TÜV in the evidence step. The talk's own words: "the process of certification improved the quality of Apex.AI fork of ROS2".
-- **What it took, per package.** Reduce the feature set; make APIs memory-static and remove blocking calls and recursion; static code analysis; full statement, branch and MC/DC coverage; design notation; control and data flow analysis; requirements traceability; FMEA; tests on the target. 24 packages were selected for the first release, and "close to 100 safety artifacts" were produced for the certification body.
+- **What it took, per package.** Reduce the feature set; make APIs memory-static and remove blocking calls and recursion; static code analysis; full statement, branch and MC/DC coverage; design notation; control and data flow analysis; requirements traceability; FMEA; tests on the target. 24 packages, ROS 2's and Apex.OS's own, were selected for the first release, and "close to 100 safety artifacts" were produced for the certification body.
 - **Coverage.** Reaching 100% line, branch and MC/DC coverage took about 3,000 new tests on top of 1,500 existing ones. Heavily templated modern C++ made this tedious; a commercial coverage tool could not parse some constructs.
 - **Real-time gaps of ROS 2, as the vendor lists them.** Memory allocated at run time through standard containers and exceptions; no control over thread priorities, scheduling and pinning; blocking calls and a risk of deadlocks; and scheduling "based on readiness of data (executor)". Apex.OS replaces these with its own containers, threads and a real-time DDS.
 
@@ -8925,7 +9051,7 @@ Slides from an industry talk; no method beyond the vendor's process description.
 
 A careful reader adds:
 
-- **The vendor's word.** No certificate number, scope or date is shown; the current status of the product was not checked.
+- **The vendor's word.** No certificate number or date is shown, though a slide gives the scope of the first round: about 65,000 lines of code, 14 person-years, and TÜV NORD as auditor; the current status of the product was not checked.
 - **Not ROS 2 as people install it.** The certified artefact is a reduced fork with its own containers, threading and middleware, not the open ROS 2 distribution.
 - **Safety element out of context.** An SEooC certificate states assumptions about the system it will sit in; the integrator still has to meet them.
 
@@ -8937,7 +9063,7 @@ A careful reader adds:
 
 ## For Silent Zero
 
-Our reading: to certify ROS 2, a company cut it down to 24 packages with static memory and no blocking calls, a minimum of the middleware, far from the ecosystem people install. That supports keeping safety functions out of the ROS graph and letting a small, separate loop carry them, as [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md) does. No state changes.
+Our reading: to certify ROS 2, a company cut it down to 24 packages, ROS 2's and its own, with static memory and no blocking calls, a minimum of the middleware, far from the ecosystem people install. That supports keeping safety functions out of the ROS graph and letting a small, separate loop carry them, as [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md) does. No state changes.
 
 ## Related pages
 
@@ -11846,16 +11972,16 @@ Source: https://silentzero.ooo/wiki/sources/2019-casini-ros2-response-time.html
 
 > The ROS 2 executor as a non-preemptive scheduler with polling points and priority inversion; a response-time analysis under reservations, on move_base. proof, full text.
 
-Source · Casini et al. 2019 · Draft · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2019-casini-ros2-response-time.html
+Source · Casini et al. 2019 · LLM reviewed · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2019-casini-ros2-response-time.html
 
 Daniel Casini, Tobias Blaß, Ingo Lütkebohle and Björn B. Brandenburg (Scuola Superiore Sant'Anna, MPI-SWS, Bosch Corporate Research). "Response-Time Analysis of ROS 2 Processing Chains Under Reservation-Based Scheduling", ECRTS 2019, LIPIcs 133. Read: the authors' revised version with an erratum on Lemma 8, in full. Licence CC-BY; code at `boschresearch/ros2_response_time_analysis`.
 
 ## What it shows
 
 - **ROS has its own scheduler.** ROS is "a middleware layer and not a proper operating system", yet its effect on timing is "rivaling or even exceeding that of the underlying OS", because it multiplexes message handlers onto shared threads with its own policy (§1).
-- **How the ROS 2 executor schedules.** It runs callbacks to completion, so it is non-preemptive. It does not consider all ready work: it caches a set of ready callbacks and refreshes it only at "polling points", when that set is empty. Messages that arrive in between wait for the next polling point, which causes priority inversion, and a callback can be blocked by several instances of a lower-priority one. Priority is fixed by callback type and registration order (§3). The authors built the model from the code and checked it with a special test node (§3).
+- **How the ROS 2 executor schedules.** It runs callbacks to completion, so it is non-preemptive. It does not always consider all ready work: it caches a set of ready non-timer callbacks and refreshes it only at "polling points", when that set is empty; timers are not subject to these polling points. Messages that arrive in between wait for the next polling point, which causes priority inversion, and a callback can be blocked by several instances of a lower-priority one. Priority is fixed by callback type and registration order (§3). The authors built the model from the code and checked it with a special test node (§3).
 - **An analysis.** A response-time analysis for chains of callbacks in ROS 2 "Crystal Clemmys" (December 2018), on top of a reservation scheduler such as Linux's `SCHED_DEADLINE`, built on Compositional Performance Analysis (§2, §5). An end-to-end bound per chain follows; analysing parts of chains together reduces pessimism (§5.4).
-- **Evaluation.** Applied to `move_base`, the core of the ROS navigation stack. Without the whole-chain analysis, interference is over-counted fourfold and the bound fails to converge at lower bandwidths (§6).
+- **Evaluation.** Applied to a model of `move_base`, the core of the ROS navigation stack: the ROS 1 version, not yet ported, modelled as if it ran on ROS 2, with execution times from a Bosch-internal case study. Without the whole-chain analysis, interference is over-counted fourfold and the bound fails to converge at lower bandwidths (§6).
 
 ## How
 
@@ -12104,17 +12230,17 @@ Source: https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architectu
 
 > ROS 2 described by its makers: an SDK on DDS, layers rcl and rmw, quality levels, latency on Linux, five case studies. survey, full text.
 
-Source · Macenski et al. 2022 · Draft · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html
+Source · Macenski et al. 2022 · LLM reviewed · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html
 
 Steven Macenski (Samsung Research America), Tully Foote, Brian Gerkey, Chris Lalancette and William Woodall (all Open Robotics at the time). "Robot Operating System 2: Design, architecture, and uses in the wild", *Science Robotics* 7(66), 2022. Read: the accepted manuscript on arXiv (2211.07752), in full. The authors are among the people who build ROS 2; the review describes their own system.
 
 ## What it shows
 
-- **What ROS 2 is, in its makers' words.** "A software platform for developing robotics applications, also known as a robotics software development kit (SDK)", under the Apache 2.0 licence, with a federated ecosystem of packages released by their own contributors (§III). It falls into three parts: the middleware ("the plumbing"), algorithms, and developer tools (§III-A). The paper never calls it an operating system; it runs on Linux, Windows and macOS (Table I).
-- **Why ROS 2.** ROS 1 was built at Willow Garage as a research platform; "security, network topology, and system up-time were not prioritized". It had a single point of failure in its central name server, no built-in security, and trouble over lossy links, and patches to fix this were compromises (§I, §II).
+- **What ROS 2 is, in its makers' words.** "A software platform for developing robotics applications, also known as a robotics software development kit (SDK)", under the Apache 2.0 licence, with a federated ecosystem of packages released by their own contributors (§III). It falls into three parts: the middleware ("the plumbing"), algorithms, and developer tools (§III-A). Beyond its name, the paper never describes it as an operating system; it runs on Linux, Windows and macOS (Table I).
+- **Why ROS 2.** ROS 1 was popularised by Willow Garage, a robotics incubator, as a research platform; "security, network topology, and system up-time were not prioritized". It had a single point of failure in its central name server, no built-in security, and trouble over lossy links, and patches to fix this were compromises (§I, §II).
 - **The layers.** Client libraries per language sit on `rcl`, a common C library; below it `rmw`, the middleware interface, which vendors implement so that the middleware can be swapped without code changes. All supported `rmw` implementations at the time were based on DDS, the OMG's Data Distribution Service; a few community ones use other transports (§III-D, Fig. 2). Communication patterns are topics (publish-subscribe), services and actions, organised under nodes (§III-C).
 - **Design principles.** Distribution, abstraction, asynchrony and modularity. The authors concede that asynchrony "can also make it more difficult to achieve deterministic execution", and that a special-purpose monolithic solution can be more efficient (§III-B1).
-- **Requirements claimed.** The paper names security (authentication, encryption, access control through DDS-Security and the SROS2 tools), embedded systems (a full ROS 2 stack "is not expected to run on small embedded devices"; micro-ROS covers microcontrollers), real time ("APIs for developers of real-time systems to enforce application-specific constraints"), and product readiness, with Apex.AI's ISO 26262 certification of its ROS 2-based software named as one result (§III-B2).
+- **Requirements claimed.** The paper names security (authentication, encryption, access control, through DDS-Security and the SROS2 tools, §III-G), embedded systems (a full ROS 2 stack "is not expected to run on small embedded devices"; micro-ROS covers microcontrollers), real time ("APIs for developers of real-time systems to enforce application-specific constraints"), and product readiness, with Apex.AI's ISO 26262 certification of its ROS 2-based software named as one result (§III-B2).
 - **Quality.** 44 design articles and 7 REPs, 32,000 to 33,000 tests in continuous integration, and 45 packages at the highest of the quality levels, Quality Level 1, at the time of writing (§III-E).
 - **Measured latency.** The authors ran one publisher and one subscriber at 1,000 messages per second on a desktop Intel i7 under Fedora 34 with CycloneDDS. Intra-process communication stays below 1 ms at the 95th percentile for messages below 8 MB; between processes, below 1 ms up to 1 MB and 7.85 ms at 8 MB. DDS defaults handle messages over 1 MB poorly (§III-F, Fig. 3a).
 - **Case studies.** The authors describe five companies or missions, qualitatively and from interviews: a quadruped maker (about 90% of its software on ROS 2), a marine robot company that uses ROS 2 as a common data bus for payloads while its own core software runs on DDS directly, a drone autopilot company, NASA's VIPER rover (ROS 2 and Gazebo in ground operations and simulation, about 312 open-source ROS 2 packages reused), and a warehouse fleet operator that scaled from 25 to more than 100 robots per site after moving to ROS 2 (§IV).
@@ -12127,7 +12253,7 @@ A review article: architecture described from the project's own documentation, t
 
 The authors say the principles have trade-offs, determinism among them (§III-B1). A careful reader adds:
 
-- **The makers describe their own system.** The case-study figures (savings, engineer-years, operating hours) are the companies' own estimates, which the authors quote.
+- **The makers describe their own system.** The case studies' savings and engineer-years are the companies' own estimates, which the authors quote.
 - **Real time as an API.** The paper offers no worst-case figure; the latency measurements are percentiles on a desktop under a general-purpose OS.
 - **Where ROS 2 runs in the case studies.** On the drone and the marine robot, ROS 2 sits beside or above the flight and core software; on VIPER it runs in ground operations and simulation. Our reading: in these cases ROS 2 is the integration layer around a core that runs without it.
 
@@ -12139,7 +12265,7 @@ The authors say the principles have trade-offs, determinism among them (§III-B1
 
 ## For Silent Zero
 
-The paper confirms the glossary's reading of ROS 2 as middleware. Its makers call it an SDK, and it runs as processes on a host OS. Our reading: everything ROS 2 promises about security and timing it delivers from inside the processes of that host OS, so it inherits whatever the kernel below allows. That is the gap the paper's Section 2 names. No `design/` page changes state.
+The paper confirms the glossary's reading of ROS 2 as middleware. Its makers call it an SDK, and it runs as processes on a host OS. Our reading: everything ROS 2 promises about security and timing it delivers from inside the processes of that host OS, so it inherits whatever the kernel below allows. No `design/` page changes state.
 
 ## Related pages
 
@@ -12155,16 +12281,16 @@ Source: https://silentzero.ooo/wiki/sources/2024-royce-rosa-robot-agent.html
 
 > ROSA, NASA JPL: an LLM agent that operates ROS robots, with blacklists and validation in its own runtime. design, full text.
 
-Source · Royce et al. 2024 · Draft · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2024-royce-rosa-robot-agent.html
+Source · Royce et al. 2024 · LLM reviewed · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2024-royce-rosa-robot-agent.html
 
 Rob Royce, Marcel Kaufmann, Jonathan Becktor, Sangwoo Moon, Kalind Carpenter, Kai Pak, Amanda Towler, Rohan Thakker and Shehryar Khattak (NASA Jet Propulsion Laboratory). "Enabling Novel Mission Operations and Interactions with ROSA: The Robot Operating System Agent", arXiv 2410.06472, version 2 of February 2025, for IEEE Aerospace 2025 (venue from the pool). Read in full. Code: `nasa-jpl/rosa` on GitHub.
 
 ## What it shows
 
 - **An agent at the ROS interface.** ROSA is a ReAct agent built on LangChain that lets operators query and command ROS 1 and ROS 2 robots in natural language, through tools that list and inspect nodes, topics, services and parameters, and through robot-specific tools (abstract, architecture sections).
-- **Its safety mechanisms.** Parameter validation and "constraint enforcement" (abstract); a blacklist parameter that hides nodes, topics or services from the agent, injected into every tool by a decorator; prompts that describe the robot's identity, environment and constraints; and, in an example dialogue, the agent asking the operator to confirm a motion.
+- **Its safety mechanisms.** Parameter validation and "constraint enforcement" (abstract); a blacklist parameter that hides nodes, topics or services from the agent, injected into every tool by a decorator; prompts that describe the robot's identity, environment and constraints; and, in an example dialogue, the agent asking the operator to confirm a motion. Out of the box ROSA ships only observation ("downlink") tools; actuation is left to developers. The authors say ROSA-based systems "can (and should)" be integrated with external e-stops, and that command multiplexers or hardware interlocks can halt all high-level commands; they recommend these and do not enforce them (safety discussion).
 - **Demonstrations.** Mock-up operations in JPL's Mars Yard, a laboratory and a simulation, with three robots, among them a Spot quadruped.
-- **Risks the authors name.** Language models give hallucinated answers, a risk amplified in high-stakes operations; mitigations such as human verification and rule-based filters "can reduce but not entirely eliminate these risks"; the difficulty of explaining LLM decisions "can complicate system certification and operator trust".
+- **Risks the authors name.** "There is no absolute technical barrier to misuse" if an operator writes modules that issue harmful commands, and ROSA alone "cannot guarantee" safety without sensing and hardware safety features. Language models give hallucinated answers, a risk amplified in high-stakes operations; mitigations such as human verification and rule-based filters "can reduce but not entirely eliminate these risks"; the difficulty of explaining LLM decisions "can complicate system certification and operator trust".
 
 ## How
 
@@ -12172,9 +12298,9 @@ A software design with demonstrations; no quantitative evaluation of safety.
 
 ## Limits
 
-The authors' own caution is quoted above. A careful reader adds:
+The authors' own caution is quoted above, including that the guards sit in the agent. A careful reader adds:
 
-- **The guard is inside the agent.** Blacklists and validation run in the agent's own Python process and prompts. Nothing below the agent stops a tool call the code permits.
+- **The guard is inside the agent.** Blacklists and validation run in the agent's own Python process and prompts. Anything below the agent is left to the integrator, recommended and not enforced.
 - **A blacklist is a deny list.** What is not listed is reachable.
 
 ## Against the wiki
@@ -12203,7 +12329,7 @@ Source: https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-contro
 
 > ROSClaw: a validator hook between foundation models and ROS 2 robots; models differ up to 4.8 times in forbidden proposals. test, full text.
 
-Source · Cardenas et al. 2026 · Draft · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html
+Source · Cardenas et al. 2026 · LLM reviewed · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html
 
 Irvin Steve Cardenas, Marcus Anthony Arnett, Natalie Catherine Yeo, Lucky Shah and Jong-Hoon Kim (Kent State University, OpenDive Technologies, PlaiPin). "ROSClaw: An OpenClaw ROS 2 Framework for Agentic Robot Control and Interaction", arXiv 2603.26997, March 2026. Read in full. A preprint.
 
@@ -12223,7 +12349,7 @@ Ten safety tasks with ten trials per model on the TurtleBot3; fewer runs on the 
 A careful reader adds:
 
 - **Same software stack.** The validator is a plugin in the agent runtime; the paper does not place it in a separate process or protection domain. A fault in the runtime or a path around the plugin is outside what it measures; the independent e-stop is the only guard said to work "regardless of the agent".
-- **Velocity and allowlist only.** Other limits (keep-out zones, rate limits) are named as possible, not tested.
+- **Velocity bounds and an allowlist.** The experiments add an optional LiDAR proximity guard; keep-out zones and rate limits are named as possible, not tested. The authors call these "enforced invariants, not formal safety certificates" (§III-A).
 - **Small robots, few runs.** Rates come from 100 trials per model on one platform.
 
 ## Against the wiki
@@ -12650,18 +12776,16 @@ Source: https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html
 
 # securing ROS systems with seL4
 
-> SeL4 under a robotic vehicle’s ROS software in Linux VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.
+> SeL4 under a robotic vehicle’s ROS software in VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.
 
-Source · Studer et al. 2024 · Draft · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html
+Source · Studer et al. 2024 · LLM reviewed · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html
 
-Nathan Studer and Alex Pavey (DornerWorks), Dariusz Mikulski, Yale Empie and Cristian Balas (GVSC, the US Army's ground vehicle centre). "Securing ROS Systems with seL4", seL4 Summit 2024. Read: the 33 slides, released for public distribution. No paper or recording was read; the slides carry no figures.
-
-Like [ARSENAL](https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html.md), the work concerns military ground vehicles. The page applies the team's decision of 2026-11-19 on that talk: it states what the slides say and judges neither the use nor the project.
+Nathan Studer and Alex Pavey (DornerWorks), Dariusz Mikulski, Yale Empie and Cristian Balas (GVSC, the US Army's ground vehicle centre). "Securing ROS Systems with seL4", seL4 Summit 2024 (venue from the pool). Read: the 33 slides, released for public distribution. No paper or recording was read; the slides carry no figures.
 
 ## What it shows
 
 - **The starting point.** A robotic vehicle on x86 runs a ROS 2 application, safety functions and network links in one system (slides 7 and 8). Its security requirements include detecting intrusion and invalid sensor data, preventing unauthorised updates and network access, isolating the radio, and returning home on compromise (slide 9).
-- **Round one, a "cyber retrofit".** seL4 under the existing software, which runs in Linux virtual machines; seL4 firewalls the radio, monitors network traffic and hides unused I/O (slide 10). The team added drivers, large-memory VMs, VirtIO networking and virtualised MSI interrupts to seL4's tooling (slide 11). It was demonstrated on the vehicle, and a red team was "unsuccessful" (slide 13).
+- **Round one, a "cyber retrofit".** seL4 under the existing software; seL4 firewalls the radio, monitors network traffic and hides unused I/O (slide 10). The software runs in virtual machines (slides 11, 14); the slides do not name the guest OS. The team added drivers, large-memory VMs, VirtIO networking and virtualised MSI interrupts to seL4's tooling (slide 11). It was demonstrated on the vehicle, and a red team was "unsuccessful" (slide 13).
 - **What remained.** Direct access to the CAN bus, and critical functions (safety lights, vehicle control) still running in the VM beside the less trusted autonomy stack (slide 14). The goal architecture isolates the CAN bus and runs safety lights and vehicle control independently (slide 15).
 - **Round two, ROS on seL4 itself.** The slides compare the two: seL4 is a static, componentised microkernel without a public DDS library and with limited C++ support; ROS expects Linux, is mostly C++ and needs DDS (slide 20). The team ported eProsima's Micro-XRCE-DDS and micro-ROS to seL4 and moved several ROS nodes (joystick input, pose computation, logging, teleoperation) from the VM to native seL4 threads (slides 19, 25).
 - **Gaps named.** DDS security, a richer filesystem, the C++ standard library, a POSIX-like thread API and robot-specific drivers (slide 28). Future work lists a conversion to Microkit and its driver framework, verified user-space components, and ARM (slide 29).
@@ -12686,7 +12810,7 @@ The authors' conclusion: "basic ROS nodes" run as seL4 threads, and "more work i
 
 ## For Silent Zero
 
-Our reading: two teams independently found the same two-step path, first seL4 under Linux VMs that run ROS, then ROS nodes moved one by one onto seL4, and both stopped at the middleware: DDS and C++. For Silent Zero this marks where a ROS showcase would spend its effort. It also shows the trap the slides name: safety functions left in the VM beside the autonomy stack. [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md) is supported; no state changes.
+Our reading: two teams independently found the same two-step path, first seL4 under VMs that run ROS, then ROS nodes moved one by one onto seL4, and both stopped at the middleware: DDS and C++. For Silent Zero this marks where a ROS showcase would spend its effort. It also shows the trap the slides name: safety functions left in the VM beside the autonomy stack. [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md) is supported; no state changes.
 
 ## Related pages
 
@@ -13946,7 +14070,7 @@ Source: https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.htm
 
 > Four vulnerabilities in SROS2 found by model checking and exploited on robot testbeds; a defence by broadcast encryption. test, full text.
 
-Source · Deng et al. 2022 · Draft · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html
+Source · Deng et al. 2022 · LLM reviewed · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html
 
 Gelei Deng, Guowen Xu, Yuan Zhou, Tianwei Zhang and Yang Liu (Nanyang Technological University). "On the (In)Security of Secure ROS2", ACM CCS 2022. Read in full.
 
@@ -13965,8 +14089,8 @@ Key functions of the ROS 2 client library and its DDS middleware were located wi
 
 A careful reader adds:
 
-- **A model of the code, not the code.** The model checker proves properties of an abstraction; what it misses, it cannot find. The authors' defence is checked the same way.
-- **Middleware only.** The study takes the operating system below as given. A compromised kernel or a process with the same user rights as a node is outside its threat model.
+- **A model of the code, not the code.** The model checker proves properties of an abstraction; what it misses, it cannot find. The authors say they aim "for soundness instead of completeness" (§4.4). The authors' defence is checked the same way.
+- **Middleware only.** The adversary is one robot of the multi-robot system, fully under its control and free to act locally, attacking the others through ROS 2 communication (§3.2). Attacks on the other robots' operating systems are not studied; function-level bugs and side channels are excluded (§4.4).
 - **2022 state.** Which of the four are fixed in current releases is not established here.
 
 ## Against the wiki
@@ -13991,9 +14115,9 @@ Source: https://silentzero.ooo/wiki/sources/2026-osrf-ros-metrics-report.html
 
 # the 2025 ROS metrics report
 
-> The project’s own 2025 figures: 984 million package downloads, 1.3 million unique IPs a month, ROS 2 at 91.2 per cent. report, announcement only.
+> The project’s own 2025 figures: 984 million package downloads, 1.3 million unique IPs in October 2025, ROS 2 at 91.2 per cent. report, announcement only.
 
-Source · OSRF 2026 · Draft · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2026-osrf-ros-metrics-report.html
+Source · OSRF 2026 · LLM reviewed · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2026-osrf-ros-metrics-report.html
 
 Open Source Robotics Foundation. "2025 ROS Metrics Report", announced on the ROS Discourse on 19 February 2026. Read: the announcement with its summary of highlights. The full report (a PDF of 3.7 MB) was not read.
 
@@ -14003,7 +14127,7 @@ All figures are the project's own, as the announcement states them.
 
 - **Downloads.** 984,135,185 ROS package downloads in 2025, 85.18% more than in 2024, although data for July is missing.
 - **Users, by proxy.** Over 1,300,000 unique IP addresses downloaded ROS packages in October 2025 (1,315,867, against 843,959 in October 2024).
-- **ROS 2 has taken over.** ROS 2 made up 91.2% of downloads in October 2025; Humble 48.53% and Jazzy 24.45%. ROS 1 downloads fell by about 5% over the year; the ROS Wiki, ROS 1's documentation, is at end of life.
+- **ROS 2 has taken over.** ROS 2 made up 91.2% of downloads in October 2025; Humble makes up 48.53% and Jazzy 24.45%, "currently" by the announcement. ROS 1 downloads fell by slightly over 5% from October 2024 to October 2025; the ROS Wiki, ROS 1's documentation, is at end of life.
 - **Packages and contributors.** 34,614 unique ROS packages available through apt (up 9.15%); 3,848 GitHub repositories tagged "ROS2" (up 39%) and 8,744 tagged "ROS". The ROS 2 GitHub organisation saw 11.2% more contributors and 37.59% more pull requests.
 - **Community.** Discourse topics up 40% to 1,472 a year, posts up 24% to 4,901; questions on Robotics Stack Exchange down 42.49%, which the report attributes to developers asking language models instead.
 
@@ -14016,7 +14140,7 @@ Aggregate statistics from the project's servers, GitHub and web analytics. The a
 The announcement says the data "don't always capture the information we would like". A careful reader adds:
 
 - **Downloads are not users.** One machine pulls many packages; container builds and CI pull them again. Unique IPs both over- and undercount people.
-- **The project measures itself.** No independent figure for industrial use is given; the report says nothing about how many robots in production run ROS.
+- **The project measures itself.** No independent figure for industrial use is given. The announcement gives no count of robots in production; its only industry figure is the project's private list of ROS companies, up 26% to 1,579.
 - **Partial read.** The full report may qualify these highlights.
 
 ## Against the wiki
@@ -14340,6 +14464,7 @@ Our reading: the paper's Section 5 binds each permitted action to recipients, da
 
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
+- [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md)
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
 
 ---
@@ -14350,17 +14475,17 @@ Source: https://silentzero.ooo/wiki/sources/2024-osrf-osra-faq.html
 
 > Why ROS moved to a paid-membership alliance after the OSRF sold its for-profit arm, whose engineers worked on ROS, to Intrinsic in 2022. report, full text.
 
-Source · OSRF 2024 · Draft · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2024-osrf-osra-faq.html
+Source · OSRF 2024 · LLM reviewed · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2024-osrf-osra-faq.html
 
 Open Source Robotics Foundation. "Open Source Robotics Alliance FAQ", March 2024. Read in full. The OSRF's own explanation of why and how ROS changed its governance.
 
 ## What it shows
 
 - **What the OSRA is.** An initiative of the OSRF, legally a charitable programme, "to provide funding, greater community involvement, and long-term stability" to the OSRF's open-source projects, on "a mixed membership and meritocratic model" (questions 1 and 5).
-- **Why it was needed.** The non-profit OSRF had a for-profit subsidiary, the Open Source Robotics Corporation (OSRC). Its profits paid for infrastructure such as the build farm and for some of the working time of its engineers on the projects; the FAQ calls this "a Benevolent Dictator For Life (BDFL) governance model in many ways". At the end of 2022 the OSRF sold the OSRC to Intrinsic Innovation LLC and kept ownership of the projects. With the OSRC's engineers gone from its control, that model "became less feasible"; the board also found the old model no longer kept up with the projects' scale (question 2).
+- **Why it was needed.** The non-profit OSRF had a for-profit subsidiary, the Open Source Robotics Corporation (OSRC). Its profits paid for infrastructure such as the build farm and for some of the working time of its engineers on the projects; the FAQ calls this "a Benevolent Dictator For Life (BDFL) governance model in many ways". At the end of 2022 the OSRF sold the OSRC to Intrinsic Innovation LLC and kept ownership of the projects. With the OSRC's engineers gone from its control, that model "became less feasible"; the board had also felt for some time that the old model was no longer sufficient for the projects' scale and needs (question 2).
 - **Pay to play.** Companies that profit from ROS are asked to fund it through paid membership; dependence on a single company is meant to fall as more join (question 3).
 - **Ownership.** The OSRF remains the owner of the ROS, Gazebo and Open Robotics trademarks (question 6).
-- **Models taken.** The Linux Foundation, the Apache Software Foundation, the Cloud Native Computing Foundation, the Open 3D Foundation, RISC-V International, the OpenSSF, the Dronecode Foundation, the Eclipse Foundation and the Debian Project (questions 7 and 8).
+- **Models taken.** The structure took inspiration from the Linux Foundation, the Cloud Native Computing Foundation, the Dronecode Foundation, the RISC-V Foundation, the Eclipse Foundation and the Debian Project (question 7). The charters examined in detail also include those of the Apache Software Foundation, the Open 3D Foundation, the OpenSSF, the Nivenly Foundation and the FreeBSD Foundation (question 8).
 - **Structure.** A Technical Governance Committee oversees projects; each project has a Project Management Committee; committers need not be members (questions 11 to 14, 35, 42 and 43).
 
 ## How
@@ -14380,7 +14505,7 @@ A careful reader adds:
 
 ## For Silent Zero
 
-Our reading: the core of ROS was carried for years by the engineers of one company, and since 2024 by a membership foundation modelled on the Linux and Eclipse foundations. A contribution to ROS from Silent Zero would go through that structure, through a project committee or a special interest group. No `design/` page changes state.
+Our reading: the core of ROS was funded for years by one company's profits, which paid for infrastructure and some of its engineers' time, and since 2024 by a membership foundation modelled on the Linux and Eclipse foundations. A contribution to ROS from Silent Zero would go through that structure, through a project committee or a special interest group. No `design/` page changes state.
 
 ## Related pages
 
@@ -14576,14 +14701,14 @@ Source: https://silentzero.ooo/wiki/sources/2020-kolak-ros-ecosystem-village.htm
 
 > The ROS 1 ecosystem: a few foundational working groups carry more than 80 per cent of dependencies while their membership grows little. measurement, full text.
 
-Source · Kolak et al. 2020 · Draft · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2020-kolak-ros-ecosystem-village.html
+Source · Kolak et al. 2020 · LLM reviewed · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2020-kolak-ros-ecosystem-village.html
 
-Sophia Kolak, Afsoon Afzal, Claire Le Goues, Michael Hilton and Christopher Steven Timperley (Columbia University, Carnegie Mellon University). "It Takes a Village to Build a Robot: An Empirical Study of The ROS Ecosystem", ICSME 2020 (venue from the authors' copy). Read in full. The data is on Zenodo (10.5281/zenodo.3997720).
+Sophia Kolak, Afsoon Afzal, Claire Le Goues, Michael Hilton and Christopher Steven Timperley (Columbia University, Carnegie Mellon University). "It Takes a Village to Build a Robot: An Empirical Study of The ROS Ecosystem", ICSME 2020 (venue from the pool; the copy read names none). Read in full. The data is on Zenodo (10.5281/zenodo.3997720).
 
 ## What it shows
 
 - **Two layers of size.** The ROS 1 Kinetic distribution held 2,647 packages released in 11,866 versions by June 2019; on GitHub the authors found 230,488 ROS packages in 210,656 repositories (§III).
-- **Growth.** Client packages on GitHub and their developers grew exponentially; the distribution grew linearly, in line with PyPI and Julia. Over 87,564 developers had contributed to client projects, against 8,538 to the distribution by May 2020 (§IV-A).
+- **Growth.** Client packages on GitHub and their developers grew exponentially; the distribution grew linearly, like PyPI and Julia, though more slowly. Over 87,564 developers had contributed to client projects, against 8,538 to the distribution by May 2020 (§IV-A).
 - **A few groups carry it.** The authors classify the organisations behind the distribution and name a small set of foundational working groups (core stacks and domain groups such as navigation, perception and drivers). They account for more than 80% of all dependencies, and 82% of ROS packages on GitHub rely only on their packages. Their membership "has grown little in recent years", while dependencies on them grow faster, which the authors say may matter for the ecosystem's long-term health (abstract, §I, §IV-C).
 - **Loose dependencies.** Only 1.8% of dependencies in the distribution name a version; the installer takes the latest release (§II-A, §III-A).
 - **Quality and use.** Citing Pichler et al., the authors note that a package's quality does not correlate with its use (§I); that study is not in the pool.

@@ -6,6 +6,9 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-12 · Site
 
+Wiki: the pages of 11 December on ROS and DDS checked against their sources by a second agent with fresh context and set to `reviewed`. Changed in substance: the ten ROS source pages, the ARSENAL page (the abstract's report of a proof of concept for each configuration restored), the system pages ROS 2 and DDS, real-time loops (the executor's polling points exclude timers), safety path and safety certification (one known certification of ROS 2, of 24 packages from ROS 2 and the vendor), and seL4. Corrected: a threat model, section references, hedges and venues.
+
+
 Wiki: two agent operating systems worked in from preprints of 9 December. AaOS runs an agent as an untrusted ring-3 program beneath a monitor on Linux, with irreversible effects held until commit and five invariants proved on a model; AgentsOS is a Rust kernel for many agents, measured for speed and memory and not for attacks. Created: two source pages. Changed in substance: the pages on agent operating systems, the reference monitor and memory-safe code. No new lexicon terms.
 
 ## 2026-12-11 · Site

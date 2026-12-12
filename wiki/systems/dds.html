@@ -497,7 +497,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <div class="titleblock">
       <h1 class="name">DDS</h1>
       <p class="sub">the OMG’s publish-subscribe standard under ROS 2; DDS-Security; two partial ports to seL4.</p>
-      <p class="ver">System · <a href="/wiki/#how">Draft</a> · updated 11 Dec 2026 · 4 sources</p>
+      <p class="ver">System · <a href="/wiki/#how">LLM reviewed</a> · updated 11 Dec 2026 · 4 sources</p>
     </div>
   </div>
 </header>
@@ -505,11 +505,11 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <div class="layout">
   <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li class="toc-back"><a href="/wiki/">← Wiki index</a></li><li><a href="#top">↑ Top</a></li><li><a href="#state-december-2026">State, December 2026</a></li><li><a href="#licence-and-code">Licence and code</a></li><li><a href="#related">Related</a></li><li><a href="#open-questions">Open questions</a></li><li><a href="#page-sources">Sources</a></li><li><a href="#related-pages">Related pages</a></li></ol></nav>
   <article>
-<p>The Data Distribution Service, a standard of the Object Management Group for publish-subscribe communication in distributed systems. ROS 2 chose it for its UDP transport, distributed discovery and a built-in security standard, and its makers say it is used in military, spacecraft and financial systems (<a href="/wiki/sources/2022-macenski-ros2-design-architecture.html">ROS 2, design and uses in the wild</a>, §I). Quality-of-service settings decide reliability, durability and history per connection (§III-F).</p>
+<p>The Data Distribution Service, a standard of the Object Management Group for publish-subscribe communication in distributed systems (<a href="/wiki/sources/2024-studer-securing-ros-sel4.html">securing ROS systems with seL4</a>, slide 5). ROS 2 chose it for its UDP transport, distributed discovery and a built-in security standard, and the ROS 2 design review says it is used in military, spacecraft and financial systems (<a href="/wiki/sources/2022-macenski-ros2-design-architecture.html">ROS 2, design and uses in the wild</a>, §I). Quality-of-service settings decide reliability, durability and history per connection (§III-F).</p>
 <h2 id="state-december-2026">State, December 2026</h2>
 <ul>
 <li><strong>In ROS 2.</strong> Every <code>rmw</code> implementation the ROS 2 review counts as supported is based on DDS; vendors include eProsima (Fast DDS), Eclipse (Cyclone DDS) and RTI (Connext) (<a href="/wiki/sources/2022-macenski-ros2-design-architecture.html">ROS 2, design and uses in the wild</a>, §III-D; <a href="/wiki/sources/2024-studer-securing-ros-sel4.html">securing ROS systems with seL4</a>, slides 22–23).</li>
-<li><strong>Security.</strong> DDS-Security provides authentication, access control and encryption; ROS 2 configures it through SROS2, whose access control was broken in four ways in 2022 (<a href="/wiki/sources/2022-deng-insecurity-secure-ros2.html">the (in)security of Secure ROS 2</a>).</li>
+<li><strong>Security.</strong> DDS-Security provides authentication, access control and encryption; ROS 2 configures it through SROS2, in which four vulnerabilities were found in 2022, two of them bypassing its access control (<a href="/wiki/sources/2022-deng-insecurity-secure-ros2.html">the (in)security of Secure ROS 2</a>).</li>
 <li><strong>On seL4.</strong> A 2024 project ported eProsima’s Micro-XRCE-DDS, a client-agent variant for small devices; it found no public DDS library for seL4 and names DDS security as a gap (<a href="/wiki/sources/2024-studer-securing-ros-sel4.html">securing ROS systems with seL4</a>). A 2026 project runs RTI Connext DDS Micro natively in a CAmkES component, with the network driver in a Linux guest (<a href="/wiki/sources/2026-lide-arsenal-assured-robotics.html">ARSENAL</a>). The 2024 slides call RTI Connext’s licence “restrictive, expensive”.</li>
 </ul>
 <h2 id="licence-and-code">Licence and code</h2>

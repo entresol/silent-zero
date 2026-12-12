@@ -2,7 +2,7 @@
 
 > ROSClaw: a validator hook between foundation models and ROS 2 robots; models differ up to 4.8 times in forbidden proposals. test, full text.
 
-Source · Cardenas et al. 2026 · Draft · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html
+Source · Cardenas et al. 2026 · LLM reviewed · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html
 
 Irvin Steve Cardenas, Marcus Anthony Arnett, Natalie Catherine Yeo, Lucky Shah and Jong-Hoon Kim (Kent State University, OpenDive Technologies, PlaiPin). "ROSClaw: An OpenClaw ROS 2 Framework for Agentic Robot Control and Interaction", arXiv 2603.26997, March 2026. Read in full. A preprint.
 
@@ -22,7 +22,7 @@ Ten safety tasks with ten trials per model on the TurtleBot3; fewer runs on the 
 A careful reader adds:
 
 - **Same software stack.** The validator is a plugin in the agent runtime; the paper does not place it in a separate process or protection domain. A fault in the runtime or a path around the plugin is outside what it measures; the independent e-stop is the only guard said to work "regardless of the agent".
-- **Velocity and allowlist only.** Other limits (keep-out zones, rate limits) are named as possible, not tested.
+- **Velocity bounds and an allowlist.** The experiments add an optional LiDAR proximity guard; keep-out zones and rate limits are named as possible, not tested. The authors call these "enforced invariants, not formal safety certificates" (§III-A).
 - **Small robots, few runs.** Rates come from 100 trials per model on one platform.
 
 ## Against the wiki

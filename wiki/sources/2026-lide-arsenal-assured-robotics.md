@@ -1,7 +1,7 @@
 ---
 type: source
 id: 2026-lide-arsenal-assured-robotics
-status: drafted
+status: reviewed
 read: partial
 kind: progress
 sources: [2026-lide-arsenal-assured-robotics]
@@ -19,8 +19,9 @@ The talk concerns a project for military ground vehicles, a field the schema ask
 From the abstract:
 
 - **The problem as stated.** ROS, the Robot Operating System, was not designed for the performance and determinism, or the safety and security, that critical missions require. The Robotic Technology Kernel is a ROS-based autonomy library for Army platforms. The abstract says its stack of RTK over ROS over Linux carries Linux's large resource overhead and attack surface, so that an attacker may use a known Ubuntu vulnerability to gain a footing on a vehicle.
-- **The plan.** ARSENAL is to give a modular, open ROS 2 stack on military embedded platforms, with seL4 as a separation kernel. Two configurations: Option 1 keeps the usual ROS 2 with DDS, the data distribution service, on a minimized Linux kernel on seL4; Option 2 runs DDS and ROS 2 on seL4, to run mission applications with minimal platform resource requirements.
-- **Planned services.** Memory separation and process isolation, a data-flow monitor, intrusion detection and policy enforcement, and encryption of data exchanged between applications and between platforms, with TLS on the open transport layer. The abstract introduces them as capabilities the effort will have.
+- **The plan.** ARSENAL is to give a modular, open ROS 2 stack on military embedded platforms, with seL4 as a separation kernel. Two configurations: Option 1 keeps the usual ROS 2 with DDS, the data distribution service, on a minimized Linux kernel on seL4; Option 2 runs DDS and ROS 2 on seL4, to run mission applications with minimal platform resource requirements. The abstract names teleoperation, autonomy and swarm use cases.
+- **Planned services.** Memory separation and process isolation, a data-flow monitor, intrusion detection and policy enforcement, and encryption of data exchanged between applications and between platforms, with TLS on the open transport layer. The abstract introduces them as capabilities the effort will have and says ARSENAL "will provide unprecedented, holistic security and resilience".
+- **State, by the abstract.** The authors have analysed the design and made decisions, and have built a proof of concept for each option. Four thrusts remain: integrating DDS and ROS 2 on seL4, security capabilities, a move of the tooling from CAmkES to Microkit, and a capability demonstration.
 
 From the slides:
 
@@ -49,4 +50,4 @@ A careful reader adds:
 
 ## For zOS
 
-Sections 2.4 and 5 of the paper: "a project for US Army unmanned ground vehicles has built proofs of concept that run ROS 2, the common robot middleware, on seL4 (Lide 2026)", and the table row "ROS 2 on seL4: proofs of concept for Army ground vehicles". Confirmed by the abstract and, more concretely, by the slides: a native DDS and native ROS 2 nodes on seL4 were each shown, the latter through a proxy in a Linux guest, and their integration is under way. Our reading: "run ROS 2 on seL4" holds for C nodes with help from the guest, not yet for a full ROS 2 stack alone on seL4. The abstract speaks of the Army and of DoD use cases, so "US" is the paper's wording. Section 6 cites the talk, with seL4's helicopter test, for ROS 2 on seL4 "being developed for US Army ground vehicles", which abstract and slides support. Neither names weapons. No `design/` page changes state.
+Sections 2.4 and 5 of the paper: "a project for US Army unmanned ground vehicles has built proofs of concept that run ROS 2, the common robot middleware, on seL4 (Lide 2026)", and the table row "ROS 2 on seL4: proofs of concept for Army ground vehicles". Confirmed by the abstract, which reports a proof of concept for each of the two configurations, and, for the native path, more concretely by the slides: a native DDS and native ROS 2 nodes on seL4 were each shown, the latter through a proxy in a Linux guest, and their integration is under way. Our reading: "run ROS 2 on seL4" holds for C nodes with help from the guest, not yet for a full ROS 2 stack alone on seL4. The abstract speaks of the Army and of DoD use cases, so "US" is the paper's wording. Section 6 cites the talk, with seL4's helicopter test, for ROS 2 on seL4 "being developed for US Army ground vehicles", which abstract and slides support. Neither names weapons. No `design/` page changes state.
