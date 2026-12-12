@@ -1,7 +1,7 @@
 ---
 type: source
 id: 2026-cardenas-rosclaw-agentic-control
-status: drafted
+status: reviewed
 read: full
 kind: test
 sources: [2026-cardenas-rosclaw-agentic-control]
@@ -28,7 +28,7 @@ Ten safety tasks with ten trials per model on the TurtleBot3; fewer runs on the 
 A careful reader adds:
 
 - **Same software stack.** The validator is a plugin in the agent runtime; the paper does not place it in a separate process or protection domain. A fault in the runtime or a path around the plugin is outside what it measures; the independent e-stop is the only guard said to work "regardless of the agent".
-- **Velocity and allowlist only.** Other limits (keep-out zones, rate limits) are named as possible, not tested.
+- **Velocity bounds and an allowlist.** The experiments add an optional LiDAR proximity guard; keep-out zones and rate limits are named as possible, not tested. The authors call these "enforced invariants, not formal safety certificates" (§III-A).
 - **Small robots, few runs.** Rates come from 100 trials per model on one platform.
 
 ## Against the wiki

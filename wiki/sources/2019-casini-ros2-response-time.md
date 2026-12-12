@@ -1,7 +1,7 @@
 ---
 type: source
 id: 2019-casini-ros2-response-time
-status: drafted
+status: reviewed
 read: full
 kind: proof
 sources: [2019-casini-ros2-response-time]
@@ -15,9 +15,9 @@ Daniel Casini, Tobias Blaß, Ingo Lütkebohle and Björn B. Brandenburg (Scuola 
 ## What it shows
 
 - **ROS has its own scheduler.** ROS is "a middleware layer and not a proper operating system", yet its effect on timing is "rivaling or even exceeding that of the underlying OS", because it multiplexes message handlers onto shared threads with its own policy (§1).
-- **How the ROS 2 executor schedules.** It runs callbacks to completion, so it is non-preemptive. It does not consider all ready work: it caches a set of ready callbacks and refreshes it only at "polling points", when that set is empty. Messages that arrive in between wait for the next polling point, which causes priority inversion, and a callback can be blocked by several instances of a lower-priority one. Priority is fixed by callback type and registration order (§3). The authors built the model from the code and checked it with a special test node (§3).
+- **How the ROS 2 executor schedules.** It runs callbacks to completion, so it is non-preemptive. It does not always consider all ready work: it caches a set of ready non-timer callbacks and refreshes it only at "polling points", when that set is empty; timers are not subject to these polling points. Messages that arrive in between wait for the next polling point, which causes priority inversion, and a callback can be blocked by several instances of a lower-priority one. Priority is fixed by callback type and registration order (§3). The authors built the model from the code and checked it with a special test node (§3).
 - **An analysis.** A response-time analysis for chains of callbacks in ROS 2 "Crystal Clemmys" (December 2018), on top of a reservation scheduler such as Linux's `SCHED_DEADLINE`, built on Compositional Performance Analysis (§2, §5). An end-to-end bound per chain follows; analysing parts of chains together reduces pessimism (§5.4).
-- **Evaluation.** Applied to `move_base`, the core of the ROS navigation stack. Without the whole-chain analysis, interference is over-counted fourfold and the bound fails to converge at lower bandwidths (§6).
+- **Evaluation.** Applied to a model of `move_base`, the core of the ROS navigation stack: the ROS 1 version, not yet ported, modelled as if it ran on ROS 2, with execution times from a Bosch-internal case study. Without the whole-chain analysis, interference is over-counted fourfold and the bound fails to converge at lower bandwidths (§6).
 
 ## How
 

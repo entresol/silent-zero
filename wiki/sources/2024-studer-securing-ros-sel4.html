@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>securing ROS systems with seL4 · Silent Zero wiki</title>
-<meta name="description" content="seL4 under a robotic vehicle’s ROS software in Linux VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.">
+<meta name="description" content="seL4 under a robotic vehicle’s ROS software in VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.">
 <link rel="canonical" href="https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html">
 <meta property="og:site_name" content="Silent Zero OS">
 <meta property="og:title" content="securing ROS systems with seL4 · Silent Zero wiki">
-<meta property="og:description" content="seL4 under a robotic vehicle’s ROS software in Linux VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.">
+<meta property="og:description" content="seL4 under a robotic vehicle’s ROS software in VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.">
 <meta property="og:image" content="https://silentzero.ooo/assets/og.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Silent Zero OS: Bare minimum. Verified. Real-time. An OS for the AI era.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html#page", "url": "https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html", "headline": "securing ROS systems with seL4", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html#crumbs"}, "description": "SeL4 under a robotic vehicle’s ROS software in Linux VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.", "dateModified": "2026-12-11"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "securing ROS systems with seL4", "item": "https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html#page", "url": "https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html", "headline": "securing ROS systems with seL4", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html#crumbs"}, "description": "SeL4 under a robotic vehicle’s ROS software in VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.", "dateModified": "2026-12-11"}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "securing ROS systems with seL4", "item": "https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en"}]}</script>
 <link rel="alternate" type="text/markdown" href="/wiki/sources/2024-studer-securing-ros-sel4.html.md">
 <link rel="icon" href="/favicon.ico?v=227f1130" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v=227f1130" type="image/svg+xml">
@@ -496,8 +496,8 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <p class="crumbs"><a href="/">Silent Zero OS</a> · <a href="/wiki/">Wiki</a></p>
     <div class="titleblock">
       <h1 class="name">securing ROS systems with seL4</h1>
-      <p class="sub">seL4 under a robotic vehicle’s ROS software in Linux VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.</p>
-      <p class="ver">Source · Studer et al. 2024 · <a href="/wiki/#how">Draft</a> · updated 11 Dec 2026</p>
+      <p class="sub">seL4 under a robotic vehicle’s ROS software in VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.</p>
+      <p class="ver">Source · Studer et al. 2024 · <a href="/wiki/#how">LLM reviewed</a> · updated 11 Dec 2026</p>
     </div>
   </div>
 </header>
@@ -505,12 +505,11 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <div class="layout">
   <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li class="toc-back"><a href="/wiki/">← Wiki index</a></li><li><a href="#top">↑ Top</a></li><li><a href="#what-it-shows">What it shows</a></li><li><a href="#how">How</a></li><li><a href="#limits">Limits</a></li><li><a href="#against-the-wiki">Against the wiki</a></li><li><a href="#for-zos">For Silent Zero</a></li><li><a href="#related-pages">Related pages</a></li></ol></nav>
   <article>
-<p>Nathan Studer and Alex Pavey (DornerWorks), Dariusz Mikulski, Yale Empie and Cristian Balas (GVSC, the US Army’s ground vehicle centre). “Securing ROS Systems with seL4”, seL4 Summit 2024. Read: the 33 slides, released for public distribution. No paper or recording was read; the slides carry no figures.</p>
-<p>Like <a href="/wiki/sources/2026-lide-arsenal-assured-robotics.html">ARSENAL</a>, the work concerns military ground vehicles. The page applies the team’s decision of 2026-11-19 on that talk: it states what the slides say and judges neither the use nor the project.</p>
+<p>Nathan Studer and Alex Pavey (DornerWorks), Dariusz Mikulski, Yale Empie and Cristian Balas (GVSC, the US Army’s ground vehicle centre). “Securing ROS Systems with seL4”, seL4 Summit 2024 (venue from the pool). Read: the 33 slides, released for public distribution. No paper or recording was read; the slides carry no figures.</p>
 <h2 id="what-it-shows">What it shows</h2>
 <ul>
 <li><strong>The starting point.</strong> A robotic vehicle on x86 runs a ROS 2 application, safety functions and network links in one system (slides 7 and 8). Its security requirements include detecting intrusion and invalid sensor data, preventing unauthorised updates and network access, isolating the radio, and returning home on compromise (slide 9).</li>
-<li><strong>Round one, a “cyber retrofit”.</strong> seL4 under the existing software, which runs in Linux virtual machines; seL4 firewalls the radio, monitors network traffic and hides unused I/O (slide 10). The team added drivers, large-memory VMs, VirtIO networking and virtualised MSI interrupts to seL4’s tooling (slide 11). It was demonstrated on the vehicle, and a red team was “unsuccessful” (slide 13).</li>
+<li><strong>Round one, a “cyber retrofit”.</strong> seL4 under the existing software; seL4 firewalls the radio, monitors network traffic and hides unused I/O (slide 10). The software runs in virtual machines (slides 11, 14); the slides do not name the guest OS. The team added drivers, large-memory VMs, VirtIO networking and virtualised MSI interrupts to seL4’s tooling (slide 11). It was demonstrated on the vehicle, and a red team was “unsuccessful” (slide 13).</li>
 <li><strong>What remained.</strong> Direct access to the CAN bus, and critical functions (safety lights, vehicle control) still running in the VM beside the less trusted autonomy stack (slide 14). The goal architecture isolates the CAN bus and runs safety lights and vehicle control independently (slide 15).</li>
 <li><strong>Round two, ROS on seL4 itself.</strong> The slides compare the two: seL4 is a static, componentised microkernel without a public DDS library and with limited C++ support; ROS expects Linux, is mostly C++ and needs DDS (slide 20). The team ported eProsima’s Micro-XRCE-DDS and micro-ROS to seL4 and moved several ROS nodes (joystick input, pose computation, logging, teleoperation) from the VM to native seL4 threads (slides 19, 25).</li>
 <li><strong>Gaps named.</strong> DDS security, a richer filesystem, the C++ standard library, a POSIX-like thread API and robot-specific drivers (slide 28). Future work lists a conversion to Microkit and its driver framework, verified user-space components, and ARM (slide 29).</li>
@@ -531,7 +530,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <li><a href="/wiki/systems/ros.html">ROS and ROS 2</a>, <a href="/wiki/systems/dds.html">DDS</a>: what porting ROS 2 to a microkernel requires.</li>
 </ul>
 <h2 id="for-zos">For Silent Zero</h2>
-<p>Our reading: two teams independently found the same two-step path, first seL4 under Linux VMs that run ROS, then ROS nodes moved one by one onto seL4, and both stopped at the middleware: DDS and C++. For Silent Zero this marks where a ROS showcase would spend its effort. It also shows the trap the slides name: safety functions left in the VM beside the autonomy stack. <a href="/wiki/design/safety-path.html">The safety path</a> is supported; no state changes.</p>
+<p>Our reading: two teams independently found the same two-step path, first seL4 under VMs that run ROS, then ROS nodes moved one by one onto seL4, and both stopped at the middleware: DDS and C++. For Silent Zero this marks where a ROS showcase would spend its effort. It also shows the trap the slides name: safety functions left in the VM beside the autonomy stack. <a href="/wiki/design/safety-path.html">The safety path</a> is supported; no state changes.</p>
 
 <h2 id="related-pages">Related pages</h2>
 <p class="links-note">Pages this one links to, and pages that link here.</p>

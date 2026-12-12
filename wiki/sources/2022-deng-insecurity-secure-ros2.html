@@ -497,7 +497,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <div class="titleblock">
       <h1 class="name">the (in)security of Secure ROS 2</h1>
       <p class="sub">four vulnerabilities in SROS2 found by model checking and exploited on robot testbeds; a defence by broadcast encryption. test, full text.</p>
-      <p class="ver">Source · Deng et al. 2022 · <a href="/wiki/#how">Draft</a> · updated 11 Dec 2026</p>
+      <p class="ver">Source · Deng et al. 2022 · <a href="/wiki/#how">LLM reviewed</a> · updated 11 Dec 2026</p>
     </div>
   </div>
 </header>
@@ -518,8 +518,8 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <h2 id="limits">Limits</h2>
 <p>A careful reader adds:</p>
 <ul>
-<li><strong>A model of the code, not the code.</strong> The model checker proves properties of an abstraction; what it misses, it cannot find. The authors’ defence is checked the same way.</li>
-<li><strong>Middleware only.</strong> The study takes the operating system below as given. A compromised kernel or a process with the same user rights as a node is outside its threat model.</li>
+<li><strong>A model of the code, not the code.</strong> The model checker proves properties of an abstraction; what it misses, it cannot find. The authors say they aim “for soundness instead of completeness” (§4.4). The authors’ defence is checked the same way.</li>
+<li><strong>Middleware only.</strong> The adversary is one robot of the multi-robot system, fully under its control and free to act locally, attacking the others through ROS 2 communication (§3.2). Attacks on the other robots’ operating systems are not studied; function-level bugs and side channels are excluded (§4.4).</li>
 <li><strong>2022 state.</strong> Which of the four are fixed in current releases is not established here.</li>
 </ul>
 <h2 id="against-the-wiki">Against the wiki</h2>

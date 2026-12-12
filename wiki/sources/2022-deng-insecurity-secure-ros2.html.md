@@ -2,7 +2,7 @@
 
 > Four vulnerabilities in SROS2 found by model checking and exploited on robot testbeds; a defence by broadcast encryption. test, full text.
 
-Source · Deng et al. 2022 · Draft · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html
+Source · Deng et al. 2022 · LLM reviewed · updated 2026-12-11 · https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html
 
 Gelei Deng, Guowen Xu, Yuan Zhou, Tianwei Zhang and Yang Liu (Nanyang Technological University). "On the (In)Security of Secure ROS2", ACM CCS 2022. Read in full.
 
@@ -21,8 +21,8 @@ Key functions of the ROS 2 client library and its DDS middleware were located wi
 
 A careful reader adds:
 
-- **A model of the code, not the code.** The model checker proves properties of an abstraction; what it misses, it cannot find. The authors' defence is checked the same way.
-- **Middleware only.** The study takes the operating system below as given. A compromised kernel or a process with the same user rights as a node is outside its threat model.
+- **A model of the code, not the code.** The model checker proves properties of an abstraction; what it misses, it cannot find. The authors say they aim "for soundness instead of completeness" (§4.4). The authors' defence is checked the same way.
+- **Middleware only.** The adversary is one robot of the multi-robot system, fully under its control and free to act locally, attacking the others through ROS 2 communication (§3.2). Attacks on the other robots' operating systems are not studied; function-level bugs and side channels are excluded (§4.4).
 - **2022 state.** Which of the four are fixed in current releases is not established here.
 
 ## Against the wiki

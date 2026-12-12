@@ -1,7 +1,7 @@
 ---
 type: source
 id: 2020-kolak-ros-ecosystem-village
-status: drafted
+status: reviewed
 read: full
 kind: measurement
 sources: [2020-kolak-ros-ecosystem-village]
@@ -10,12 +10,12 @@ updated: 2026-12-11
 
 # Kolak et al. 2020: the ROS ecosystem
 
-Sophia Kolak, Afsoon Afzal, Claire Le Goues, Michael Hilton and Christopher Steven Timperley (Columbia University, Carnegie Mellon University). "It Takes a Village to Build a Robot: An Empirical Study of The ROS Ecosystem", ICSME 2020 (venue from the authors' copy). Read in full. The data is on Zenodo (10.5281/zenodo.3997720).
+Sophia Kolak, Afsoon Afzal, Claire Le Goues, Michael Hilton and Christopher Steven Timperley (Columbia University, Carnegie Mellon University). "It Takes a Village to Build a Robot: An Empirical Study of The ROS Ecosystem", ICSME 2020 (venue from the pool; the copy read names none). Read in full. The data is on Zenodo (10.5281/zenodo.3997720).
 
 ## What it shows
 
 - **Two layers of size.** The ROS 1 Kinetic distribution held 2,647 packages released in 11,866 versions by June 2019; on GitHub the authors found 230,488 ROS packages in 210,656 repositories (§III).
-- **Growth.** Client packages on GitHub and their developers grew exponentially; the distribution grew linearly, in line with PyPI and Julia. Over 87,564 developers had contributed to client projects, against 8,538 to the distribution by May 2020 (§IV-A).
+- **Growth.** Client packages on GitHub and their developers grew exponentially; the distribution grew linearly, like PyPI and Julia, though more slowly. Over 87,564 developers had contributed to client projects, against 8,538 to the distribution by May 2020 (§IV-A).
 - **A few groups carry it.** The authors classify the organisations behind the distribution and name a small set of foundational working groups (core stacks and domain groups such as navigation, perception and drivers). They account for more than 80% of all dependencies, and 82% of ROS packages on GitHub rely only on their packages. Their membership "has grown little in recent years", while dependencies on them grow faster, which the authors say may matter for the ecosystem's long-term health (abstract, §I, §IV-C).
 - **Loose dependencies.** Only 1.8% of dependencies in the distribution name a version; the installer takes the latest release (§II-A, §III-A).
 - **Quality and use.** Citing Pichler et al., the authors note that a package's quality does not correlate with its use (§I); that study is not in the pool.
