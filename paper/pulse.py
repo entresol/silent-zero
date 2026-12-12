@@ -69,7 +69,7 @@ def _sentence(text):
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(s, quote=False))
 
 
-def band(root):
+def band(root, state=None):
     root = Path(root)
     log, changes = _log(root), _changes(root)
     last = dt.date.fromisoformat(last_date(root))
@@ -116,6 +116,9 @@ def band(root):
     items.sort(key=lambda x: (-x[0].toordinal(), x[1]))
     rows = "".join(f'<li><span class="area">{a}</span><time datetime="{d.isoformat()}">{_day(d)}</time><span class="what">{h}</span></li>'
                    for d, _, a, h in items)
+    # where things stand, above the newest changes (the header no longer carries it)
+    if state:
+        rows = f'<li class="state"><span class="area">Status</span><span class="now">now</span><span class="what">{state}</span></li>' + rows
 
     return f"""<section class="pulse" id="activity" aria-label="Latest changes"><div>
 <div class="pulse-now">
