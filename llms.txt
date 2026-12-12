@@ -34,7 +34,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 ## Concepts
 
 - [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md): slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison, a split of slow meaning from fast actions; no bound on delay.
-- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md): designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host.
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md): designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed.
 - [AI vulnerability discovery](https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html.md): AI models finding software flaws at scale: DARPA’s challenge and Anthropic’s figures, the bottleneck moving to patching.
 - [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md): a part that may fail in any way, lying included: what Lamport’s article proves and why Silent Zero does not answer with votes.
 - [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md): a program misusing one party’s authority for another’s request; capabilities as the remedy.
@@ -112,6 +112,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 - ["25 years ago the world changed forever"](https://silentzero.ooo/wiki/sources/2016-w3c-25-years-ago.html.md) (W3C 2016)
 - [a neuro-symbolic assurance agenda for learning-enabled CPS](https://silentzero.ooo/wiki/sources/2026-zheng-assuring-learning-enabled.html.md) (Zheng et al. 2026)
 - [a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md) (Gaire et al. 2025)
+- [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md) (Huang 2026)
 - [access control as verified parse constraints](https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html.md) (Iammongkol, Huang and Eyers 2026)
 - [acting while understanding, splitting slow semantics from fast actions](https://silentzero.ooo/wiki/sources/2026-yan-acting-while-understanding.html.md) (Yan et al. 2026)
 - [adaptive evaluation of out-of-band defenses](https://silentzero.ooo/wiki/sources/2026-narisetty-adaptive-evaluation-out.html.md) (Narisetty et al. 2026)
@@ -125,6 +126,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md) (Zou et al. 2026)
 - [AgentOS](https://silentzero.ooo/wiki/sources/2026-liu-agentos-application-silos.html.md) (Liu et al. 2026)
 - [agentOS, an operating system for agents on seL4](https://silentzero.ooo/wiki/sources/2026-hubbard-agentos-operating-system.html.md) (Hubbard 2026)
+- [AgentsOS](https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html.md) (Qu 2026)
 - [AMD openSIL (repository README)](https://silentzero.ooo/wiki/sources/nd-amd-opensil.html.md)
 - [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md) (Fonseca et al. 2017)
 - [Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md)

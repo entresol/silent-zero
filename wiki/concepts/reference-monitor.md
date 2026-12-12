@@ -1,9 +1,9 @@
 ---
 type: concept
 status: reviewed
-sources: [2026-iammongkol-access-control-verified, 1972-anderson-computer-security-technology, 2026-narisetty-adaptive-evaluation-out, 2026-chinaei-causality-laundering-denial, 2024-royce-rosa-robot-agent, 2026-cardenas-rosclaw-agentic-control]
+sources: [2026-iammongkol-access-control-verified, 1972-anderson-computer-security-technology, 2026-narisetty-adaptive-evaluation-out, 2026-chinaei-causality-laundering-denial, 2024-royce-rosa-robot-agent, 2026-cardenas-rosclaw-agentic-control, 2026-huang-agent-runs-ring]
 glossary: Reference monitor
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # Reference monitor
@@ -22,6 +22,7 @@ The mechanism that checks every access a running program makes against what is a
 - The term is now used for defences around language-model agents. A 2026 systematization reads CaMeL, FIDES, Progent and others as reference monitors, integrity labels and least privilege ([[2026-narisetty-adaptive-evaluation-out]]). Another 2026 paper proposes an "Agentic Reference Monitor" as a proxy on every tool call ([[2026-chinaei-causality-laundering-denial]]). Our reading: these proxies meet "always invoked" only if the agent has no other path to the tools; the sources on those pages say what they test.
 - A verified gate in front of an application, deployed on [[sel4]], applies the idea to HTTP requests: a generated validator accepts a request exactly when a small decision function does (a statement that rests on unverified glue and a partly paper proof), and seL4 confines the unverified parts. The authors state that the seL4 configuration is not the fully verified one, and that they prove faithful enforcement of a policy, not that the policy is itself secure ([[2026-iammongkol-access-control-verified]], Table 6, §5). Our reading: it meets "small enough to be analysed" for a narrow policy language only.
 - Agents that drive robots through [[ros|ROS]] check their own calls. NASA JPL's ROSA hides nodes and topics through blacklists and validates parameters in the agent's own runtime ([[2024-royce-rosa-robot-agent]]); ROSClaw checks every tool call in a hook of the agent runtime against velocity bounds and an allowlist, beside an e-stop that works regardless of the agent ([[2026-cardenas-rosclaw-agentic-control]], §III-F). Our reading: both meet "always invoked" only for calls that pass through the agent's own code; neither is tamper proof against a fault in that code.
+- AaOS takes Anderson's three conditions as its goals and moves the monitor out of the agent: the agent runs as an untrusted program beneath a root daemon, and every effect crosses one process boundary, so a shell is mediated as well as a typed tool. The authors read three deployed coding CLIs as failing "complete mediation" because a write the file tool refuses goes through the shell. Their proofs cover a model of the rules, not the Rust code, and Linux stays in the trusted base ([[2026-huang-agent-runs-ring]], §2.2, §5). Our reading: it meets "always invoked" and "tamper proof" better than a hook inside the agent, and "small enough to be analysed" only for its model.
 
 ## Open questions
 

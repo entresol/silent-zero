@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # zOS wiki
@@ -72,7 +72,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[wcet-analysis]] · upper bounds on execution time, what they need, and where seL4 stands. 7 sources.
 - [[functional-correctness]] · what seL4's refinement proof gives, what it assumes, where it holds. 6 sources.
 - [[object-capabilities]] · references that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model. 8 sources.
-- [[reference-monitor]] · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies; a verified HTTP gate on seL4. 4 sources.
+- [[reference-monitor]] · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies; a verified HTTP gate on seL4. 7 sources.
 - [[byzantine-faults]] · a part that may fail in any way, lying included: what Lamport's article proves and why zOS does not answer with votes. 1 source.
 - [[confused-deputy]] · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources.
 - [[prompt-injection]] · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback; a kernel-enforced limit on AgentDojo, 48 to 7 per cent. 21 sources.
@@ -84,10 +84,10 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[ai-vulnerability-discovery]] · AI models finding software flaws at scale: DARPA's challenge and Anthropic's figures, the bottleneck moving to patching. 3 sources.
 - [[information-flow-control]] · labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS; SPA and GAAP across tasks. 12 sources.
 - [[proof-automation]] · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs; CompCert's port to Lean. 19 sources.
-- [[memory-safe-code]] · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base. 3 sources.
+- [[memory-safe-code]] · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base. 4 sources.
 - [[mixed-criticality]] · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.
 - [[model-context-protocol]] · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025. 9 sources.
-- [[agent-operating-systems]] · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host. 22 sources.
+- [[agent-operating-systems]] · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed. 24 sources.
 - [[control-barrier-functions]] · a filter that keeps a robot's commanded motion inside a safe set; five VLA filters and a monitor of the certificate, guarantees conditional on perception or on modelled geometry. 7 sources.
 - [[safety-certification]] · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA's aim for Linux; EU Machinery Regulation on learned safety functions; the 2025 revision of ISO 10218. 8 sources.
 
@@ -302,3 +302,5 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2021-pangercic-apex-ros2-iso26262]] · a vendor's fork of ROS 2 certified to ISO 26262 ASIL D: 24 packages, static memory, full MC/DC coverage. report, slides only.
 - [[2024-royce-rosa-robot-agent]] · ROSA, NASA JPL: an LLM agent that operates ROS robots, with blacklists and validation in its own runtime. design, full text.
 - [[2026-cardenas-rosclaw-agentic-control]] · ROSClaw: a validator hook between foundation models and ROS 2 robots; models differ up to 4.8 times in forbidden proposals. test, full text.
+- [[2026-huang-agent-runs-ring]] · AaOS: an agent as an untrusted ring-3 program on Linux, effects mediated at the process boundary and irreversible ones held until commit; five invariants proved on a model; the authors' attacks 25 of 50 to 0 with one model. test, partly read.
+- [[2026-qu-agentsos-bare-metal-rust]] · AgentsOS: a 173K-line Rust x86-64 kernel for many agents; memory and CPU measured against Linux CLIs, no attack test. measurement, partly read.
