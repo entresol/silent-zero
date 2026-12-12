@@ -12,7 +12,11 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=2, color_scheme="light")
     pg.goto((root / "index.html").as_uri())
     pg.add_style_tag(content="""
-      .langs, button.menu, .ver, .status, .actions { display: none !important; }
+      /* the preview shows the core at a glance: the 1991 line, the name with its subline, the three pillars */
+      .langs, button.menu, .ver, .actions, .lede, .sh-tab, .signpost, .hero .status > p.turn, .pillars p { display: none !important; }
+      .hero h1 { margin-bottom: 3rem !important; }
+      .pillars { margin-top: 3.5rem !important; }
+      .pillars li::before { height: 2.4rem !important; }
       .hero { height: 630px; padding-block: 0; border: 0; display: flex; align-items: center; }
       .hero-inner { width: 100%; }
     """)
