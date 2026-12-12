@@ -243,7 +243,7 @@ page = f"""<!doctype html>
     <div data-t="signpost">{en["signpost"]}</div>
   </div>
 </header>
-{pulse.band(_top)}<script>
+{pulse.band(_top, state=en.get("pulse_state"))}<script>
 // the header in five languages. Plain lines flip like a split-flap board, lines with links are swapped;
 // the choice is remembered. On a first visit whose browser prefers German, French, Spanish or Italian, the header
 // starts in English and flips into that language after two seconds, unless the visitor arrived at an anchor

@@ -6,6 +6,8 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-12 · Site
 
+Page: the header reworked. The 1991 line is now explained beneath it: Tim Berners-Lee announced the World Wide Web, written on a NeXT computer, and weeks later Linus Torvalds shared the first lines of his hobby OS. The subline reads "An operating system for the trust turn", followed by one paragraph on the turn: AI agents act for us, write our software and see through closed programs, so trust has to rest on a verified foundation. The three core points, bare minimum, verified and real-time, now stand side by side as pillars with one short text each. The status paragraph moved into the activity band as its first row. All five languages updated.
+
 Wiki: the pages of 11 December on ROS and DDS checked against their sources by a second agent with fresh context and set to `reviewed`. Changed in substance: the ten ROS source pages, the ARSENAL page (the abstract's report of a proof of concept for each configuration restored), the system pages ROS 2 and DDS, real-time loops (the executor's polling points exclude timers), safety path and safety certification (one known certification of ROS 2, of 24 packages from ROS 2 and the vendor), and seL4. Corrected: a threat model, section references, hedges and venues.
 
 

@@ -90,7 +90,7 @@ h1, h2, .titleblock .name {
 .hero { padding-block: 18vh 10vh; padding-left: var(--gutter-l); padding-right: var(--gutter-r); border-bottom: 1px solid var(--rule); }
 .hero-inner { max-width: var(--wide); margin: 0 auto; }
 .hero h1 { font-size: clamp(54px, 9.5vw, 112px); line-height: 0.98; letter-spacing: -0.04em; margin: 0 0 1.6rem; }
-.hero .lede { max-width: var(--measure); margin: 0 0 3.5rem; }   /* identical to running text */
+.hero .lede { max-width: 40rem; margin: 0 0 3.5rem; hyphens: manual; }   /* identical to running text */
 .titleblock { max-width: 46rem; border-left: 1px solid var(--accent); padding-left: 1.1rem; }
 .titleblock p { margin: 0; }
 .titleblock .name { font-size: clamp(40px, 4.4vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
@@ -196,7 +196,7 @@ footer .links { display: flex; gap: 1.4rem; }
 @media (max-width: 40rem) { footer .about > span:not(.sep) { display: block; } footer .sep { display: none; } }
 
 @media (max-width: 40rem) {
-  .hero { padding-block-start: 12vh; }
+  .hero { padding-block-start: 4.5rem; }
   td:first-child { white-space: normal; }
 }
 @media print {
@@ -227,6 +227,23 @@ footer .links { display: flex; gap: 1.4rem; }
 .wwh { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.5rem 1.6rem; margin: 2.4rem 0 0; }
 .wwh dt { font: 700 1rem/1.75 var(--font-text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-deep); }
 .wwh dt::after { content: ""; display: block; width: 1.4rem; height: 0; margin-top: 0.35rem; border-top: 1px solid var(--accent); }
+/* the trust turn and its three pillars: one sentence, then three large words with two short sentences each;
+   side by side where there is room, stacked on phones; nothing to open, everything visible at once */
+.hero .status { max-width: none; }
+.hero .status > p { max-width: var(--measure); }
+.titleblock .sub:empty { display: none; }
+.titleblock .name:has(+ .sub:empty) { margin-bottom: 0; }
+.hero .status > p.turn { margin: 1.6rem 0 0; max-width: 40rem; text-wrap: balance; }   /* two lines, never a lone word on a third */
+.pillars { list-style: none; padding: 0; margin: 2.4rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem 2rem; }
+.pillars li { margin: 0; padding-left: 1.1rem; }
+/* the title block's mark, same width and same height: the title block's name line, its gap and one line of the subline */
+.pillars li { position: relative; }
+.pillars li::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; background: var(--accent);
+  height: calc(clamp(40px, 4.4vw, 48px) * 1.05 + 0.5rem + 1.125rem * 1.72); }
+.pillars .pk { font-size: clamp(28px, 2.8vw, 34px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 0.6rem; hyphens: manual; scroll-margin-top: 0; }
+.pillars .pk::before { display: none; }
+.hero .status .pillars p { margin: 0; font-size: 0.97rem; line-height: 1.55; hyphens: manual; }
+@media (max-width: 45rem) { .pillars { grid-template-columns: 1fr; gap: 1.1rem; margin-top: 1.4rem; } .pillars .pk { font-size: 28px; margin-bottom: 0.3rem; } }
 /* a signpost under the three questions: the way for users points left, the way for developers right, as the tabs lie */
 .signpost { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; margin: 2.6rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--rule); }
 .signpost a { font-weight: 600; color: var(--ink-deep); text-decoration: none; }
@@ -361,7 +378,7 @@ ul.linked-from .kind { color: var(--muted); font-size: 0.85rem; margin-left: 0.4
 .pulse-list .area { font-weight: 600; color: var(--ink-deep); }
 .pulse-meta a { color: var(--ink); text-decoration-color: var(--rule); }
 .pulse-meta a:hover { text-decoration-color: var(--accent); }
-.pulse-list time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pulse-list .now, .pulse-list time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pulse-list a { color: var(--ink-deep); text-decoration-color: var(--rule); }
 .pulse-list a:hover { text-decoration-color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
