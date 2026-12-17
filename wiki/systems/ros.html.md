@@ -56,5 +56,6 @@ ROS 2 is under the Apache 2.0 licence, and most packages use it or a similar lic
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
 - [DDS](https://silentzero.ooo/wiki/systems/dds.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)

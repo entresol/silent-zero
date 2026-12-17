@@ -1,8 +1,8 @@
 # The safety path
 
-> Simplex in Silent Zero: the agent proposes, the loop disposes; tested, not proven; the paper’s 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry.
+> Simplex in Silent Zero: the agent proposes, the loop disposes; tested, not proven; the paper’s 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry; an interface standard states the same split.
 
-Design · LLM reviewed · updated 2026-12-11 · 29 sources · https://silentzero.ooo/wiki/design/safety-path.html
+Design · LLM reviewed · updated 2026-12-17 · 30 sources · https://silentzero.ooo/wiki/design/safety-path.html
 
 In Silent Zero the agent and its action model play the complex controller of a [Simplex architecture](https://silentzero.ooo/wiki/concepts/simplex.html.md) architecture: powerful, unproven, isolated and lower in criticality. The safety controller and the switching logic play the simple one; they are small, run at the highest criticality and are candidates for proof. "The agent may suggest any motion. Only the loop moves the motor." (paper, Section 4).
 
@@ -43,6 +43,8 @@ A 2026 research agenda by fourteen authors states what is, in our reading, the s
 
 Commercial neighbours that, in our reading, build the same split from parts their vendors call certified: [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md) runs an untrusted ROS 2 and Linux partition "physically separated in memory and CPU time" from control loops on a certified kernel, and [NVIDIA Halos for Robotics](https://silentzero.ooo/wiki/systems/nvidia-halos.html.md) pairs AI compute with a safety island and, in one configuration, a [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md) virtual machine for safety-critical functions, with a decision logic running as a state machine on the island ([SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md), [Inside Halos for Robotics](https://silentzero.ooo/wiki/sources/2026-nvidia-inside-halos-robotics.html.md)). Their evidence is the vendors' own statements and, for Halos, inspection for certification readiness; none states a proof of the kernel or of the decision logic. The standards they name (IEC 61508, ISO 13849, ISO 26262) are the yardstick of [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md).
 
+An announcement for an interface standard says the same in its own words. Arm's announcement of the [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md), through which agents operate lab and factory devices, says that owners decide what an agent may request, "while devices enforce their own safety limits", and that for one maker's robot arms, in a planned integration, MHS "will enable agents to discover robot capabilities and request actions while the safety system remains in control" ([Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)). It does not say what enforces the limits, so in our reading it states the split without showing how it is built.
+
 The robot middleware that PikeOS hosts, [ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md), has one certification in the wiki's sources, and it covers a cut-down fork: 24 packages, ROS 2's and the vendor's own, with static memory and no blocking calls, by its vendor's account ([how Apex.AI certified ROS 2](https://silentzero.ooo/wiki/sources/2021-pangercic-apex-ros2-iso26262.html.md)). A 2024 project that put seL4 under a robotic vehicle's ROS software lists, as remaining concerns, direct access to the CAN bus and safety functions still running in the same VM as the less trusted autonomy stack; its goal architecture runs them separately ([securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md), slides 14–15). Our reading: both point to the same split, the full ROS graph on the untrusted side and a small safety function beside it; neither changes a state.
 
 A different kind of guard watches the certificate behind a filter instead of the action. A preprint audits a learned barrier function from closed-loop data with a sequential test and, under the assumption that the certificate holds, a bound on false alarms per episode, and stops the arm on an alarm; in simulation with six injected faults on a π0.5 policy, trajectories leaving a workspace box fell from 46.11 to 10.56 per cent, and a less sensitive setting let more through (36.11 per cent at the least sensitive, Appendix D). The authors say it detects evidence against the certificate, not impending unsafe states, and the runs used their setting for earlier alarms ([Anytime-valid monitoring of learned barrier certificates](https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html.md), Remark 5, §5.4, Table 2, Table 6). Our reading: the guarantee it proves concerns false alarms, and the paper leaves detection power and delay to future work; it changes no state; it computes its evidence from the learned side's trajectories and is itself unverified, so it does not meet the rule that the loop relies on nothing the learned side controls.
@@ -67,6 +69,7 @@ A different kind of guard watches the certificate behind a filter instead of the
 
 - [a neuro-symbolic assurance agenda for learning-enabled CPS](https://silentzero.ooo/wiki/sources/2026-zheng-assuring-learning-enabled.html.md)
 - [Anytime-valid monitoring of learned barrier certificates](https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html.md)
+- [Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)
 - [context-dependent regions of attraction for a multi-candidate Simplex](https://silentzero.ooo/wiki/sources/2026-jager-context-dependent-runtime.html.md)
 - [FASTER, reaction time of flow VLAs](https://silentzero.ooo/wiki/sources/2026-lu-faster-rethinking-real.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
@@ -104,12 +107,14 @@ A different kind of guard watches the certificate behind a filter instead of the
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
 - [Simplex architecture](https://silentzero.ooo/wiki/concepts/simplex.html.md)
 - [ELISA](https://silentzero.ooo/wiki/systems/elisa.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [NVIDIA Halos for Robotics](https://silentzero.ooo/wiki/systems/nvidia-halos.html.md)
 - [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md)
 - [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
+- [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)
 - [AutoReal, LLM-driven theorem proving on seL4](https://silentzero.ooo/wiki/sources/2026-unverified-autoreal-sel4-proof.html.md)
 - [CoreFi](https://silentzero.ooo/wiki/sources/2026-liu-corefi-core-calculus.html.md)
 - [credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md)
