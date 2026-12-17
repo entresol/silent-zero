@@ -49,7 +49,7 @@ updated: YYYY-MM-DD
 ---
 ```
 
-A concept or system page also joins the lexicon, the one-line A to Z at `/lexicon/` (`paper/lexicon.py`). If the paper's glossary (`paper/glossary.md`) has the term, the page names it with `glossary: <Term>` and the glossary entry carries the short line (`Short:`); otherwise the page carries it itself as `short:`, at most 50 characters, a plain description without the term. The build warns about a page with neither, and about a short line that is too long.
+A concept, system or design page also joins the lexicon, the one-line A to Z at `/lexicon/` (`paper/lexicon.py`), which is the wiki's index of terms as well: its letters stand at the top of the wiki's front page and at the foot of every wiki page. If the paper's glossary (`paper/glossary.md`) has the term, the page names it with `glossary: <Term>` and the glossary entry carries the short line (`Short:`); otherwise the page carries it itself as `short:`, at most 50 characters, a plain description without the term. A design page is listed without its article ("Broker" for "The broker"). An abbreviation gets an entry that points to the full term: taken from a term that ends in one, as "Model Context Protocol (MCP)", or given as `abbr: MHS` in the front matter, several separated by commas. The build warns about a page with neither short line, about a short line that is too long, and about an abbreviation that is a term of its own.
 
 A source page adds `id`, `read: full | partial` and `kind`, which says what kind of evidence the source gives: `proof`, `measurement`, `test`, `progress` (work under way, with a method and results that are not final), `design` (an architecture without results), `survey`, `position` or `report` (news, project pages, vendor statements).
 

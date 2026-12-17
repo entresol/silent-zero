@@ -3,6 +3,7 @@ type: system
 status: reviewed
 sources: [2026-anthropic-model-hardware-standard, 2026-anthropic-advancing-model-hardware, 2026-arm-anthropic-join-forces, nd-arm-device-connect]
 short: Standard interface for agents to run devices
+abbr: MHS
 updated: 2026-12-17
 ---
 

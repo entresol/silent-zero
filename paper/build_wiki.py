@@ -32,6 +32,10 @@ GROUPS = [("design", "Design", "The parts of the design: what each must do, what
           ("system", "Systems", "Existing work the design builds on or draws from."),
           ("source", "Sources", "One page per source: what it shows, how, and its limits.")]
 GROUP_NAME = {k: n for k, n, _ in GROUPS}
+# the lexicon is the A to Z of the wiki as well: its letters stand on every wiki page (lexicon.py)
+lx, lx_problems = lexicon.collect(root)
+AZ_BAND = ('<section class="az-band" aria-label="Lexicon"><div><a class="az-title" href="/lexicon/">Lexicon</a>'
+           + lexicon.az_bar(lx, "/lexicon/") + "</div></section>")
 STATUS = {"drafted": "Draft", "reviewed": "LLM reviewed", "doublechecked": "Human curated"}
 
 def front(text):
@@ -171,6 +175,9 @@ def jsonld(title, description, path, ld_type, modified, in_wiki):
 
 def page(title, head, body, crumb, path="/", description="", markdown=True, full_title=None, in_wiki=True, modified=None, ld_type="WebPage", noindex=False):
     back = '<li><a href="/">\u2190 The paper</a></li>' + ('' if title == "Wiki" or not in_wiki else '<li><a href="/wiki/">\u2190 Wiki index</a></li>')
+    with_az = in_wiki and title != "Lexicon"   # the lexicon page has its letters at the top
+    if with_az:
+        back += '<li><a href="/lexicon/">A to Z: Lexicon</a></li>'
     toc = back.replace('<li>', '<li class="toc-back">') + '<li><a href="#top">↑ Top</a></li>' + "".join(
         f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>' for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body))
     shown = full_title if full_title else (PUBLIC_NAME + " wiki" if title == "Wiki" else title + " · " + PUBLIC_NAME + " wiki")
@@ -207,6 +214,7 @@ def page(title, head, body, crumb, path="/", description="", markdown=True, full
 {body}
   </article>
 </div>
+{AZ_BAND if with_az else ""}
 <footer><div><span class="about"><span>{PUBLIC_NAME} OS</span><span class="sep"> · </span><span>{"Wiki" if in_wiki else _h.escape(title)}</span><span class="sep"> · </span><span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></span><span class="links"><a href="/">Paper</a> <a href="{REPO}/tree/main/wiki">GitHub</a> <a href="https://unwritten.studio/impressum">Imprint</a></span></div></footer>
 {SCRIPT}
 </body>
@@ -280,6 +288,22 @@ cat = re.sub(r"^## zOS$", "## Design", cat, flags=re.M)
 nyc = re.search(r"^## Not yet covered\n.*?(?=^## |\Z)", cat, flags=re.M | re.S)
 if nyc:   # it has no links, so it closes the catalogue instead of interrupting it
     cat = cat[:nyc.start()] + cat[nyc.end():].rstrip() + "\n\n" + nyc.group(0)
+def sort_section(md, heading, key):
+    """Sorts the one-line entries under a heading: systems and concepts by name, sources by year."""
+    m = re.search(rf"^## {heading}\n(.*?)(?=^## |\Z)", md, flags=re.M | re.S)
+    if not m:
+        return md
+    lines = m.group(1).split("\n")
+    items = [l for l in lines if l.startswith("- [[")]
+    first = next(i for i, l in enumerate(lines) if l.startswith("- [["))
+    rest = [l for l in lines[first:] if not l.startswith("- [[")]
+    name = lambda l: re.match(r"- \[\[([^\]|]+)", l).group(1)
+    block = "\n".join(lines[:first] + sorted(items, key=lambda l: key(name(l))) + rest)
+    return md[:m.start(1)] + block + md[m.end(1):]
+by_title = lambda n: re.sub(r"[^a-z0-9]", "", public(pages[n]["title"]).lower()) if n in pages else n
+cat = sort_section(cat, "Systems", by_title)
+cat = sort_section(cat, "Concepts", by_title)
+cat = sort_section(cat, "Sources", lambda n: (n.startswith("nd-"), n))   # by year, then author; undated last
 counts = {k: sum(1 for p in pages.values() if p["meta"].get("type") == k) for k, *_ in GROUPS}
 intro = (f"This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each "
          f"system the paper builds on and each part of the design: {counts['source']} sources, {counts['concept']} concepts, "
@@ -294,7 +318,9 @@ intro = (f"This wiki gathers what the sources behind the paper show. It has a pa
          f"- **Human curated.** Someone on the team has also compared the page with its sources.\n\n"
          f"A page can still be wrong or misleading in detail. If you find a mistake, please [open an issue]({REPO}/issues). "
          f"Wiki rules are noted [here]({REPO}/blob/main/wiki/CLAUDE.md), changes are followed [here]({REPO}/blob/main/wiki/log.md).\n\n")
-index_body = to_html(intro + wikilinks(cat, "index"))
+index_body = ('<p class="az-lead">Looking for a term? The <a href="/lexicon/">lexicon</a> has every concept, system and '
+              'part of the design in one line, A to Z, with a link to its page. Below, systems and concepts are listed by name '
+              'and sources by year.</p>\n' + lexicon.az_bar(lx, "/lexicon/") + "\n" + to_html(intro + wikilinks(cat, "index")))
 index_head = (f'    <div class="titleblock">\n      <h1 class="name">Wiki</h1>\n'
               f'      <p class="sub">What the sources behind the paper show, page by page.</p>\n'
               f'      <p class="ver">{len(pages) - 1} pages · updated {date(pages["index"]["meta"].get("updated", "2026-01-01"))} · <a href="#how">How this wiki is made</a></p>\n    </div>')
@@ -308,20 +334,22 @@ for msg in wiki_lint.check(root):
     print("wiki lint:", msg, file=sys.stderr)
 
 # the lexicon: one line per term, collected from glossary and wiki (lexicon.py); G and W lead to the longer texts
-lx, lx_problems = lexicon.collect(root)
 for msg in lx_problems:
     print("lexicon:", msg, file=sys.stderr)
 lx_body = ['<div class="wide">', lexicon.az_bar(lx, ""), ""]
 for c in sorted({lexicon.letter(e) for e in lx}):
     lx_body.append(f'<h2 class="lx-letter" id="{c.lower()}">{c}</h2>\n<dl class="lexicon">')
     for e in (e for e in lx if lexicon.letter(e) == c):
+        if e.get("see"):   # an abbreviation points to its full term
+            lx_body.append(f'<div id="{e["id"]}"><dt>{_h.escape(public(e["term"]))}</dt><dd>see <a href="#{e["see_id"]}">{_h.escape(public(e["see"]))}</a></dd></div>')
+            continue
         refs = []
         if e["glossary"]:
             refs.append(f'<a href="/#{e["glossary"]}" aria-label="{_h.escape(e["term"])} in the glossary">G</a>')
         if e["wiki"]:
             refs.append(f'<a href="{e["wiki"]}" aria-label="{_h.escape(e["term"])} in the wiki">W</a>')
         head_words, _, last = _h.escape(public(e["short"])).rpartition(" ")   # the references stay with the last word
-        lx_body.append(f'<div><dt>{_h.escape(public(e["term"]))}</dt><dd>{head_words} <span class="nw">{last}<sup class="refs">{"".join(refs)}</sup></span></dd></div>')
+        lx_body.append(f'<div id="{e["id"]}"><dt>{_h.escape(public(e["term"]))}</dt><dd>{head_words} <span class="nw">{last}<sup class="refs">{"".join(refs)}</sup></span></dd></div>')
     lx_body.append("</dl>")
 lx_body.append("</div>")
 lx_head = (f'    <div class="titleblock">\n      <h1 class="name">Lexicon</h1>\n'
