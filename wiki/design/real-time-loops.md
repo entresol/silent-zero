@@ -2,6 +2,7 @@
 type: design
 status: reviewed
 sources: [2025-black-real-time-execution, 2025-nesti-use-simplex-architecture, 2026-sel4-functional-correctness-proof, 2026-heiser-mcs-safety-os, 2022-wistoff-systematic-prevention-core, nd-sel4-microkit-user-manual, 2025-google-building-next-generation, nd-linux-real-time-preemption, 2026-jiang-futurertc-real-time, 2026-agarwal-multi-link-safety, 2024-wistoff-fence-t-s, 2026-wang-real-time-robot, 2026-liu-learning-native-continuation, 2026-chen-ravel-asynchronous-rolling, 2026-lu-faster-rethinking-real, 2026-agouzoul-understanding-asynchronous-inference, 2026-jager-context-dependent-runtime, 2026-park-your-model-already, 2025-hu-vlsa-vision-language, 2026-chen-typego-os-runtime, 2026-li-formal-methods-harness, 2019-casini-ros2-response-time]
+short: Control loops that move the motors on time
 updated: 2026-12-11
 ---
 

@@ -2,6 +2,7 @@
 type: design
 status: reviewed
 sources: [nd-coreboot-architecture, nd-coreboot-vboot, nd-chromeos-verified-boot, nd-uboot-verified-boot, nd-raspberrypi-boot, nd-tfa-firmware-design, nd-opensbi, nd-sel4-x64-platform, nd-sel4-microkit-user-manual, nd-sel4-verified-configurations, 2018-cook-model-checking-boot, 2020-straznickas-verified-first-stage, 2021-tao-dice-formally-verified, 2026-sel4-release-17, nd-sel4-supported-platforms, 2024-riscv-privileged-isa-manual, nd-coreboot-payloads, nd-heads, nd-linuxboot, nd-dasharo-overview, nd-apple-boot-apple-silicon, nd-apple-startup-disk-policy, nd-asahi-m1n1, 2023-tcg-pc-client-firmware-profile, nd-openbios]
+short: Loads and checks the kernel at power-on
 updated: 2026-11-30
 ---
 

@@ -6,6 +6,8 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-17 · Site
 
+Wiki: the lexicon is now also the wiki's A to Z. Its letters stand at the top of the wiki's front page and at the foot of every wiki page, and each page's contents list links to it. It adds seven of the eight parts of the design (the broker follows when its page is split) and entries for abbreviations such as MCP, MHS and WCET, each pointing to its full term. On the wiki's front page, systems and concepts are listed by name and sources by year. A term in both the glossary and the wiki, IOMMU, now keeps its glossary link.
+
 Wiki: the Model Hardware Standard (MHS) worked in. MHS is Anthropic's research preview of an interface through which AI agents discover and operate lab and factory devices, co-developed with HHMI Janelia and, since 16 December, with Arm. Four sources: Anthropic's announcement, its post on Arm, Arm's announcement, and Arm's open-source Device Connect, read in part. Created: four source pages and the system page on MHS, which says what is published (limits per device, permissions set by owners, no word on what enforces them, nothing on grants that expire or are revoked) and discusses, as a reading, what MHS could mean for zOS and how the two might fit together. Changed in substance: safety path and Model Context Protocol. New lexicon term: Model Hardware Standard.
 
 ## 2026-12-14 · Site

@@ -292,7 +292,7 @@ a.gl:hover, a.gl:focus-visible { text-decoration-color: var(--accent); }
 a.gl[aria-expanded] { -webkit-tap-highlight-color: transparent; }
 a.gl[aria-expanded="true"] { color: var(--ink-deep); text-decoration: underline solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 #glossary ~ h3 { margin-top: 1.6rem; }
-[id^="gl-"] { scroll-margin-top: 1.5rem; }
+[id^="gl-"], [id^="lx-"] { scroll-margin-top: 1.5rem; }
 #references + ul li:target { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 
 /* figure 2 as text */
@@ -353,7 +353,7 @@ ul.linked-from .kind { color: var(--muted); font-size: 0.85rem; margin-left: 0.4
 
 /* narrow screens: jump targets land below the menu button (last, so it wins over the scroll margins above) */
 @media (max-width: 75.98rem) {
-  h2, [id^="gl-"], #references + ul li { scroll-margin-top: 4rem; }
+  h2, [id^="gl-"], [id^="lx-"], #references + ul li { scroll-margin-top: 4rem; }
 }
 
 /* the activity band under the header: when the wiki was last worked on, 28 days as a strip, the newest sources */
@@ -525,6 +525,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <p class="other">Looking for the other door? <a href="/devel/">Developers</a></p>
   </article>
 </div>
+
 <footer><div><span class="about"><span>Silent Zero OS</span><span class="sep"> · </span><span>Use Silent Zero</span><span class="sep"> · </span><span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></span><span class="links"><a href="/">Paper</a> <a href="https://github.com/entresol/silent-zero/tree/main/wiki">GitHub</a> <a href="https://unwritten.studio/impressum">Imprint</a></span></div></footer>
 <script>
 // narrow screens: the menu button opens the contents as a panel; while it is open the page behind it is inert

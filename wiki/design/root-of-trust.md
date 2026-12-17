@@ -2,6 +2,7 @@
 type: design
 status: reviewed
 sources: [2026-google-opentitan-shipping-production, nd-caliptra, nd-coreboot-architecture, nd-coreboot-vboot, nd-coreboot-measured-boot, nd-tfa-firmware-design, nd-opensbi, nd-raspberrypi-boot, 2021-tao-dice-formally-verified, 2022-zhang-pa-boot-formally, nd-sel4-verified-configurations, nd-sel4-microkit-user-manual, 2019-markettos-thunderclap-exploring-vulnerabilities, nd-coreboot-amd-psp, nd-coreboot-intel-fsp, nd-intel-fsp-binaries, nd-amd-opensil, nd-me-cleaner, nd-apple-boot-apple-silicon, nd-apple-startup-disk-policy, 2023-tcg-pc-client-firmware-profile]
+glossary: Root of trust
 updated: 2026-11-30
 ---
 

@@ -2,6 +2,7 @@
 type: design
 status: reviewed
 sources: [2023-eu-machinery-regulation-2023-1230, 2025-iso-iso-10218-2025, nd-tinkerforge-servo-bricklet-2, 2025-nesti-use-simplex-architecture, 2025-black-real-time-execution, 2018-klein-formally-verified-software, 2025-google-building-next-generation, 2026-bansal-synergistic-simplex-cooperative, 2026-agarwal-multi-link-safety, 2026-jager-context-dependent-runtime, 2026-zheng-assuring-learning-enabled, 2026-lu-faster-rethinking-real, 2025-hu-vlsa-vision-language, 2026-park-your-model-already, 2026-elisa-enabling-linux-safety, nd-sysgo-robotics-humanoids, nd-sysgo-safety-certification, 2026-nvidia-inside-halos-robotics, 2026-qnx-nvidia-deepen-collaboration, 2026-nvidia-announces-halos-robotics, 2026-abi-research-rtos-robotics-ranking, 2024-dickson-limitations-formal-verification, 2026-tsinghua-libero-safety-comprehensive, 2026-unverified-silent-failures-physical, 2026-yu-safe-night-vla, 2026-cao-anytime-valid-runtime, 2026-fan-safevla-bench, 2021-pangercic-apex-ros2-iso26262, 2024-studer-securing-ros-sel4, 2026-arm-anthropic-join-forces]
+short: Loop that decides which motion reaches the motor
 updated: 2026-12-17
 ---
 

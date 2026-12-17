@@ -2,6 +2,7 @@
 type: design
 status: reviewed
 sources: [2025-heiser-fast-secure-adaptable, 2022-parker-sel4-device-driver, 2026-tyler-smt-based-deductive, 2026-murphy-formalising-device-protocols, 2026-nguyen-booting-windows-x86-64, 2026-trustworthy-lionsos, 2026-heiser-mcs-safety-os, nd-sel4-microkit-user-manual, nd-sel4-verified-configurations, 2009-klein-sel4-formal-verification, 2019-markettos-thunderclap-exploring-vulnerabilities, 2024-trail-leftoverlocals-listening-llm, 2025-zhao-verifying-device-drivers, 2016-heiser-l4-microkernels-lessons, 2017-fonseca-empirical-study-correctness]
+short: User-mode programs that run the devices
 updated: 2026-12-04
 ---
 

@@ -2,6 +2,7 @@
 type: design
 status: reviewed
 sources: [1972-anderson-computer-security-technology, 1982-lamport-byzantine-generals-problem, nd-sel4-microkit-user-manual, 2022-wistoff-systematic-prevention-core, 2026-trustworthy-where-are-we, 2009-klein-sel4-formal-verification, 2018-klein-formally-verified-software, nd-sel4-verified-configurations, 2026-sel4-functional-correctness-proof, 2026-heiser-mcs-safety-os, 2026-trustworthy-guaranteeing-timeliness-mcs, nd-trustworthy-wcet-worst-case, 2026-sillitoe-resurrecting-sel4-wcet, 2026-sel4-release-17, nd-sel4-sel4-roadmap, nd-trustworthy-proof-statistics, 2026-proofcraft-sel4-security-proofs, 2026-heiser-sel4-operating-systems, 2026-heiser-trustworthy-systems-update, 2024-wistoff-fence-t-s, 2026-sison-two-interfaces-sel4, 2025-chen-atmosphere-practical-verified, nd-mars-research-atmosphere, 2026-xu-safel4-rethinking-safe, 2025-leemhuis-zahlen-bitte-linux, nd-apple-xnu-kernel-source]
+short: seL4 with MCS, the base all parts run on
 updated: 2026-12-05
 ---
 

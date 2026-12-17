@@ -2,6 +2,7 @@
 type: design
 status: reviewed
 sources: [nd-sel4-microkit-user-manual, 2026-trustworthy-lionsos, 2018-klein-formally-verified-software, 2026-trustworthy-guaranteeing-timeliness-mcs, nd-sel4-verified-configurations, 2026-microkit-release-2-4-0, 2017-fonseca-empirical-study-correctness]
+glossary: Static system
 updated: 2026-12-04
 ---
 
