@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-17 · Site
+
+Wiki: the Model Hardware Standard (MHS) worked in. MHS is Anthropic's research preview of an interface through which AI agents discover and operate lab and factory devices, co-developed with HHMI Janelia and, since 16 December, with Arm. Four sources: Anthropic's announcement, its post on Arm, Arm's announcement, and Arm's open-source Device Connect, read in part. Created: four source pages and the system page on MHS, which says what is published (limits per device, permissions set by owners, no word on what enforces them, nothing on grants that expire or are revoked) and discusses, as a reading, what MHS could mean for zOS and how the two might fit together. Changed in substance: safety path and Model Context Protocol. New lexicon term: Model Hardware Standard.
+
 ## 2026-12-14 · Site
 
 Wiki: lint pass of 14 December. The mechanical lint found nothing; the reading half found no contradiction and no held-back draft, and fixed nothing. Left open for a later run: system pages for CAmkES and Heptane and a concept page for AgentDojo, which several pages name without a page of their own.

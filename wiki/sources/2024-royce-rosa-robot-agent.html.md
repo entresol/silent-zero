@@ -39,5 +39,7 @@ Our reading: ROSA is the case the paper is about, a language model acting on a r
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
+- [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)
 - [ROSClaw](https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html.md)

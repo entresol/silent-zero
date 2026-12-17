@@ -357,7 +357,7 @@ Source: https://silentzero.ooo/wiki/
 
 > What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed.
 
-This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 210 sources, 24 concepts, 39 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
+This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 214 sources, 24 concepts, 40 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
 
 ## How this wiki is made
 
@@ -376,7 +376,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [The static system](https://silentzero.ooo/wiki/design/static-system.html.md) · one description, one image: what Microkit checks, what is not proved, and the run-time swap in LionsOS, the kernel underneath. 7 sources.
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md) · the only component that hands out authority: capability patterns, CaMeL and FIDES, why model-based defences fail, three agent-OS designs for the same job, CaMeL between agents; nothing proven yet; the industry's agent sandboxes grant by resource; IntentCap and Agate are the nearest published neighbours; a budget for cumulative irreversible exposure. 35 sources.
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md) · the loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, no proven bound yet. 21 sources.
-- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md) · Simplex in Silent Zero: the agent proposes, the loop disposes; tested, not proven; the paper's 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry. 24 sources.
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md) · Simplex in Silent Zero: the agent proposes, the loop disposes; tested, not proven; the paper's 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry; an interface standard states the same split. 30 sources.
 - [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md) · the firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all *assumed* in the paper's terms; AMD PSP through coreboot's documentation, Intel FSP binaries and ME, AMD's open library; the TCG's PC profile. 21 sources.
 - [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md) · where the Silent Zero loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot's payloads, Heads and LinuxBoot; Asahi's loader, the TCG's PC profile. 25 sources.
 - [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md) · user-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits. 15 sources.
@@ -422,6 +422,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [TypeGo](https://silentzero.ooo/wiki/systems/typego.html.md) · Python runtime that runs robot tasks as processes and keeps the model off the critical path; early prototype. 1 source.
 - [Intent-bound capabilities (IntentCap and its neighbour)](https://silentzero.ooo/wiki/systems/intentcap.html.md) · capability leases from task intent, checked outside the model (IntentCap), and a vision paper on the same idea. 2 sources.
 - [Microsoft Execution Containers (MXC)](https://silentzero.ooo/wiki/systems/mxc.html.md) · Microsoft's policy-driven containment for agents on Windows, macOS and Linux, generally available as of 7 October 2026, with OpenShell integrated; no assurance claimed. 3 sources.
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md) · the Model Hardware Standard (MHS): one driver interface through which agents discover and operate lab and factory devices; limits per device, enforcer not named; Arm's Device Connect inside; research preview, no specification yet. 4 sources.
 
 ## Concepts
 
@@ -445,7 +446,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs; CompCert's port to Lean. 19 sources.
 - [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md) · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base. 4 sources.
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md) · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.
-- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md) · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025. 9 sources.
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md) · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025; one of three paths into the Model Hardware Standard. 10 sources.
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed. 24 sources.
 - [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md) · a filter that keeps a robot's commanded motion inside a safe set; five VLA filters and a monitor of the certificate, guarantees conditional on perception or on modelled geometry. 7 sources.
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md) · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA's aim for Linux; EU Machinery Regulation on learned safety functions; the 2025 revision of ISO 10218. 8 sources.
@@ -663,6 +664,10 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [ROSClaw](https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html.md) (Cardenas et al. 2026) · ROSClaw: a validator hook between foundation models and ROS 2 robots; models differ up to 4.8 times in forbidden proposals. test, full text.
 - [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md) (Huang 2026) · AaOS: an agent as an untrusted ring-3 program on Linux, effects mediated at the process boundary and irreversible ones held until commit; five invariants proved on a model; the authors' attacks 25 of 50 to 0 with one model. test, partly read.
 - [AgentsOS](https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html.md) (Qu 2026) · AgentsOS: a 173K-line Rust x86-64 kernel for many agents; memory and CPU measured against Linux CLIs, no attack test. measurement, partly read.
+- [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md) · the MHS research preview: read/write primitives, a reference file with the limits to be enforced, control by MCP, command line or agent-written code files; no word on where limits are enforced. report, full text.
+- [Anthropic 2026d: Advancing the Model Hardware Standard with Arm](https://silentzero.ooo/wiki/sources/2026-anthropic-advancing-model-hardware.html.md) · Arm joins MHS as co-developer: fleets of devices for "authorized agents", MHS on a sensor's microcontroller, vendor plans. report, full text.
+- [Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md) (Arm 2026) · Arm's side: owners decide what agents may request, "devices enforce their own safety limits"; Device Connect contributed; more in the first half of 2027. report, full text.
+- [Arm: Device Connect](https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html.md) · Device Connect, Arm's open-source framework in MHS: per-device and per-function ACLs, opt-in, applied to discovery, keyed to an id the caller supplies; an approval flag not acted on in the code read. design, partial reading.
 
 ## Not yet covered
 
@@ -848,11 +853,13 @@ Two barrier filters give per-step costs. AEGIS's constraint layer took 0.356 ms 
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)
 - [Simplex architecture](https://silentzero.ooo/wiki/concepts/simplex.html.md)
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [TypeGo](https://silentzero.ooo/wiki/systems/typego.html.md)
 - [acting while understanding, splitting slow semantics from fast actions](https://silentzero.ooo/wiki/sources/2026-yan-acting-while-understanding.html.md)
+- [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)
 - [Anytime-valid monitoring of learned barrier certificates](https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html.md)
 - [ARSENAL](https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html.md)
 - [CoreFi](https://silentzero.ooo/wiki/sources/2026-liu-corefi-core-calculus.html.md)
@@ -1225,6 +1232,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md)
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [Microsoft Execution Containers (MXC)](https://silentzero.ooo/wiki/systems/mxc.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
@@ -1235,6 +1243,9 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
 - [AgentsOS](https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html.md)
 - [Android permissions, user attention, comprehension and behavior](https://silentzero.ooo/wiki/sources/2012-felt-android-permissions-user.html.md)
+- [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)
+- [Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)
+- [Arm: Device Connect](https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html.md)
 - [AutoReal, LLM-driven theorem proving on seL4](https://silentzero.ooo/wiki/sources/2026-unverified-autoreal-sel4-proof.html.md)
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
 - [breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md)
@@ -1410,9 +1421,9 @@ Source: https://silentzero.ooo/wiki/design/safety-path.html
 
 # The safety path
 
-> Simplex in Silent Zero: the agent proposes, the loop disposes; tested, not proven; the paper’s 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry.
+> Simplex in Silent Zero: the agent proposes, the loop disposes; tested, not proven; the paper’s 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry; an interface standard states the same split.
 
-Design · LLM reviewed · updated 2026-12-11 · 29 sources · https://silentzero.ooo/wiki/design/safety-path.html
+Design · LLM reviewed · updated 2026-12-17 · 30 sources · https://silentzero.ooo/wiki/design/safety-path.html
 
 In Silent Zero the agent and its action model play the complex controller of a [Simplex architecture](https://silentzero.ooo/wiki/concepts/simplex.html.md) architecture: powerful, unproven, isolated and lower in criticality. The safety controller and the switching logic play the simple one; they are small, run at the highest criticality and are candidates for proof. "The agent may suggest any motion. Only the loop moves the motor." (paper, Section 4).
 
@@ -1453,6 +1464,8 @@ A 2026 research agenda by fourteen authors states what is, in our reading, the s
 
 Commercial neighbours that, in our reading, build the same split from parts their vendors call certified: [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md) runs an untrusted ROS 2 and Linux partition "physically separated in memory and CPU time" from control loops on a certified kernel, and [NVIDIA Halos for Robotics](https://silentzero.ooo/wiki/systems/nvidia-halos.html.md) pairs AI compute with a safety island and, in one configuration, a [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md) virtual machine for safety-critical functions, with a decision logic running as a state machine on the island ([SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md), [Inside Halos for Robotics](https://silentzero.ooo/wiki/sources/2026-nvidia-inside-halos-robotics.html.md)). Their evidence is the vendors' own statements and, for Halos, inspection for certification readiness; none states a proof of the kernel or of the decision logic. The standards they name (IEC 61508, ISO 13849, ISO 26262) are the yardstick of [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md).
 
+An announcement for an interface standard says the same in its own words. Arm's announcement of the [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md), through which agents operate lab and factory devices, says that owners decide what an agent may request, "while devices enforce their own safety limits", and that for one maker's robot arms, in a planned integration, MHS "will enable agents to discover robot capabilities and request actions while the safety system remains in control" ([Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)). It does not say what enforces the limits, so in our reading it states the split without showing how it is built.
+
 The robot middleware that PikeOS hosts, [ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md), has one certification in the wiki's sources, and it covers a cut-down fork: 24 packages, ROS 2's and the vendor's own, with static memory and no blocking calls, by its vendor's account ([how Apex.AI certified ROS 2](https://silentzero.ooo/wiki/sources/2021-pangercic-apex-ros2-iso26262.html.md)). A 2024 project that put seL4 under a robotic vehicle's ROS software lists, as remaining concerns, direct access to the CAN bus and safety functions still running in the same VM as the less trusted autonomy stack; its goal architecture runs them separately ([securing ROS systems with seL4](https://silentzero.ooo/wiki/sources/2024-studer-securing-ros-sel4.html.md), slides 14–15). Our reading: both point to the same split, the full ROS graph on the untrusted side and a small safety function beside it; neither changes a state.
 
 A different kind of guard watches the certificate behind a filter instead of the action. A preprint audits a learned barrier function from closed-loop data with a sequential test and, under the assumption that the certificate holds, a bound on false alarms per episode, and stops the arm on an alarm; in simulation with six injected faults on a π0.5 policy, trajectories leaving a workspace box fell from 46.11 to 10.56 per cent, and a less sensitive setting let more through (36.11 per cent at the least sensitive, Appendix D). The authors say it detects evidence against the certificate, not impending unsafe states, and the runs used their setting for earlier alarms ([Anytime-valid monitoring of learned barrier certificates](https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html.md), Remark 5, §5.4, Table 2, Table 6). Our reading: the guarantee it proves concerns false alarms, and the paper leaves detection power and delay to future work; it changes no state; it computes its evidence from the learned side's trajectories and is itself unverified, so it does not meet the rule that the loop relies on nothing the learned side controls.
@@ -1477,6 +1490,7 @@ A different kind of guard watches the certificate behind a filter instead of the
 
 - [a neuro-symbolic assurance agenda for learning-enabled CPS](https://silentzero.ooo/wiki/sources/2026-zheng-assuring-learning-enabled.html.md)
 - [Anytime-valid monitoring of learned barrier certificates](https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html.md)
+- [Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)
 - [context-dependent regions of attraction for a multi-candidate Simplex](https://silentzero.ooo/wiki/sources/2026-jager-context-dependent-runtime.html.md)
 - [FASTER, reaction time of flow VLAs](https://silentzero.ooo/wiki/sources/2026-lu-faster-rethinking-real.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
@@ -1514,12 +1528,14 @@ A different kind of guard watches the certificate behind a filter instead of the
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
 - [Simplex architecture](https://silentzero.ooo/wiki/concepts/simplex.html.md)
 - [ELISA](https://silentzero.ooo/wiki/systems/elisa.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [NVIDIA Halos for Robotics](https://silentzero.ooo/wiki/systems/nvidia-halos.html.md)
 - [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md)
 - [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
+- [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)
 - [AutoReal, LLM-driven theorem proving on seL4](https://silentzero.ooo/wiki/sources/2026-unverified-autoreal-sel4-proof.html.md)
 - [CoreFi](https://silentzero.ooo/wiki/sources/2026-liu-corefi-core-calculus.html.md)
 - [credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md)
@@ -1883,6 +1899,7 @@ The pattern and its remedy have been established since 1988; Miller generalises 
 - [Aegis OS](https://silentzero.ooo/wiki/sources/2026-zhao-aegis-os-transactional.html.md)
 - [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
 - [Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md)
+- [Arm: Device Connect](https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html.md)
 - [CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md)
 - [Dennis and Van Horn: Programming Semantics for Multiprogrammed Computations (1966)](https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html.md)
 - [Evolution Under Fire, evolving agent safety harnesses](https://silentzero.ooo/wiki/sources/2026-wang-evolution-under-fire.html.md)
@@ -2284,9 +2301,9 @@ Source: https://silentzero.ooo/wiki/concepts/model-context-protocol.html
 
 # Model Context Protocol
 
-> The open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor’s guide to OWASP’s MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025.
+> The open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor’s guide to OWASP’s MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025; one of three paths into the Model Hardware Standard.
 
-Concept · LLM reviewed · updated 2026-12-05 · 9 sources · https://silentzero.ooo/wiki/concepts/model-context-protocol.html
+Concept · LLM reviewed · updated 2026-12-17 · 10 sources · https://silentzero.ooo/wiki/concepts/model-context-protocol.html
 
 An open protocol, introduced by Anthropic in November 2024, with which an AI application connects to external tools and data. A client inside a host application manages connections to servers; a server offers tools, resources and prompts over JSON-RPC, on a local pipe or over HTTP. The model chooses tools from the free-text descriptions the servers supply ([breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md), §II; [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md), §1; [MCP-38](https://silentzero.ooo/wiki/sources/2026-shen-mcp-38-comprehensive.html.md), §2.2). The paper says it has been governed by the Agentic AI Foundation under the Linux Foundation since December 2025, citing an announcement this wiki has not yet worked in (paper, Section 3 and the table in Section 5), and describes a humanoid robot's agent moving its joints through MCP tools (Section 7). Anthropic donated it in December 2025 to the Agentic AI Foundation, a directed fund under the Linux Foundation; the announcement says the governance model stays unchanged, and that the specification release of 25 November 2025 added server identity, asynchronous operations and statelessness ([donating the Model Context Protocol to the Agentic AI Foundation](https://silentzero.ooo/wiki/sources/2025-anthropic-donating-model-context.html.md), a vendor announcement).
 
@@ -2306,6 +2323,8 @@ Another source is not a preprint but a security vendor's guide to the first OWAS
 
 Two more sources. A December 2025 survey sorts MCP risks into security threats and safety hazards, puts the weakness in the coupling of context and action, and recommends among other things signed tool manifests with immutable versions and identity-aware proxies; in the parts read it measures nothing, and its forecast that MCP will become the "kernel" of an AI-native operating system is an opinion ([a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md), §I, §VI-A, §IX). GAAP uses MCP's structured calls as the place to attach flow control, with open annotations of what each tool reveals; it builds on the protocol's structure, where the sources above mostly treat the protocol as the problem (our reading) ([GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md), §1.1).
 
+MCP also reaches physical devices. The [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md), in research preview since August 2026, names MCP as one of three ways for an agent to control a device, beside a command line and code files the agent writes ([Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)).
+
 ## Open questions
 
 - Whether the weaknesses of the early specification hold for the revisions since; Maloyan and Namiot analyse one version.
@@ -2315,6 +2334,7 @@ Two more sources. A December 2025 survey sorts MCP risks into security threats a
 
 - [a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md)
 - [Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md)
+- [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)
 - [breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md)
 - [donating the Model Context Protocol to the Agentic AI Foundation](https://silentzero.ooo/wiki/sources/2025-anthropic-donating-model-context.html.md)
 - [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md)
@@ -2328,6 +2348,7 @@ Two more sources. A December 2025 survey sorts MCP risks into security threats a
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [Aegis OS](https://silentzero.ooo/wiki/sources/2026-zhao-aegis-os-transactional.html.md)
 - [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
@@ -2388,11 +2409,13 @@ PACE's "capabilities" are request-compiled records checked by the host (purpose,
 - [CHERIoT](https://silentzero.ooo/wiki/systems/cheriot.html.md)
 - [Intent-bound capabilities (IntentCap and its neighbour)](https://silentzero.ooo/wiki/systems/intentcap.html.md)
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Agent Operating Systems](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-systems.html.md)
 - [AgenticOS](https://silentzero.ooo/wiki/sources/2026-zhao-agenticos-intent-oriented.html.md)
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)
 - [Android permissions, user attention, comprehension and behavior](https://silentzero.ooo/wiki/sources/2012-felt-android-permissions-user.html.md)
+- [Arm: Device Connect](https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html.md)
 - [Evolution Under Fire, evolving agent safety harnesses](https://silentzero.ooo/wiki/sources/2026-wang-evolution-under-fire.html.md)
 - [Linux kernel documentation: Landlock](https://silentzero.ooo/wiki/sources/nd-linux-landlock-unprivileged-access.html.md)
 - [MCP-38](https://silentzero.ooo/wiki/sources/2026-shen-mcp-38-comprehensive.html.md)
@@ -2612,8 +2635,10 @@ The mechanism that checks every access a running program makes against what is a
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Arm: Device Connect](https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html.md)
 - [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [the (in)security of Secure ROS 2](https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html.md)
 
@@ -4053,6 +4078,87 @@ The October post points to an MXC repository on GitHub with the SDK, schema, doc
 
 ---
 
+Source: https://silentzero.ooo/wiki/systems/model-hardware-standard.html
+
+# Model Hardware Standard
+
+> The Model Hardware Standard (MHS): one driver interface through which agents discover and operate lab and factory devices; limits per device, enforcer not named; Arm’s Device Connect inside; research preview, no specification yet.
+
+System · LLM reviewed · updated 2026-12-17 · 4 sources · https://silentzero.ooo/wiki/systems/model-hardware-standard.html
+
+The Model Hardware Standard (MHS) is a specification through which AI agents discover and operate physical devices: lab instruments, machines, robot arms, sensors. It is co-developed by Anthropic, Arm and HHMI Janelia Research Campus. A standard driver gives every device the same primitives, "read" and "write", and a reference file that lists what the device measures, what can be set and "what safety limits will be enforced" ([Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)). Agents reach it through MCP, a command line or code files they write themselves.
+
+## State, December 2026
+
+- **Research preview** since 27 August 2026, with access by application for research labs, manufacturers and other stakeholders across science and industry ([Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)).
+- **Arm** joined as co-developer, announced on 16 December 2026. It contributed its framework Device Connect and helped build the networking for fleets of devices, and MHS can run on the chip inside a temperature sensor ([Anthropic 2026d: Advancing the Model Hardware Standard with Arm](https://silentzero.ooo/wiki/sources/2026-anthropic-advancing-model-hardware.html.md), [Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)).
+- **Adoption** so far is announced plans, tests and single demonstrations, in the vendors' words: robot-arm makers, lab automation, chip makers, cloud agent toolkits, a robotics library and a single-board computer maker ([Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md), [Anthropic 2026d: Advancing the Model Hardware Standard with Arm](https://silentzero.ooo/wiki/sources/2026-anthropic-advancing-model-hardware.html.md), [Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)).
+- **More details** are promised for the first half of 2027 ([Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)).
+
+## Licence and code
+
+MHS is to become open source. No specification, code or date has been published. Device Connect, Arm's contribution, is public under Apache-2.0 at [arm/device-connect](https://github.com/arm/device-connect) ([Arm: Device Connect](https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html.md)).
+
+## How it limits an agent, as far as published
+
+- **Limits are set per device** and listed in its reference file. Arm says "devices enforce their own safety limits" ([Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)). No source says what does the enforcing: firmware, a separate safety controller or the driver.
+- **Permissions:** owners decide which agents may connect and which actions they may request ([Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)). In the part of Device Connect's code read, the rules are per device and per function. They are opt-in, applied by the registry to discovery, and keyed to an id the caller supplies. A flag for human approval exists, but the reading found no code that acts on it ([Arm: Device Connect](https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html.md)).
+- **Oversight:** Anthropic says the model's physical reasoning still needs expert oversight, and it plans safety evaluations with its partners and is developing a physical safety roadmap for its safeguards policy ([Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)).
+- **Not mentioned in any source:** grants that expire, revocation, an approval path the agent cannot imitate, and a log of what an agent was allowed to do.
+
+## What it means for Silent Zero
+
+This section is our reading. It is not a decision of the project.
+
+**Relevance.** MHS standardises the interface on the path from agent to actuator. That is the path the paper's [The broker](https://silentzero.ooo/wiki/design/broker.html.md) and [loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md) guard (paper, Sections 3 and 4). The two do not compete; MHS sits one layer above. Its public split matches the paper's split of authority and motion: owners decide what an agent may request, and devices enforce their limits ([The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)). MHS leaves open what the paper's design is about:
+
+- what enforces a limit, and whether the agent's side can reach it;
+- authority that ends by itself and can be revoked, which the paper requires of the broker's capabilities;
+- an approval request the agent cannot word or imitate (paper, Section 5);
+- a record of every grant (paper, Section 6).
+
+Many devices will face the question of who enforces the limit in the reference file, if MHS spreads as announced. A system that answers it with a proof underneath has a place to stand. If MHS answers it well itself, part of Silent Zero's case gets weaker; which of the two holds cannot be known before the specification is published.
+
+**Possible integrations.** These are options to discuss, not plans.
+
+1. **Silent Zero as an MHS device.** A Silent Zero system offers MHS outwards. Its "write" commands do not drive the device directly. They become requests to the broker, which grants a lease, and the loop enforces the limits. MHS stays the interface, and Silent Zero is the enforcement underneath.
+2. **The reference file as a policy source.** The limits listed in a device's reference file could feed the loop's envelope. The tags are written by a user, possibly with an agent's help ([Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)). So an envelope taken from them would need a person to approve it on a path the agent does not control. Otherwise the agent sets its own limits.
+3. **Code files under one lease.** A code file runs "without the agent needing to reason at every step". Our reading: it is an action under way, and the paper names defining revocation for actions under way as a task for the broker (Section 5). One lease could cover the whole program, so that revoking the lease stops the program.
+4. **MCP towards the agent.** MHS already offers MCP as one of its paths. A broker that speaks MCP outwards would meet agents where they are ([Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)).
+5. **An MHS endpoint on a small device.** According to Anthropic, MHS can run on the chip inside a temperature sensor ([Anthropic 2026d: Advancing the Model Hardware Standard with Arm](https://silentzero.ooo/wiki/sources/2026-anthropic-advancing-model-hardware.html.md)). On a Silent Zero robot such an endpoint could sit in its own protection domain beside the loop, with no path to the motors.
+
+## Related
+
+[Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md), [The broker](https://silentzero.ooo/wiki/design/broker.html.md), [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md), [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md), [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md), [ROSClaw](https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html.md), [ROSA, the Robot Operating System Agent](https://silentzero.ooo/wiki/sources/2024-royce-rosa-robot-agent.html.md), [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md).
+
+## Open questions
+
+- What enforces an MHS device's limits, and on what it runs. Arm promises more for the first half of 2027; no source says whether that will answer it.
+- Whether the specification will contain grants that expire and revocation, or leave them to the integrator.
+- Whether the ACL calls and the approval flag in Device Connect are used elsewhere in MHS, beyond the code read.
+- Whether Silent Zero should take part in the preview or wait for the open specification, a question for the team.
+
+## Sources
+
+- [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)
+- [Anthropic 2026d: Advancing the Model Hardware Standard with Arm](https://silentzero.ooo/wiki/sources/2026-anthropic-advancing-model-hardware.html.md)
+- [Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)
+- [Arm: Device Connect](https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html.md)
+
+## Related pages
+
+- [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
+- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
+- [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
+- [ROSA, the Robot Operating System Agent](https://silentzero.ooo/wiki/sources/2024-royce-rosa-robot-agent.html.md)
+- [ROSClaw](https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/systems/nvidia-halos.html
 
 # NVIDIA Halos for Robotics
@@ -4226,6 +4332,7 @@ The pages read call it open source and do not name the licence. Red Hat's exampl
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [Microsoft Execution Containers (MXC)](https://silentzero.ooo/wiki/systems/mxc.html.md)
 - [Aegis OS](https://silentzero.ooo/wiki/sources/2026-zhao-aegis-os-transactional.html.md)
+- [Arm: Device Connect](https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html.md)
 
 ---
 
@@ -4554,6 +4661,7 @@ ROS 2 is under the Apache 2.0 licence, and most packages use it or a similar lic
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
 - [DDS](https://silentzero.ooo/wiki/systems/dds.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 
@@ -6265,6 +6373,114 @@ The paper cites this post in Section 2.2 for the sentence that the company and a
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html
+
+# Anthropic 2026c: Previewing the Model Hardware Standard
+
+> The MHS research preview: read/write primitives, a reference file with the limits to be enforced, control by MCP, command line or agent-written code files; no word on where limits are enforced. report, full text.
+
+Source · LLM reviewed · updated 2026-12-17 · https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html
+
+Anthropic, published 27 August 2026, updated 16 December 2026. [Page](https://www.anthropic.com/news/model-hardware-standard-research-preview). Read from the page as saved on 17 December 2026. The update note says the acknowledgments now describe Arm's part.
+
+## What it shows
+
+The post announces a research preview of the Model Hardware Standard (MHS), "a shared specification for AI agents to safely operate physical devices", for a first group of research labs and manufacturers. Its development began as a collaboration between Anthropic and HHMI Janelia Research Campus. See [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md).
+
+- **The driver.** MHS introduces a standardised driver, which the post defines as software that translates between a computer's operating system and a device. The driver offers a small set of primitives, "read" and "write" (the examples are "get temperature" and "set temperature"). It makes each device discoverable in a standard format across networks.
+- **The reference file.** Users write facts about a device into tags in natural language, either by hand or in an interview with an agent. From these tags the driver produces a reference file: what the device can measure, what can be adjusted, and "what safety limits will be enforced". The post says this file gives the agent "everything it needs to know to operate the device".
+- **Three ways to control a device:** MCP, a command line, and code files (APIs). For long-running or fast work the agent chains driver commands into code files, so that the devices run "without the agent needing to reason at every step". In one test the model wrote a deterministic script that aligned a laser as a single command, after first adjusting it step by step and watching the result through a camera.
+- **Claimed effects.** Integration takes "hours or minutes" instead of weeks or months. Agents can update parameters in real time and, "in some cases", recover from hardware errors without intervention. The post states these without figures; six partner case studies are linked and were not read here.
+- **Reach.** Any device with a programmable interface; devices without one are not covered yet. MHS is model-agnostic, and any agent harness can reach it through standard protocols such as MCP. Vendors and software companies are adding, testing or planning support (robot arms, liquid handlers, a microscope control program, a robot library, a camera driver).
+- **Safety.** The model's spatial and physical reasoning "still require expert oversight"; one partner had to show the model that sample errors came from foam, not from software. The preview is meant to build safety evaluations with partners. Anthropic is developing a "physical safety roadmap" for its safeguards policy and enforcement "against the risk of misuse". Findings will be released when the standard is open-sourced.
+
+## How
+
+An announcement with no specification, code or measurements. Access to the preview is by application. The post gives no date for the open-source release.
+
+## Limits
+
+What the post says itself: the model needs expert oversight in physical tasks, and the standard is not finished.
+
+A careful reader adds:
+
+- **Where limits are enforced is not said.** The reference file lists the limits that "will be enforced". The post does not say whether the driver, the device's firmware or a separate safety system enforces them. It does not say where the driver runs either: beside the agent, on a separate computer, or on the device. Arm's announcement of 16 December says devices enforce their own limits ([Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)).
+- **Who sets the limits.** Limits come from tags a user writes, possibly with an agent's help. The post does not say whether an agent can change the tags or the limits, or who approves them.
+- **No word on authority over time.** The post names no grant that expires, no revocation, no human approval of a single action, and no log of what an agent was allowed to do.
+- **Code files run without the model at every step.** Our reading: a code file holds authority for as long as it runs, and the post does not say what bounds it.
+- **The vendor's own word,** from the maker of the Claude models that write this wiki.
+
+## Against the wiki
+
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md): extends it. MCP is one of three ways to reach an MHS device.
+- [ROSClaw](https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html.md) and [ROSA, the Robot Operating System Agent](https://silentzero.ooo/wiki/sources/2024-royce-rosa-robot-agent.html.md): same task, a layer between model and robot. Those two put their checks inside the agent's runtime; this post does not say where MHS puts its checks.
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md): no contradiction. The post's call for expert oversight matches the vendor caution already quoted there.
+
+## For Silent Zero
+
+Our reading: MHS standardises the interface on the path from agent to actuator, the path that the [The broker](https://silentzero.ooo/wiki/design/broker.html.md) and the [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md) guard in the paper's design. The post leaves open the questions the paper answers: what enforces a limit, and how authority is limited in time and revoked. No `design/` page changes state. The relevance and possible integrations are discussed on [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md).
+
+## Related pages
+
+- [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
+- [Anthropic 2026d: Advancing the Model Hardware Standard with Arm](https://silentzero.ooo/wiki/sources/2026-anthropic-advancing-model-hardware.html.md)
+- [Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)
+- [ROSA, the Robot Operating System Agent](https://silentzero.ooo/wiki/sources/2024-royce-rosa-robot-agent.html.md)
+- [ROSClaw](https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2026-anthropic-advancing-model-hardware.html
+
+# Anthropic 2026d: Advancing the Model Hardware Standard with Arm
+
+> Arm joins MHS as co-developer: fleets of devices for “authorized agents”, MHS on a sensor’s microcontroller, vendor plans. report, full text.
+
+Source · LLM reviewed · updated 2026-12-17 · https://silentzero.ooo/wiki/sources/2026-anthropic-advancing-model-hardware.html
+
+Anthropic, 16 December 2026. [Page](https://www.anthropic.com/news/model-hardware-standard-arm). Read from the page as saved on 17 December 2026.
+
+## What it shows
+
+- **Arm as co-developer.** Anthropic and HHMI Janelia have worked with Arm for the past year. Arm is "a leading co-developer" of [MHS](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md) and helped build its networking features.
+- **One interface.** Agents control different devices from one interface, "with safety limits set for each device". The post still calls it a research preview.
+- **From one device to fleets.** Arm's work lets "authorized agents" find and operate many devices across a network, for example robots and cameras from different makers on a factory floor. It also reaches small devices: MHS can run on the chip inside a temperature sensor, with no separate computer in between.
+- **Adoption, as the vendors' plans.** Infineon is making its chips compatible, and NXP is exploring it. A maker of collaborative robot arms has let agents program its robots through MHS, "with each robot's own safety limits in place". AWS is adding support to its open-source agent toolkit, and Oracle is exploring it.
+- **Next.** Anthropic, Arm and HHMI Janelia are preparing to open-source the standard; no date is given.
+
+## How
+
+An announcement with no specification, code or measurements.
+
+## Limits
+
+A careful reader adds:
+
+- **"Authorized agents" is not explained.** The post does not say who authorizes an agent, for what, or for how long.
+- **Limits stay with each device.** The post does not say what enforces them; Arm's own announcement says the devices do ([Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)).
+- **Plans, not deployments.** The vendor items are plans and explorations, except the one robot maker's use, which the post reports without detail. The post's general claim that companies in several sectors use MHS names no company and gives no detail.
+
+## Against the wiki
+
+- [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md): extends it to networks and small devices, and names the partners.
+- [Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md): the same day's announcement from Arm, which says more about permissions and limits.
+
+## For Silent Zero
+
+Our reading: an MHS endpoint on the chip inside a sensor puts the agent interface on the device itself. This is the kind of small part a Silent Zero system could carry beside its loop. Whether it does is a question for [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md). No `design/` page changes state.
+
+## Related pages
+
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
+- [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)
+- [Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html
 
 # Anytime-valid monitoring of learned barrier certificates
@@ -6442,6 +6658,110 @@ No `design/` page changes. The source backs one half-sentence of the paper's Sec
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
 - [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html
+
+# Arm and Anthropic join forces to connect AI agents to the physical world
+
+> Arm’s side: owners decide what agents may request, “devices enforce their own safety limits”; Device Connect contributed; more in the first half of 2027. report, full text.
+
+Source · Arm 2026 · LLM reviewed · updated 2026-12-17 · https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html
+
+Arm Newsroom, 16 December 2026. [Page](https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard). Read from the page as saved on 17 December 2026.
+
+## What it shows
+
+- **Device Connect in MHS.** Arm contributed its framework Device Connect ([Arm: Device Connect](https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html.md)) to [MHS](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md). According to the post it brings three things: a common way to describe device capabilities, discovery and coordination across a network, and "security controls that let device owners specify which actions an agent may request".
+- **The split of trust.** The post states it twice. First: "Equipment owners decide which agents can connect and what actions they can request, while devices enforce their own safety limits." A quoted Arm executive later repeats it: operators decide what agents can ask, and each device enforces its own limits.
+- **A safety system in control.** A maker of collaborative robot arms has shown agents writing robot programs through MHS and plans agentic control as an option in its robot software. The post says MHS "will enable" agents to request actions "while the safety system remains in control", of this planned integration.
+- **Partners.** AWS connects MHS with its agent toolkit, its agent runtime and its IoT messaging service. Infineon enables MHS on its chips, NXP is exploring it for its AI software, and Oracle has joined the preview to explore cloud orchestration of robots.
+- **Next.** The security work and controls "complemented the safeguards built into AI models". More is to come "in the first half of 2027".
+
+## How
+
+A press release with quotations and partner statements; no specification, code or measurements.
+
+## Limits
+
+A careful reader adds:
+
+- **"Request" and "enforce" without a mechanism.** The post does not say how a device enforces its limits: in firmware, in a separate safety controller, or in the driver. It does not say how an owner's decision binds an agent's identity either. The code of Device Connect, read in part, has permission rules that are opt-in, with the caller naming itself ([Arm: Device Connect](https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html.md)).
+- **Nothing on time.** No grant that expires, no revocation and no log of grants appear.
+- **Partner statements** are plans and explorations in the partners' words.
+
+## Against the wiki
+
+- [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md): extends it. It is the first source in the wiki to say where MHS puts the limits (on the device) and the permissions (with the owner).
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md): confirms the split there from industry's side. The agent requests, and the safety system "remains in control", in the post's words about a planned integration. Our reading: that implies a safety system outside the agent's control; the post does not say so.
+
+## For Silent Zero
+
+Our reading: the post's split matches the paper's division of [The broker](https://silentzero.ooo/wiki/design/broker.html.md) and loop, with owners deciding what an agent may request and devices enforcing limits. It leaves open what the paper's design adds: proven isolation of the enforcing part, grants limited in time and revocable, and an approval path the agent cannot imitate. Discussed on [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md). No `design/` page changes state.
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
+- [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)
+- [Anthropic 2026d: Advancing the Model Hardware Standard with Arm](https://silentzero.ooo/wiki/sources/2026-anthropic-advancing-model-hardware.html.md)
+- [Arm: Device Connect](https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html
+
+# Arm: Device Connect
+
+> Device Connect, Arm’s open-source framework in MHS: per-device and per-function ACLs, opt-in, applied to discovery, keyed to an id the caller supplies; an approval flag not acted on in the code read. design, partial reading.
+
+Source · LLM reviewed · updated 2026-12-17 · https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html
+
+GitHub repository [arm/device-connect](https://github.com/arm/device-connect), Apache-2.0, read at commit `84d2447` of 15 September 2026, the latest on 17 December 2026. Read in part: the README, the module `security/acl.py`, the registry service `registry/service/main.py` and the headers of the two transport ACL modules. Not read: the rest of the code, the docs and the tests.
+
+## What it shows
+
+- **What it is.** The README calls it "an open-source protocol by Arm for connecting devices, robots, and AI agents". It is a set of Python packages: a device SDK, agent tools and a server with a registry, security and state management. Devices talk to each other directly or through a router, over Zenoh, NATS or MQTT. Arm contributed it to [MHS](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md) ([Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)).
+- **Security, as the README states it:** encryption in transit (TLS and mTLS), JWT and NKey authentication for NATS, device commissioning with a PIN, and per-device ACLs. The README calls this "an area of active development".
+- **The ACL model** (`acl.py`). Per device it says who may see the device in discovery, who may subscribe to each event and who may call each function. Each entry lists allowed and denied callers as patterns of device ids. A global deny list overrides every allow. A function may carry the flag `require_approval`, "If true, function calls require human approval". By default only callers named `orchestrator-*` may call functions or subscribe.
+- **Where the ACLs are applied** (`registry/service/main.py`). The registry filters discovery results by ACL, "permissive by default". A comment says the requester id "is supplied by the caller, not extracted from authenticated credentials", and calls the ACL "opt-in and primarily a server-side hint".
+- **Tenant isolation at the transport.** The Zenoh router's ACL plugin checks the TLS certificate's common name, and for MQTT a Mosquitto password file and ACL confine each device's user name to its tenant's topics; both separate tenants from each other, not one function from another.
+
+## How
+
+An open-source code base. These findings come from reading code at one commit, without running it.
+
+## Limits
+
+What the README says itself: security is under active development.
+
+A careful reader adds:
+
+- **The per-function check and the approval flag** (`can_call_function`, `check_function_call`, `require_approval`) appear, by GitHub's code search on 17 December 2026, only in `acl.py`, its tests and a generated class map. The reading found no call site that blocks a function call by ACL or waits for a human. This rests on the search and the files read, not on a full reading.
+- **Device Connect is not the MHS specification.** It is one contribution to it, and MHS is unpublished. What MHS takes from it, and how, is not public.
+- **No time in the model.** An ACL entry has no expiry. Revocation means editing the list; the reading found nothing that ends a call already under way.
+
+## Against the wiki
+
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md): the ACL as read is advisory for discovery and not a mediation of every call. It does not meet the always-invoked condition.
+- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md): the model grants by caller identity, as an ACL does, not by a token the caller holds. A caller that names itself is the opening a [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md) uses.
+- [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md): a neighbour that also grants by resource, with an approval path for new rules.
+
+## For Silent Zero
+
+Our reading: the code shows where industry starts. There are permissions per device and function, a flag for human approval, and identity at the transport. What the [The broker](https://silentzero.ooo/wiki/design/broker.html.md) has to supply is a mediation that cannot be bypassed and grants that expire. No `design/` page changes state.
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md)
+- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
+- [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
+- [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md)
+- [Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)
 
 ---
 
@@ -12318,7 +12638,9 @@ Our reading: ROSA is the case the paper is about, a language model acting on a r
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
+- [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)
 - [ROSClaw](https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html.md)
 
 ---
@@ -12368,7 +12690,9 @@ Our reading: the measurement is the useful part for Silent Zero. The same comman
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
+- [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
+- [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)
 - [ROSA, the Robot Operating System Agent](https://silentzero.ooo/wiki/sources/2024-royce-rosa-robot-agent.html.md)
 
 ---
