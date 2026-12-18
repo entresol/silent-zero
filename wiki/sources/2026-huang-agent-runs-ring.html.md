@@ -50,4 +50,5 @@ A careful reader adds the following (inference). The attacks, the ten scenarios 
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
 - [Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md)
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)
+- [human attention in an agent OS layer](https://silentzero.ooo/wiki/sources/2026-goo-resource-not-list.html.md)
 - [the irreversibility budget](https://silentzero.ooo/wiki/sources/2026-mohammadi-irreversibility-budget.html.md)
