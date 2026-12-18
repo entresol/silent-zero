@@ -191,6 +191,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [Halos for Robotics, the announcement](https://silentzero.ooo/wiki/sources/2026-nvidia-announces-halos-robotics.html.md) (NVIDIA 2026)
 - [Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)
 - [how Apex.AI certified ROS 2](https://silentzero.ooo/wiki/sources/2021-pangercic-apex-ros2-iso26262.html.md) (Pangercic 2021)
+- [human attention in an agent OS layer](https://silentzero.ooo/wiki/sources/2026-goo-resource-not-list.html.md) (Goo 2026)
 - [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md) (Liedtke 1993)
 - [Indirect prompt injection](https://silentzero.ooo/wiki/sources/2023-greshake-not-what-you.html.md) (Greshake et al. 2023)
 - [Inside Halos for Robotics](https://silentzero.ooo/wiki/sources/2026-nvidia-inside-halos-robotics.html.md) (NVIDIA 2026)

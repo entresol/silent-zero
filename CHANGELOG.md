@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-18 · Site
+
+Wiki: one source worked in, Goo et al., a workshop paper that asks how much review a design places on one person. It argues that agent OS proposals provide for approval but not for that load, annotates 46 papers on what they report about human selection and names five interface requirements, among them expiring delegation, which its own prototype does not verify. Created: the source page. Changed in substance: the page on agent operating systems. No new lexicon terms.
+
 ## 2026-12-17 · Site
 
 Wiki: the lexicon is now also the wiki's A to Z. Its letters stand at the top of the wiki's front page and at the foot of every wiki page, and each page's contents list links to it. It adds seven of the eight parts of the design (the broker follows when its page is split) and entries for abbreviations such as MCP, MHS and WCET, each pointing to its full term. On the wiki's front page, systems and concepts are listed by name and sources by year. A term in both the glossary and the wiki, IOMMU, now keeps its glossary link.

@@ -2,7 +2,7 @@
 
 > Designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed.
 
-Concept · LLM reviewed · updated 2026-12-12 · 24 sources · https://silentzero.ooo/wiki/concepts/agent-operating-systems.html
+Concept · LLM reviewed · updated 2026-12-18 · 25 sources · https://silentzero.ooo/wiki/concepts/agent-operating-systems.html
 
 Designs that give language-model agents a runtime in which the operating-system layer, not the agent or an application framework, limits what the agent may do. The wiki's sources show a spread, from a kernel of its own to a library inside a Python process.
 
@@ -43,6 +43,8 @@ Four of the eighteen build on seL4 (the three above and [Taming AI Agents with s
 - OpenShell and MXC grant by resource, such as a path, an endpoint, a binary, a method or a network destination; the pages read do not describe a grant bound to the recipient and data of one call (OpenShell's HTTP rules look at the URL path, method and headers of each request, which is a narrower thing).
 - AgenticOS requires that every external effect be recorded, and Agent libOS records the effects that pass through its primitives.
 
+- A workshop paper on automated science, [human attention in an agent OS layer](https://silentzero.ooo/wiki/sources/2026-goo-resource-not-list.html.md), asks how much review a design places on one person. Its authors say three agent OS proposals they compared provide for approval but do not record that load, and propose five interface requirements, among them expiring delegation, which has no verified basis in their application NOS. Our reading: the other designs on this page were not part of that comparison, and none of their sources read here states such a criterion. The paper tests no attack such as prompt injection.
+
 ## Open questions
 
 - Which of them could carry a proof. Those on seL4 have a verified kernel under them in some configurations, and the agent-facing parts are not covered by that proof. See [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md), [The broker](https://silentzero.ooo/wiki/design/broker.html.md).
@@ -63,6 +65,7 @@ Four of the eighteen build on seL4 (the three above and [Taming AI Agents with s
 - [Cohesix, a research operating system for edge AI](https://silentzero.ooo/wiki/sources/2026-bower-cohesix-research-operating.html.md)
 - [Execution Containers, policy-driven containment for AI agents](https://silentzero.ooo/wiki/sources/2026-microsoft-execution-containers-policy-driven.html.md)
 - [Formal methods as the harness for AIOS (SpecOS)](https://silentzero.ooo/wiki/sources/2026-li-formal-methods-harness.html.md)
+- [human attention in an agent OS layer](https://silentzero.ooo/wiki/sources/2026-goo-resource-not-list.html.md)
 - [IntentOS, an agentic OS kernel](https://silentzero.ooo/wiki/sources/2026-wang-agentic-os-kernel.html.md)
 - [Kernel-level agent security in OpenShift AI 3.5](https://silentzero.ooo/wiki/sources/2026-red-hat-beyond-container-boundaries.html.md)
 - [NVIDIA: Overview of OpenShell](https://silentzero.ooo/wiki/sources/nd-nvidia-openshell-overview.html.md)
