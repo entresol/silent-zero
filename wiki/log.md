@@ -375,3 +375,7 @@ A session's reading of the Model Hardware Standard (MHS), Anthropic's research p
 
 The wiki had no way in by name: no search, its lists in the order the pages were written. The lexicon already held every concept and system page in one line, so it becomes the wiki's index of terms instead of a second one. Its letters now stand at the top of the wiki's front page and at the foot of every wiki page, and the contents list links to it. Seven of the eight design pages join it, two of them through their glossary terms (Static system, Root of trust). The broker page waits: one more line in its front matter would take it over the 20 KB limit, so it joins through `glossary: Capability broker` when it is split. Abbreviations get entries that point to the full term. On the front page, systems and concepts are sorted by name, sources by year. Rule changed in `CLAUDE.md`, "Pages".
 
+
+## [2026-12-18] ingest | 2026-goo-resource-not-list
+
+Source added to the pool today (found by the arXiv sweep), daily run. The limit held the backlog back: six open needs-decision issues. Created: one source page. Changed: [[agent-operating-systems]] (a bullet on the criterion of the review load placed on a person). [[broker]] is not changed: the page is at the 20 KB limit. No question for the team.

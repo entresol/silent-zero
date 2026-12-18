@@ -1,9 +1,9 @@
 ---
 type: concept
 status: reviewed
-sources: [2026-zhao-aegis-os-transactional, 2026-hubbard-agentos-operating-system, 2026-bower-cohesix-research-operating, 2022-google-announcing-kataos-sparrow, 2026-zou-agentkernel-trust-native, 2026-zhao-agenticos-intent-oriented, 2026-zhang-agent-libos-runtime, 2026-ke-quine-realizing-llm, 2026-steinder-towards-agent-operating, nd-nvidia-openshell-overview, 2026-red-hat-beyond-container-boundaries, 2026-microsoft-windows-platform-security-agents, 2026-microsoft-execution-containers-policy-driven, 2026-microsoft-windows-security-ignite-2026, 2026-zhao-agate-capability-microkernels, 2026-li-formal-methods-harness, 2026-chen-typego-os-runtime, 2026-mohammadi-irreversibility-budget, 2026-zheng-llm-agent-capabilities, 2026-lourenco-securing-agentic-ai, 2026-wang-agentic-os-kernel, 2026-alhindi-taming-ai-agents, 2026-huang-agent-runs-ring, 2026-qu-agentsos-bare-metal-rust]
+sources: [2026-zhao-aegis-os-transactional, 2026-hubbard-agentos-operating-system, 2026-bower-cohesix-research-operating, 2022-google-announcing-kataos-sparrow, 2026-zou-agentkernel-trust-native, 2026-zhao-agenticos-intent-oriented, 2026-zhang-agent-libos-runtime, 2026-ke-quine-realizing-llm, 2026-steinder-towards-agent-operating, nd-nvidia-openshell-overview, 2026-red-hat-beyond-container-boundaries, 2026-microsoft-windows-platform-security-agents, 2026-microsoft-execution-containers-policy-driven, 2026-microsoft-windows-security-ignite-2026, 2026-zhao-agate-capability-microkernels, 2026-li-formal-methods-harness, 2026-chen-typego-os-runtime, 2026-mohammadi-irreversibility-budget, 2026-zheng-llm-agent-capabilities, 2026-lourenco-securing-agentic-ai, 2026-wang-agentic-os-kernel, 2026-alhindi-taming-ai-agents, 2026-huang-agent-runs-ring, 2026-qu-agentsos-bare-metal-rust, 2026-goo-resource-not-list]
 short: OS-layer designs that bound what agents may do
-updated: 2026-12-12
+updated: 2026-12-18
 ---
 
 # Agent operating systems
@@ -46,6 +46,8 @@ Four of the eighteen build on seL4 (the three above and [[2026-alhindi-taming-ai
 - Four more come from the AgenticOS workshop at SOSP 2026 and are short design, prototype or vision papers: [[agate]], [[specos]], [[typego]] and [[intentcap]] with its neighbour ([[2026-zhao-agate-capability-microkernels]], [[2026-li-formal-methods-harness]], [[2026-chen-typego-os-runtime]], [[2026-zheng-llm-agent-capabilities]], [[2026-lourenco-securing-agentic-ai]]). [[2026-mohammadi-irreversibility-budget]] adds a component rather than a system: a ledger of cumulative irreversible exposure, kept by a trusted runtime below the agents.
 - OpenShell and MXC grant by resource, such as a path, an endpoint, a binary, a method or a network destination; the pages read do not describe a grant bound to the recipient and data of one call (OpenShell's HTTP rules look at the URL path, method and headers of each request, which is a narrower thing).
 - AgenticOS requires that every external effect be recorded, and Agent libOS records the effects that pass through its primitives.
+
+- A workshop paper on automated science, [[2026-goo-resource-not-list]], asks how much review a design places on one person. Its authors say three agent OS proposals they compared provide for approval but do not record that load, and propose five interface requirements, among them expiring delegation, which has no verified basis in their application NOS. Our reading: the other designs on this page were not part of that comparison, and none of their sources read here states such a criterion. The paper tests no attack such as prompt injection.
 
 ## Open questions
 
