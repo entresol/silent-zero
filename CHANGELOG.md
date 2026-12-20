@@ -6,6 +6,8 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-20 · Site
 
+Page: what search engines read, completed. Every address in the sitemap now carries a date of last change: the lexicon and the two doors, Use and Devel, take the date of the last commit to their sources, and the paper's PDF is listed with the date of its version. The structured data names entresol, the account the repository belongs to, as publisher of the site and as author and publisher of the paper and the wiki pages.
+
 Wiki: three sources worked in. Chaklosh et al., a preprint that tests four defences for agents (CaMeL, Progent, ROPE, FORGE) against the agent's own model and finds none both useful and safe on shell and infrastructure-as-code tasks; the seL4 project's news item of 18 December on its proofs, which reports a vacuous top-level theorem statement, fixed, and a proof of non-vacuity under way; and an article by Heiser et al. on obtaining device specifications from open hardware, read from its abstract. Created: three source pages. Changed in substance: the pages on prompt injection, functional correctness, seL4 and drivers. No new lexicon terms.
 
 ## 2026-12-18 · Site
