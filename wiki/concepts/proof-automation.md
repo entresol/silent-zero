@@ -1,6 +1,6 @@
 ---
 type: concept
-status: drafted
+status: reviewed
 sources: [2026-wang-compcert4lean-porting-verified, 2026-zhou-rain-agentic-proof, 2024-lattuada-verus-practical-foundation, 2026-he-neuro-symbolic-proof, 2009-klein-sel4-formal-verification, 2026-ahn-promise-proof-automation, 2025-yang-autoverus-automated-proof, 2026-rinard-testing-credible-compilation, 2026-liao-llvm-translation-validation, 2026-he-neuro-symbolic-proof-osdi, 2024-zhang-selene-pioneering-automated, 2025-li-osvbench-benchmarking-llms, 2025-tu-agentic-verification-software, 2026-rinard-quantitative-comparison-credible, 2026-zheng-assuring-learning-enabled, 2026-nikolaou-camelot-camel-orchestrated, 2025-chen-atmosphere-practical-verified, 2026-unverified-autoreal-sel4-proof, 2026-paraskevopoulou-machine-generated-machine, 2026-kim-translation-validation-llvm, 2026-horowitz-three-specification-bugs, 2026-klein-llm-safe-sel4]
 short: Machine-made proofs that a checker accepts
 updated: 2026-12-20

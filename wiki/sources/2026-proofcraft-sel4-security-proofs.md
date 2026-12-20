@@ -1,7 +1,7 @@
 ---
 type: source
 id: 2026-proofcraft-sel4-security-proofs
-status: drafted
+status: reviewed
 read: full
 kind: report
 sources: [2026-proofcraft-sel4-security-proofs, nd-sel4-microkit-user-manual, 2026-klein-llm-safe-sel4]

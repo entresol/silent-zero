@@ -1,6 +1,6 @@
 ---
 type: concept
-status: drafted
+status: reviewed
 sources: [2009-klein-sel4-formal-verification, 2018-klein-formally-verified-software, nd-sel4-verified-configurations, 2026-sel4-functional-correctness-proof, 2026-sison-two-interfaces-sel4, 2017-fonseca-empirical-study-correctness, nd-sel4-news-proofs-robust, 2026-horowitz-three-specification-bugs, 2026-klein-llm-safe-sel4]
 glossary: Functional correctness
 updated: 2026-12-20

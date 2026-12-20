@@ -1,6 +1,6 @@
 ---
 type: system
-status: drafted
+status: reviewed
 sources: [2009-klein-sel4-formal-verification, 2018-klein-formally-verified-software, nd-sel4-verified-configurations, 2026-sel4-functional-correctness-proof, 2026-heiser-mcs-safety-os, 2026-trustworthy-guaranteeing-timeliness-mcs, nd-trustworthy-wcet-worst-case, 2026-sillitoe-resurrecting-sel4-wcet, 2026-sel4-release-17, 2026-he-neuro-symbolic-proof, 2022-google-announcing-kataos-sparrow, nd-trustworthy-proof-statistics, 2026-proofcraft-sel4-security-proofs, 2026-heiser-sel4-operating-systems, 2026-heiser-trustworthy-systems-update, 2026-sison-two-interfaces-sel4, nd-sel4-proofs-certification, 2026-sel4-sel4-16-0, 2016-heiser-l4-microkernels-lessons, 2026-lu-capbuddy-efficient-physical, nd-apple-xnu-kernel-source, 2024-studer-securing-ros-sel4, nd-sel4-news-proofs-robust, 2026-horowitz-three-specification-bugs, 2026-klein-llm-safe-sel4]
 glossary: seL4
 updated: 2026-12-20

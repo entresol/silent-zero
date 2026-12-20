@@ -2,7 +2,7 @@
 
 > SeL4 news item, 24 August 2026: the confidentiality proof on AArch64 is finished, isolation complete under listed assumptions. report, full text.
 
-Source · seL4 Foundation 2026 · Draft · updated 2026-12-20 · https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html
+Source · seL4 Foundation 2026 · LLM reviewed · updated 2026-12-20 · https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html
 
 A news item on sel4.systems, dated 24 August 2026, titled "seL4 security proofs now complete on AArch64". Read on the [news page for 2026](https://sel4.systems/news/2026.html), saved on 5 November 2026. The item links to a Proofcraft announcement of 21 August 2026 that we could not open from the research environment, so this page rests on the news item alone.
 
