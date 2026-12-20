@@ -20,7 +20,7 @@
   <url><loc>https://silentzero.ooo/wiki/concepts/model-context-protocol.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/object-capabilities.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/prompt-injection.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/concepts/proof-automation.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/concepts/proof-automation.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/reference-monitor.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/risc-v.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/safety-certification.html</loc><lastmod>2026-12-11</lastmod></url>
@@ -32,7 +32,7 @@
   <url><loc>https://silentzero.ooo/wiki/design/bootloader.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/design/broker.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/design/drivers.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/design/kernel.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/design/kernel.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/design/real-time-loops.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/design/root-of-trust.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/design/safety-path.html</loc><lastmod>2026-12-17</lastmod></url>
@@ -131,6 +131,7 @@
   <url><loc>https://silentzero.ooo/wiki/sources/2026-heiser-preventing-os-exploits.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-heiser-trustworthy-systems-update.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-hubbard-agentos-operating-system.html</loc><lastmod>2026-11-01</lastmod></url>
@@ -139,6 +140,7 @@
   <url><loc>https://silentzero.ooo/wiki/sources/2026-jiang-futurertc-real-time.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-kurd-cheri-standardisation-status.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-li-formal-methods-harness.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html</loc><lastmod>2026-11-21</lastmod></url>
@@ -170,7 +172,7 @@
   <url><loc>https://silentzero.ooo/wiki/sources/2026-paraskevopoulou-machine-generated-machine.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-park-your-model-already.html</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-peters-gill-can-camels.html</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html</loc><lastmod>2026-11-05</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-qnx-nvidia-deepen-collaboration.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-qu-securing-llm-agents.html</loc><lastmod>2026-12-04</lastmod></url>

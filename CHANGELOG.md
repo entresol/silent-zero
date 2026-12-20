@@ -6,6 +6,10 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-20 · Site
 
+Wiki: two sources worked in, which correct the entry below. Horowitz and Dodds of Oath Technologies, the blog post the seL4 news item of 18 December answers: with AI coding agents they found that a kernel invariant in seL4's proofs had been unsatisfiable since at least 2014, so the refinement theorem held vacuously, that an x86-64 interrupt bug had passed the proof through an assumed machine operation, and that x86-64 page-table invariants ruled out the real boot state; all three were fixed between 23 November and 9 December 2026. And Klein's post on making the proofs safe for untrusted proof authors, which the news item links to: non-vacuity is now proved for functional correctness on the proofs' main branch, while the security theorems, the machine-operation assumptions and the C level of the MCS branch are still to follow. The page on the news item is rewritten: it had said the item gave no links and the blog post was not found, both wrong, and that the proof of non-vacuity was unfinished, which holds only for those remaining parts. Created: two source pages. Changed in substance: the pages on the news item, seL4, functional correctness, proof automation, the kernel and the AArch64 security proofs. No new lexicon terms.
+
+## 2026-12-20 · Site
+
 Wiki: three sources worked in. Chaklosh et al., a preprint that tests four defences for agents (CaMeL, Progent, ROPE, FORGE) against the agent's own model and finds none both useful and safe on shell and infrastructure-as-code tasks; the seL4 project's news item of 18 December on its proofs, which reports a vacuous top-level theorem statement, fixed, and a proof of non-vacuity under way; and an article by Heiser et al. on obtaining device specifications from open hardware, read from its abstract. Created: three source pages. Changed in substance: the pages on prompt injection, functional correctness, seL4 and drivers. No new lexicon terms.
 
 ## 2026-12-18 · Site
