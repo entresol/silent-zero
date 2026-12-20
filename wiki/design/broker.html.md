@@ -143,6 +143,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [Microsoft Execution Containers (MXC)](https://silentzero.ooo/wiki/systems/mxc.html.md)
 - [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 - [a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md)
@@ -183,4 +184,5 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [the (in)security of Secure ROS 2](https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html.md)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)
 - [the OWASP MCP Top 10](https://silentzero.ooo/wiki/sources/2026-owasp-owasp-mcp-top.html.md)
+- [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)
 - [Windows platform security for AI agents](https://silentzero.ooo/wiki/sources/2026-microsoft-windows-platform-security-agents.html.md)

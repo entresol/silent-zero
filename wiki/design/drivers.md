@@ -1,7 +1,7 @@
 ---
 type: design
 status: reviewed
-sources: [2025-heiser-fast-secure-adaptable, 2022-parker-sel4-device-driver, 2026-tyler-smt-based-deductive, 2026-murphy-formalising-device-protocols, 2026-nguyen-booting-windows-x86-64, 2026-trustworthy-lionsos, 2026-heiser-mcs-safety-os, nd-sel4-microkit-user-manual, nd-sel4-verified-configurations, 2009-klein-sel4-formal-verification, 2019-markettos-thunderclap-exploring-vulnerabilities, 2024-trail-leftoverlocals-listening-llm, 2025-zhao-verifying-device-drivers, 2016-heiser-l4-microkernels-lessons, 2017-fonseca-empirical-study-correctness, 2026-heiser-preventing-os-exploits]
+sources: [2025-heiser-fast-secure-adaptable, 2022-parker-sel4-device-driver, 2026-tyler-smt-based-deductive, 2026-murphy-formalising-device-protocols, 2026-nguyen-booting-windows-x86-64, 2026-trustworthy-lionsos, 2026-heiser-mcs-safety-os, nd-sel4-microkit-user-manual, nd-sel4-verified-configurations, 2009-klein-sel4-formal-verification, 2019-markettos-thunderclap-exploring-vulnerabilities, 2024-trail-leftoverlocals-listening-llm, 2025-zhao-verifying-device-drivers, 2016-heiser-l4-microkernels-lessons, 2017-fonseca-empirical-study-correctness, 2026-heiser-preventing-os-exploits, 2026-anthropic-rattle]
 short: User-mode programs that run the devices
 updated: 2026-12-20
 ---
@@ -44,6 +44,7 @@ In zOS drivers run in user mode, each with access only to its own device. Legacy
 
 ## Open
 
+- A verified language does not help here yet. [[rattle]] models no device memory, volatile accesses or interrupts in its intermediate code, and its x86 model has no device memory either ([[2026-anthropic-rattle]], `rattle/logic/semantics/README.md`, `x86-model/x86/README.md`). Our reading: drivers written in it could not be proved today, on any architecture.
 - No verified driver for a bus to motor controllers (serial, CAN, I²C) exists in the sources, though drivers on the motion path are where correctness matters most.
 - The verified driver's device model is translated from the manual by hand; specifications from the device's Verilog are work in progress ([[2026-tyler-smt-based-deductive]], §3.3.1). The September 2026 talk describes the workflow on an open RISC-V system on chip and lists a decompiler from Verilog as future work ([[2026-murphy-formalising-device-protocols]]). Our reading: it needs the device's Verilog, which the slides do not discuss and which a board such as the pib's Raspberry Pi does not offer in the sources here.
 - Microkit describes IO address spaces backed by an IOMMU or SMMU in general terms, and states the mapping explicitly only for x86 ([[nd-sel4-microkit-user-manual]]); no verified kernel configuration covers the IOMMU. Whether the pib's Raspberry Pi has an IOMMU at all is not answered by a source in the wiki.

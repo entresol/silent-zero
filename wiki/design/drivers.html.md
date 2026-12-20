@@ -1,8 +1,8 @@
 # Drivers
 
-> User-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits.
+> User-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits; Rattle models no device memory.
 
-Design · LLM reviewed · updated 2026-12-20 · 16 sources · https://silentzero.ooo/wiki/design/drivers.html
+Design · LLM reviewed · updated 2026-12-20 · 17 sources · https://silentzero.ooo/wiki/design/drivers.html
 
 In Silent Zero drivers run in user mode, each with access only to its own device. Legacy drivers, above all for graphics and AI accelerators, run in a Linux virtual machine on the agent's side. Where a device can write to memory directly and the IOMMU configuration is not proven, the driver joins the trusted base as *assumed* (paper, Section 3).
 
@@ -40,6 +40,7 @@ In Silent Zero drivers run in user mode, each with access only to its own device
 
 ## Open
 
+- A verified language does not help here yet. [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md) models no device memory, volatile accesses or interrupts in its intermediate code, and its x86 model has no device memory either ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md), `rattle/logic/semantics/README.md`, `x86-model/x86/README.md`). Our reading: drivers written in it could not be proved today, on any architecture.
 - No verified driver for a bus to motor controllers (serial, CAN, I²C) exists in the sources, though drivers on the motion path are where correctness matters most.
 - The verified driver's device model is translated from the manual by hand; specifications from the device's Verilog are work in progress ([SMT-based Deductive Verification of Device Drivers](https://silentzero.ooo/wiki/sources/2026-tyler-smt-based-deductive.html.md), §3.3.1). The September 2026 talk describes the workflow on an open RISC-V system on chip and lists a decompiler from Verilog as future work ([Formalising device protocols for sDDF driver verification](https://silentzero.ooo/wiki/sources/2026-murphy-formalising-device-protocols.html.md)). Our reading: it needs the device's Verilog, which the slides do not discuss and which a board such as the pib's Raspberry Pi does not offer in the sources here.
 - Microkit describes IO address spaces backed by an IOMMU or SMMU in general terms, and states the mapping explicitly only for x86 ([seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)); no verified kernel configuration covers the IOMMU. Whether the pib's Raspberry Pi has an IOMMU at all is not answered by a source in the wiki.
@@ -48,6 +49,7 @@ In Silent Zero drivers run in user mode, each with access only to its own device
 ## Sources
 
 - [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
 - [Booting Windows on an x86-64 seL4-based VMM](https://silentzero.ooo/wiki/sources/2026-nguyen-booting-windows-x86-64.html.md)
 - [Fast, Secure, Adaptable: LionsOS Design, Implementation and Performance](https://silentzero.ooo/wiki/sources/2025-heiser-fast-secure-adaptable.html.md)
 - [Formalising device protocols for sDDF driver verification](https://silentzero.ooo/wiki/sources/2026-murphy-formalising-device-protocols.html.md)
@@ -70,6 +72,7 @@ In Silent Zero drivers run in user mode, each with access only to its own device
 - [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
 - [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md)
 - [R2C2, checking C-to-Rust translations with proofs](https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html.md)

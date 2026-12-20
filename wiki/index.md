@@ -9,14 +9,14 @@ The catalogue of every page, with one line each. Read this first.
 
 ## zOS
 
-- [[kernel]] · seL4 with MCS as the zOS kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027. 26 sources.
+- [[kernel]] · seL4 with MCS as the zOS kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027; Rattle, a language proving to the binary, no rival yet. 27 sources.
 - [[static-system]] · one description, one image: what Microkit checks, what is not proved, and the run-time swap in LionsOS, the kernel underneath. 7 sources.
 - [[broker]] · the only component that hands out authority: capability patterns, CaMeL and FIDES, why model-based defences fail, three agent-OS designs for the same job, CaMeL between agents; nothing proven yet; the industry's agent sandboxes grant by resource; IntentCap and Agate are the nearest published neighbours; a budget for cumulative irreversible exposure. 35 sources.
 - [[real-time-loops]] · the loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, no proven bound yet. 21 sources.
 - [[safety-path]] · Simplex in zOS: the agent proposes, the loop disposes; tested, not proven; the paper's 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry; an interface standard states the same split. 30 sources.
 - [[root-of-trust]] · the firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all *assumed* in the paper's terms; AMD PSP through coreboot's documentation, Intel FSP binaries and ME, AMD's open library; the TCG's PC profile. 21 sources.
 - [[bootloader]] · where the zOS loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot's payloads, Heads and LinuxBoot; Asahi's loader, the TCG's PC profile. 25 sources.
-- [[drivers]] · user-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits. 16 sources.
+- [[drivers]] · user-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits; Rattle models no device memory. 17 sources.
 
 ## Not yet covered
 
@@ -24,7 +24,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 
 ## Systems
 
-- [[sel4]] · the verified microkernel zOS builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects. 23 sources.
+- [[sel4]] · the verified microkernel zOS builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects; Anthropic's cost figure. 24 sources.
 - [[microkit]] · the build system for static seL4 systems: protection domains, channels, budgets, one image; a third-party process-calculus model with deadlock-freedom and determinism proofs. 9 sources.
 - [[lionsos]] · static OS from small components on seL4 and Microkit; first driver verified; Summit 2026 talks on x86-64 VMs and driver specifications. 9 sources.
 - [[coreboot]] · open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot; Open Firmware and the TCG's PC profile. 13 sources.
@@ -42,7 +42,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[raspberry-pi]] · the pib's board: closed ROM and EEPROM boot, secure-boot key in OTP on the Pi 4, seL4 verified without MCS. 4 sources.
 - [[opentitan]] · open-source silicon root of trust, shipping in Chromebooks since March 2026. 5 sources.
 - [[agentos]] · seL4-based I/O platform for agents: device-owning domains, Linux and FreeBSD guests under QEMU; agent services not yet booted. 1 source.
-- [[verus]] · verifier for Rust code with SMT solving; case studies, and a kernel (Atmosphere); AutoVerus writes proofs for it. 4 sources.
+- [[verus]] · verifier for Rust code with SMT solving; case studies, and a kernel (Atmosphere); AutoVerus writes proofs for it; a Verus-proved Python interpreter by Claude; Rattle's debt to it; its soundness issues as AnTT counts them. 7 sources.
 - [[landlock]] · Linux sandbox a process applies to itself: filesystem, network, capability and namespace rules; part of the hardened-Linux route, and the base of OpenShell's filesystem layer. 4 sources.
 - [[preempt-rt]] · the Linux real-time configuration: preemptible kernel, threaded interrupts; no latency bound stated. 1 source.
 - [[elisa]] · the Linux Foundation's project for Linux in safety applications; NVIDIA joined as a premier member in February 2026; no certificate named. 1 source.
@@ -64,14 +64,17 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[intentcap]] · capability leases from task intent, checked outside the model (IntentCap), and a vision paper on the same idea. 2 sources.
 - [[mxc]] · Microsoft's policy-driven containment for agents on Windows, macOS and Linux, generally available as of 7 October 2026, with OpenShell integrated; no assurance claimed. 3 sources.
 - [[model-hardware-standard]] · the Model Hardware Standard (MHS): one driver interface through which agents discover and operate lab and factory devices; limits per device, enforcer not named; Arm's Device Connect inside; research preview, no specification yet. 4 sources.
+- [[rattle]] · Anthropic's Rust-like language whose contracts are proved down to x86-64 Linux executables: what is proved, trusted and assumed, known holes, preliminary benchmarks, where it comes from, what it could and cannot mean for zOS; research preview, not maintained. 8 sources.
+- [[antt]] · Anthropic's proof assistant in cubical type theory, written for and largely by agents: two kernels days old, an unpublished consistency proof, 591 known wrong yeses since August; Mathlib and a GRH proof translated. 3 sources.
+- [[rattle-x86-model]] · a formal model of x86 and Linux processes in Lean and AnTT; Linux boots on it; tested on server chips, not proved; no device memory. 3 sources.
 
 ## Concepts
 
 - [[risc-v]] · the open instruction set: what is open (the ISA) and what need not be (cores, chips, boards); privilege levels and the SBI. 12 sources.
 - [[iommu]] · the memory management unit for devices: what it limits, and the 2019 attacks that worked although it was on. 3 sources.
-- [[translation-validation]] · checking each result of a translator instead of proving it: loop bounds carried to the seL4 binary, credible compilation, Trivet, CompCert's validated register allocator. 6 sources.
+- [[translation-validation]] · checking each result of a translator instead of proving it: loop bounds carried to the seL4 binary, credible compilation, Trivet, CompCert's validated register allocator, checks inside Rattle's proved backend. 7 sources.
 - [[wcet-analysis]] · upper bounds on execution time, what they need, and where seL4 stands. 7 sources.
-- [[functional-correctness]] · what seL4's refinement proof gives, what it assumes, where it holds. 7 sources.
+- [[functional-correctness]] · what seL4's refinement proof gives, what it assumes, where it holds; proofs to the binary on a tested machine model; a proved parser whose grammar says other than meant. 9 sources.
 - [[object-capabilities]] · references that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model. 8 sources.
 - [[reference-monitor]] · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies; a verified HTTP gate on seL4. 7 sources.
 - [[byzantine-faults]] · a part that may fail in any way, lying included: what Lamport's article proves and why zOS does not answer with votes. 1 source.
@@ -82,10 +85,10 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[time-protection]] · closing timing channels between domains; prototypes on CVA6, proof for seL4 in progress. 5 sources.
 - [[simplex]] · a simple safe controller guarding an untrusted one; tested with learned controllers. 5 sources.
 - [[action-chunking]] · slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison, a split of slow meaning from fast actions; no bound on delay. 9 sources.
-- [[ai-vulnerability-discovery]] · AI models finding software flaws at scale: DARPA's challenge and Anthropic's figures, the bottleneck moving to patching. 3 sources.
+- [[ai-vulnerability-discovery]] · AI models finding software flaws at scale: DARPA's challenge and Anthropic's figures, the bottleneck moving to patching; bugs found by proof attempts. 4 sources.
 - [[information-flow-control]] · labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS; SPA and GAAP across tasks. 12 sources.
-- [[proof-automation]] · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs; CompCert's port to Lean. 19 sources.
-- [[memory-safe-code]] · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base. 4 sources.
+- [[proof-automation]] · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs; CompCert's port to Lean; proofs at industrial scale in late 2026: Anthropic's binary-level proofs, AlphaProof Code, the Lean RH check, Rattle, and statements that said other than meant. 26 sources.
+- [[memory-safe-code]] · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; Rattle's proved memory safety for a Rust dialect; the hardening rival to a verified base. 5 sources.
 - [[mixed-criticality]] · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.
 - [[model-context-protocol]] · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025; one of three paths into the Model Hardware Standard. 10 sources.
 - [[agent-operating-systems]] · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed. 25 sources.
@@ -313,3 +316,9 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2026-chaklosh-agents-model-attacker]] · CaMeL, Progent, ROPE and FORGE against the agent's own model: none both useful and safe; denials as an audit trigger miss 40 per cent once the model knows, a weak trusted monitor 2 per cent; shell and infrastructure-as-code tasks. test, full text.
 - [[nd-sel4-news-proofs-robust]] · seL4 news, 18 December 2026: the project's account of a blog post on its proofs, a vacuous top-level theorem statement fixed, a proof of non-vacuity under way. report, full text.
 - [[2026-heiser-preventing-os-exploits]] · journal article on obtaining provably correct device specifications from open hardware, to enable driver proofs. design, abstract only.
+- [[2026-anthropic-llms-formal-verification]] · Anthropic's Frontier Red Team with Theorem, October 2026: Claude-written Rocq proofs that 239 OSS-Fuzz entry points never crash, on RISC-V binaries; Linux zlib proved on x86 with generated semantics. progress, post only.
+- [[2026-deepmind-alphaproof-code]] · Google DeepMind, November 2026: agents wrote over six million lines of Lean on Signal's protocol code, specifications reviewed by people. report, post only.
+- [[2026-lean-fro-riemann-hypothesis]] · Lean FRO and Mathlib Initiative certify a 17-million-line Lean proof of RH by several checkers, two proved sound. report, full text.
+- [[2026-anthropic-rattle]] · Anthropic's Rattle repository, December 2026: the language, AnTT and the x86 model, their guarantees, trusted bases and known holes; research preview, not security audited. progress, key documents at one commit.
+- [[2026-hn-anthropic-rattle-language]] · the main Hacker News thread on Rattle: the developers' answers and the critiques raised. report, in part.
+- [[2026-valauskas-bugs-verified-parser]] · three programs Rattle's parser, proved against its grammar, wrongly rejects; in the author's view the grammar is not what was meant. test, full text.

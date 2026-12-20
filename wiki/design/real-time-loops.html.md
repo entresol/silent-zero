@@ -93,6 +93,7 @@ Two barrier filters give per-step costs. AEGIS's constraint layer took 0.356 ms 
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [TypeGo](https://silentzero.ooo/wiki/systems/typego.html.md)

@@ -6,6 +6,10 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-20 · Site
 
+Wiki: Anthropic's Rattle and the year of machine-written proofs. Six sources worked in: the Rattle repository (a Rust-like language whose contracts are proved down to x86-64 Linux executables, with the proof assistant AnTT and a formal model of x86 and Linux; a research preview, not maintained and not security audited), Anthropic's October post on Claude-written proofs about compiled binaries, Google DeepMind's AlphaProof Code, the Lean FRO's statement on the Lean proof of the Riemann Hypothesis, an outside author's three bugs in Rattle's proved parser, and the main Hacker News thread for the developers' answers. Created: six source pages and three system pages, on Rattle, AnTT and the x86 model, with what is proved, tested, trusted and assumed, where Rattle comes from, and what it could and cannot mean for zOS today. Changed in substance: the pages on proof automation, functional correctness, memory-safe code, translation validation, Verus, seL4, AI vulnerability discovery, the kernel and drivers; no design page changes state. New lexicon terms: Rattle, AnTT, Rattle's x86 model.
+
+## 2026-12-20 · Site
+
 Wiki: three sources worked in. Chaklosh et al., a preprint that tests four defences for agents (CaMeL, Progent, ROPE, FORGE) against the agent's own model and finds none both useful and safe on shell and infrastructure-as-code tasks; the seL4 project's news item of 18 December on its proofs, which reports a vacuous top-level theorem statement, fixed, and a proof of non-vacuity under way; and an article by Heiser et al. on obtaining device specifications from open hardware, read from its abstract. Created: three source pages. Changed in substance: the pages on prompt injection, functional correctness, seL4 and drivers. No new lexicon terms.
 
 ## 2026-12-18 · Site
