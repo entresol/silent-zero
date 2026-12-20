@@ -67,3 +67,4 @@ A careful reader adds the following (inference).
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md)
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [prompt-injection defences against the agent's own model](https://silentzero.ooo/wiki/sources/2026-chaklosh-agents-model-attacker.html.md)

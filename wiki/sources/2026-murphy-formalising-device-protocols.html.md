@@ -43,5 +43,6 @@ A talk on work in progress: a device-model workflow in HOL4 and an annotation sc
 - [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md)
 - [CVA6](https://silentzero.ooo/wiki/systems/cva6.html.md)
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md)
+- [provably correct device specifications from open hardware](https://silentzero.ooo/wiki/sources/2026-heiser-preventing-os-exploits.html.md)
 - [SMT-based Deductive Verification of Device Drivers](https://silentzero.ooo/wiki/sources/2026-tyler-smt-based-deductive.html.md)
 - [The seL4 Device Driver Framework](https://silentzero.ooo/wiki/sources/2022-parker-sel4-device-driver.html.md)

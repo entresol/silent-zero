@@ -1,9 +1,9 @@
 ---
 type: system
 status: reviewed
-sources: [2009-klein-sel4-formal-verification, 2018-klein-formally-verified-software, nd-sel4-verified-configurations, 2026-sel4-functional-correctness-proof, 2026-heiser-mcs-safety-os, 2026-trustworthy-guaranteeing-timeliness-mcs, nd-trustworthy-wcet-worst-case, 2026-sillitoe-resurrecting-sel4-wcet, 2026-sel4-release-17, 2026-he-neuro-symbolic-proof, 2022-google-announcing-kataos-sparrow, nd-trustworthy-proof-statistics, 2026-proofcraft-sel4-security-proofs, 2026-heiser-sel4-operating-systems, 2026-heiser-trustworthy-systems-update, 2026-sison-two-interfaces-sel4, nd-sel4-proofs-certification, 2026-sel4-sel4-16-0, 2016-heiser-l4-microkernels-lessons, 2026-lu-capbuddy-efficient-physical, nd-apple-xnu-kernel-source, 2024-studer-securing-ros-sel4]
+sources: [2009-klein-sel4-formal-verification, 2018-klein-formally-verified-software, nd-sel4-verified-configurations, 2026-sel4-functional-correctness-proof, 2026-heiser-mcs-safety-os, 2026-trustworthy-guaranteeing-timeliness-mcs, nd-trustworthy-wcet-worst-case, 2026-sillitoe-resurrecting-sel4-wcet, 2026-sel4-release-17, 2026-he-neuro-symbolic-proof, 2022-google-announcing-kataos-sparrow, nd-trustworthy-proof-statistics, 2026-proofcraft-sel4-security-proofs, 2026-heiser-sel4-operating-systems, 2026-heiser-trustworthy-systems-update, 2026-sison-two-interfaces-sel4, nd-sel4-proofs-certification, 2026-sel4-sel4-16-0, 2016-heiser-l4-microkernels-lessons, 2026-lu-capbuddy-efficient-physical, nd-apple-xnu-kernel-source, 2024-studer-securing-ros-sel4, nd-sel4-news-proofs-robust]
 glossary: seL4
-updated: 2026-12-11
+updated: 2026-12-20
 ---
 
 # seL4
@@ -31,6 +31,8 @@ Apple's XNU, according to its README, combines the Mach kernel with FreeBSD comp
 An overview by Heiser (published 30 April, current version 26 June 2026) says the MCS time mechanisms were then outside the proofs, with verification expected in 2027; its version date is three days before the announcement of 29 June 2026 above ([[2026-heiser-sel4-operating-systems]]). The documentation page's RISC-V section still called the MCS verification ongoing on 23 October 2026 ([[nd-sel4-verified-configurations]]).
 
 The verification of Microkit's main handler loop by Paturel et al. assumes Hoare triples about seL4 system calls that have not been proved; proving them, including blocking Recv, is ongoing at UNSW ([[2026-sison-two-interfaces-sel4]], §2). See [[microkit]].
+
+On 18 December 2026 the project published a news item on its proofs, in answer to a blog post that reported problems in them found with language models. It says the validity of the proofs is unaffected, that one issue, a vacuous top-level theorem statement, was fixed without effect on them, and that the team is proving that vacuity cannot occur ([[nd-sel4-news-proofs-robust]]; the project's own account, the blog post not seen).
 
 ## Releases in 2026
 

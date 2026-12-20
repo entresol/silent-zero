@@ -1,9 +1,9 @@
 ---
 type: design
 status: reviewed
-sources: [2025-heiser-fast-secure-adaptable, 2022-parker-sel4-device-driver, 2026-tyler-smt-based-deductive, 2026-murphy-formalising-device-protocols, 2026-nguyen-booting-windows-x86-64, 2026-trustworthy-lionsos, 2026-heiser-mcs-safety-os, nd-sel4-microkit-user-manual, nd-sel4-verified-configurations, 2009-klein-sel4-formal-verification, 2019-markettos-thunderclap-exploring-vulnerabilities, 2024-trail-leftoverlocals-listening-llm, 2025-zhao-verifying-device-drivers, 2016-heiser-l4-microkernels-lessons, 2017-fonseca-empirical-study-correctness]
+sources: [2025-heiser-fast-secure-adaptable, 2022-parker-sel4-device-driver, 2026-tyler-smt-based-deductive, 2026-murphy-formalising-device-protocols, 2026-nguyen-booting-windows-x86-64, 2026-trustworthy-lionsos, 2026-heiser-mcs-safety-os, nd-sel4-microkit-user-manual, nd-sel4-verified-configurations, 2009-klein-sel4-formal-verification, 2019-markettos-thunderclap-exploring-vulnerabilities, 2024-trail-leftoverlocals-listening-llm, 2025-zhao-verifying-device-drivers, 2016-heiser-l4-microkernels-lessons, 2017-fonseca-empirical-study-correctness, 2026-heiser-preventing-os-exploits]
 short: User-mode programs that run the devices
-updated: 2026-12-04
+updated: 2026-12-20
 ---
 
 # Drivers
@@ -25,7 +25,7 @@ In zOS drivers run in user mode, each with access only to its own device. Legacy
 | Performance comparable to or better than Linux | measured for networking and SD storage on Arm and x86, plotted figures, no worst case | measurement, by the system's authors | [[2025-heiser-fast-secure-adaptable]], [[2022-parker-sel4-device-driver]], [[2026-heiser-mcs-safety-os]] |
 | A Pancake version of a LionsOS Ethernet driver, and the queue library, follow the device and OS protocols, move buffers correctly and meet a completion condition | proven, 2026 | SMT-based proof; trusted: the transpiler, the Viper backend and solver, a hand-written weak-memory encoding, a device model taken from the manual; the OS side is assumed to keep its queue contracts | [[2026-tyler-smt-based-deductive]]; the language, compiler and an earlier Ethernet driver proof (2025): [[2025-zhao-verifying-device-drivers]] |
 | Other LionsOS drivers verified | under way | none yet | [[2026-trustworthy-lionsos]] |
-| Device models derived from a device's Verilog, as the specification a driver is verified against | first steps, September 2026: a HOL4 workflow and an annotation scheme, the specification format shown on OpenTitan's I²C controller; on the slides only address-decoding logic is marked verified | slides of a talk, no figures | [[2026-murphy-formalising-device-protocols]] |
+| Device models derived from a device's Verilog, as the specification a driver is verified against | first steps, September 2026: a HOL4 workflow and an annotation scheme, the specification format shown on OpenTitan's I²C controller; on the slides only address-decoding logic is marked verified; a December 2026 journal article by the same group presents an approach to obtain a provably correct device specification from open hardware, known here from its abstract, which says proofs of driver correctness would follow later | slides of a talk, no figures; an abstract | [[2026-murphy-formalising-device-protocols]], [[2026-heiser-preventing-os-exploits]] |
 | Unmodified Linux drivers in a driver VM | available in LionsOS; drivers shown: GPU framebuffer, Ethernet, SD block, sound on one Arm board; a few weeks per device class | design and use | [[2025-heiser-fast-secure-adaptable]], [[2026-heiser-mcs-safety-os]] |
 | The VM machinery on x86-64 | libvmm boots an unmodified Windows 11 and Linux guests, through UEFI firmware, with sDDF drivers; no isolation claim | a talk with a live demonstration | [[2026-nguyen-booting-windows-x86-64]] |
 | Each driver sees only its own device | a configuration choice in Microkit; only interrupts are exclusive to one PD | design | [[nd-sel4-microkit-user-manual]] |
