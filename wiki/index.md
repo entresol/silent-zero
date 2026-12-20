@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-12-17
+updated: 2026-12-20
 ---
 
 # zOS wiki
@@ -16,7 +16,7 @@ The catalogue of every page, with one line each. Read this first.
 - [[safety-path]] · Simplex in zOS: the agent proposes, the loop disposes; tested, not proven; the paper's 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry; an interface standard states the same split. 30 sources.
 - [[root-of-trust]] · the firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all *assumed* in the paper's terms; AMD PSP through coreboot's documentation, Intel FSP binaries and ME, AMD's open library; the TCG's PC profile. 21 sources.
 - [[bootloader]] · where the zOS loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot's payloads, Heads and LinuxBoot; Asahi's loader, the TCG's PC profile. 25 sources.
-- [[drivers]] · user-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits. 15 sources.
+- [[drivers]] · user-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits. 16 sources.
 
 ## Not yet covered
 
@@ -24,7 +24,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 
 ## Systems
 
-- [[sel4]] · the verified microkernel zOS builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects. 22 sources.
+- [[sel4]] · the verified microkernel zOS builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects. 23 sources.
 - [[microkit]] · the build system for static seL4 systems: protection domains, channels, budgets, one image; a third-party process-calculus model with deadlock-freedom and determinism proofs. 9 sources.
 - [[lionsos]] · static OS from small components on seL4 and Microkit; first driver verified; Summit 2026 talks on x86-64 VMs and driver specifications. 9 sources.
 - [[coreboot]] · open firmware in stages with a fixed payload; verified and measured boot; closed vendor parts on x86, its payloads, Heads, LinuxBoot and oreboot; Open Firmware and the TCG's PC profile. 13 sources.
@@ -71,12 +71,12 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[iommu]] · the memory management unit for devices: what it limits, and the 2019 attacks that worked although it was on. 3 sources.
 - [[translation-validation]] · checking each result of a translator instead of proving it: loop bounds carried to the seL4 binary, credible compilation, Trivet, CompCert's validated register allocator. 6 sources.
 - [[wcet-analysis]] · upper bounds on execution time, what they need, and where seL4 stands. 7 sources.
-- [[functional-correctness]] · what seL4's refinement proof gives, what it assumes, where it holds. 6 sources.
+- [[functional-correctness]] · what seL4's refinement proof gives, what it assumes, where it holds. 7 sources.
 - [[object-capabilities]] · references that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model. 8 sources.
 - [[reference-monitor]] · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies; a verified HTTP gate on seL4. 7 sources.
 - [[byzantine-faults]] · a part that may fail in any way, lying included: what Lamport's article proves and why zOS does not answer with votes. 1 source.
 - [[confused-deputy]] · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources.
-- [[prompt-injection]] · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback; a kernel-enforced limit on AgentDojo, 48 to 7 per cent. 21 sources.
+- [[prompt-injection]] · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback; the defences tested against the agent's own model; a kernel-enforced limit on AgentDojo, 48 to 7 per cent. 22 sources.
 - [[verified-boot]] · each stage checks the next against a key the attacker cannot change; proofs about boot code so far. 6 sources.
 - [[measured-boot]] · each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG's PC layout. 5 sources.
 - [[time-protection]] · closing timing channels between domains; prototypes on CVA6, proof for seL4 in progress. 5 sources.
@@ -310,3 +310,6 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2026-anthropic-advancing-model-hardware]] · Arm joins MHS as co-developer: fleets of devices for "authorized agents", MHS on a sensor's microcontroller, vendor plans. report, full text.
 - [[2026-arm-anthropic-join-forces]] · Arm's side: owners decide what agents may request, "devices enforce their own safety limits"; Device Connect contributed; more in the first half of 2027. report, full text.
 - [[nd-arm-device-connect]] · Device Connect, Arm's open-source framework in MHS: per-device and per-function ACLs, opt-in, applied to discovery, keyed to an id the caller supplies; an approval flag not acted on in the code read. design, partial reading.
+- [[2026-chaklosh-agents-model-attacker]] · CaMeL, Progent, ROPE and FORGE against the agent's own model: none both useful and safe; denials as an audit trigger miss 40 per cent once the model knows, a weak trusted monitor 2 per cent; shell and infrastructure-as-code tasks. test, full text.
+- [[nd-sel4-news-proofs-robust]] · seL4 news, 18 December 2026: the project's account of a blog post on its proofs, a vacuous top-level theorem statement fixed, a proof of non-vacuity under way. report, full text.
+- [[2026-heiser-preventing-os-exploits]] · journal article on obtaining provably correct device specifications from open hardware, to enable driver proofs. design, abstract only.

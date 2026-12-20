@@ -379,3 +379,7 @@ The wiki had no way in by name: no search, its lists in the order the pages were
 ## [2026-12-18] ingest | 2026-goo-resource-not-list
 
 Source added to the pool today (found by the arXiv sweep), daily run. The limit held the backlog back: six open needs-decision issues. Created: one source page. Changed: [[agent-operating-systems]] (a bullet on the criterion of the review load placed on a person). [[broker]] is not changed: the page is at the 20 KB limit. No question for the team.
+
+## [2026-12-20] ingest | 2026-chaklosh-agents-model-attacker, nd-sel4-news-proofs-robust, 2026-heiser-preventing-os-exploits
+
+Sources added to the pool today (from the search on defences for agents, the seL4 news page and the Trustworthy Systems publication list), daily run. The limit held the backlog back: six open needs-decision issues. Created: three source pages. Changed: [[prompt-injection]] (a paragraph on defences tested against the agent's own model), [[functional-correctness]] (a bullet on the statement of the top-level theorem), [[sel4]] (a paragraph on the 18 December news item) and [[drivers]] (the device-specification row). The seL4 item is the project's own account and the blog post it answers was not found, so the pages attribute it and say the fix was not seen. The article by Heiser et al. is read from its abstract only.

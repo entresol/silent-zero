@@ -1,9 +1,9 @@
 ---
 type: concept
 status: reviewed
-sources: [2009-klein-sel4-formal-verification, 2018-klein-formally-verified-software, nd-sel4-verified-configurations, 2026-sel4-functional-correctness-proof, 2026-sison-two-interfaces-sel4, 2017-fonseca-empirical-study-correctness]
+sources: [2009-klein-sel4-formal-verification, 2018-klein-formally-verified-software, nd-sel4-verified-configurations, 2026-sel4-functional-correctness-proof, 2026-sison-two-interfaces-sel4, 2017-fonseca-empirical-study-correctness, nd-sel4-news-proofs-robust]
 glossary: Functional correctness
-updated: 2026-12-04
+updated: 2026-12-20
 ---
 
 # Functional correctness
@@ -18,6 +18,7 @@ A program is functionally correct when every behaviour of its implementation is 
 - It is the base for security proofs. Properties proved as Hoare triples about the abstract specification carry over to the code through refinement, though "not all security properties can be" stated that way ([[2009-klein-sel4-formal-verification]], §2.3). Integrity and intransitive non-interference have been proved for seL4 ([[2018-klein-formally-verified-software]], §3.2); how confidentiality reaches the code is not explained in the wiki's sources.
 - It has not been proved that seL4's abstract specification meets the Hoare triples that the English descriptions of system calls in the reference manual imply. The group works on it; Recv, including its blocking case with Signal, is the worked example, the work is to extend to more system calls, initially those the Microkit libraries use, and the proofs are described as almost complete for some motivating cases ([[2026-sison-two-interfaces-sel4]], §2).
 - In a 2017 study of three verified distributed systems, most bugs lay at the seams: 11 of 16 lay in the shim between verified and unverified code and two in the specifications; no protocol bugs were found in them. Distributed systems, not kernels, and known here only through a blog summary of the paper ([[2017-fonseca-empirical-study-correctness]]).
+- Our reading: the statement of the top-level theorem has to say something too. On 18 December 2026 the seL4 project reported, in answer to a blog post it does not name, that a theorem statement was vacuous, which it fixed without effect on the proofs' validity, and that it is now proving that vacuity cannot occur; this is the project's own account and the wiki has not seen the fix ([[nd-sel4-news-proofs-robust]]).
 
 ## State for seL4, October 2026
 
