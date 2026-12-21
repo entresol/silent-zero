@@ -183,11 +183,16 @@ sheets_js = (Path(__file__).resolve().parent / "sheets.js").read_text(encoding="
 az = lexicon.az_bar(lexicon.collect(_top)[0], "lexicon/")
 iv = hashlib.sha256(b"".join((_top / f).read_bytes() for f in ("favicon.ico", "assets/favicon.svg", "assets/apple-touch-icon.png"))).hexdigest()[:8]
 css = "\n".join(l for l in css.splitlines() if "SPDX-License-Identifier" not in l) + "\n"
-# structured data for search engines and assistants: what the site is and what the paper is; no names, as the page has none
+# structured data for search engines and assistants: what the site is, what the paper is and who publishes both;
+# no personal names, as the page has none: the publisher is the account the repository belongs to
 SITE = "https://silentzero.ooo"
+PUBLISHER = {"@type": "Organization", "@id": SITE + "/#publisher", "name": "entresol", "url": "https://github.com/entresol"}
 jsonld = json.dumps({"@context": "https://schema.org", "@graph": [
-    {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Silent Zero OS", "inLanguage": "en"},
+    {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Silent Zero OS", "inLanguage": "en",
+     "publisher": {"@id": PUBLISHER["@id"]}},
+    PUBLISHER,
     {"@type": "TechArticle", "@id": SITE + "/#paper", "isPartOf": {"@id": SITE + "/#site"}, "url": SITE + "/",
+     "author": {"@id": PUBLISHER["@id"]}, "publisher": {"@id": PUBLISHER["@id"]},
      "headline": "Silent Zero OS \u2013 a working paper", "version": "v" + CURRENT_VERSION.split("-v")[-1],
      "datePublished": CURRENT_VERSION[:10], "inLanguage": "en", "license": "https://creativecommons.org/licenses/by/4.0/",
      "description": "A bootloader, a formally verified microkernel and the bare minimum to run AI safely and in real time, built entirely from existing open source.",
