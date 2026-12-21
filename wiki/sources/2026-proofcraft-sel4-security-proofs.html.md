@@ -2,7 +2,7 @@
 
 > SeL4 news item, 24 August 2026: the confidentiality proof on AArch64 is finished, isolation complete under listed assumptions. report, full text.
 
-Source · seL4 Foundation 2026 · LLM reviewed · updated 2026-11-05 · https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html
+Source · seL4 Foundation 2026 · LLM reviewed · updated 2026-12-20 · https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html
 
 A news item on sel4.systems, dated 24 August 2026, titled "seL4 security proofs now complete on AArch64". Read on the [news page for 2026](https://sel4.systems/news/2026.html), saved on 5 November 2026. The item links to a Proofcraft announcement of 21 August 2026 that we could not open from the research environment, so this page rests on the news item alone.
 
@@ -24,6 +24,7 @@ A careful reader adds:
 - **Storage channels, not timing.** The item does not mention timing channels. The earlier proofs concern storage channels only ([seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)). Timing is the subject of [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md).
 - **Assumptions by link.** What the proof assumes is on a separate page, not in the item. The assumptions page was not read for this entry.
 - **Non-interference** is not named in the item.
+- **Later work on the statements.** On 4 November 2026 an l4v commit changed the top-level confidentiality locales: they had fixed a single initial state, "resulting in weaker properties than intended", and now use a set of initial states ([l4v 85d8ebdc57](https://github.com/seL4/l4v/commit/85d8ebdc57)). The commit does not say which architectures or which announced results it concerns. In December 2026 the information-flow theorems had not yet been proved non-vacuous; the seL4 side says they will be ([making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)).
 
 ## Against the wiki
 
@@ -35,6 +36,7 @@ A careful reader adds:
 
 ## Sources
 
+- [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
 - [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)
 
 ## Related pages

@@ -357,7 +357,7 @@ Source: https://silentzero.ooo/wiki/
 
 > What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed.
 
-This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 218 sources, 24 concepts, 40 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
+This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 220 sources, 24 concepts, 40 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
 
 ## How this wiki is made
 
@@ -372,7 +372,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 
 ## Design
 
-- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md) · seL4 with MCS as the Silent Zero kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027. 26 sources.
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md) · seL4 with MCS as the Silent Zero kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027; which theorems have a non-vacuity proof. 28 sources.
 - [The static system](https://silentzero.ooo/wiki/design/static-system.html.md) · one description, one image: what Microkit checks, what is not proved, and the run-time swap in LionsOS, the kernel underneath. 7 sources.
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md) · the only component that hands out authority: capability patterns, CaMeL and FIDES, why model-based defences fail, three agent-OS designs for the same job, CaMeL between agents; nothing proven yet; the industry's agent sandboxes grant by resource; IntentCap and Agate are the nearest published neighbours; a budget for cumulative irreversible exposure. 35 sources.
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md) · the loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, no proven bound yet. 21 sources.
@@ -417,7 +417,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md) · commercial microkernel RTOS, the safety side of Halos on IGX Thor; leader in an analyst's ranking for robot safety. 3 sources.
 - [Raspberry Pi](https://silentzero.ooo/wiki/systems/raspberry-pi.html.md) · the pib's board: closed ROM and EEPROM boot, secure-boot key in OTP on the Pi 4, seL4 verified without MCS. 4 sources.
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md) · ROS and ROS 2: an SDK and middleware on a host OS, not an operating system; downloads, ecosystem, governance since the sale of the OSRF's for-profit arm, its executor's timing, broken SROS2, a certified fork of 24 packages, partial ports to seL4, LLM agents acting through it. 12 sources.
-- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) · the verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects. 23 sources.
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) · the verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects; the vacuous invariant of 2014 to 2026 and its fix. 25 sources.
 - [SiFive and the HiFive boards](https://silentzero.ooo/wiki/systems/sifive-hifive.html.md) · SiFive and its boards: the discontinued HiFive Unleashed with seL4's MCS proof, the HiFive Premier P550 one can buy. 5 sources.
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md) · vision of an OS that verifies AI-written logic before its intents run, above a verified kernel; no implementation reported. 1 source.
 - [Trusted Firmware-A](https://silentzero.ooo/wiki/systems/tf-a.html.md) · Arm's reference firmware; BL31 stays resident at EL3 below the kernel. 2 sources.
@@ -432,7 +432,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md) · a part that may fail in any way, lying included: what Lamport's article proves and why Silent Zero does not answer with votes. 1 source.
 - [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md) · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources.
 - [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md) · a filter that keeps a robot's commanded motion inside a safe set; five VLA filters and a monitor of the certificate, guarantees conditional on perception or on modelled geometry. 7 sources.
-- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md) · what seL4's refinement proof gives, what it assumes, where it holds. 7 sources.
+- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md) · what seL4's refinement proof gives, what it assumes, where it holds; why a theorem needs a witness. 9 sources.
 - [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md) · labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS; SPA and GAAP across tasks. 12 sources.
 - [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md) · the memory management unit for devices: what it limits, and the 2019 attacks that worked although it was on. 3 sources.
 - [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md) · each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG's PC layout. 5 sources.
@@ -441,7 +441,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md) · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025; one of three paths into the Model Hardware Standard. 10 sources.
 - [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md) · references that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model. 8 sources.
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md) · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback; the defences tested against the agent's own model; a kernel-enforced limit on AgentDojo, 48 to 7 per cent. 22 sources.
-- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs; CompCert's port to Lean. 19 sources.
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs; CompCert's port to Lean; the statement as the weak point once proofs are cheap. 22 sources.
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md) · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies; a verified HTTP gate on seL4. 7 sources.
 - [RISC-V](https://silentzero.ooo/wiki/concepts/risc-v.html.md) · the open instruction set: what is open (the ISA) and what need not be (cores, chips, boards); privilege levels and the SBI. 12 sources.
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md) · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA's aim for Linux; EU Machinery Regulation on learned safety functions; the 2025 revision of ISO 10218. 8 sources.
@@ -547,6 +547,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [provably correct device specifications from open hardware](https://silentzero.ooo/wiki/sources/2026-heiser-preventing-os-exploits.html.md) (Heiser et al. 2026) · journal article on obtaining provably correct device specifications from open hardware, to enable driver proofs. design, abstract only.
 - [seL4 for reliability](https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html.md) (Heiser 2026) · seL4 for reliability engineers: proof scope (single-core, MCS and Arm64 confidentiality pending in spring 2026), cost, LionsOS driver sizes. survey, full.
 - [Trustworthy Systems R&D update](https://silentzero.ooo/wiki/sources/2026-heiser-trustworthy-systems-update.html.md) (Heiser 2026) · seL4 Summit 2026 slides: WCET revival scales (cache analysis from infeasible to about an hour), Microkit runs x86-64 UEFI, SMP against multikernel benchmarks. progress, partly read.
+- [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md) (Horowitz and Dodds 2026) · three specification bugs in seL4, found with AI coding agents: an x86-64 interrupt bug passed through an assumed machine operation, page-table invariants that ruled out the boot state, and an invariant no state satisfied since 2014; all fixed by December 2026. report, full text.
 - [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md) (Huang 2026) · AaOS: an agent as an untrusted ring-3 program on Linux, effects mediated at the process boundary and irreversible ones held until commit; five invariants proved on a model; the authors' attacks 25 of 50 to 0 with one model. test, partly read.
 - [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md) (Huang et al. 2026) · seven MCP clients against poisoned tool descriptions: one failed all four attacks, the rest relied largely on the model's refusal. test, full text.
 - [agentOS, an operating system for agents on seL4](https://silentzero.ooo/wiki/sources/2026-hubbard-agentos-operating-system.html.md) (Hubbard 2026) · agentOS README: guests under QEMU proven by test, agent services not in the image. report, README as saved.
@@ -555,6 +556,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [FutureRTC](https://silentzero.ooo/wiki/sources/2026-jiang-futurertc-real-time.html.md) (Jiang et al. 2026) · FutureRTC: an adapter that predicts the inputs of the next action chunk to tolerate inference delay; preprint. measurement, full text.
 - [Quine](https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html.md) (Ke 2026) · Quine: an agent as a POSIX process, renewed by exec; isolation inherited from the kernel, no capability model. design, full text.
 - [R2C2, checking C-to-Rust translations with proofs](https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html.md) (Kim, Ryu and Hong 2026) · R2C2: agent-built Rocq proofs that Rust translations of 519 small C programs keep the C behaviour; 486 proved, 3 genuine errors, 23 false alarms from undefined behaviour. measurement, partly read.
+- [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md) (Klein 2026) · how the seL4 proofs are to become safe for untrusted proof authors: no axiomatization, non-vacuity proved for functional correctness, the security theorems and the machine-op assumptions still to come. progress, full text.
 - [CHERI standardisation status](https://silentzero.ooo/wiki/sources/2026-kurd-cheri-standardisation-status.html.md) (Kurd 2026) · Kurd, April 2026: CHERI for RISC-V in architecture review before its freeze; ratification intended for Q2, thought more likely Q3, on a slide marked out of date. progress, slides, full text.
 - [Formal methods as the harness for AIOS (SpecOS)](https://silentzero.ooo/wiki/sources/2026-li-formal-methods-harness.html.md) (Li et al. 2026) · SpecOS: relational state, lambdas, intents held back until a two-phase check passes. design, full text.
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md) (Li et al. 2026) · PACE: tool calls checked against a capability compiled from the authenticated request; 0 of 30 out-of-authority goals succeeded in a reduced adaptive search; premises unproved. test, full text.
@@ -657,7 +659,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Raspberry Pi documentation: boot](https://silentzero.ooo/wiki/sources/nd-raspberrypi-boot.html.md) · ROM and EEPROM bootloader on Pi 4 and 5; secure-boot key hash in the Pi 4's OTP. report, boot chapters.
 - [RISC-V International: About](https://silentzero.ooo/wiki/sources/nd-riscv-international-about.html.md) · who keeps the RISC-V standard: a Swiss non-profit; royalty-free ISA, no implementations. report, full text.
 - [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md) · Microkit 2.3.0: the static model, its rules for real time, build-time checks, what is not enforced. report, main chapters (board notes and API skimmed).
-- ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md) (seL4 news, 18 December 2026) · seL4 news, 18 December 2026: the project's account of a blog post on its proofs, a vacuous top-level theorem statement fixed, a proof of non-vacuity under way. report, full text.
+- ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md) (seL4 news, 18 December 2026) · seL4 news, 18 December 2026: the project's answer to the blog post by Horowitz and Dodds; proofs unaffected, a vacuous top-level theorem statement fixed, a proof of non-vacuity under way. report, full text.
 - [seL4 Foundation: seL4 proofs and certification](https://silentzero.ooo/wiki/sources/nd-sel4-proofs-certification.html.md) · the seL4 Foundation on proof and certification: beyond EAL 7 and ASIL-D evidence by its reading, no certificate named, Isabelle/HOL not yet DO-178C qualified. position, full text.
 - [seL4 Foundation: Development roadmap](https://silentzero.ooo/wiki/sources/nd-sel4-sel4-roadmap.html.md) · the seL4 roadmap: MCS C-level proof done on RISC-V, AArch64 Q3 2027; multikernel proofs Q3 2028. report, full text.
 - [seL4 Foundation: Supported platforms](https://silentzero.ooo/wiki/sources/nd-sel4-supported-platforms.html.md) · the boards seL4 runs on; boot chain of the P550. report, RISC-V and board pages.
@@ -1265,6 +1267,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [LeftoverLocals](https://silentzero.ooo/wiki/sources/2024-trail-leftoverlocals-listening-llm.html.md)
 - [Linux kernel documentation: Landlock](https://silentzero.ooo/wiki/sources/nd-linux-landlock-unprivileged-access.html.md)
 - [machine-generated proofs for a verified compiler](https://silentzero.ooo/wiki/sources/2026-paraskevopoulou-machine-generated-machine.html.md)
+- [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
 - [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md)
 - [multi-link safety filtering for VLA policies](https://silentzero.ooo/wiki/sources/2026-agarwal-multi-link-safety.html.md)
 - [prompt-injection defences against the agent's own model](https://silentzero.ooo/wiki/sources/2026-chaklosh-agents-model-attacker.html.md)
@@ -1287,9 +1290,9 @@ Source: https://silentzero.ooo/wiki/design/kernel.html
 
 # The kernel
 
-> SeL4 with MCS as the Silent Zero kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027.
+> SeL4 with MCS as the Silent Zero kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027; which theorems have a non-vacuity proof.
 
-Design · LLM reviewed · updated 2026-12-05 · 26 sources · https://silentzero.ooo/wiki/design/kernel.html
+Design · LLM reviewed · updated 2026-12-20 · 28 sources · https://silentzero.ooo/wiki/design/kernel.html
 
 In Silent Zero the kernel is [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) with its mixed-criticality extensions. It isolates components, moves messages between them and hands out processor time, and it is the only code at its privilege level (paper, Section 3).
 
@@ -1346,6 +1349,7 @@ No current seL4 has a WCET bound on a 64-bit core. Budgets keep an agent from ta
 - **Kernel loops without a static bound.** Capability lookups, message cancellation and the MCS scheduling queues walk structures sized at run time, and system design has to bound them ([Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md), §5.1). The project plans WCET per kernel operation, so that a system that never destroys objects after boot gets a lower bound ([Trustworthy Systems: Guaranteeing timeliness of MCS on seL4](https://silentzero.ooo/wiki/sources/2026-trustworthy-guaranteeing-timeliness-mcs.html.md)). Our reading: a static system fixes object counts and rights at build time, which should help with both. It is open whether that yields the bounds the analysis needs.
 - On AArch64 the sources differ on confidentiality. The verified-configurations page and the seL4 news item of 24 August 2026 say it is proven; `CAVEATS.md` of seL4 17.0.0, of 30 October 2026, lists integrity only and says confidentiality and non-interference for AArch64 with hypervisor extensions are "in progress" ([seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md), [security proofs complete on AArch64](https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html.md), [release 17.0.0](https://silentzero.ooo/wiki/sources/2026-sel4-release-17.html.md)). The wiki follows the news item and the configurations page. Our reading: the caveats file was probably not updated, which no source confirms; the seL4 Foundation could say which is current.
 - The sources say nothing about whether the integrity and confidentiality proofs have been carried to the MCS configuration. Since Microkit always uses MCS, every Microkit-based Silent Zero lacks them for now, and the [The broker](https://silentzero.ooo/wiki/design/broker.html.md) relies on integrity.
+- **Witnesses for the theorems Silent Zero needs.** In December 2026 the end-to-end refinement relation for functional correctness was proved non-empty on l4v's `master`, after a contradiction in the design-level invariant had made the theorem vacuous since at least 2014 ([three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)). On 20 December 2026 the MCS branch had the design-level witness but not yet the C-level one. The access-control theorem, which carries integrity, and the information-flow theorems had no such proof yet ([making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)). Our reading: this changes no state in the table, because the proofs stand; it says which parts of the statements Silent Zero relies on are shown to be satisfiable and which are not yet.
 - The MCS proof is a functional-correctness proof. No source states a theorem that budgets keep one component from taking another's processor time; for Silent Zero's claim that an agent cannot starve the control loop, that is *implemented*, not *proven*.
 - **The broker's time.** In MCS a passive server runs on its client's budget ([MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md)). Whether the Silent Zero broker should be such a server is a design question for the [The static system](https://silentzero.ooo/wiki/design/static-system.html.md).
 - **The gap between kernel and userland.** Userland verification such as Microkit's handler loop assumes certain Hoare-triple requirements about system calls; the triples the manual's English descriptions imply are not proved against the abstract specification, and the group's abstract describes proofs as almost complete for some motivating cases ([two interfaces for seL4 kernel verification](https://silentzero.ooo/wiki/sources/2026-sison-two-interfaces-sel4.html.md), §2). Our reading: a verified Silent Zero component above seL4 inherits this assumption until it is closed.
@@ -1363,6 +1367,7 @@ The multicore proof itself. See also [Time protection](https://silentzero.ooo/wi
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [Lamport, Shostak and Pease: The Byzantine Generals Problem (1982)](https://silentzero.ooo/wiki/sources/1982-lamport-byzantine-generals-problem.html.md)
 - [Linux, soon to weigh 40 million lines of code](https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html.md)
+- [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
 - [Mars Research Group: the Atmosphere project page](https://silentzero.ooo/wiki/sources/nd-mars-research-atmosphere.html.md)
 - [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md)
 - [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md)
@@ -1376,6 +1381,7 @@ The multicore proof itself. See also [Time protection](https://silentzero.ooo/wi
 - [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)
 - [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)
 - [Systematic Prevention of On-Core Timing Channels](https://silentzero.ooo/wiki/sources/2022-wistoff-systematic-prevention-core.html.md)
+- [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)
 - [Trustworthy Systems n.d.: Proof Statistics](https://silentzero.ooo/wiki/sources/nd-trustworthy-proof-statistics.html.md)
 - [Trustworthy Systems R&D update](https://silentzero.ooo/wiki/sources/2026-heiser-trustworthy-systems-update.html.md)
 - [Trustworthy Systems: Guaranteeing timeliness of MCS on seL4](https://silentzero.ooo/wiki/sources/2026-trustworthy-guaranteeing-timeliness-mcs.html.md)
@@ -1978,9 +1984,9 @@ Source: https://silentzero.ooo/wiki/concepts/functional-correctness.html
 
 # Functional correctness
 
-> What seL4’s refinement proof gives, what it assumes, where it holds.
+> What seL4’s refinement proof gives, what it assumes, where it holds; why a theorem needs a witness.
 
-Concept · LLM reviewed · updated 2026-12-20 · 7 sources · https://silentzero.ooo/wiki/concepts/functional-correctness.html
+Concept · LLM reviewed · updated 2026-12-20 · 9 sources · https://silentzero.ooo/wiki/concepts/functional-correctness.html
 
 A program is functionally correct when every behaviour of its implementation is allowed by its specification. For [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) it is proved as refinement: the C code refines an abstract specification, so every property proved as a Hoare triple about the specification also holds for the code ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), §2.3).
 
@@ -1992,7 +1998,8 @@ A program is functionally correct when every behaviour of its implementation is 
 - It is the base for security proofs. Properties proved as Hoare triples about the abstract specification carry over to the code through refinement, though "not all security properties can be" stated that way ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), §2.3). Integrity and intransitive non-interference have been proved for seL4 ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md), §3.2); how confidentiality reaches the code is not explained in the wiki's sources.
 - It has not been proved that seL4's abstract specification meets the Hoare triples that the English descriptions of system calls in the reference manual imply. The group works on it; Recv, including its blocking case with Signal, is the worked example, the work is to extend to more system calls, initially those the Microkit libraries use, and the proofs are described as almost complete for some motivating cases ([two interfaces for seL4 kernel verification](https://silentzero.ooo/wiki/sources/2026-sison-two-interfaces-sel4.html.md), §2).
 - In a 2017 study of three verified distributed systems, most bugs lay at the seams: 11 of 16 lay in the shim between verified and unverified code and two in the specifications; no protocol bugs were found in them. Distributed systems, not kernels, and known here only through a blog summary of the paper ([an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)).
-- Our reading: the statement of the top-level theorem has to say something too. On 18 December 2026 the seL4 project reported, in answer to a blog post it does not name, that a theorem statement was vacuous, which it fixed without effect on the proofs' validity, and that it is now proving that vacuity cannot occur; this is the project's own account and the wiki has not seen the fix (["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)).
+- It means nothing if its hypotheses cannot all hold at once. Then the theorem is vacuously true, and only a witness, a state shown to satisfy them, rules this out. seL4 had such a case: three parts of the design-level invariant `invs'` contradicted each other from at least 2014 until November 2026, so the refinement theorem from the abstract specification to the C code held vacuously. No proof used the contradiction, and the fix deleted one unused part ([three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md); the project's account in ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)). Since December 2026 a proof on the l4v branch `master` shows that the end-to-end refinement relation for functional correctness is not empty. Whether the assumptions about machine operations are consistent is a separate step, still under way then ([making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)).
+- An assumption can fail in a verified configuration. On x86-64 the proof assumed that the C code for masking an interrupt line did what the model said; it did not for lines numbered 32 and above, and the bug was fixed in November 2026 ([three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)).
 
 ## State for seL4, October 2026
 
@@ -2007,9 +2014,11 @@ Proved at C level for AArch32, AArch64, RISC-V and x86-64 in their verified conf
 - ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)
 - [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
+- [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
 - [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md)
 - [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)
 - [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)
+- [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)
 - [two interfaces for seL4 kernel verification](https://silentzero.ooo/wiki/sources/2026-sison-two-interfaces-sel4.html.md)
 
 ## Related pages
@@ -2542,9 +2551,9 @@ Source: https://silentzero.ooo/wiki/concepts/proof-automation.html
 
 # Proof automation
 
-> Machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent’s compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent’s ANF proof for CertiCoq; R2C2’s translation proofs; CompCert’s port to Lean.
+> Machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent’s compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent’s ANF proof for CertiCoq; R2C2’s translation proofs; CompCert’s port to Lean; the statement as the weak point once proofs are cheap.
 
-Concept · LLM reviewed · updated 2026-12-08 · 20 sources · https://silentzero.ooo/wiki/concepts/proof-automation.html
+Concept · LLM reviewed · updated 2026-12-20 · 22 sources · https://silentzero.ooo/wiki/concepts/proof-automation.html
 
 Generating the proofs of a formal verification by machine instead of by hand. A proof checker such as Isabelle accepts only correct proofs, so a model that proposes proof steps may be wrong as often as the time budget allows; only what the checker accepts counts ([Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md), §1, §3).
 
@@ -2565,6 +2574,7 @@ Generating the proofs of a formal verification by machine instead of by hand. A 
 - AutoRocq, an agent that queries Rocq and keeps a proof tree, proves 824 of 1,717 CoqGym lemmas (48.0 per cent), 198 of 641 lemmas from 131 SV-COMP C programs (30.9 per cent) and 12 of 60 Linux kernel-function lemmas. The 1,717 lemmas are the overlap of two existing Coq test sets, the authors built the SV-COMP and kernel sets and ran the baselines, and our reading is that the figures do not compare with the seL4 or Verus ones above ([AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)).
 - RAIN, a Rocq agent that explores the repository, writes whole scripts and repairs them with the local goals and several errors from the checker, proves 84 of the 93 CoqStoq theorems PALM could be run on in one run, where PALM proves 61 after 40 trials, and is about as successful as Claude Code or Codex, at lower cost on the theorems both solve. The targets are mostly short proofs (89 of 100 need at most 30 steps), the trial-level rate on the longer ones falls to about half, and none of the benchmarks is a systems-verification project ([RAIN](https://silentzero.ooo/wiki/sources/2026-zhou-rain-agentic-proof.html.md); our reading: not comparable with the seL4 figures above).
 - A migration case: CompCert's verified core ported from Rocq to Lean in about six weeks by one expert directing parallel agents, all 4,908 proof obligations closed without project-specific axioms. The first audit found 1,091 theorem statements reduced to `True` that the build had accepted, and the correspondence with the Rocq original rests on audits and tests, not on a proof; the results are the authors' own ([CompCert4Lean](https://silentzero.ooo/wiki/sources/2026-wang-compcert4lean-porting-verified.html.md), §1, §2.1).
+- Cheap proofs move the weight to the statement. seL4's proofs, written by people, had a contradiction in a design-level invariant that made the refinement theorem vacuous from at least 2014 until November 2026, and no proof used it. The authors who found it with AI coding agents point out that automation closes a goal from contradictory hypotheses and the script then looks like one that did real work, and they conclude that trustworthy specification will stay hard ([three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)). The seL4 side plans to make the proofs safe for authors it cannot trust: no `axiomatization`, proofs that the top-level statements are not vacuous, done for functional correctness in December 2026, and consistency of the theorems' assumptions, under way ([making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)).
 - A 2026 research agenda states the split in general terms: a model proposes and only a small independent checker (type checker, SMT solver, model checker, proof assistant) accepts, with translation validation and proof-carrying code as precedents; a position, not a measurement ([a neuro-symbolic assurance agenda for learning-enabled CPS](https://silentzero.ooo/wiki/sources/2026-zheng-assuring-learning-enabled.html.md), §4.3).
 - Loosely related, no proof: CaMeLoT model-checks a small abstraction of an agent's plan. Typed obligations compiled by trusted code gave clean suites on 97 of 97 tasks, while models writing formulas directly gave 12 to 96 of 97 across four models; the margin over Haiku 4.5 is one task and over Sonnet 4.5 three (94 of 97). Our reading: close to by-construction, since trusted code compiles the formulas; the typed route was run with Haiku only ([CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md), Table 10).
 - A kernel built with [Verus](https://silentzero.ooo/wiki/systems/verus.html.md) shows the cost side without a model: [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md) reports 3.32 lines of proof per line of code, under 2.5 person-years in total and verification in under 20 seconds, against 20 to 1 for seL4 in the authors' table; our reading is that the figures need not count as seL4's do, and the project page gives 7.5 to 1 ([Atmosphere, practical verified kernels with Rust and Verus](https://silentzero.ooo/wiki/sources/2025-chen-atmosphere-practical-verified.html.md)). The paper mentions no model writing proofs.
@@ -2585,6 +2595,7 @@ Generating the proofs of a formal verification by machine instead of by hand. A 
 - [CompCert4Lean](https://silentzero.ooo/wiki/sources/2026-wang-compcert4lean-porting-verified.html.md)
 - [credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md)
 - [machine-generated proofs for a verified compiler](https://silentzero.ooo/wiki/sources/2026-paraskevopoulou-machine-generated-machine.html.md)
+- [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
 - [Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md)
 - [neuro-symbolic proof generation, OSDI version](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof-osdi.html.md)
 - [OSVBench](https://silentzero.ooo/wiki/sources/2025-li-osvbench-benchmarking-llms.html.md)
@@ -2594,6 +2605,7 @@ Generating the proofs of a formal verification by machine instead of by hand. A 
 - [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)
 - [Selene](https://silentzero.ooo/wiki/sources/2024-zhang-selene-pioneering-automated.html.md)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)
+- [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)
 - [Trivet](https://silentzero.ooo/wiki/sources/2026-liao-llvm-translation-validation.html.md)
 - [Verus, a practical foundation for systems verification](https://silentzero.ooo/wiki/sources/2024-lattuada-verus-practical-foundation.html.md)
 
@@ -4691,9 +4703,9 @@ Source: https://silentzero.ooo/wiki/systems/sel4.html
 
 # seL4
 
-> The verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects.
+> The verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects; the vacuous invariant of 2014 to 2026 and its fix.
 
-System · LLM reviewed · updated 2026-12-20 · 23 sources · https://silentzero.ooo/wiki/systems/sel4.html
+System · LLM reviewed · updated 2026-12-20 · 25 sources · https://silentzero.ooo/wiki/systems/sel4.html
 
 A microkernel of the L4 family whose C implementation has a machine-checked proof of [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md), first completed in 2009 for ARMv6 ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)). It provides a minimal set of mechanisms: threads, capabilities, virtual address spaces, IPC, notifications and interrupt delivery ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md), §3.1). Drivers run in user mode, except the kernel's timer ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), §3.3, §3.4). Its proofs are in Isabelle/HOL in the `seL4/l4v` repository ([seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)).
 
@@ -4719,7 +4731,7 @@ An overview by Heiser (published 30 April, current version 26 June 2026) says th
 
 The verification of Microkit's main handler loop by Paturel et al. assumes Hoare triples about seL4 system calls that have not been proved; proving them, including blocking Recv, is ongoing at UNSW ([two interfaces for seL4 kernel verification](https://silentzero.ooo/wiki/sources/2026-sison-two-interfaces-sel4.html.md), §2). See [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md).
 
-On 18 December 2026 the project published a news item on its proofs, in answer to a blog post that reported problems in them found with language models. It says the validity of the proofs is unaffected, that one issue, a vacuous top-level theorem statement, was fixed without effect on them, and that the team is proving that vacuity cannot occur (["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md); the project's own account, the blog post not seen).
+In December 2026 a blog post by Horowitz and Dodds of Oath Technologies described three specification issues they had found in the proofs with AI coding agents. The design-level invariant `invs'` had been unsatisfiable since at least 2014, so the refinement theorem from the abstract specification to the C code held vacuously. On x86-64, an interrupt bug in the C code had passed the proof through an assumed machine operation, and page-table invariants ruled out the real boot state. All three were fixed between 23 November and 9 December 2026, the first by deleting an unused invariant ([three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)). The project answered on 18 December that the validity of the proofs is unaffected and that the team is proving vacuity cannot occur (["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)). That proof is done for functional correctness on the l4v branch `master`. It was still open on 20 December 2026 for access control and information flow, for the consistency of the machine-operation assumptions and for the C level on the MCS branch ([making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)).
 
 ## Releases in 2026
 
@@ -4760,6 +4772,7 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 - [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
+- [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
 - [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md)
 - [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md)
 - [Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md)
@@ -4772,6 +4785,7 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 - [seL4 Foundation: the news page, January to October 2026](https://silentzero.ooo/wiki/sources/2026-sel4-sel4-16-0.html.md)
 - [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)
 - [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)
+- [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)
 - [Trustworthy Systems n.d.: Proof Statistics](https://silentzero.ooo/wiki/sources/nd-trustworthy-proof-statistics.html.md)
 - [Trustworthy Systems R&D update](https://silentzero.ooo/wiki/sources/2026-heiser-trustworthy-systems-update.html.md)
 - [Trustworthy Systems: Guaranteeing timeliness of MCS on seL4](https://silentzero.ooo/wiki/sources/2026-trustworthy-guaranteeing-timeliness-mcs.html.md)
@@ -5093,36 +5107,47 @@ Source: https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html
 
 # "The seL4 proofs are robust"
 
-> SeL4 news, 18 December 2026: the project’s account of a blog post on its proofs, a vacuous top-level theorem statement fixed, a proof of non-vacuity under way. report, full text.
+> SeL4 news, 18 December 2026: the project’s answer to the blog post by Horowitz and Dodds; proofs unaffected, a vacuous top-level theorem statement fixed, a proof of non-vacuity under way. report, full text.
 
 Source · seL4 news, 18 December 2026 · LLM reviewed · updated 2026-12-20 · https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html
 
-News item of the seL4 project, 18 December 2026, on its news page for 2026. [sel4.systems](https://sel4.systems/news/2026.html#12-18). The item is short and was read in full. It is the project's statement about its own proofs; the blog post it answers is not named in it.
+News item of the seL4 project, 18 December 2026, on its news page for 2026. [sel4.systems](https://sel4.systems/news/2026.html#12-18). The item is short and was read in full. It is the project's statement about its own proofs, in answer to a blog post it does not name. That post is [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md), by Horowitz and Dodds of Oath Technologies; the identification is ours (see that page). This page replaces the version of the same day, which wrongly said that the item had no links and that the blog post had not been found.
 
 ## What it shows
 
-- **What the project says happened.** A recent blog post talks about problems in the seL4 proofs. The project calls these potential problems for other settings and not actual problems in the seL4 setting, and says the security and assurance of seL4 and the validity of its proofs are entirely unaffected.
-- **How the issues arose.** According to the item, the blog's authors used language models to find and report issues. Many were cosmetic, and most of the others are covered by explicitly stated assumptions of the seL4 proofs about machine operations and the boot process.
-- **The one issue it singles out.** The top-level theorem statement was vacuous. The project says this was fixed with minimal effort in minimal time and without any impact on the validity of the proof, and that over a million lines of proof were unaffected. It adds that in a proof written by a language model such an issue could have been serious, and says the proofs survived because the team controls how they are constructed.
-- **What it does next.** The verification team is proving that vacuity cannot occur, which the project says will make the proofs safe to combine with third-party work, including model-generated work. Progress is public as pull requests; the item gives no date and no link.
+- **What the project says happened.** A recent blog post talks about problems in the seL4 proofs. The project calls them potential problems for other settings, not actual problems in the seL4 setting, and says the security and assurance of seL4 and the validity of its proofs are entirely unaffected.
+- **How the issues arose.** According to the item, the blog's authors used language models to find and report issues, some of which could have been fatal in a proof generated by a language model. Many were cosmetic, and most of the others are covered by explicitly stated seL4 proof assumptions about machine operations and the boot process.
+- **The one issue it singles out.** The top-level theorem statement was vacuous. The project says it was fixed with minimal effort, in minimal time and without impact on the validity of the proof, and that over a million lines of proof were unaffected. It adds that in a proof generated by a language model such an issue could have been serious, and says the proofs survived because the team controls how they are constructed.
+- **What it does next.** The verification team is proving that vacuity cannot occur, which the project says will make the proofs safe to combine with third-party work, even work generated by language models; it gives no date.
 
 ## How
 
-A news item, not a paper: no method, no figures, no link to the blog post, the fix or the pull requests. The wiki's search found no copy of the blog post.
+A news item, not a paper, with no method and no figures. It has four links: to the l4v repository, to seL4's page on proof assumptions, to the proofcraft post that explains the work against vacuity ([making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)) and to the list of l4v pull requests. It links neither the blog post nor a particular fix.
 
 ## Limits
 
-The statement is the project's own word on its own proofs. The wiki has not seen the blog post, the reported issues, the fix or the pull requests, so it cannot say how many issues there were, what "vacuous" covered or what the fix changed. What the item calls covered by stated assumptions is a claim about the blog's issues, which the wiki cannot check here. A careful reader adds (inference): the item says the proof of non-vacuity is under way, so as of 18 December 2026 it is not finished.
+The statement is the project's own word on its own proofs.
+
+A careful reader adds, from the blog post, Klein's post and the l4v pull requests:
+
+- **What "vacuous" covered.** The design-level invariant `invs'`, which the refinement proofs assume, had three parts that contradicted each other, so no state satisfied it and the refinement theorem connecting the abstract specification to the C code held vacuously. It did so since at least the proofs' first public release in 2014. The fix deleted the unused part ([l4v #1123](https://github.com/seL4/l4v/pull/1123), merged 23 November 2026). The item's "minimal effort" fits the size of that change. The blog's authors agree that the contradiction did not matter in practice ([three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)).
+- **The proof of non-vacuity.** For the end-to-end refinement relation of functional correctness, Klein's post says it is done. The wiki matched this to l4v [#1156](https://github.com/seL4/l4v/pull/1156) (design level, merged 7 December 2026) and [#1182](https://github.com/seL4/l4v/pull/1182) (C level, 15 December 2026), both on the branch `master`. Still open, by the same sources: the access-control and information-flow theorems, the consistency of the assumptions about machine operations, and, in the wiki's look at GitHub on 20 December 2026, the C-level witness on the MCS branch ([making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)). The earlier version of this page inferred that the work was not finished; that holds for these parts and not for functional correctness.
+- **What the item leaves out.** One of the issues the blog post describes was a bug in the kernel's C code on x86-64, in a verified configuration, that passed the proof through an assumed machine operation. It was fixed in the code and the proof in November 2026 ([seL4 #1861](https://github.com/seL4/seL4/pull/1861)). The item calls none of the issues a kernel bug. Our reading: by its account this one would be cosmetic or covered by stated assumptions, and it was both covered and a real bug, since the assumption was stated and did not hold.
 
 ## Against the wiki
 
-- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md): **extends**. The page lists what a correctness proof does not say. This item adds a case the project itself names: a statement of a top-level theorem can be vacuous, and the project is proving that it cannot be.
-- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): **no change to the proof claims**; the page notes the item. The wiki's statements of what is proved stay as the earlier sources give them.
-- [security proofs complete on AArch64](https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html.md): **no change**. The item does not mention the AArch64 confidentiality result.
+- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md): **extends**. The page lists what a correctness proof does not say. This item adds a case the project itself names: the statement of a top-level theorem can be vacuous, and the project is proving that it cannot be.
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): **no change to the proof claims**; the page notes the item and the fix. The wiki's statements of what is proved stay as the earlier sources give them.
+- [security proofs complete on AArch64](https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html.md): **no change from the item itself**, which does not mention the AArch64 confidentiality result. Klein's post qualifies that page; see there.
 
 ## For Silent Zero
 
-- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md): **bears on, no change of state**. Our reading: the design rests on seL4's proofs holding as the project states them; the item says they do and that further work is under way. It does not change a state in the table.
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md): **bears on, no change of state**. Our reading: the design rests on seL4's proofs holding as the project states them. The item says they do, and the sources behind it show what was wrong and what was fixed. It does not change a state in the table.
+
+## Sources
+
+- [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
+- [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)
 
 ## Related pages
 
@@ -6184,6 +6209,7 @@ The paper's Section 6 cites this source for the sentence that, in three verified
 - [The static system](https://silentzero.ooo/wiki/design/static-system.html.md)
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)
 
 ---
 
@@ -10636,6 +10662,67 @@ A careful reader adds, as inference:
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html
+
+# making the seL4 proofs LLM-safe
+
+> How the seL4 proofs are to become safe for untrusted proof authors: no axiomatization, non-vacuity proved for functional correctness, the security theorems and the machine-op assumptions still to come. progress, full text.
+
+Source · Klein 2026 · LLM reviewed · updated 2026-12-20 · https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html
+
+Blog post by Gerwin Klein on proofcraft.org, 18 December 2026: "Making the seL4 proofs LLM-safe". [proofcraft.org](https://proofcraft.org/blog/llm-safe-seL4.html). Read in full. The seL4 news item of the same day links to it where it says that the verification team is proving that vacuity cannot occur (["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)). The post explains how the seL4 proofs are to become safe to extend by an untrustworthy proof author, such as a language model, and safe to combine with third-party proofs. It does not name the blog post the news item answers, which is [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md).
+
+## What it shows
+
+- **Three ways a proof can mean less than intended.** Its assumptions about the real world may be false, its statement may not capture what was meant, or a logical inconsistency may make the statement meaningless. The post leaves the first to seL4's page on proof assumptions and treats the other two.
+- **Why inconsistency has not mattered so far, in the author's account.** The proofs are built to raise confidence that the kernel has the wanted properties, so trusted authors do not use an inconsistency on purpose. If the proofs still work unchanged after an inconsistency is removed, it was unused. The post says such problems were never of any consequence. A proof generated by a language model cannot be trusted to serve that goal and may use an inconsistency or a weak specification on purpose. Then the specification and the theorem statement carry the full weight of assurance, and the proof itself need not be trusted.
+- **Inconsistency.** The seL4 proofs use Isabelle's command `axiomatization`, which assumes any statement. The plan is to migrate its uses to `specification`, which can often take its place and demands a proof that the statement is satisfiable, so that no contradiction can be derived from it. The migration has started, and in the end no `axiomatization` is to be left.
+- **Vacuity.** A refinement statement is vacuous when its refinement relation is empty, because then any program refines the specification. The post says there is now a proof that the top-level end-to-end refinement relation for functional correctness is inhabited, so contradictions in invariants or state relations cannot make that statement vacuous. The other top-level theorems, among them access control and information flow, "will receive the same treatment".
+- **Theorem assumptions.** Each theorem also carries explicit assumptions. In seL4 these include assumptions that the C or assembly code of machine operations implements what the proof expects. They cannot be proved true of the real world, but they can be shown consistent by satisfying them, for instance with concrete definitions or an example layout of C symbols in memory. This work "has started for seL4 and is ongoing".
+- **Trust in the statement.** The post names two proof-based ways to gain confidence that a specification is the right one: proving well-known properties about it, as seL4's security theorems do, and test cases by proof, symbolic scenarios proved to have the wanted result, each able to cover infinitely many executions.
+
+## How
+
+A blog post without figures. It points to the public l4v repository for the pull requests that carry out the plan, and names none. The wiki looked up the two that match the non-vacuity claim by topic and date (an inference). [l4v #1156](https://github.com/seL4/l4v/pull/1156), merged 7 December 2026, adds a design-level state that refines the abstract initial state and satisfies `invs'`. [l4v #1182](https://github.com/seL4/l4v/pull/1182), merged 15 December 2026, adds a C-level state that refines the design-level one, for every architecture with C proofs (by its changed files); its description says that it does not yet resolve all assumptions of the `kernel_m` and `kernel` locales, and that machine operations and other `kernel_m` assumptions are still left uninstantiated.
+
+## Limits
+
+The post is the verification team's own account, as the news item presents it. That inconsistencies in the seL4 proofs never had consequences is its claim.
+
+A careful reader adds:
+
+- Non-vacuity is proved for one theorem. For access control and information flow it is announced, and the post gives no date.
+- An inhabited refinement relation does not show that the machine-operation assumptions are consistent. By the description of #1182 they are still uninstantiated, and the post calls that work ongoing. Until it is done, no proof rules out a contradiction among them.
+- The pull requests went to l4v's `master` branch. The MCS proofs sit on the branch `rt`, which the l4v README's CI badges label MCS. On 20 December 2026 the wiki found on GitHub that `rt` contains the removal of `pspace_domain_valid`, through a merge of `master` ([074c136be9](https://github.com/seL4/l4v/commit/074c136be9), author date 11 December), and a port of the design-level example state ([d4fff4bd7f](https://github.com/seL4/l4v/commit/d4fff4bd7f), author date 12 December). The C-level example state of #1182 was not yet on `rt`. This is a snapshot of the repository, not a statement by the project.
+
+## Against the wiki
+
+- ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md): **extends**. The post says what "proving that vacuity cannot occur" covers, and that the part for functional correctness is done.
+- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md): **extends**. A witness, a state that satisfies the hypotheses, rules out a vacuous refinement statement, and the post names consistency of the assumptions as a separate step.
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): **extends**. The functional-correctness statement has a non-vacuity proof on `master`; the security theorems do not yet.
+- [security proofs complete on AArch64](https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html.md): **qualifies**. The information-flow theorems, under which confidentiality falls in l4v, have not yet had the non-vacuity treatment.
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md): **extends**. The post's case is that proofs written by language models can be accepted once the statement is consistent, non-vacuous and understood, and that knowing to ask for a witness proof stays a human task.
+
+## For Silent Zero
+
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md): **bears on, no change of state**. Our reading: functional correctness stays proven. The [The broker](https://silentzero.ooo/wiki/design/broker.html.md) relies on the integrity theorem. In l4v that is an access-control proof (`proof/access-control`, per the README), and it has no non-vacuity proof yet; the page already notes that the sources do not state the security proofs for MCS.
+
+## Sources
+
+- ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)
+- [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [security proofs complete on AArch64](https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/nd-mars-research-atmosphere.html
 
 # Mars Research Group: the Atmosphere project page
@@ -13373,7 +13460,7 @@ Source: https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs
 
 > SeL4 news item, 24 August 2026: the confidentiality proof on AArch64 is finished, isolation complete under listed assumptions. report, full text.
 
-Source · seL4 Foundation 2026 · LLM reviewed · updated 2026-11-05 · https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html
+Source · seL4 Foundation 2026 · LLM reviewed · updated 2026-12-20 · https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html
 
 A news item on sel4.systems, dated 24 August 2026, titled "seL4 security proofs now complete on AArch64". Read on the [news page for 2026](https://sel4.systems/news/2026.html), saved on 5 November 2026. The item links to a Proofcraft announcement of 21 August 2026 that we could not open from the research environment, so this page rests on the news item alone.
 
@@ -13395,6 +13482,7 @@ A careful reader adds:
 - **Storage channels, not timing.** The item does not mention timing channels. The earlier proofs concern storage channels only ([seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)). Timing is the subject of [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md).
 - **Assumptions by link.** What the proof assumes is on a separate page, not in the item. The assumptions page was not read for this entry.
 - **Non-interference** is not named in the item.
+- **Later work on the statements.** On 4 November 2026 an l4v commit changed the top-level confidentiality locales: they had fixed a single initial state, "resulting in weaker properties than intended", and now use a set of initial states ([l4v 85d8ebdc57](https://github.com/seL4/l4v/commit/85d8ebdc57)). The commit does not say which architectures or which announced results it concerns. In December 2026 the information-flow theorems had not yet been proved non-vacuous; the seL4 side says they will be ([making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)).
 
 ## Against the wiki
 
@@ -13406,6 +13494,7 @@ A careful reader adds:
 
 ## Sources
 
+- [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
 - [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)
 
 ## Related pages
@@ -15456,6 +15545,70 @@ A careful reader adds:
 - [a neuro-symbolic assurance agenda for learning-enabled CPS](https://silentzero.ooo/wiki/sources/2026-zheng-assuring-learning-enabled.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [Synergistic Simplex](https://silentzero.ooo/wiki/sources/2026-bansal-synergistic-simplex-cooperative.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html
+
+# three specification bugs in seL4
+
+> Three specification bugs in seL4, found with AI coding agents: an x86-64 interrupt bug passed through an assumed machine operation, page-table invariants that ruled out the boot state, and an invariant no state satisfied since 2014; all fixed by December 2026. report, full text.
+
+Source · Horowitz and Dodds 2026 · LLM reviewed · updated 2026-12-20 · https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html
+
+Blog post by Lucy Horowitz and Mike Dodds of Oath Technologies, dated December 2026: "Three Specification Bugs in a Verified Microkernel". [oath.tech](https://oath.tech/pub/2026/12/three-specification-bugs-in-a-verified-microkernel/). Read in full. Oath Technologies describes itself in the post as a non-profit research organisation working on AI safety via formal verification. The authors examined seL4's proofs with the help of AI coding agents (Claude Code and Codex) and reported what they found to the seL4 project. Several of the l4v pull requests that fixed the reports thank Oath Technologies ([#1123](https://github.com/seL4/l4v/pull/1123), [#1125](https://github.com/seL4/l4v/pull/1125), [#1129](https://github.com/seL4/l4v/pull/1129)). This is the post the seL4 project answers in its news item of 18 December 2026, which does not name it (["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)); the identification is ours, from the matching account and the credits in the fixes.
+
+## What it shows
+
+The post names three ways a formal result can fail to mean what is intended: a wrong assumption about a trusted component, a wrongly modelled starting state, and a theorem that holds vacuously because no state satisfies all its hypotheses at once, and gives one seL4 case of each.
+
+- **A machine operation assumed correct (x86-64).** The kernel records the IOAPIC line of each interrupt in a field 5 bits wide, which holds 0 to 31. In 2024 the limit on lines was raised from 24 to 240 and the field stayed at 5 bits ([seL4 #1263](https://github.com/seL4/seL4/pull/1263), linked from the post). Later operations on the interrupt then masked or unmasked line ℓ mod 32 instead of line ℓ, so interrupts from a line numbered 32 or higher could be lost. By the authors' account no proof obligation could catch it: the proof models masking as an abstract machine function, `maskInterrupt`, and assumes that the C function of that name does what the model says. Two further details hid the mismatch. The abstract specification had recorded the line as ℓ mod 32 since a change in 2018, mirroring the C field. And an invariant allowed at most 24 lines per IOAPIC, which nothing in the proof tied to the boot check that was raised to 240. The bug occurs only in release builds; the verified configuration is always one, and a debug build stops at an assertion instead (footnote 1). The C code is fixed ([seL4 #1861](https://github.com/seL4/seL4/pull/1861), merged 26 November 2026), and so is the proof ([l4v #1139](https://github.com/seL4/l4v/pull/1139), 26 November; [l4v #1143](https://github.com/seL4/l4v/pull/1143), 30 November). The proof now has to show that the C field holds every line number the kernel accepts, a lemma fails if the proof's limit and the C code's drift apart, and the limit is read from the C source.
+- **A boot state modelled wrongly (x86-64).** The abstract invariants spelled out the contents of the kernel's global page tables as they were before the SKIM window was added, so they ruled out the kernel's real state after boot. The boot code was not at fault. The fix relaxed the invariants to the property the proofs need and did not change the kernel ([l4v #1173](https://github.com/seL4/l4v/pull/1173), merged 9 December 2026). Until December 2026 the proofs also started from one hand-built kernel state; they may now start from any state that satisfies the invariants and corresponds to an abstract initial state ([l4v #1172](https://github.com/seL4/l4v/pull/1172)).
+- **A vacuous invariant.** The refinement proofs on both sides of the middle, design-level layer assume an invariant called `invs'`, a conjunction that had 24 parts. Three of them contradicted each other. One requires every global reference of the kernel, the idle thread among them, to lie in a memory region reserved for the kernel's data. Another requires the idle thread to be a heap object. The third, `pspace_domain_valid`, forbids any heap object in the reserved region. So no state satisfied `invs'`, and every theorem that assumed it, the refinement proofs connecting the abstract specification to the C code included, was vacuously true. All three parts were in l4v's first public release of 2014, so this held for at least twelve years. The authors explain why it stayed hidden. The inductive step of such a proof still goes through when no state satisfies its premise, and only the base case would have exposed the contradiction; because boot is not verified, the base case is an axiom. A sanity check that an example state satisfies `invs'` existed for ARM, AArch64 and RISC-V, the architectures with information-flow proofs, but it assumed two of the three parts for that state as axioms, and those axioms contradicted each other. The fix deleted `pspace_domain_valid` with the lemmas that maintained it, since no proof made use of it, and otherwise added or rewrote 17 lines, all to remove references to it ([l4v #1123](https://github.com/seL4/l4v/pull/1123), merged 23 November 2026). The authors infer that no proof relied on the contradiction, because deleting it would otherwise have broken that proof.
+
+On what followed, the post says the seL4 project, over the next two weeks, replaced assumptions about the example states with proofs ([l4v #1127](https://github.com/seL4/l4v/pull/1127)) and corrected other initialisation assumptions ([#1125](https://github.com/seL4/l4v/pull/1125), [#1129](https://github.com/seL4/l4v/pull/1129)). It also proved that a concrete design-level state satisfies the new `invs'` and corresponds to the abstract initial state ([l4v #1156](https://github.com/seL4/l4v/pull/1156)). A witness from the C code up to the abstract specification has since been merged ([l4v #1182](https://github.com/seL4/l4v/pull/1182)), "though some machine-level assumptions are still left open".
+
+The authors judge the bugs largely harmless for seL4 as it is today, because trust in seL4 also rests on years of proof design, kernel engineering and human judgement. They warn that such problems may become more serious, even a security risk, if systems like seL4 are built with AI agents: when hypotheses contradict each other, automation closes any goal, and the proof script looks like one that did real work. Their conclusion is that trustworthy specification will be difficult, and that the issues in seL4 support that view.
+
+## How
+
+The authors read the l4v proofs and the seL4 sources with AI coding agents, reported the issues to the seL4 project and wrote the post afterwards, with links to the lines, commits and pull requests concerned. There are no measurements; each finding can be followed through its links. The post says that AI assisted in writing it and in the work it describes, and that the seL4 team read it before publication and corrected several misunderstandings.
+
+## Limits
+
+The authors say that a coding agent, unlike a proof, gives no guarantee that it found every specification issue, and that the interpretation and any remaining technical errors are their own. They describe three issues and do not count all they reported.
+
+A careful reader adds:
+
+- Two of the three cases concern x86-64 alone. The vacuous invariant is in the generic part of the proofs; the post does not list the architectures the fix touched.
+- The post does not say whether the proofs of the MCS configuration had the same invariant. What the wiki found on the MCS branch is in [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md).
+- That no proof used the contradiction is the authors' inference from the size of the fix. The seL4 side argues the same way ([making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)).
+- The post does not say how often seL4 runs on x86-64 hardware with more than 32 IOAPIC lines.
+
+## Against the wiki
+
+- ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md): **identifies** the blog post the item answers. The item's account, one vacuous theorem statement and other issues covered by stated assumptions about machine operations and boot, fits the post's three cases. Our reading: the item does not say that one of those cases was a bug in the kernel's C code, fixed in November 2026.
+- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md): **extends**. Each limit the page lists has a case in seL4 itself: an assumption about a machine operation that did not hold, and a theorem statement that held vacuously.
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): **extends**. The proof claims stand; the page now dates the vacuity and its fix.
+- [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md): **confirms in kind**, our reading: the problems lay in a specification and at the seam to unverified code, here in a verified kernel rather than in distributed systems.
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md): **extends**. The authors argue that cheap proofs by AI make specification errors more dangerous, and suggest witness proofs as one task an AI could take on.
+
+## For Silent Zero
+
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md): **bears on, no change of state**. Our reading: seL4's functional correctness stays proven, and the post shows where a real bug passed the proof, at an assumed machine operation and at the unverified boot. Neither platform-specific case is on RISC-V, the paper's platform. Whether the paper's sentences on what the proof shows should say more about its assumptions is a question for the team, raised in the pull request of 20 December 2026.
+
+## Sources
+
+- ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)
+- [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
+
+## Related pages
+
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)
 
 ---
 

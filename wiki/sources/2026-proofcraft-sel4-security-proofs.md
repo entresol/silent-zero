@@ -4,8 +4,8 @@ id: 2026-proofcraft-sel4-security-proofs
 status: reviewed
 read: full
 kind: report
-sources: [2026-proofcraft-sel4-security-proofs, nd-sel4-microkit-user-manual]
-updated: 2026-11-05
+sources: [2026-proofcraft-sel4-security-proofs, nd-sel4-microkit-user-manual, 2026-klein-llm-safe-sel4]
+updated: 2026-12-20
 ---
 
 # seL4 Foundation 2026: security proofs complete on AArch64
@@ -30,6 +30,7 @@ A careful reader adds:
 - **Storage channels, not timing.** The item does not mention timing channels. The earlier proofs concern storage channels only ([[sel4]]). Timing is the subject of [[time-protection]].
 - **Assumptions by link.** What the proof assumes is on a separate page, not in the item. The assumptions page was not read for this entry.
 - **Non-interference** is not named in the item.
+- **Later work on the statements.** On 4 November 2026 an l4v commit changed the top-level confidentiality locales: they had fixed a single initial state, "resulting in weaker properties than intended", and now use a set of initial states ([l4v 85d8ebdc57](https://github.com/seL4/l4v/commit/85d8ebdc57)). The commit does not say which architectures or which announced results it concerns. In December 2026 the information-flow theorems had not yet been proved non-vacuous; the seL4 side says they will be ([[2026-klein-llm-safe-sel4]]).
 
 ## Against the wiki
 
