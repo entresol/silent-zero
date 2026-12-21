@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-21 · Site
+
+Wiki: Monday lint. The mechanical check found nothing, and the reading check found no contradiction, no replaced claim and no held-back page; CAmkES, AgentDojo and Heptane are still named on many pages without a page of their own, which waits for their sources to be read. No source worked in.
+
 ## 2026-12-20 · Site
 
 Wiki: three sources worked in. Chaklosh et al., a preprint that tests four defences for agents (CaMeL, Progent, ROPE, FORGE) against the agent's own model and finds none both useful and safe on shell and infrastructure-as-code tasks; the seL4 project's news item of 18 December on its proofs, which reports a vacuous top-level theorem statement, fixed, and a proof of non-vacuity under way; and an article by Heiser et al. on obtaining device specifications from open hardware, read from its abstract. Created: three source pages. Changed in substance: the pages on prompt injection, functional correctness, seL4 and drivers. No new lexicon terms.
