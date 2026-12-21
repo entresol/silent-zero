@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://silentzero.ooo/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://silentzero.ooo/silent-zero.pdf</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://silentzero.ooo/lexicon/</loc></url>
-  <url><loc>https://silentzero.ooo/use/</loc></url>
-  <url><loc>https://silentzero.ooo/devel/</loc></url>
+  <url><loc>https://silentzero.ooo/lexicon/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://silentzero.ooo/use/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://silentzero.ooo/devel/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/action-chunking.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/agent-operating-systems.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html</loc><lastmod>2026-10-31</lastmod></url>
