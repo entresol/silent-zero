@@ -357,7 +357,7 @@ Source: https://silentzero.ooo/wiki/
 
 > What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed.
 
-This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 220 sources, 24 concepts, 40 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
+This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 226 sources, 24 concepts, 43 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
 
 ## How this wiki is made
 
@@ -372,14 +372,14 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 
 ## Design
 
-- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md) · seL4 with MCS as the Silent Zero kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027; which theorems have a non-vacuity proof. 28 sources.
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md) · seL4 with MCS as the Silent Zero kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027; which theorems have a non-vacuity proof; Rattle, a language proving to the binary, no rival yet. 29 sources.
 - [The static system](https://silentzero.ooo/wiki/design/static-system.html.md) · one description, one image: what Microkit checks, what is not proved, and the run-time swap in LionsOS, the kernel underneath. 7 sources.
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md) · the only component that hands out authority: capability patterns, CaMeL and FIDES, why model-based defences fail, three agent-OS designs for the same job, CaMeL between agents; nothing proven yet; the industry's agent sandboxes grant by resource; IntentCap and Agate are the nearest published neighbours; a budget for cumulative irreversible exposure. 35 sources.
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md) · the loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, no proven bound yet. 21 sources.
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md) · Simplex in Silent Zero: the agent proposes, the loop disposes; tested, not proven; the paper's 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry; an interface standard states the same split. 30 sources.
 - [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md) · the firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all *assumed* in the paper's terms; AMD PSP through coreboot's documentation, Intel FSP binaries and ME, AMD's open library; the TCG's PC profile. 21 sources.
 - [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md) · where the Silent Zero loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot's payloads, Heads and LinuxBoot; Asahi's loader, the TCG's PC profile. 25 sources.
-- [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md) · user-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits. 16 sources.
+- [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md) · user-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits; Rattle models no device memory. 17 sources.
 
 ## Systems
 
@@ -387,6 +387,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md) · seL4-based I/O platform for agents: device-owning domains, Linux and FreeBSD guests under QEMU; agent services not yet booted. 1 source.
 - [AMD openSIL](https://silentzero.ooo/wiki/systems/amd-opensil.html.md) · AMD's open C libraries for silicon start-up; a server proof of concept, MIT. 1 source.
 - [AMD Platform Security Processor (PSP)](https://silentzero.ooo/wiki/systems/amd-psp.html.md) · AMD's on-die processor that starts first and runs signed firmware; documented only through coreboot's image guide. 2 sources.
+- [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md) · Anthropic's proof assistant in cubical type theory, written for and largely by agents: two kernels days old, an unpublished consistency proof, 591 known wrong yeses since August; Mathlib and a GRH proof translated. 3 sources.
 - [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md) · Apple's secure boot on Mac chips: a per-system policy signed inside the chip; only Permissive allows a custom kernel, which Apple does not support; the Asahi loader. 3 sources.
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md) · microkernel in Rust verified with Verus (SOSP 2025): functional correctness, one noninterference proof, 3.32 lines of proof per line of code; big lock; no time budgets described. 2 sources.
 - [CHERIoT](https://silentzero.ooo/wiki/systems/cheriot.html.md) · CHERI capabilities on small RISC-V cores with its own RTOS: memory safety in hardware, measured, not proven; the 1.0 ISA of November 2025; CHERI for RISC-V in architecture review in April 2026, not ratified in any source here. 4 sources.
@@ -416,38 +417,40 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md) · the Linux real-time configuration: preemptible kernel, threaded interrupts; no latency bound stated. 1 source.
 - [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md) · commercial microkernel RTOS, the safety side of Halos on IGX Thor; leader in an analyst's ranking for robot safety. 3 sources.
 - [Raspberry Pi](https://silentzero.ooo/wiki/systems/raspberry-pi.html.md) · the pib's board: closed ROM and EEPROM boot, secure-boot key in OTP on the Pi 4, seL4 verified without MCS. 4 sources.
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md) · Anthropic's Rust-like language whose contracts are proved down to x86-64 Linux executables: what is proved, trusted and assumed, known holes, preliminary benchmarks, where it comes from, what it could and cannot mean for Silent Zero; research preview, not maintained. 8 sources.
+- [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md) · a formal model of x86 and Linux processes in Lean and AnTT; Linux boots on it; tested on server chips, not proved; no device memory. 3 sources.
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md) · ROS and ROS 2: an SDK and middleware on a host OS, not an operating system; downloads, ecosystem, governance since the sale of the OSRF's for-profit arm, its executor's timing, broken SROS2, a certified fork of 24 packages, partial ports to seL4, LLM agents acting through it. 12 sources.
-- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) · the verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects; the vacuous invariant of 2014 to 2026 and its fix. 25 sources.
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) · the verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects; Anthropic's cost figure; the vacuous invariant of 2014 to 2026 and its fix. 26 sources.
 - [SiFive and the HiFive boards](https://silentzero.ooo/wiki/systems/sifive-hifive.html.md) · SiFive and its boards: the discontinued HiFive Unleashed with seL4's MCS proof, the HiFive Premier P550 one can buy. 5 sources.
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md) · vision of an OS that verifies AI-written logic before its intents run, above a verified kernel; no implementation reported. 1 source.
 - [Trusted Firmware-A](https://silentzero.ooo/wiki/systems/tf-a.html.md) · Arm's reference firmware; BL31 stays resident at EL3 below the kernel. 2 sources.
 - [TypeGo](https://silentzero.ooo/wiki/systems/typego.html.md) · Python runtime that runs robot tasks as processes and keeps the model off the critical path; early prototype. 1 source.
-- [Verus](https://silentzero.ooo/wiki/systems/verus.html.md) · verifier for Rust code with SMT solving; case studies, and a kernel (Atmosphere); AutoVerus writes proofs for it. 4 sources.
+- [Verus](https://silentzero.ooo/wiki/systems/verus.html.md) · verifier for Rust code with SMT solving; case studies, and a kernel (Atmosphere); AutoVerus writes proofs for it; a Verus-proved Python interpreter by Claude; Rattle's debt to it; its soundness issues as AnTT counts them. 7 sources.
 
 ## Concepts
 
 - [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md) · slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison, a split of slow meaning from fast actions; no bound on delay. 9 sources.
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed. 25 sources.
-- [AI vulnerability discovery](https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html.md) · AI models finding software flaws at scale: DARPA's challenge and Anthropic's figures, the bottleneck moving to patching. 3 sources.
+- [AI vulnerability discovery](https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html.md) · AI models finding software flaws at scale: DARPA's challenge and Anthropic's figures, the bottleneck moving to patching; bugs found by proof attempts. 4 sources.
 - [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md) · a part that may fail in any way, lying included: what Lamport's article proves and why Silent Zero does not answer with votes. 1 source.
 - [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md) · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources.
 - [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md) · a filter that keeps a robot's commanded motion inside a safe set; five VLA filters and a monitor of the certificate, guarantees conditional on perception or on modelled geometry. 7 sources.
-- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md) · what seL4's refinement proof gives, what it assumes, where it holds; why a theorem needs a witness. 9 sources.
+- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md) · what seL4's refinement proof gives, what it assumes, where it holds; proofs to the binary on a tested machine model; a proved parser whose grammar says other than meant; why a theorem needs a witness. 11 sources.
 - [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md) · labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS; SPA and GAAP across tasks. 12 sources.
 - [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md) · the memory management unit for devices: what it limits, and the 2019 attacks that worked although it was on. 3 sources.
 - [Measured boot](https://silentzero.ooo/wiki/concepts/measured-boot.html.md) · each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG's PC layout. 5 sources.
-- [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md) · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base. 4 sources.
+- [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md) · new code in Rust instead of C: Android's memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; Rattle's proved memory safety for a Rust dialect; the hardening rival to a verified base. 5 sources.
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md) · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.
 - [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md) · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025; one of three paths into the Model Hardware Standard. 10 sources.
 - [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md) · references that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model. 8 sources.
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md) · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback; the defences tested against the agent's own model; a kernel-enforced limit on AgentDojo, 48 to 7 per cent. 22 sources.
-- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs; CompCert's port to Lean; the statement as the weak point once proofs are cheap. 22 sources.
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs; CompCert's port to Lean; proofs at industrial scale in late 2026: Anthropic's binary-level proofs, AlphaProof Code, the Lean RH check, Rattle, and statements that said other than meant; the statement as the weak point once proofs are cheap. 28 sources.
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md) · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies; a verified HTTP gate on seL4. 7 sources.
 - [RISC-V](https://silentzero.ooo/wiki/concepts/risc-v.html.md) · the open instruction set: what is open (the ISA) and what need not be (cores, chips, boards); privilege levels and the SBI. 12 sources.
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md) · proof versus certificate: what a certified kernel, a robot stack and seL4 each state; no certified seL4 product in the sources; ELISA's aim for Linux; EU Machinery Regulation on learned safety functions; the 2025 revision of ISO 10218. 8 sources.
 - [Simplex architecture](https://silentzero.ooo/wiki/concepts/simplex.html.md) · a simple safe controller guarding an untrusted one; tested with learned controllers. 5 sources.
 - [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md) · closing timing channels between domains; prototypes on CVA6, proof for seL4 in progress. 5 sources.
-- [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md) · checking each result of a translator instead of proving it: loop bounds carried to the seL4 binary, credible compilation, Trivet, CompCert's validated register allocator. 6 sources.
+- [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md) · checking each result of a translator instead of proving it: loop bounds carried to the seL4 binary, credible compilation, Trivet, CompCert's validated register allocator, checks inside Rattle's proved backend. 7 sources.
 - [Verified boot](https://silentzero.ooo/wiki/concepts/verified-boot.html.md) · each stage checks the next against a key the attacker cannot change; proofs about boot code so far. 6 sources.
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md) · upper bounds on execution time, what they need, and where seL4 stands. 7 sources.
 
@@ -523,9 +526,11 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [PROMISE](https://silentzero.ooo/wiki/sources/2026-ahn-promise-proof-automation.html.md) (Ahn et al. 2026) · PROMISE: structure-guided LLM proof search on 223 seL4 theorems, 55.7 % averaged over seven settings. measurement, partly read.
 - [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md) (Alhindi 2026) · Taming AI Agents with seL4: each agent and tool in its own Microkit domain, capabilities checked by the kernel, a team read from capDL before boot; AgentDojo attacks 48 to 7 per cent. test, full text.
 - [Anthropic 2026d: Advancing the Model Hardware Standard with Arm](https://silentzero.ooo/wiki/sources/2026-anthropic-advancing-model-hardware.html.md) · Arm joins MHS as co-developer: fleets of devices for "authorized agents", MHS on a sensor's microcontroller, vendor plans. report, full text.
+- [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md) (Lucas et al. 2026) · Anthropic's Frontier Red Team with Theorem, October 2026: Claude-written Rocq proofs that 239 OSS-Fuzz entry points never crash, on RISC-V binaries; Linux zlib proved on x86 with generated semantics. progress, post only.
 - [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md) · the MHS research preview: read/write primitives, a reference file with the limits to be enforced, control by MCP, command line or agent-written code files; no word on where limits are enforced. report, full text.
 - [Anthropic 2026b: Project Glasswing, an initial update](https://silentzero.ooo/wiki/sources/2026-anthropic-project-glasswing-initial.html.md) · over ten thousand partner findings; of 1,752 open-source findings assessed, 62.4 % confirmed high or critical. report, full text.
 - [Anthropic 2026a: Project Glasswing, securing critical software for the AI era](https://silentzero.ooo/wiki/sources/2026-anthropic-project-glasswing-securing.html.md) · an unreleased model finds thousands of high-severity flaws; the company's own claim, April 2026. report, full text.
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md) · Anthropic's Rattle repository, December 2026: the language, AnTT and the x86 model, their guarantees, trusted bases and known holes; research preview, not security audited. progress, key documents at one commit.
 - [Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md) (Arm 2026) · Arm's side: owners decide what agents may request, "devices enforce their own safety limits"; Device Connect contributed; more in the first half of 2027. report, full text.
 - [Synergistic Simplex](https://silentzero.ooo/wiki/sources/2026-bansal-synergistic-simplex-cooperative.html.md) (Bansal et al. 2026) · Synergistic Simplex: ML and safety layer exchange information in both directions; CARLA and nuPlan, ten runs per cell. test, partly read.
 - [Cohesix, a research operating system for edge AI](https://silentzero.ooo/wiki/sources/2026-bower-cohesix-research-operating.html.md) (Bower 2026) · Cohesix: Queen and Workers on seL4, AI proposes and the target decides. report, landing page only.
@@ -535,6 +540,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [RAVEL, rolling inference for flow-based VLAs](https://silentzero.ooo/wiki/sources/2026-chen-ravel-asynchronous-rolling.html.md) (Chen et al. 2026) · RAVEL: rolling inference cuts the time to the first action by 2.6 to 2.9 times on one GPU; real-world dynamic tasks. measurement, full text.
 - [TypeGo, an OS runtime for embodied agents](https://silentzero.ooo/wiki/sources/2026-chen-typego-os-runtime.html.md) (Chen, Schott and Zhong 2026) · TypeGo: asynchronous OS-style runtime for a quadruped robot, 50 per cent lower per-step delay. progress, partly read.
 - [Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md) (Chinaei 2026) · causality laundering: a denied tool call leaks what exists; a monitor that records denials; three constructed scenarios, single author. design, partly read.
+- [Introducing AlphaProof Code](https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html.md) (Kohli and Chaudhuri 2026) · Google DeepMind, November 2026: agents wrote over six million lines of Lean on Signal's protocol code, specifications reviewed by people. report, post only.
 - [NVIDIA joins as a premier member](https://silentzero.ooo/wiki/sources/2026-elisa-enabling-linux-safety.html.md) (ELISA 2026) · ELISA's press release of February 2026: NVIDIA joins; the project aims to help certify Linux-based safety systems. report, full text.
 - [SafeVLA-Bench, the gap between success and safety in VLA policies](https://silentzero.ooo/wiki/sources/2026-fan-safevla-bench.html.md) (Fan et al. 2026) · SafeVLA-Bench: STL safety scoring of VLA policies on LIBERO and RoboCasa-365; tabletop policies above 90 % success still have 18 to 28 % unsafe episodes. measurement, full text.
 - [CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md) · CARI: instructions in a peer component's runtime feedback; 2,845 of 3,000 trials succeed in the authors' harness, 58.7 and 61.3 per cent on two product agents. test, partly read.
@@ -547,6 +553,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [provably correct device specifications from open hardware](https://silentzero.ooo/wiki/sources/2026-heiser-preventing-os-exploits.html.md) (Heiser et al. 2026) · journal article on obtaining provably correct device specifications from open hardware, to enable driver proofs. design, abstract only.
 - [seL4 for reliability](https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html.md) (Heiser 2026) · seL4 for reliability engineers: proof scope (single-core, MCS and Arm64 confidentiality pending in spring 2026), cost, LionsOS driver sizes. survey, full.
 - [Trustworthy Systems R&D update](https://silentzero.ooo/wiki/sources/2026-heiser-trustworthy-systems-update.html.md) (Heiser 2026) · seL4 Summit 2026 slides: WCET revival scales (cache analysis from infeasible to about an hour), Microkit runs x86-64 UEFI, SMP against multikernel benchmarks. progress, partly read.
+- ["Anthropic's Rattle Language"](https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html.md) (Hacker News 2026) · the main Hacker News thread on Rattle: the developers' answers and the critiques raised. report, in part.
 - [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md) (Horowitz and Dodds 2026) · three specification bugs in seL4, found with AI coding agents: an x86-64 interrupt bug passed through an assumed machine operation, page-table invariants that ruled out the boot state, and an invariant no state satisfied since 2014; all fixed by December 2026. report, full text.
 - [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md) (Huang 2026) · AaOS: an agent as an untrusted ring-3 program on Linux, effects mediated at the process boundary and irreversible ones held until commit; five invariants proved on a model; the authors' attacks 25 of 50 to 0 with one model. test, partly read.
 - [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md) (Huang et al. 2026) · seven MCP clients against poisoned tool descriptions: one failed all four attacks, the rest relied largely on the model's refusal. test, full text.
@@ -558,6 +565,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [R2C2, checking C-to-Rust translations with proofs](https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html.md) (Kim, Ryu and Hong 2026) · R2C2: agent-built Rocq proofs that Rust translations of 519 small C programs keep the C behaviour; 486 proved, 3 genuine errors, 23 false alarms from undefined behaviour. measurement, partly read.
 - [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md) (Klein 2026) · how the seL4 proofs are to become safe for untrusted proof authors: no axiomatization, non-vacuity proved for functional correctness, the security theorems and the machine-op assumptions still to come. progress, full text.
 - [CHERI standardisation status](https://silentzero.ooo/wiki/sources/2026-kurd-cheri-standardisation-status.html.md) (Kurd 2026) · Kurd, April 2026: CHERI for RISC-V in architecture review before its freeze; ratification intended for Q2, thought more likely Q3, on a slide marked out of date. progress, slides, full text.
+- [Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md) (Lean FRO and Mathlib Initiative 2026) · Lean FRO and Mathlib Initiative certify a 17-million-line Lean proof of RH by several checkers, two proved sound. report, full text.
 - [Formal methods as the harness for AIOS (SpecOS)](https://silentzero.ooo/wiki/sources/2026-li-formal-methods-harness.html.md) (Li et al. 2026) · SpecOS: relational state, lambdas, intents held back until a two-phase check passes. design, full text.
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md) (Li et al. 2026) · PACE: tool calls checked against a capability compiled from the authenticated request; 0 of 30 out-of-authority goals succeeded in a reduced adaptive search; premises unproved. test, full text.
 - [ToolFence](https://silentzero.ooo/wiki/sources/2026-li-toolfence-fine-grained.html.md) (Li et al. 2026) · ToolFence: a typed authorization blueprint from the user's request, a deterministic monitor and a model judge for gaps; 0.20 % attack success on AgentDojo with Qwen3-max; preprint. measurement, partly read.
@@ -613,6 +621,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [SMT-based Deductive Verification of Device Drivers](https://silentzero.ooo/wiki/sources/2026-tyler-smt-based-deductive.html.md) (Tyler et al. 2026) · a LionsOS Ethernet driver proved with SMT-based verification: four properties, three bugs, 11.5 person-weeks. proof, full text.
 - [AutoReal, LLM-driven theorem proving on seL4](https://silentzero.ooo/wiki/sources/2026-unverified-autoreal-sel4-proof.html.md) (Zhang et al. 2026) · AutoReal: a 7B model proves 341 of 660 seL4 theorems (51.67 %, 256 attempts); ablation 1 to 57 of 105. measurement, partly read.
 - [Silent failures in physical AI, a literature review of runtime action authorization](https://silentzero.ooo/wiki/sources/2026-unverified-silent-failures-physical.html.md) (Or 2026) · a single-author review: runtime action authorization between a black-box model and the hardware, seven guardrail functions, no experiment. survey, partly read.
+- [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md) (Valauskas 2026) · three programs Rattle's parser, proved against its grammar, wrongly rejects; in the author's view the grammar is not what was meant. test, full text.
 - [IntentOS, an agentic OS kernel](https://silentzero.ooo/wiki/sources/2026-wang-agentic-os-kernel.html.md) (Wang et al. 2026) · IntentOS: a language model beside Linux composes micro-syscalls; safety rests on new per-call checks. measurement, partly read.
 - [CompCert4Lean](https://silentzero.ooo/wiki/sources/2026-wang-compcert4lean-porting-verified.html.md) (Wang, Chen, Long and Rinard 2026) · CompCert's verified core ported from Rocq to Lean in about six weeks by one expert directing agents; 4,908 obligations closed, 1,091 erased statements caught by audit. measurement, read in part.
 - [Evolution Under Fire, evolving agent safety harnesses](https://silentzero.ooo/wiki/sources/2026-wang-evolution-under-fire.html.md) (Wang et al. 2026) · harnesses evolved by model search against evolved injections: AgentDyn attack success 50.4 to 3.0 % with GPT-4o-mini, selected on the benchmark it is scored on; 82.6 to 62.0 % on Agent-SafetyBench. measurement, full text.
@@ -685,9 +694,9 @@ Source: https://silentzero.ooo/wiki/design/drivers.html
 
 # Drivers
 
-> User-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits.
+> User-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits; Rattle models no device memory.
 
-Design · LLM reviewed · updated 2026-12-20 · 16 sources · https://silentzero.ooo/wiki/design/drivers.html
+Design · LLM reviewed · updated 2026-12-20 · 17 sources · https://silentzero.ooo/wiki/design/drivers.html
 
 In Silent Zero drivers run in user mode, each with access only to its own device. Legacy drivers, above all for graphics and AI accelerators, run in a Linux virtual machine on the agent's side. Where a device can write to memory directly and the IOMMU configuration is not proven, the driver joins the trusted base as *assumed* (paper, Section 3).
 
@@ -725,6 +734,7 @@ In Silent Zero drivers run in user mode, each with access only to its own device
 
 ## Open
 
+- A verified language does not help here yet. [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md) models no device memory, volatile accesses or interrupts in its intermediate code, and its x86 model has no device memory either ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md), `rattle/logic/semantics/README.md`, `x86-model/x86/README.md`). Our reading: drivers written in it could not be proved today, on any architecture.
 - No verified driver for a bus to motor controllers (serial, CAN, I²C) exists in the sources, though drivers on the motion path are where correctness matters most.
 - The verified driver's device model is translated from the manual by hand; specifications from the device's Verilog are work in progress ([SMT-based Deductive Verification of Device Drivers](https://silentzero.ooo/wiki/sources/2026-tyler-smt-based-deductive.html.md), §3.3.1). The September 2026 talk describes the workflow on an open RISC-V system on chip and lists a decompiler from Verilog as future work ([Formalising device protocols for sDDF driver verification](https://silentzero.ooo/wiki/sources/2026-murphy-formalising-device-protocols.html.md)). Our reading: it needs the device's Verilog, which the slides do not discuss and which a board such as the pib's Raspberry Pi does not offer in the sources here.
 - Microkit describes IO address spaces backed by an IOMMU or SMMU in general terms, and states the mapping explicitly only for x86 ([seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md)); no verified kernel configuration covers the IOMMU. Whether the pib's Raspberry Pi has an IOMMU at all is not answered by a source in the wiki.
@@ -733,6 +743,7 @@ In Silent Zero drivers run in user mode, each with access only to its own device
 ## Sources
 
 - [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
 - [Booting Windows on an x86-64 seL4-based VMM](https://silentzero.ooo/wiki/sources/2026-nguyen-booting-windows-x86-64.html.md)
 - [Fast, Secure, Adaptable: LionsOS Design, Implementation and Performance](https://silentzero.ooo/wiki/sources/2025-heiser-fast-secure-adaptable.html.md)
 - [Formalising device protocols for sDDF driver verification](https://silentzero.ooo/wiki/sources/2026-murphy-formalising-device-protocols.html.md)
@@ -755,6 +766,7 @@ In Silent Zero drivers run in user mode, each with access only to its own device
 - [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
 - [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md)
 - [R2C2, checking C-to-Rust translations with proofs](https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html.md)
@@ -862,6 +874,7 @@ Two barrier filters give per-step costs. AEGIS's constraint layer took 0.356 ms 
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [TypeGo](https://silentzero.ooo/wiki/systems/typego.html.md)
@@ -1241,6 +1254,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [Microsoft Execution Containers (MXC)](https://silentzero.ooo/wiki/systems/mxc.html.md)
 - [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [OpenShell](https://silentzero.ooo/wiki/systems/openshell.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 - [a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md)
@@ -1282,6 +1296,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [the (in)security of Secure ROS 2](https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html.md)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)
 - [the OWASP MCP Top 10](https://silentzero.ooo/wiki/sources/2026-owasp-owasp-mcp-top.html.md)
+- [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)
 - [Windows platform security for AI agents](https://silentzero.ooo/wiki/sources/2026-microsoft-windows-platform-security-agents.html.md)
 
 ---
@@ -1290,9 +1305,9 @@ Source: https://silentzero.ooo/wiki/design/kernel.html
 
 # The kernel
 
-> SeL4 with MCS as the Silent Zero kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027; which theorems have a non-vacuity proof.
+> SeL4 with MCS as the Silent Zero kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027; which theorems have a non-vacuity proof; Rattle, a language proving to the binary, no rival yet.
 
-Design · LLM reviewed · updated 2026-12-20 · 28 sources · https://silentzero.ooo/wiki/design/kernel.html
+Design · LLM reviewed · updated 2026-12-20 · 29 sources · https://silentzero.ooo/wiki/design/kernel.html
 
 In Silent Zero the kernel is [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) with its mixed-criticality extensions. It isolates components, moves messages between them and hands out processor time, and it is the only code at its privilege level (paper, Section 3).
 
@@ -1344,6 +1359,8 @@ No current seL4 has a WCET bound on a 64-bit core. Budgets keep an agent from ta
 
 - **A rival without a proof.** safeL4, a Rust microkernel with language-level capabilities and no hardware isolation between its safe-Rust domains, reports primitives 1.91 times faster than seL4's on average on one small Arm board; its trusted base includes the Rust toolchain, its `unsafe` code and DMA-capable devices, and it has no IOMMU isolation yet ([safeL4, a Rust microkernel without hardware isolation between its domains](https://silentzero.ooo/wiki/sources/2026-xu-safel4-rethinking-safe.html.md)). Our reading: it answers the cost of hardware isolation, not the question of what is proven. The paper's choice of seL4 rests on the proof, and the paper raises no objection to seL4's isolation cost that safeL4 answers.
 
+- **A language that proves down to the binary.** Anthropic's [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md), a research preview of December 2026, proves user programs on x86-64 Linux down to the executable's bytes; its README calls it "ideal for high assurance kernel development" but says that needs "a freestanding target, model of the hardware, and assembly stubs", none of which it has. Its intermediate code models no device memory or interrupts, it claims nothing about time, and its proof checker, [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md), has kernels days old ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)). Our reading: no rival to seL4's proofs today, and nothing in this table changes; whether Silent Zero should follow it is a question for the team.
+
 - Which 32-bit cores the old analysis covered. Section 4 of the paper says seL4's sound WCET analysis existed "only for the ARM11 processor", following [WCET analysis of seL4](https://silentzero.ooo/wiki/sources/nd-trustworthy-wcet-worst-case.html.md). The sources conflict. The archived page names ARM11; [Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md) (§1) says the *first* analysis, Blackham et al. 2011, was on Armv7; the current project page [Trustworthy Systems: Guaranteeing timeliness of MCS on seL4](https://silentzero.ooo/wiki/sources/2026-trustworthy-guaranteeing-timeliness-mcs.html.md) and the slides [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md) say Armv6 and Armv7. The ARM1136 is an Armv6 core ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), §5.1). All agree the work covered 32-bit Arm before MCS, and the archived page adds that on ARM11 the loop bounds were set by hand. Our reading: "only for ARM11" is narrower than three sources and "sound and complete" is stronger than the archived page for that core; "32-bit Arm, before MCS" is safe. Blackham et al. 2011 and Sewell et al. 2016, not yet covered here, would settle it.
 - What Arm's latencies change. Section 4 of the paper says Arm stopped publishing latencies "for its out-of-order cores" and concludes that only an open RISC-V core puts a proof of timing within reach. [Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md) (footnote 1) says Arm stopped for its in-order cores as well and has resumed for them, and plans the analysis on an in-order Armv8 core. Our reading: the paper's conclusion still holds for latencies *proved* against the hardware design, since Arm's would rest on vendor documentation and stay *assumed*; only the wording "for its out-of-order cores" is narrower than the source.
 - **Kernel loops without a static bound.** Capability lookups, message cancellation and the MCS scheduling queues walk structures sized at run time, and system design has to bound them ([Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md), §5.1). The project plans WCET per kernel operation, so that a system that never destroys objects after boot gets a lower bound ([Trustworthy Systems: Guaranteeing timeliness of MCS on seL4](https://silentzero.ooo/wiki/sources/2026-trustworthy-guaranteeing-timeliness-mcs.html.md)). Our reading: a static system fixes object counts and rights at build time, which should help with both. It is open whether that yields the bounds the analysis needs.
@@ -1361,6 +1378,7 @@ The multicore proof itself. See also [Time protection](https://silentzero.ooo/wi
 ## Sources
 
 - [Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
 - [Apple: the XNU kernel source, README](https://silentzero.ooo/wiki/sources/nd-apple-xnu-kernel-source.html.md)
 - [Atmosphere, practical verified kernels with Rust and Verus](https://silentzero.ooo/wiki/sources/2025-chen-atmosphere-practical-verified.html.md)
 - [fence.t.s for out-of-order cores](https://silentzero.ooo/wiki/sources/2024-wistoff-fence-t-s.html.md)
@@ -1403,8 +1421,10 @@ The multicore proof itself. See also [Time protection](https://silentzero.ooo/wi
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
 - [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md)
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
+- [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
 - [Raspberry Pi](https://silentzero.ooo/wiki/systems/raspberry-pi.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [SiFive and the HiFive boards](https://silentzero.ooo/wiki/systems/sifive-hifive.html.md)
 - ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)
@@ -1546,6 +1566,7 @@ A different kind of guard watches the certificate behind a filter instead of the
 - [NVIDIA Halos for Robotics](https://silentzero.ooo/wiki/systems/nvidia-halos.html.md)
 - [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md)
 - [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
@@ -1807,18 +1828,19 @@ Source: https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html
 
 # AI vulnerability discovery
 
-> AI models finding software flaws at scale: DARPA’s challenge and Anthropic’s figures, the bottleneck moving to patching.
+> AI models finding software flaws at scale: DARPA’s challenge and Anthropic’s figures, the bottleneck moving to patching; bugs found by proof attempts.
 
-Concept · LLM reviewed · updated 2026-10-31 · 3 sources · https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html
+Concept · LLM reviewed · updated 2026-12-20 · 4 sources · https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html
 
 Finding and exploiting software vulnerabilities with AI models. The paper uses it as a motive: attackers who can search code at this scale make large unverified code bases harder to defend (paper, Section 2.2, "Finding flaws has become cheap"). Our reading: it is context for the design, not evidence for any part of it.
 
-## State, October 2026
+## State, December 2026
 
 - In DARPA's AI Cyber Challenge final of August 2025, autonomous systems found 54 of 63 planted vulnerabilities in 54 million lines of code, patched 43, and found 18 real ones, at about $152 per task; the organiser's own figures ([results of the AI Cyber Challenge](https://silentzero.ooo/wiki/sources/2025-darpa-ai-cyber-challenge.html.md)).
 - Anthropic reported in April 2026 that an unreleased model had found thousands of high-severity vulnerabilities, including in every major operating system and web browser ([Anthropic 2026a: Project Glasswing, securing critical software for the AI era](https://silentzero.ooo/wiki/sources/2026-anthropic-project-glasswing-securing.html.md)).
 - In May about 50 partners reported more than ten thousand high- or critical-severity findings. In Anthropic's own scan of open-source projects, outside assessment of 1,752 findings gave 90.6 per cent true positives and 62.4 per cent confirmed at high or critical severity. The post says the limit is now verifying, disclosing and patching, not finding ([Anthropic 2026b: Project Glasswing, an initial update](https://silentzero.ooo/wiki/sources/2026-anthropic-project-glasswing-initial.html.md)).
-- Anthropic's figures are the company's own, and its model is not generally available.
+- Proof attempts find flaws too. Anthropic's Frontier Red Team reported in October 2026 that trying to prove OSS-Fuzz entry points free of crashes found hundreds of bugs, some reachable only by inputs that fuzzers rarely try, such as an out-of-bounds write that needed about 20 MB of input with one layout ([LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)). See [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md).
+- Anthropic's figures are the company's own, and its Glasswing model is not generally available.
 
 ## Open questions
 
@@ -1829,10 +1851,12 @@ Finding and exploiting software vulnerabilities with AI models. The paper uses i
 
 - [Anthropic 2026a: Project Glasswing, securing critical software for the AI era](https://silentzero.ooo/wiki/sources/2026-anthropic-project-glasswing-securing.html.md)
 - [Anthropic 2026b: Project Glasswing, an initial update](https://silentzero.ooo/wiki/sources/2026-anthropic-project-glasswing-initial.html.md)
+- [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
 - [results of the AI Cyber Challenge](https://silentzero.ooo/wiki/sources/2025-darpa-ai-cyber-challenge.html.md)
 
 ## Related pages
 
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [seL4 Foundation: the news page, January to October 2026](https://silentzero.ooo/wiki/sources/2026-sel4-sel4-16-0.html.md)
 
 ---
@@ -1984,9 +2008,9 @@ Source: https://silentzero.ooo/wiki/concepts/functional-correctness.html
 
 # Functional correctness
 
-> What seL4’s refinement proof gives, what it assumes, where it holds; why a theorem needs a witness.
+> What seL4’s refinement proof gives, what it assumes, where it holds; proofs to the binary on a tested machine model; a proved parser whose grammar says other than meant; why a theorem needs a witness.
 
-Concept · LLM reviewed · updated 2026-12-20 · 9 sources · https://silentzero.ooo/wiki/concepts/functional-correctness.html
+Concept · LLM reviewed · updated 2026-12-20 · 11 sources · https://silentzero.ooo/wiki/concepts/functional-correctness.html
 
 A program is functionally correct when every behaviour of its implementation is allowed by its specification. For [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) it is proved as refinement: the C code refines an abstract specification, so every property proved as a Hoare triple about the specification also holds for the code ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), §2.3).
 
@@ -1998,6 +2022,8 @@ A program is functionally correct when every behaviour of its implementation is 
 - It is the base for security proofs. Properties proved as Hoare triples about the abstract specification carry over to the code through refinement, though "not all security properties can be" stated that way ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), §2.3). Integrity and intransitive non-interference have been proved for seL4 ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md), §3.2); how confidentiality reaches the code is not explained in the wiki's sources.
 - It has not been proved that seL4's abstract specification meets the Hoare triples that the English descriptions of system calls in the reference manual imply. The group works on it; Recv, including its blocking case with Signal, is the worked example, the work is to extend to more system calls, initially those the Microkit libraries use, and the proofs are described as almost complete for some motivating cases ([two interfaces for seL4 kernel verification](https://silentzero.ooo/wiki/sources/2026-sison-two-interfaces-sel4.html.md), §2).
 - In a 2017 study of three verified distributed systems, most bugs lay at the seams: 11 of 16 lay in the shim between verified and unverified code and two in the specifications; no protocol bugs were found in them. Distributed systems, not kernels, and known here only through a blog summary of the paper ([an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)).
+- How far down a proof reaches differs. seL4's functional correctness is proved at C level for most verified configurations and at binary level for AArch32 ([seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)). [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md), a research preview of December 2026, proves user programs down to the bytes of an x86-64 Linux executable, on a model of x86 and Linux whose match with real systems is tested, not proved, and with a trusted front end and a proof checker days old ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)). Our reading: reaching the binary moves trust from the compiler to the machine model; it does not remove it.
+- An outside author showed in December 2026 three programs that Rattle's parser, proved against its grammar, wrongly rejects, because the specification, in the author's view, says "something slightly different from what its authors probably meant" ([Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)). The case is about rejection, not about a false proof, but it repeats the point above about specifications.
 - It means nothing if its hypotheses cannot all hold at once. Then the theorem is vacuously true, and only a witness, a state shown to satisfy them, rules this out. seL4 had such a case: three parts of the design-level invariant `invs'` contradicted each other from at least 2014 until November 2026, so the refinement theorem from the abstract specification to the C code held vacuously. No proof used the contradiction, and the fix deleted one unused part ([three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md); the project's account in ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)). Since December 2026 a proof on the l4v branch `master` shows that the end-to-end refinement relation for functional correctness is not empty. Whether the assumptions about machine operations are consistent is a separate step, still under way then ([making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)).
 - An assumption can fail in a verified configuration. On x86-64 the proof assumed that the C code for masking an interrupt line did what the model said; it did not for lines numbered 32 and above, and the bug was fixed in November 2026 ([three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)).
 
@@ -2013,11 +2039,13 @@ Proved at C level for AArch32, AArch64, RISC-V and x86-64 in their verified conf
 
 - ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)
 - [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
 - [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md)
 - [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)
 - [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)
+- [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)
 - [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)
 - [two interfaces for seL4 kernel verification](https://silentzero.ooo/wiki/sources/2026-sison-two-interfaces-sel4.html.md)
 
@@ -2026,6 +2054,7 @@ Proved at C level for AArch32, AArch64, RISC-V and x86-64 in their verified conf
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [limitations on formal verification for AI safety](https://silentzero.ooo/wiki/sources/2024-dickson-limitations-formal-verification.html.md)
 - [Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md)
@@ -2207,13 +2236,13 @@ Source: https://silentzero.ooo/wiki/concepts/memory-safe-code.html
 
 # Memory-safe code
 
-> New code in Rust instead of C: Android’s memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; the hardening rival to a verified base.
+> New code in Rust instead of C: Android’s memory-safety flaws below 20 % in 2025; a Rust microkernel without hardware isolation as a research rival; C-to-Rust translations checked by an agent-built proof; Rattle’s proved memory safety for a Rust dialect; the hardening rival to a verified base.
 
-Concept · LLM reviewed · updated 2026-12-12 · 4 sources · https://silentzero.ooo/wiki/concepts/memory-safe-code.html
+Concept · LLM reviewed · updated 2026-12-20 · 5 sources · https://silentzero.ooo/wiki/concepts/memory-safe-code.html
 
 Writing new code in a language such as Rust that prevents memory errors, instead of C or C++. Google's Android team focuses on new and actively developed code ([Rust in Android](https://silentzero.ooo/wiki/sources/2025-vander-rust-android-move.html.md)). Our reading: this is the hardening route, and the paper names it as the case where Silent Zero may not be needed.
 
-## State, November 2026
+## State, December 2026
 
 - Google reports for Android that memory-safety flaws fell below 20 per cent of all vulnerabilities in 2025, for the first time. Its Rust code shows about 0.2 such flaws per million lines against about 1,000 for its C and C++ code. The Rust figure rests on one near-miss in about 5 million lines. Medium and large Rust changes were rolled back about four times less often than C++ changes, and Rust changes spent about 25 per cent less time in review ([Rust in Android](https://silentzero.ooo/wiki/sources/2025-vander-rust-android-move.html.md)).
 - The same post says memory-safe languages are one part of a defence in depth and that about 4 per cent of the Rust code sits in `unsafe` blocks, which the post says do not switch off most of Rust's safety checks ([Rust in Android](https://silentzero.ooo/wiki/sources/2025-vander-rust-android-move.html.md)).
@@ -2221,6 +2250,7 @@ Writing new code in a language such as Rust that prevents memory errors, instead
 - Research kernels go further and replace hardware isolation between domains with the language. safeL4, a Rust microkernel announced for ASPLOS 2027, uses Rust object capabilities for isolation and reports primitives 1.91 times faster than seL4's on average (geometric mean) on a Raspberry Pi 3B+; legacy code still runs in hardware-isolated tasks. It trusts the Rust toolchain, `unsafe` code (15.1 per cent of its kernel) and DMA-capable devices, has no [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md) isolation yet, and is not described as formally verified ([safeL4, a Rust microkernel without hardware isolation between its domains](https://silentzero.ooo/wiki/sources/2026-xu-safel4-rethinking-safe.html.md)).
 - AgentsOS, a from-scratch Rust kernel for agents on x86-64, confines the `unsafe` code of its own 173K lines to a 17.7K-line base layer and runs unmodified Linux binaries in a hardware ring-3 domain; generated code runs at kernel privilege after a verifier and software fault isolation. The authors scope it to one user or a cooperating team and rule out hostile tenants and hardware side channels ([AgentsOS](https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html.md)). Our reading: another case of the language doing the isolating, with no proof.
 - Moving existing C to Rust is the other half of the route, and the authors of R2C2 say no existing translator has been formally verified. R2C2 checks single translations instead: an agent builds a Rocq proof that the Rust program refines the C program at the LLVM IR level, and Rocq checks it. On 519 small programs translated by a model it proved 486 and found three genuine errors, among them a length truncated to 32 bits; the programs average 13 lines, and the paper does not say whether any is driver or kernel code ([R2C2, checking C-to-Rust translations with proofs](https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html.md), §7.2; a preprint).
+- A language can also prove memory safety instead of enforcing it. [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md), Anthropic's research preview of December 2026, has a Rust dialect in which ordinary Rust without contracts can get machine-checked memory-safety proofs, "often without manual proof effort", and its `unsafe` blocks are proved too; in that dialect overflow and out-of-bounds indexing panic, while in plain Rattle they become proof obligations instead of run-time checks (`rattle/docs/GUIDE.md`). The proofs are about the compiler's intermediate representation and reach x86-64 Linux executables only; the front end is trusted and known to miscompile, and heap safety rests on the standard library's contracts ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md), `rattle/README.md`, `THREAT_MODEL_DETAILS.md`). Our reading: a third route between hardening and full proof, not yet usable outside Linux on x86-64.
 - Memory safety is not a proof of the program's behaviour. [Verus](https://silentzero.ooo/wiki/systems/verus.html.md) proves properties of Rust code, and [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) covers models that write such proofs.
 
 ## Related
@@ -2235,6 +2265,7 @@ Writing new code in a language such as Rust that prevents memory errors, instead
 ## Sources
 
 - [AgentsOS](https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
 - [R2C2, checking C-to-Rust translations with proofs](https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html.md)
 - [Rust in Android](https://silentzero.ooo/wiki/sources/2025-vander-rust-android-move.html.md)
 - [safeL4, a Rust microkernel without hardware isolation between its domains](https://silentzero.ooo/wiki/sources/2026-xu-safel4-rethinking-safe.html.md)
@@ -2248,6 +2279,7 @@ Writing new code in a language such as Rust that prevents memory errors, instead
 - [KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md)
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 - [Linux, soon to weigh 40 million lines of code](https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html.md)
 - [oreboot: the README](https://silentzero.ooo/wiki/sources/nd-oreboot.html.md)
@@ -2551,9 +2583,9 @@ Source: https://silentzero.ooo/wiki/concepts/proof-automation.html
 
 # Proof automation
 
-> Machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent’s compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent’s ANF proof for CertiCoq; R2C2’s translation proofs; CompCert’s port to Lean; the statement as the weak point once proofs are cheap.
+> Machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent’s compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent’s ANF proof for CertiCoq; R2C2’s translation proofs; CompCert’s port to Lean; proofs at industrial scale in late 2026: Anthropic’s binary-level proofs, AlphaProof Code, the Lean RH check, Rattle, and statements that said other than meant; the statement as the weak point once proofs are cheap.
 
-Concept · LLM reviewed · updated 2026-12-20 · 22 sources · https://silentzero.ooo/wiki/concepts/proof-automation.html
+Concept · LLM reviewed · updated 2026-12-20 · 28 sources · https://silentzero.ooo/wiki/concepts/proof-automation.html
 
 Generating the proofs of a formal verification by machine instead of by hand. A proof checker such as Isabelle accepts only correct proofs, so a model that proposes proof steps may be wrong as often as the time budget allows; only what the checker accepts counts ([Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md), §1, §3).
 
@@ -2579,14 +2611,29 @@ Generating the proofs of a formal verification by machine instead of by hand. A 
 - Loosely related, no proof: CaMeLoT model-checks a small abstraction of an agent's plan. Typed obligations compiled by trusted code gave clean suites on 97 of 97 tasks, while models writing formulas directly gave 12 to 96 of 97 across four models; the margin over Haiku 4.5 is one task and over Sonnet 4.5 three (94 of 97). Our reading: close to by-construction, since trusted code compiles the formulas; the typed route was run with Haiku only ([CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md), Table 10).
 - A kernel built with [Verus](https://silentzero.ooo/wiki/systems/verus.html.md) shows the cost side without a model: [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md) reports 3.32 lines of proof per line of code, under 2.5 person-years in total and verification in under 20 seconds, against 20 to 1 for seL4 in the authors' table; our reading is that the figures need not count as seL4's do, and the project page gives 7.5 to 1 ([Atmosphere, practical verified kernels with Rust and Verus](https://silentzero.ooo/wiki/sources/2025-chen-atmosphere-practical-verified.html.md)). The paper mentions no model writing proofs.
 
+## Proofs at industrial scale, October to December 2026
+
+In the last quarter of 2026 two AI companies reported machine-written proofs about compiled code, millions of lines each, and one of them released a language built for such proofs. The figures below are the vendors' own.
+
+- **Anthropic, 22 October.** Claude wrote about 180 million lines of Rocq proving that 239 OSS-Fuzz entry points in 123 libraries never crash on inputs up to 64 MB, on compiled RISC-V binaries under a model of Linux processes; trusted are the RISC-V and Linux models, the theorem statements and Rocq. The same post reports a proof that the Linux kernel's zlib meets a specification of RFC 1950 on the x86 binary, with Claude-generated x86 semantics that are tested, not proved ([LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)).
+- **Google DeepMind, 10 November.** Agents wrote over six million lines of Lean proving security properties of Signal's protocol implementation down to the compiled code in four weeks; human experts reviewed every specification, and agents flagged areas for human review, "just one percent of the codebase" ([Introducing AlphaProof Code](https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html.md); the post only, the paper not read).
+- **Mathematics, 21 November.** The Lean FRO and the Mathlib Initiative certified a 17-million-line Lean proof of the Riemann Hypothesis, checked by Lean's kernel and independent checkers, two of them proved sound relative to set theory ([Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md)).
+- **Anthropic, mid-December.** [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md), committed on 17 December and public by 18 December, is a research preview of a Rust-like language whose contracts and proofs, written in the agent-oriented proof assistant [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md), are carried by verified backends to x86-64 Linux executables on a tested model of x86 and Linux, [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md). Its trusted base includes a proof checker whose kernels are days old and were written by AI agents, and a front end known to miscompile ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)).
+- **The statement, not the proof, failed.** Within days of Rattle's release an outside author showed three programs its parser, proved against its grammar, wrongly rejects; in the author's view the specification says "something slightly different from what its authors probably meant" ([Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)). On 18 December the seL4 project reported a vacuous top-level theorem statement in its proofs, found by others with language models, and fixed without effect on the proofs' validity, by the project's account (["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)). The item names no post; Horowitz and Dodds of Oath Technologies describe such an unsatisfiable invariant, found "with help from AI coding agents (Claude Code and Codex)" ([three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)).
+
+Our reading: these cases move the cost question from writing proofs to two other places, the trusted models of the machine and the statements of the theorems. Each source names one or both as what remains to be trusted; none measures how far they can be trusted. They are about user programs, a protocol implementation and mathematics; none proves a kernel, a driver or a real-time property.
+
 ## Open questions
 
 - How much of a new proof, with new specifications and invariants, such methods can carry. See [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md) and [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md).
 - Whether proof effort falls enough to verify a broker or a safety controller, the parts Silent Zero wants proven next. See [The broker](https://silentzero.ooo/wiki/design/broker.html.md), [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md).
+- Whether the machine models behind the 2026 binary-level proofs, tested and partly generated by models, can be trusted as far as seL4's assumptions are; no source in the wiki compares them.
 
 ## Sources
 
+- ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)
 - [a neuro-symbolic assurance agenda for learning-enabled CPS](https://silentzero.ooo/wiki/sources/2026-zheng-assuring-learning-enabled.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
 - [Atmosphere, practical verified kernels with Rust and Verus](https://silentzero.ooo/wiki/sources/2025-chen-atmosphere-practical-verified.html.md)
 - [AutoReal, LLM-driven theorem proving on seL4](https://silentzero.ooo/wiki/sources/2026-unverified-autoreal-sel4-proof.html.md)
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
@@ -2594,6 +2641,9 @@ Generating the proofs of a formal verification by machine instead of by hand. A 
 - [CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md)
 - [CompCert4Lean](https://silentzero.ooo/wiki/sources/2026-wang-compcert4lean-porting-verified.html.md)
 - [credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md)
+- [Introducing AlphaProof Code](https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html.md)
+- [Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md)
+- [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
 - [machine-generated proofs for a verified compiler](https://silentzero.ooo/wiki/sources/2026-paraskevopoulou-machine-generated-machine.html.md)
 - [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
 - [Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md)
@@ -2605,6 +2655,7 @@ Generating the proofs of a formal verification by machine instead of by hand. A 
 - [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)
 - [Selene](https://silentzero.ooo/wiki/sources/2024-zhang-selene-pioneering-automated.html.md)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)
+- [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)
 - [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)
 - [Trivet](https://silentzero.ooo/wiki/sources/2026-liao-llvm-translation-validation.html.md)
 - [Verus, a practical foundation for systems verification](https://silentzero.ooo/wiki/sources/2024-lattuada-verus-practical-foundation.html.md)
@@ -2615,9 +2666,13 @@ Generating the proofs of a formal verification by machine instead of by hand. A 
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
+- [AI vulnerability discovery](https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html.md)
 - [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md)
 - [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md)
+- [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+- [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 - [CoreFi](https://silentzero.ooo/wiki/sources/2026-liu-corefi-core-calculus.html.md)
@@ -2915,9 +2970,9 @@ Source: https://silentzero.ooo/wiki/concepts/translation-validation.html
 
 # Translation validation
 
-> Checking each result of a translator instead of proving it: loop bounds carried to the seL4 binary, credible compilation, Trivet, CompCert’s validated register allocator.
+> Checking each result of a translator instead of proving it: loop bounds carried to the seL4 binary, credible compilation, Trivet, CompCert’s validated register allocator, checks inside Rattle’s proved backend.
 
-Concept · LLM reviewed · updated 2026-12-07 · 6 sources · https://silentzero.ooo/wiki/concepts/translation-validation.html
+Concept · LLM reviewed · updated 2026-12-20 · 7 sources · https://silentzero.ooo/wiki/concepts/translation-validation.html
 
 Instead of proving a translator correct once, check each run of it: the translator produces its output, a small checker decides whether that output preserves the input's meaning, and a failed check discards the result. Trust then rests on the checker and on the statement it checks, not on the translator. Rinard's papers call the compiler form credible compilation and name it as the same thing ([credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md), §1).
 
@@ -2927,6 +2982,7 @@ Instead of proving a translator correct once, check each run of it: the translat
 - **For compilers built by agents.** In the Axon compiler a coding agent wrote optimisations that a verified certificate checker accepts or rejects ([the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)). A comparison of both ways on three optimisations found the verified versions took roughly an order of magnitude more agent effort ([credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md), §4.1; the author's own experiment).
 - **With a model building the proof.** Trivet has a model write Lean proofs for LLVM transformations, and Lean's kernel accepts only what checks ([Trivet](https://silentzero.ooo/wiki/sources/2026-liao-llvm-translation-validation.html.md)).
 - **Mixed with proof.** In CompCert, and in its Lean port, the register allocator is not trusted and a verified validator checks its output ([CompCert4Lean](https://silentzero.ooo/wiki/sources/2026-wang-compcert4lean-porting-verified.html.md), §2.1).
+- **Inside a proved compiler.** Rattle's O3 backend proves as a whole that its code does what the function's intermediate code does. Inside it, the plan for where large locals live is checked, with a fallback to a plan that shares nothing, and an optional step that fails its check of selection, allocation or emission is dropped; its related-work list names Rideau and Leroy's validation of register allocation as the source of the allocation check ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md), O3 README, `RELATED_WORK.md`). Our reading: checks used as a fallback within a proof, not instead of one.
 - **As a general split.** A 2026 research agenda names translation validation as a precedent for letting a model propose and a small checker accept ([a neuro-symbolic assurance agenda for learning-enabled CPS](https://silentzero.ooo/wiki/sources/2026-zheng-assuring-learning-enabled.html.md); a position, not a measurement; see [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)).
 
 Our reading: the pattern is the compiler-sized form of the project's own stance, an untrusted producer behind a small trusted check, but it carries over only where the output can be checked against a statement someone has verified to be the right one.
@@ -2938,6 +2994,7 @@ Our reading: the pattern is the compiler-sized form of the project's own stance,
 ## Sources
 
 - [a neuro-symbolic assurance agenda for learning-enabled CPS](https://silentzero.ooo/wiki/sources/2026-zheng-assuring-learning-enabled.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
 - [CompCert4Lean](https://silentzero.ooo/wiki/sources/2026-wang-compcert4lean-porting-verified.html.md)
 - [credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)
@@ -3243,6 +3300,74 @@ AMD also publishes an open library for silicon initialisation, [AMD openSIL](htt
 - [AMD openSIL](https://silentzero.ooo/wiki/systems/amd-opensil.html.md)
 - [coreboot](https://silentzero.ooo/wiki/systems/coreboot.html.md)
 - [Dasharo: supported hardware](https://silentzero.ooo/wiki/sources/nd-dasharo-overview.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/systems/antt.html
+
+# AnTT
+
+> Anthropic’s proof assistant in cubical type theory, written for and largely by agents: two kernels days old, an unpublished consistency proof, 591 known wrong yeses since August; Mathlib and a GRH proof translated.
+
+System · LLM reviewed · updated 2026-12-20 · 3 sources · https://silentzero.ooo/wiki/systems/antt.html
+
+A proof assistant for predicative Cartesian cubical type theory, written in Rust by Anthropic and published with [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md) (committed on 17 December 2026, public by 18 December), in which Rattle's contracts and proofs are written. Its README says it is "designed for large-scale verification projects consisting primarily of agent-authored code", and the overview says it was written "with agents as its users". Like Rattle it is a research preview, "Not maintained and not accepting contributions" ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md), `antt/README.md`, `antt/docs/overview.md`).
+
+## Licence and code
+
+Apache License 2.0, "Copyright 2026 Anthropic PBC", in the folder `antt/` of [github.com/anthropics/rattle](https://github.com/anthropics/rattle); ported files keep their own notices. It is packaged as a Rust library that a host can embed. The authors have "only extensively tested AnTT on x86-64 Linux"; verdicts are vouched for there only, with overflow checks on (`antt/README.md`; overview).
+
+## What it is
+
+The README names Cubical Agda and cooltt as its closest models, and the theory follows published work on Cartesian cubical type theory (Angiuli et al., MSCS 2021) with higher inductive types (Cavallo and Harper). It has indexed and higher inductive types, univalence that computes, and classical axioms (excluded middle, choice) that a project can opt into. Tactics are terms, with no mutable goal state. A small kernel rechecks every term that the elaborator and the tactics write. `Prop`, the K rule, cumulativity, tactic scripts, macros and reflection are absent by design (overview, "What AnTT has").
+
+## What a verdict rests on
+
+- **Two kernels.** The main one gives the verdicts of `antt check`: 17,238 lines of code plus 8,233 of code that hands it terms (counted on 16 December 2026). A slower second kernel rechecks finished files in `antt-core`. For that second kernel, "a theorem in Lean, which is not published" says that it accepts no proof of false resting on no axiom. The theorem covers its own rules, which differ from AnTT's in places, gives no model under any axiom, says nothing about the main kernel, and "Neither the proof nor our patches of the translators are published, so you have our word for it." The rules were translated from Rust to Lean with Charon and Aeneas (overview).
+- **The elaborator,** 410,123 lines, is trusted to turn text into the intended statement; "no second program checks that" (overview).
+- **The cache,** on by default, is "its weakest part". "For a verdict of record, use an empty cache folder of its own … or `--no-cache`" (overview).
+- **Consistency of the whole** is not proved: "decidability and canonicity of the rules for V and composite types, η at an empty type, and the combination of the parts lie outside every published theorem, so none says that the whole is consistent." That excluded middle and choice are consistent with the rules "is expected, not proved" (overview, "Against").
+
+## Age and record
+
+The overview states the age plainly. "AnTT is three months old, both kernels and the elaborator's core are days old", "it was written and attacked by one family of models, and no outside person has audited it." The main kernel "has days of attack behind it, not months, and may have holes. It was written in December." No person has read it line by line.
+
+Its soundness record counts 591 "wrong yeses" on the trunk since 31 August 2026, "a lower bound", nearly all found by its own attacks on made-up text. Of these, 31 were cases where "a false statement was checked", 21 of them through the cache; 8 are still open; the main kernel had four closed proofs of false after it landed. AI agents attacked it daily from 3 September to 15 October, in the era of the old kernel, and on risky changes since. The team keeps unpublished lists of "some 750 open faults" (overview, "How it has been attacked").
+
+In the Hacker News thread a commenter worried that a proof assistant should not be written by models. A developer answered that agent red-teaming had found many Lean kernel bugs, AnTT's kernel was kept small and close to the theory, and the proved second kernel's proof is unreleased (["Anthropic's Rattle Language"](https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html.md)).
+
+The overview sets AnTT beside Lean, Agda and Verus and says all have had soundness bugs, many found in 2026 by hunts with AI models. Its table gives Lean 25 other checkers, "two with proofs", and AnTT one, its second kernel. "The counts are no ranking."
+
+## Demos
+
+- **Mathlib.** "Nearly all of Lean's Mathlib" as an AnTT library, "including all but 88 of the 230,940 theorems outside of its tactics and deprecated names" (`antt/mathlib/README.md`). AnTT checks it cold "in about six minutes on 16 cores (preliminary)" (`antt/README.md`). The translated statements are not proved to mean what Lean's mean.
+- **The Generalized Riemann Hypothesis.** A translation of an existing Lean proof for Dirichlet L-functions (repository `lsernau/grh-lean`, commit `72fead10`, not in the wiki's pool), 1.4 GB of proof terms, checked in about 10 minutes with 26 GiB on 16 cores, after about an hour to build the Lean proof; the team tested this on copies of Lean's compiled files and has not run the download commands against the public sites. The demo's README says "None of this is new mathematics" and quotes the credit of the proof's repository: "The proof is Levent Alpöge's, with Claude." The top README adds "this proof has not been peer-reviewed yet". The check rests on two axioms, excluded middle and a choice function of the team's own, whose consistency with AnTT "no published result shows" (`antt/mathlib/README.md`; README, "Demos").
+
+Context, from another source: on 21 November 2026 the Lean FRO and the Mathlib Initiative certified Alpöge's 17-million-line Lean proof of the Riemann Hypothesis, checked by Lean's kernel and independent checkers, two of them with formal soundness proofs ([Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md)). That statement names no repository, and neither source says how Alpöge's library relates to `lsernau/grh-lean`; the statement does not mention AnTT. Our reading: the AnTT demo adds one more checker in a different type theory, for a translated proof, and shows AnTT's scale; it is not new evidence about the mathematics, as its README says itself.
+
+## For Silent Zero
+
+Our reading: AnTT matters to Silent Zero only through Rattle. A proof checker days old, with known open faults and unpublished consistency proofs, would put anything proved with it under *assumed* in the paper's terms. seL4's proofs, by contrast, are checked in Isabelle/HOL ([seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)). AnTT's README suggests bootstrapping, writing its fast kernel in Rattle; that is AnTT's proof kernel, not an operating-system kernel.
+
+## Open questions
+
+- Whether the proof of the second kernel and the agents' consistency proofs in Agda and Lean will be published.
+- Whether an outside checker accepts AnTT's terms; the overview describes an export for outside checkers.
+
+## Sources
+
+- ["Anthropic's Rattle Language"](https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
+- [Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md)
+
+## Related pages
+
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+- [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 
 ---
 
@@ -4633,6 +4758,170 @@ The ROM, EEPROM bootloader and GPU firmware are closed; our reading from [Raspbe
 
 ---
 
+Source: https://silentzero.ooo/wiki/systems/rattle.html
+
+# Rattle
+
+> Anthropic’s Rust-like language whose contracts are proved down to x86-64 Linux executables: what is proved, trusted and assumed, known holes, preliminary benchmarks, where it comes from, what it could and cannot mean for Silent Zero; research preview, not maintained.
+
+System · LLM reviewed · updated 2026-12-20 · 9 sources · https://silentzero.ooo/wiki/systems/rattle.html
+
+A Rust-like systems language from Anthropic in which functions carry contracts and every program is proved against them, down to an x86-64 Linux executable. The contracts and proofs are written in [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md), and the proofs end at a formal model of x86 and Linux, [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md). Anthropic published it as a research preview, committed on 17 December 2026 and public by 18 December (["Anthropic's Rattle Language"](https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html.md)): "Not maintained and not accepting contributions", and "not security audited" ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md), README).
+
+## Licence and code
+
+Apache License 2.0, "Copyright 2026 Anthropic PBC", in the folder `rattle/` of [github.com/anthropics/rattle](https://github.com/anthropics/rattle), released as one commit (`3237c1496`). Files ported from others carry their own notices. The compiler is written in Rattle and bootstrapped from AnTT; it runs only on x86-64 Linux ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md), `rattle/README.md`).
+
+## How it works
+
+- **Contracts.** A function states `requires` and `ensures` clauses in AnTT. The compiler turns each function into proof obligations, discharges the routine ones from the borrow checker and leaves the rest to a tactic or a proof by hand. `unsafe` blocks are proved too, "so a verified program without foreign code has no undefined behavior" (`rattle/README.md`).
+- **Proofs about MIR.** MIR, the compiler's intermediate representation, has formal semantics. The proofs are about MIR, and each backend proves that the executable keeps MIR's behaviour. The front end, which turns source into MIR, is trusted, because the surface language has no defined semantics (README, "Overview").
+- **A Rust dialect.** Ordinary Rust without contracts can be proved memory safe, "often without manual proof effort" (`rattle/README.md`). In that dialect overflow and out-of-bounds indexing panic. Plain Rattle differs from Rust more: types are linear unless they implement `Drop`, panics abort, overflow and out-of-bounds indexing are proof obligations instead of run-time checks, and parts of Rust are missing (`rattle/docs/GUIDE.md`).
+
+## Proved, tested, trusted
+
+| Claim | State in the repository's words | Where |
+| --- | --- | --- |
+| No undefined behaviour for any input and thread schedule; `main`'s contract holds; termination if `main` is total, no thread starves and Linux answers the runtime | proved, "assuming that the trusted base is correct" | `THREAT_MODEL.md` |
+| The executable keeps MIR's behaviour | proved for each backend, for programs without foreign code | `rattle/README.md`; O3 README |
+| The front end lowers source to MIR correctly | trusted; it "silently miscompiles some programs" | `THREAT_MODEL.md` |
+| AnTT accepts only true statements | trusted: kernel, elaborator and cache; "no person has read the kernel line by line" | `THREAT_MODEL.md`; see [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md) |
+| The x86 and Linux models match real systems | Lean version tested, "often on an emulated processor"; the AnTT version assumed equal | `THREAT_MODEL.md`; see [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md) |
+| The `rattle` executable | not verified: it links AnTT and musl; the backend's source is verified | `rattle/README.md` |
+| Bazel, its rules, caches and SHA-256 | trusted | `THREAT_MODEL.md` |
+| Heap overflow, use after free, double free | ruled out by the standard library's contracts, which are trusted, not by MIR, which has no aliasing rules | `THREAT_MODEL_DETAILS.md` |
+
+The borrow checker and the proof generator are not trusted, since AnTT checks what they produce. A recheck path checks a verdict with AnTT alone and compiles the proved MIR with a small verified bootstrap backend, only for claims at the lowest level and programs with no `async` code, `asm fn` or foreign function (`rattle/README.md`; `rattle/bootstrap/recheck/README.md`).
+
+**Not claimed.** A verified program may still abort for want of stack, heap or threads, and the backend's theorem "allows a stack overflow at any call", so "a program that overflows its stack immediately satisfies any contract" (`THREAT_MODEL.md`). The repository makes "no claims about time, memory usage or side channels". A contract about IO describes system calls, not what ends up on disk. MIR's semantics model no device memory and no interrupts, no volatile accesses, no signal handlers and no progress of a program that never ends (`rattle/logic/semantics/README.md`, "Not modeled"). Wake-ups are proved only for locks with a level, so "a lost wake" in the standard library's plain locks "could hang" a program that is not proved total (`THREAT_MODEL_DETAILS.md`, "What isn't claimed").
+
+**Known holes.** Stale caches let the team verify a false contract by running the prover's steps by hand, with no such way known under Bazel, and a contrived custom axiom did so "including under Bazel"; editing a file during a build can give a verdict for its earlier text; a contract can say less than it appears to; a library that builds can still have a false contract. In December 2026 AI agents audited nearly all of the Rattle tree, though not AnTT or the machine model. They found no miscompilation in a proved build's backend for programs without foreign code, and they found "about 40 bugs in the front end, about ten in our support for foreign code, and over a dozen more ways for a contract to mislead"; some are still open (`THREAT_MODEL.md`; `THREAT_MODEL_DETAILS.md`, "How it has been tested").
+
+## Benchmarks and their conditions
+
+- **zlib.** Decompression of 42 held-out public files, raw format, warm process, on an AMD EPYC 9R45 (Zen 5): 1,880 MiB/s for the two faster Rattle versions (slowest to fastest repeat about 1,800 to 1,980), 1,179 for libdeflate, 1,014 for a Rattle translation of the lean-zip algorithm, 369 for lean-zip itself (plot in the zlib README). The README calls this "preliminary", tuned on that one processor, and without streaming or preset dictionaries; "The goal is not to release a better `zlib`."
+- **Ray tracer.** Against a vectorised C++ renderer on Intel Embree 4.4: 0.9 to 1.0 times as long on scenes with millions of shapes, 1.2 to 1.6 times on small ones; the BVH build alone takes four to five times as long on the large scenes. Measured on 12 vCPUs of a shared Ice Lake Xeon, ratios varying by about 10 per cent, with "an earlier version of the compiler", and the benchmark is not in the repository (ray tracer README).
+- **Compile speed.** "10x faster debug builds than Rust" and under 100 ms from edit to binary are aims; the documents read report no measurement. The O3 backend's claim to be "competitive with LLVM O3" rests on the zlib benchmark alone, by its README.
+
+## Where it comes from
+
+**What it says it builds on.** Rust for syntax, type system, MIR and standard library, Polonius for the borrow checker; Iris, RustBelt and its successors (RustHornBelt, RefinedRust, Nola) for the program logic; MiniRust, Miri and interaction trees for MIR's semantics; CompCert, Concurrent CompCert and Cho et al. 2022 for the backend proofs; Cartesian cubical type theory for AnTT; Intel's and AMD's manuals, experimental synthesis after Stratified Synthesis, and x86-TSO for the machine (README, "Acknowledgments"). Its notice names "the earlier Rattle", "a toolchain of ours that isn't released", as the origin of parts of the code, and AnTT's overview says its figures on Rattle "come from an earlier, unpublished version" ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)).
+
+**What came before it in public.** On 22 October 2026 Anthropic's Frontier Red Team and Theorem reported Claude-written Rocq proofs that 239 fuzzing entry points in 123 open-source libraries never crash on inputs up to 64 MB, proved on compiled RISC-V binaries under a model of Linux processes. The same post reports a proof that the Linux kernel's zlib meets a Claude-written specification of RFC 1950, at the x86 binary level, "using Claude-generated (and heavily tested) formal semantics of the x86 ISA", and calls "generating accurate semantics for x86" a step toward closing the gap between its RISC-V model and deployed systems ([LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)). On 30 October the seL4 Foundation thanked Anthropic for reporting a number of the issues fixed in release 17.0.0, a release that fixed issues in unverified configurations and audited code outside the proofs' scope ([seL4 Foundation: the news page, January to October 2026](https://silentzero.ooo/wiki/sources/2026-sel4-sel4-16-0.html.md)).
+
+**What else happened in the same weeks.** Google DeepMind announced AlphaProof Code on 10 November: agents wrote over six million lines of Lean proving security properties of Signal's protocol implementation, with human experts reviewing every specification ([Introducing AlphaProof Code](https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html.md)). On 21 November the Lean FRO and the Mathlib Initiative certified a 17-million-line Lean proof of the Riemann Hypothesis released by Levent Alpöge ([Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md)); AnTT's demo translates a Lean proof of the Generalized Riemann Hypothesis from the repository `lsernau/grh-lean`, which credits the proof to Alpöge "with Claude"; the Lean FRO's statement names no repository, so how the two relate is not stated in either source (see [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)). On 18 December the seL4 project answered a blog post that had found, with language models, a vacuous top-level theorem statement in its proofs (["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)); the item does not name the post. Horowitz and Dodds of Oath Technologies report such a vacuous invariant in "Three Specification Bugs in a Verified Microkernel" (December 2026, [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)), found "with help from AI coding agents (Claude Code and Codex)"; it does not mention Rattle. Our reading: it is probably the post the item answers.
+
+**Reception in its first days.** The main Hacker News thread reached 808 points; its critics asked why a new language rather than Lean, why x86 rather than an architecture that already has a formal model, such as Arm or RISC-V, and whether an AI-written proof assistant can be a root of trust, and said the backend's assumptions were hard to evaluate. The developers answered that the release is "a research artifact" to share ideas and gather feedback, that x86 was picked "for the research preview", and that a second AnTT kernel was proved correct with Aeneas, a proof not released; the repository states the narrower result, that axiom-free definitions its rules accept include no proof of false, with the code around the rules not covered ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md), `antt/README.md`, footnote 5) (["Anthropic's Rattle Language"](https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html.md)). On 19 December Valauskas published three programs that Rattle's parser, proved against its grammar, rejects although near-identical ones pass, and drew the lesson that a proof shows a parser meets its specification, not that the specification says what its authors meant ([Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)).
+
+Our reading: Rattle did not come from nothing. The repository names decades of published work as its base and an unreleased predecessor as its origin, and Anthropic's October post shows the same approach, an agent proving compiled binaries against a machine model (Theorem's for RISC-V, Claude-generated for x86), two months earlier. How the two efforts relate inside Anthropic is not published. Its foundations differ in age. The design follows a long, peer-reviewed line (RustBelt, CompCert, cubical type theory), while the artifacts are new, largely agent-written and unreviewed from outside, with AnTT's kernels days old. The correlation with AlphaProof Code, the Lean proofs and the seL4 findings is one of timing and method, AI agents writing machine-checked proofs at scale in autumn 2026; no source links them causally.
+
+## For Silent Zero
+
+Our reading, not a decision: Rattle could matter to Silent Zero in three ways and cannot today in several others.
+
+- **It cannot carry any Silent Zero part today.** Silent Zero runs seL4 with MCS on 64-bit RISC-V; Rattle proves single user processes on x86-64 Linux. It has no freestanding target, and its README says kernel work "needs a freestanding target, model of the hardware, and assembly stubs". Its MIR models no device memory or interrupts, which rules out the [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md); it proves nothing about time, and no progress for programs that never end, which rules out the [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md) and the [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md); and its trusted base includes a proof checker days old. By the paper's own rule, a part built on it today would be *assumed*, not *proven*.
+- **It is a data point for the paper's Section 2.3,** that proving correctness is getting cheaper, together with the October post and AlphaProof Code, with every hedge the sources give.
+- **The [The broker](https://silentzero.ooo/wiki/design/broker.html.md) is the closest fit in kind**: pure logic, functional contracts, a lease consumed once, which matches linear types. But the broker runs as a seL4 component, where Rattle has no target.
+- **Its documents show a format** the paper's labelling rule could learn from: what a verdict guarantees, what is trusted, known holes, how it was tested, each listed.
+
+What would change this reading: a freestanding or RISC-V target, a model of device memory and interrupts, an outside audit or second checker for AnTT, and published proofs for its second kernel.
+
+## Open questions
+
+- Whether "not maintained" in the README or the developers' "my team is very committed to rattle" and "we'll hopefully have more to share soon" in the thread describes the project's future; neither source settles it.
+- Whether anyone outside Anthropic reproduces the bootstrap, the benchmarks or AnTT's verdicts.
+- Whether the kernel-development question in the README leads to a freestanding target, and on which architecture.
+
+## Sources
+
+- ["Anthropic's Rattle Language"](https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html.md)
+- ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
+- [Introducing AlphaProof Code](https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html.md)
+- [Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md)
+- [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
+- [seL4 Foundation: the news page, January to October 2026](https://silentzero.ooo/wiki/sources/2026-sel4-sel4-16-0.html.md)
+- [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)
+- [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)
+
+## Related pages
+
+- [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md)
+- [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
+- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
+- [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md)
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
+- [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
+- [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/systems/rattle-x86-model.html
+
+# Rattle's x86 model
+
+> A formal model of x86 and Linux processes in Lean and AnTT; Linux boots on it; tested on server chips, not proved; no device memory.
+
+System · LLM reviewed · updated 2026-12-20 · 3 sources · https://silentzero.ooo/wiki/systems/rattle-x86-model.html
+
+A formal model of x86 processors and of Linux processes, written in Lean and in [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md) and published with [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md) (committed on 17 December 2026, public by 18 December). Rattle's proofs end at this model. Lean is "the source of truth"; the AnTT version has "the same files and names" with listed exceptions, and Rattle assumes the two are equivalent. That real systems behave as the model says "is tested, not proved" ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md), `x86-model/README.md`, `x86-model/x86/README.md`; `rattle/docs/THREAT_MODEL.md`).
+
+## Licence and code
+
+Apache License 2.0 with the rest of the repository, in the folder `x86-model/` of [github.com/anthropics/rattle](https://github.com/anthropics/rattle); the repository's notice names Intel XED among the works that `x86-model/x86` draws on. It builds with Lean through elan; the runner needs x86-64 Linux (`x86-model/README.md`). A research preview like the rest.
+
+## What it covers
+
+- **The machine** (`x86`): decoder, encoder, instructions, memory order, paging, interrupts and virtual machines. The claim covers Intel processors from Haswell and AMD processors from Zen, bare or virtual, with exceptions (`x86/docs/CLAIM.md`, "Scope").
+- **Linux processes** (`x86-user`): an interface for user programs, read from the stable releases 6.18.63 to 6.18.66; "No release is claimed to match" (`x86-user/docs/CLAIM.md`).
+- **A runner** (`x86-run`) that executes binaries on the model and boots Linux, and **a small verified compiler** (`x86-demo`), both in Lean only.
+
+On the model, Linux 7.0 boots from reset to a shell on four processors in 52 million steps, about 9 minutes on an Intel Sapphire Rapids server; the same kernel boots a second Linux in a virtual machine; Doom, GCC, OpenJDK with its JIT compilers, nginx over TLS 1.3, CPython with NumPy and Lean run as processes (`x86-examples/README.md`). The boot runs the whole machine, with the loader, clocks and devices outside it.
+
+## How it is validated
+
+"Heavy red-teaming by Claude, as well as large amounts of fuzz testing on real hardware" (`x86-model/README.md`, "Validation"). The claim documents say what that shows and what it does not.
+
+- **Tested, not proved.** "The tests on chips ran on server parts only and left out the newest extensions. They are not part of this repository, whose checks miss most wrong results of instructions." Haswell, Broadwell, small cores and client parts were never tested (`x86/docs/CLAIM.md`).
+- **Not free of errors.** "Like any model of this size it has bugs and lacks cases, and the claim is false where one shows."
+- **One-sided.** The model also allows runs that no chip has.
+- **Silent on side channels:** nothing of timing, caches, power or speculation.
+- **Ends where an assumption fails.** Assumptions A1 to A49 "are stronger than the manuals, and set aside machine checks, system management mode and chip bugs. A process can aim at these rows to end the claim, so it does not show that a kernel confines hostile code."
+- **Not modelled:** device memory, so neither the xAPIC nor the I/O APIC, and code that changes without serialising, where a processor counts as stuck. The claim is "Not enough for stock Linux" and "Not enough to confine a guest" (`x86/README.md`; `x86/docs/CLAIM.md`, "Main limits").
+- **The Linux model** was tested against builds of 6.18.63 and 6.18.66, "often on an emulated processor"; the tests skip "about half of the programs with threads", and in larger runs the model refused some traces, "A few have no known cause" (`x86-user/docs/CLAIM.md`, "Linux itself").
+- **The examples are weak tests.** On copies of the model with rules broken on purpose, "many runs still passed. None noticed when arithmetic never set the parity flag." No example exercises memory order (`x86-examples/README.md`).
+
+## Where it comes from
+
+The acknowledgments name the Intel and AMD manuals, synthesis from experimental data "similar to Stratified Synthesis" (Heule et al., PLDI 2016) and the x86-TSO memory model (Sewell et al.) as its base (README). In October 2026 Anthropic's Frontier Red Team reported proving the Linux kernel's zlib at the x86 binary level with "Claude-generated (and heavily tested) formal semantics of the x86 ISA", which single-stepping had shown able to boot an Ubuntu userspace, and said generating them found "hundreds of mistakes in the official reference documentation" ([LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md), footnote 7). Our reading: probably an earlier form of this model; neither source says so. Asked why x86 and not an architecture with an existing model, a developer answered that they "just wanted to pick one for the research preview" and hoped the model would help other languages' formalisation projects (["Anthropic's Rattle Language"](https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html.md)).
+
+## For Silent Zero
+
+Our reading: the model is x86 only, and Silent Zero starts on 64-bit RISC-V. Its system-level parts, paging, interrupts, multiprocessor start and virtual machines, are what a kernel proof would rest on, but it models no device memory, and its claim says it does not show that a kernel confines hostile code. The repository's Markdown documents do not mention seL4, and the repository contains no Arm or RISC-V model (our search of the clone).
+
+## Open questions
+
+- Whether the chip tests will be published, and whether anyone outside Anthropic reruns them.
+- Whether a RISC-V or Arm model will follow; the thread names none.
+
+## Sources
+
+- ["Anthropic's Rattle Language"](https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
+- [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
+
+## Related pages
+
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/systems/ros.html
 
 # ROS and ROS 2
@@ -4703,9 +4992,9 @@ Source: https://silentzero.ooo/wiki/systems/sel4.html
 
 # seL4
 
-> The verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects; the vacuous invariant of 2014 to 2026 and its fix.
+> The verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects; Anthropic’s cost figure; the vacuous invariant of 2014 to 2026 and its fix.
 
-System · LLM reviewed · updated 2026-12-20 · 25 sources · https://silentzero.ooo/wiki/systems/sel4.html
+System · LLM reviewed · updated 2026-12-20 · 26 sources · https://silentzero.ooo/wiki/systems/sel4.html
 
 A microkernel of the L4 family whose C implementation has a machine-checked proof of [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md), first completed in 2009 for ARMv6 ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)). It provides a minimal set of mechanisms: threads, capabilities, virtual address spaces, IPC, notifications and interrupt delivery ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md), §3.1). Drivers run in user mode, except the kernel's timer ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), §3.3, §3.4). Its proofs are in Isabelle/HOL in the `seL4/l4v` repository ([seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)).
 
@@ -4739,7 +5028,7 @@ In December 2026 a blog post by Horowitz and Dodds of Oath Technologies describe
 
 ## Size and cost
 
-8,700 lines of C and 600 of assembler in 2009 ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)); about 10,000 lines of C later ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md), §3; [WCET analysis of seL4](https://silentzero.ooo/wiki/sources/nd-trustworthy-wcet-worst-case.html.md)); just over 11,000 lines in the 64-bit RISC-V build analysed in 2026 ([Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md), §3). The first proof took about 20 person-years, 11 of them seL4-specific ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), §5.2); all seL4-specific proofs to 2018 add up to 18 ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md), sidebar). The group's project page gives about 25 person-years for design, documentation, implementation and verification together, a repeat under ten, about 200,000 lines of Isabelle proof script for the 2009 kernel and about 500,000 lines of proof files by 2015. It counts 160 bugs found in the C code, 144 of them during verification, and says the assembler and the boot code, 1,200 lines, are unverified ([Trustworthy Systems n.d.: Proof Statistics](https://silentzero.ooo/wiki/sources/nd-trustworthy-proof-statistics.html.md)). In 2026 a method with a small language model and Isabelle as checker re-proved 77.6 per cent of the still-valid theorems in three evaluation splits of the FVEL benchmark, drawn from seL4's proofs ([Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md)). Heiser's 2026 overview gives 11 person-years, 200,000 lines of proof script and 8,500 lines of C for the first proof, citing Klein et al. 2014; its count of C lines differs from the two above, and it says the proof base is now well over a million lines ([seL4 for reliability](https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html.md)). See [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md).
+8,700 lines of C and 600 of assembler in 2009 ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)); about 10,000 lines of C later ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md), §3; [WCET analysis of seL4](https://silentzero.ooo/wiki/sources/nd-trustworthy-wcet-worst-case.html.md)); just over 11,000 lines in the 64-bit RISC-V build analysed in 2026 ([Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md), §3). The first proof took about 20 person-years, 11 of them seL4-specific ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), §5.2); all seL4-specific proofs to 2018 add up to 18 ([Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md), sidebar). The group's project page gives about 25 person-years for design, documentation, implementation and verification together, a repeat under ten, about 200,000 lines of Isabelle proof script for the 2009 kernel and about 500,000 lines of proof files by 2015. It counts 160 bugs found in the C code, 144 of them during verification, and says the assembler and the boot code, 1,200 lines, are unverified ([Trustworthy Systems n.d.: Proof Statistics](https://silentzero.ooo/wiki/sources/nd-trustworthy-proof-statistics.html.md)). In 2026 a method with a small language model and Isabelle as checker re-proved 77.6 per cent of the still-valid theorems in three evaluation splits of the FVEL benchmark, drawn from seL4's proofs ([Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md)). Heiser's 2026 overview gives 11 person-years, 200,000 lines of proof script and 8,500 lines of C for the first proof, citing Klein et al. 2014; its count of C lines differs from the two above, and it says the proof base is now well over a million lines ([seL4 for reliability](https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html.md)). Anthropic's Frontier Red Team, in October 2026, used seL4 as its example of the old cost: two person-years to implement and 20 to verify, without naming a source ([LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)). See [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md).
 
 ## Time
 
@@ -4772,6 +5061,7 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 - [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
+- [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
 - [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
 - [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md)
 - [MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md)
@@ -4806,6 +5096,7 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [Agate](https://silentzero.ooo/wiki/systems/agate.html.md)
 - [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md)
+- [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
 - [Cohesix](https://silentzero.ooo/wiki/systems/cohesix.html.md)
 - [DDS](https://silentzero.ooo/wiki/systems/dds.html.md)
@@ -5013,15 +5304,21 @@ Source: https://silentzero.ooo/wiki/systems/verus.html
 
 # Verus
 
-> Verifier for Rust code with SMT solving; case studies, and a kernel (Atmosphere); AutoVerus writes proofs for it.
+> Verifier for Rust code with SMT solving; case studies, and a kernel (Atmosphere); AutoVerus writes proofs for it; a Verus-proved Python interpreter by Claude; Rattle’s debt to it; its soundness issues as AnTT counts them.
 
-System · LLM reviewed · updated 2026-11-21 · 4 sources · https://silentzero.ooo/wiki/systems/verus.html
+System · LLM reviewed · updated 2026-12-20 · 7 sources · https://silentzero.ooo/wiki/systems/verus.html
 
 A verifier for Rust. The programmer writes specifications and proofs in Rust beside the code, and an SMT solver checks them; Rust's ownership types carry the memory reasoning ([Verus, a practical foundation for systems verification](https://silentzero.ooo/wiki/sources/2024-lattuada-verus-practical-foundation.html.md)).
 
 ## State, October 2026
 
 The SOSP 2024 paper reports case studies: a page table, an allocator, a persistent log and ports of two earlier verified systems, 6.1K lines of code with 31K of proof. It says other groups used Verus for cluster-management controllers, a verified microkernel, a confidential-VM security module and to verify LLM-produced code ([Verus, a practical foundation for systems verification](https://silentzero.ooo/wiki/sources/2024-lattuada-verus-practical-foundation.html.md)). The SOSP 2025 paper on [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md) is the wiki's source on a kernel built with it (the Verus paper lists a verified microkernel among other users): 6K lines of code, 20.1K lines of proof, under 2.5 person-years, verification in under 20 seconds ([Atmosphere, practical verified kernels with Rust and Verus](https://silentzero.ooo/wiki/sources/2025-chen-atmosphere-practical-verified.html.md)). The wiki has no source on newer Verus releases.
+
+## Beside other tools, 2026
+
+- Anthropic's Frontier Red Team had Claude write an interpreter for a large subset of Python in Rust and prove in Verus that it follows CPython's semantics as an academic paper states them; on over 1.7 million random programs it matched CPython in 99.95 per cent of tests ([LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)).
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md), released by Anthropic in December 2026, cites Verus once in its related work, with Creusot, for one technique in its `LinkedList`, and its developers said they were "very influenced by the excellent work from verus and refinedrust" ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md); ["Anthropic's Rattle Language"](https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html.md)). Unlike Verus, Rattle forks Rust into a language of its own and writes its proofs in a separate proof assistant, [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md).
+- AnTT's overview counts "at least 97 issues labeled soundness" for Verus, specifications and tools among them, and notes that Verus's checker, with Z3 and rustc, is unverified code like AnTT's own main kernel; it adds that such counts "are no ranking" ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md), `antt/docs/overview.md`).
 
 ## Licence and code
 
@@ -5037,8 +5334,11 @@ The paper says Verus, its artifact and its case studies are open source ([Verus,
 
 ## Sources
 
+- ["Anthropic's Rattle Language"](https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
 - [Atmosphere, practical verified kernels with Rust and Verus](https://silentzero.ooo/wiki/sources/2025-chen-atmosphere-practical-verified.html.md)
 - [AutoVerus](https://silentzero.ooo/wiki/sources/2025-yang-autoverus-automated-proof.html.md)
+- [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
 - [Mars Research Group: the Atmosphere project page](https://silentzero.ooo/wiki/sources/nd-mars-research-atmosphere.html.md)
 - [Verus, a practical foundation for systems verification](https://silentzero.ooo/wiki/sources/2024-lattuada-verus-practical-foundation.html.md)
 
@@ -5048,7 +5348,9 @@ The paper says Verus, its artifact and its case studies are open source ([Verus,
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
 - [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
 - [Rust in Android](https://silentzero.ooo/wiki/sources/2025-vander-rust-android-move.html.md)
 - [Verifying Device Drivers with Pancake](https://silentzero.ooo/wiki/sources/2025-zhao-verifying-device-drivers.html.md)
@@ -5103,6 +5405,56 @@ No design page is touched. The source supports only the paper's opening claim of
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html
+
+# "Anthropic's Rattle Language"
+
+> The main Hacker News thread on Rattle: the developers’ answers and the critiques raised. report, in part.
+
+Source · Hacker News 2026 · LLM reviewed · updated 2026-12-20 · https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html
+
+Discussion thread on Hacker News, item 50953345, posted 18 December 2026, linking the [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md) repository; 808 points when saved on 20 December 2026. [Thread](https://news.ycombinator.com/item?id=50953345). Read in part: the answers of the three developers who posted in the thread and the comments they answer. The wiki uses the thread only to say which critiques were raised and what the developers answered; opinions are attributed as opinions, and commenters are not named.
+
+## What it shows
+
+**What the developers said** (all in the thread, 18 and 19 December):
+
+- They introduced themselves as Rattle's three creators and called the release "a research artifact to share the ideas and seek feedback on the language". Asked about its purpose, one said it is both an academic exercise and a way to gather experience for "future iterations", that "my team is very committed to rattle", and that they would "hopefully have more to share soon"; on governance, "it's just a research preview for now".
+- **On the trusted front end.** The semantics are defined on MIR, so "if there's a bug in the frontend where rattle gets mistranslated to the wrong MIR, then we'd be proving (true) theorems about the wrong program". Another developer added that for security what matters is that the contracts reach AnTT intact, and that an incomplete specification is the real risk: "`return 0` is, of course, memory safe, but probably not what you intended to run."
+- **On assumptions.** Proving user programs on Linux will always rest on subtle assumptions, such as that nobody touches `/proc/self/mem`; "the goal is to start from an ugly but (hopefully) complete list that we can then mechanically drive down." Weak fairness is assumed at the x86 and MIR levels.
+- **On AnTT's soundness.** Agent red-teaming has found many Lean kernel bugs, AnTT's kernel was kept small and close to the theory, and a second kernel "was proven correct using Aeneas (though that proof is unreleased)".
+- **On x86.** "We just wanted to pick one for the research preview."
+- **On Lean.** Rattle was meant to be as expressive as Rust, with direct memory access and inline assembly, which is "not natural" to add to Lean, though "definitely possible".
+- **On embedded use.** A `no_std` subset is designed for but "isn't set up end-to-end yet in the research preview".
+
+**Critiques raised by commenters** (opinions): the compiler's guarantees and the backend theorem's assumptions are hard to evaluate from the documents; proof assistants are the one kind of software that should not be written by models, since they become a root of trust; why a new language and not an extension of Lean; why x86 rather than Arm or RISC-V, which already have formal models; and, from one commenter, that it would be hard to bet on a language whose governance is not yet stated.
+
+## How
+
+A public forum thread; the wiki read the developers' answers and their parent comments from the thread's JSON export.
+
+## Limits
+
+A forum thread, not a publication. Statements by the developers are informal and may not be Anthropic's position. Only part of several hundred comments was read; other critiques may be missing here.
+
+## Against the wiki
+
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md), [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md), [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md): adds the developers' own account of purpose, of the trusted front end and of the unreleased proof of AnTT's second kernel.
+
+## For Silent Zero
+
+None directly. No `design/` page changes state.
+
+## Related pages
+
+- [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+- [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
+- [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html
 
 # "The seL4 proofs are robust"
@@ -5153,8 +5505,11 @@ A careful reader adds, from the blog post, Klein's post and the l4v pull request
 
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [security proofs complete on AArch64](https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html.md)
+- [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)
 
 ---
 
@@ -6574,6 +6929,90 @@ Our reading: an MHS endpoint on the chip inside a sensor puts the agent interfac
 - [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)
 - [Arm and Anthropic join forces to connect AI agents to the physical world](https://silentzero.ooo/wiki/sources/2026-arm-anthropic-join-forces.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html
+
+# Anthropic 2026e: Rattle (repository, research preview)
+
+> Anthropic’s Rattle repository, December 2026: the language, AnTT and the x86 model, their guarantees, trusted bases and known holes; research preview, not security audited. progress, key documents at one commit.
+
+Source · LLM reviewed · updated 2026-12-20 · https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html
+
+Anthropic, repository `anthropics/rattle`, one commit, "Initial release", committed on 17 December 2026 (git metadata), commit `3237c1496`; public by 18 December, when the Hacker News thread on it was posted (["Anthropic's Rattle Language"](https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html.md)). [Repository](https://github.com/anthropics/rattle). Apache License 2.0, "Copyright 2026 Anthropic PBC". Its README links no paper or blog post. Our reading: the repository itself is the announcement.
+
+Read in part, at that commit: the top-level `README.md`; `rattle/README.md`, `rattle/NOTICE`, `rattle/docs/GUIDE.md`, `rattle/bootstrap/recheck/README.md` and `rattle/compiler/syntax/README.md` (introduction); `rattle/docs/THREAT_MODEL.md` and its sections on guarantees, what is not claimed and testing in `THREAT_MODEL_DETAILS.md`; `rattle/logic/semantics/README.md` ("Not modeled"); the O3 backend's README; the zlib and ray tracer READMEs and the zlib decompression plot; `rattle/RELATED_WORK.md` in part; `antt/README.md`, `antt/docs/overview.md` and `antt/mathlib/README.md`; `x86-model/README.md`, `x86-model/x86/README.md`, `x86-model/x86/docs/CLAIM.md` (claim, main limits, scope), `x86-model/x86-user/docs/CLAIM.md` (claim, "Linux itself") and the examples' README. The code, the proofs and the other documents were not read, and nothing was built or run.
+
+## What it shows
+
+The top README, AnTT's README and AnTT's overview carry the same status line: "Research preview. Not maintained and not accepting contributions." The top README warns that Rattle "is not security audited" and should not be used "for deployment or verification of untrusted or malicious code", and that AnTT and Rattle "both have known holes, and there may be more".
+
+The repository holds three artifacts. The system pages hold the detail.
+
+- **[Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md), the language.** "A Rust-like, dependently-typed language". Functions carry `requires` and `ensures` contracts written in AnTT. Rattle has formal semantics on its MIR, the compiler's intermediate representation, and contracts become proof obligations over MIR. Verified backends lower MIR to an x86-64 Linux executable, and each must prove that it preserves MIR's semantics. The front end that turns source into MIR is trusted, "because the surface language does not currently have defined semantics" (README, "Overview").
+- **[AnTT](https://silentzero.ooo/wiki/systems/antt.html.md), the proof assistant.** A proof assistant for predicative Cartesian cubical type theory, "designed for large-scale verification projects consisting primarily of agent-authored code" (`antt/README.md`). Its demos are a translation of nearly all of Lean's Mathlib and of an existing Lean proof of the Generalized Riemann Hypothesis, which "has not been peer-reviewed yet" (README, "Demos").
+- **[Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md), the machine.** A formal model of x86 processors and of Linux processes, in Lean and in AnTT. Linux boots on it, and user programs such as GCC, nginx and Doom run on it. That real systems behave as the model says "is tested, not proved" (`x86-model/README.md`, "Validation").
+
+The goals in the README are of three kinds. End-to-end verification "all the way down to their executable's bytes" is what the threat model then qualifies. "10x faster debug builds than Rust" and "less than 100ms from an edit to a binary" are aims ("Rattle aims for"); the documents read give no measurement of either. "A fully verified, self-hosted O3 backend that is competitive with LLVM O3" rests, by the backend's own README, on one benchmark, zlib.
+
+The stated motive: "We believe formal verification of programs is a critical technology for enabling the correct and secure development of software when LLMs write most code." The design "is intended to scale … with increasing model intelligence".
+
+**Demos with figures** (all from the READMEs named):
+
+- A verified compiler for a small expression language, whose theorem says that the emitted bytes, loaded and run by Linux, print what the interpreter returns.
+- A verified zlib with three implementations against one specification of about 500 lines, inline AVX-512 assembly included. The plot gives decompression of 42 held-out files, raw format, warm process, at 1,880 MiB/s for the two faster Rattle versions (slowest to fastest repeat about 1,800 to 1,980) against 1,179 for libdeflate, on an AMD EPYC 9R45; the README calls the benchmark "preliminary" and says the code was tuned on that one processor and lacks streaming and preset dictionaries.
+- A verified ray tracer, "proved from the physics over real numbers down to floating point, SIMD and threads". Against an Embree-based C++ renderer it takes 0.9 to 1.0 times as long on the large scenes and 1.2 to 1.6 times on the small ones. These runs "used an earlier version of the compiler, and the benchmark is not included in this repository" (ray tracer README, "Performance (preliminary)").
+
+**Guarantees, as the threat model states them.** Assuming the trusted base is correct, every run of a verified executable has no undefined behaviour for any input and thread schedule, meets `main`'s contract, and terminates if `main` is total, no thread starves and Linux answers the runtime's calls (`THREAT_MODEL.md`, "What a verified build guarantees"). The same page lists what is not claimed. A program may abort for want of stack, heap or threads, "the backend's theorem allows a stack overflow at any call", and "we make no claims about time, memory usage or side channels".
+
+**Known holes, as the repository lists them.** Stale AnTT caches have accepted false statements, and the team "used an earlier fault of this kind to verify a false contract by running the prover's steps by hand", and knows of no such way under Bazel; a contrived custom axiom verified a false contract "including under Bazel"; the front end "silently miscompiles some programs"; an audit by AI agents, which left out AnTT and the machine model, found "dozens of bugs in the front end, foreign code support and contracts" and no miscompilation in the verified backend for programs without foreign code. "Since every search has found something, you should expect more" (`THREAT_MODEL.md`, "Known holes", "Testing").
+
+**Open questions.** The README lists an effect system; contracts that people can read; ruling out stack and heap overflow; "liveness and constant time"; theorems across foreign calls; kernel development, which "needs a freestanding target, model of the hardware, and assembly stubs that don't conform to the calling convention"; more targets ("We currently only support x86-64 Linux with no glibc"); distributed systems ("Rattle currently verifies a single userspace Linux process"); adoption from Rust and other ecosystems; packaging.
+
+## How
+
+Source code, proofs and documents in one repository, about 58,000 regular files by our count of the clone. The compiler is written in Rattle and bootstrapped from AnTT; bootstrapping takes "four to six hours on 12 cores with 32 GiB of memory" (`rattle/README.md`). The documents say which parts AI agents did. AnTT's main kernel and elaborator were written by agents in December 2026, the x86 model "has been subjected to heavy red-teaming by Claude", and agents read "nearly all" of the Rattle tree in an audit (`THREAT_MODEL_DETAILS.md`, "How it has been tested"; `x86-model/README.md`). The repository names no team size; one person authored the commit.
+
+## Limits
+
+The repository states its own limits, kept here as it words them. It is a research preview, not maintained and not security audited. Both Rattle and AnTT have known holes. The front end is trusted and known to miscompile, and the benchmarks are preliminary. AnTT is "three months old", its kernels and elaborator core are "days old", it was "written and attacked by one family of models", and no outside person has audited it. The consistency proof of its second kernel is unpublished. The machine model is tested, not proved, and nothing checks its assumptions at run time. Only x86-64 Linux is supported, and nothing is claimed about time or side channels.
+
+A careful reader adds:
+
+- **Several parts that carry trust are not published:** AnTT's old kernel and reference checker, the Lean proof of the second kernel, most kernel-law tests, the chip tests of the x86 model, and "the earlier Rattle", "a toolchain of ours that isn't released", and the related-work list names "our earlier compiler: the passes, their order, and the proofs" among the sources of the O3 backend (`antt/docs/overview.md`; `rattle/NOTICE`; `rattle/RELATED_WORK.md`). Our reading: an outsider cannot yet repeat the checks that carry the most weight.
+- **The figures are the vendor's own,** from one machine each, and the wiki found no independent reproduction. Anthropic also makes the Claude models that write this wiki.
+- **The verdict describes MIR, not the source.** A reader of Rattle source sees a different program wherever the front end miscompiles. An independent finding of three bugs in the parser, which the syntax README says "is proved to agree with the grammar", shows the related point that a verified component can still disagree with what its authors meant ([Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)).
+
+## Against the wiki
+
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md): extends it. A verification stack built for proofs that agents write, with its trusted base stated; see the section there on 2026.
+- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md): extends it with a stack whose proofs end at an executable's bytes on a modelled machine, against seL4's C-level proofs for most configurations.
+- [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md): touches it. The O3 backend is proved as a whole; some of its steps check their own plan and fall back when the check fails.
+- [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md): extends it. A Rust dialect whose ordinary code can get memory-safety proofs, "often without manual proof effort".
+- [Verus](https://silentzero.ooo/wiki/systems/verus.html.md): Rattle's related work cites Verus once, for one technique, and a developer called the team "very influenced" by it (["Anthropic's Rattle Language"](https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html.md)); AnTT's overview counts Verus's soundness issues beside its own.
+- [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md): the October 2026 post by Anthropic's Frontier Red Team used Claude-generated x86 semantics to prove Linux kernel zlib at the binary level. Our reading: the clearest public precursor, though Rattle's documents read here do not cite it.
+
+## For Silent Zero
+
+Our reading: Rattle proves user processes on x86-64 Linux. Silent Zero needs a kernel, drivers and a broker on seL4, on 64-bit RISC-V first. Rattle has no freestanding target, its MIR models no device memory or interrupts, and it claims nothing about time. No `design/` page changes state. What it could and cannot mean for Silent Zero is set out on [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md), under "For Silent Zero".
+
+## Related pages
+
+- [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md)
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
+- [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md)
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md)
+- [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+- [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
+- [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
+- ["Anthropic's Rattle Language"](https://silentzero.ooo/wiki/sources/2026-hn-anthropic-rattle-language.html.md)
+- [Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md)
+- [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
+- [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)
 
 ---
 
@@ -9843,6 +10282,50 @@ A careful reader adds:
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html
+
+# Introducing AlphaProof Code
+
+> Google DeepMind, November 2026: agents wrote over six million lines of Lean on Signal’s protocol code, specifications reviewed by people. report, post only.
+
+Source · Kohli and Chaudhuri 2026 · LLM reviewed · updated 2026-12-20 · https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html
+
+Pushmeet Kohli and Swarat Chaudhuri, Google DeepMind blog, 10 November 2026. [Post](https://deepmind.google/blog/introducing-alphaproof-code/). Read from the post as saved on 20 December 2026. The technical paper it links was not read, so `read: partial`.
+
+## What it shows
+
+- **The claim.** AI agents, guided by Google DeepMind researchers, proved "key security properties" of the code underlying the Signal protocol. The post calls it the first time AI has formally verified a widely deployed cryptographic protocol "at this depth", and the first time the implementation of such a protocol has been formally verified by any method.
+- **The split of work.** Researchers and several models translated Signal's security goals into formal specifications, "with human experts reviewing every one". Agents powered by Gemini Carbon wrote the proofs, "over six million lines of Lean". Agents then audited the proof and flagged areas for human review, "just one percent of the codebase"; Lean checks the rest.
+- **Depth.** The agents proved that "the compiled code" meets properties such as keeping messages protected before and after a temporary compromise of a device, "down to the exact code running on devices".
+- **Time.** Four weeks, against years for expert teams, by the post's comparison.
+- **A test of discrimination.** Two real, previously fixed bugs were put back into an isolated copy of Signal's code; in both cases the system produced a machine-checked proof that the buggy version was insecure.
+- **Artifacts.** The post says the formal verification artifacts are being open-sourced.
+
+## How
+
+A multi-model agent framework; human experts decide what to prove, agents prove it in Lean. The post gives no figures on the trusted specifications or the machine semantics; those would be in the technical paper.
+
+## Limits
+
+The post is a vendor announcement with a quote from Signal's CTO. It names no limits. A careful reader adds: what "compiled code" means, which processor model the proofs rest on and how large the trusted specifications are cannot be read from the post; the paper was not read. Firsts claimed in an announcement are the vendor's own word.
+
+## Against the wiki
+
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md): extends it. A second vendor reports AI-written proofs about compiled code at scale, three weeks after Anthropic's October post ([LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)).
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md): our reading, the nearest peer in method, agents writing machine-checked proofs that reach compiled code; neither source mentions the other.
+
+## For Silent Zero
+
+Support for the paper's Section 2.3 at the level of application code. No `design/` page changes state.
+
+## Related pages
+
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+- [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/2025-cheriot-cheriot-isa-1.html
 
 # ISA 1.0 released
@@ -10168,6 +10651,53 @@ The paper (Section 1) uses "Byzantine" for an agent that may be wrong, manipulat
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
 - [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html
+
+# Lean verification of the Riemann Hypothesis
+
+> Lean FRO and Mathlib Initiative certify a 17-million-line Lean proof of RH by several checkers, two proved sound. report, full text.
+
+Source · Lean FRO and Mathlib Initiative 2026 · LLM reviewed · updated 2026-12-20 · https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html
+
+Joint statement by the Lean FRO and the Mathlib Initiative, Lean community blog, 21 November 2026. [Post](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/). Read in full from the page as saved on 20 December 2026. In the wiki only as context for the demo of [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md).
+
+## What it shows
+
+On 20 November 2026 Levent Alpöge released a proof of the Riemann Hypothesis as a Lean library of 17 million lines. The two organisations "certify that both the statement and the proof … are correct", on four criteria:
+
+1. The statement is Mathlib's `RiemannHypothesis`, "carefully vetted by experts in Lean and number theory".
+2. The library compiles; dozens of people reproduced the same raw proof export.
+3. The theorem proved is exactly Mathlib's statement, compared by two independent tools.
+4. The exported proof was checked by Lean's kernel, by the checkers con-leche and con-ron, which "come with a formal proof, relative to set theory, that they cannot accept a false proof", and by several independent checkers in other languages, on an inert export out of reach of code in the proof's sources.
+
+Our reading: the statement certifies correctness without claiming that the new ideas are understood; it ends "We look forward to all the activity in the mathematical community that will help explain the new ideas in this proof."
+
+## How
+
+A community check over about a day, by compilation, comparison of statements and independent checkers.
+
+## Limits
+
+The statement certifies a machine check, not a human reading. It does not say how the proof was found; it does not mention Claude, AnTT or Rattle.
+
+## Against the wiki
+
+- [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md): context. AnTT's demo translates a Lean proof of the *Generalized* Riemann Hypothesis from the repository `lsernau/grh-lean`, which credits Alpöge "with Claude" ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md), `antt/mathlib/README.md`). This statement concerns RH and names no repository; neither source says how the two relate.
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md): our reading, a case in which several independent checkers, two of them proved, stand behind one very large machine-checked proof; the same pattern AnTT's second kernel aims at, with its proof unpublished.
+
+## For Silent Zero
+
+None directly. No `design/` page changes state.
+
+## Related pages
+
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
 
 ---
 
@@ -10555,6 +11085,61 @@ Every claim is the project's own and has no source on the page. The page says no
 - [LinuxBoot](https://silentzero.ooo/wiki/systems/linuxboot.html.md)
 - [coreboot: payloads](https://silentzero.ooo/wiki/sources/nd-coreboot-payloads.html.md)
 - [Heads: the project wiki's overview](https://silentzero.ooo/wiki/sources/nd-heads.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html
+
+# LLMs are making formal software verification feasible at a much larger scale
+
+> Anthropic’s Frontier Red Team with Theorem, October 2026: Claude-written Rocq proofs that 239 OSS-Fuzz entry points never crash, on RISC-V binaries; Linux zlib proved on x86 with generated semantics. progress, post only.
+
+Source · Lucas et al. 2026 · LLM reviewed · updated 2026-12-20 · https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html
+
+Keane Lucas, Aengus Lynch, Nicholas Carlini, Jason Gross and twelve others, Anthropic's Frontier Red Team, in collaboration with Theorem; published 22 October 2026. [Post](https://www.anthropic.com/research/formal-verification). Read from the post as saved on 20 December 2026; the appendix it links and the published proofs were not read, so `read: partial`.
+
+## What it shows
+
+- **No-crash proofs on binaries.** Claude proved, for 239 entry points across 123 libraries of Google's OSS-Fuzz, that the compiled program never crashes on any input up to 64 MB, sometimes after patching bugs it found. The specification is generated from the library's existing fuzz test: the test never crashes, with AddressSanitizer's checks counting as crashes. The proofs are about compiled RISC-V instructions and total about 180 million lines of Rocq, a typical one about 600,000 lines for a binary with a median of 18,000 instructions ("Turning tests into proofs"). The post calls this, "to our knowledge", the first large-scale effort to apply AI-driven formal verification to production software at the assembly level.
+- **What is trusted.** The formal models of RISC-V and of Linux processes, the exact theorem statements, and the Rocq checker; footnote 5 adds the hardware, OS and OCaml compiler under Rocq. The proofs assume "a single-threaded static binary with a fixed memory budget on a RISC-V CPU using Linux OS".
+- **Bugs found on the way.** Attempts at the proofs found hundreds of bugs, among them an out-of-bounds write reachable only by inputs of about 20 MB with one layout, and a rediscovery of a libexpat CVE ("Finding and fixing bugs").
+- **Other case studies.** Claude wrote a formal specification of RFC 1950 and proved that the Linux kernel's zlib implements it, on the x86 binary, "using Claude-generated (and heavily tested) formal semantics of the x86 ISA"; footnote 7 says single-stepping these semantics boots an Ubuntu userspace and that generating them found "hundreds of mistakes in the official reference documentation". A Claude-written interpreter for a large subset of Python, in Rust, was proved in [Verus](https://silentzero.ooo/wiki/systems/verus.html.md) to follow CPython's semantics as an academic paper states them; on over 1.7 million random programs it matched CPython in 99.95 per cent of tests.
+- **Cost.** Proofs "can take hundreds of millions of tokens". On 36 small tasks, Opus 5.5 proves half with about 40 per cent fewer tokens than Opus 5; agents sharing a workspace needed 17 per cent fewer tokens than agents alone.
+- **seL4 as the benchmark of old cost.** The post says seL4 took two person-years to implement and 20 to verify, without a citation.
+- **Expectation.** Formal verification "will soon be as practical as fuzzing is today for almost all production software" (conclusion). That is the authors' forecast, not a result.
+
+## How
+
+Claude agents wrote proofs over Theorem's RISC-V instruction semantics and Linux process semantics; Rocq's kernel checked them. Agents could patch the code they were proving, which the post says opens the door to reward hacking; patches were penalised and audited (footnote 6). Over a few weeks.
+
+## Limits
+
+The post names its own limits. "'Formally verified' does not mean 'bug-free'"; the model of the machine may differ from reality; the proofs cover single-threaded static RISC-V binaries linked against musl, while most users run x86 or Arm with glibc; AddressSanitizer does not catch every memory-safety bug; not every entry point was proved, and entry points do not cover a whole library.
+
+A careful reader adds: the no-crash statement is only as strong as the fuzz test it comes from. The x86 semantics are tested, not proved, and the post says "we can not be sure our semantics themselves are perfect". The figures are the vendor's own, and Anthropic makes the Claude models that write this wiki.
+
+## Against the wiki
+
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md): extends it with the largest volume of machine-written proof in the wiki, about compiled binaries rather than kernel source.
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): the post's cost figure (2 person-years to build, 20 to verify) is close to the wiki's 20 person-years for the first proof ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)); it does not cite a source.
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md) and [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md): our reading, the public precursor of the x86 model and of the verified zlib. The post does not name Rattle, and Rattle's documents read here do not cite the post.
+- [AI vulnerability discovery](https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html.md): extends it. Proof attempts found bugs that fuzzing missed, by the authors' account.
+
+## For Silent Zero
+
+Our reading: support for the paper's Section 2.3, that proving correctness is getting cheaper, at the level of user programs on Linux. It proves no kernel, driver or real-time property, and no `design/` page changes state.
+
+## Related pages
+
+- [AI vulnerability discovery](https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html.md)
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+- [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
+- [Introducing AlphaProof Code](https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html.md)
+- [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)
 
 ---
 
@@ -13763,6 +14348,7 @@ News items written by the Foundation. The page was read as a whole; the sponsor 
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [AI vulnerability discovery](https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html.md)
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [release 17.0.0](https://silentzero.ooo/wiki/sources/2026-sel4-release-17.html.md)
 - [security proofs complete on AArch64](https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html.md)
@@ -14043,6 +14629,7 @@ A careful reader adds: the result is from 2009, for ARMv6. Later work closed sev
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
+- [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
 - [OSVBench](https://silentzero.ooo/wiki/sources/2025-li-osvbench-benchmarking-llms.html.md)
 - [Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md)
 - [seL4 for reliability](https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html.md)
@@ -15548,6 +16135,57 @@ A careful reader adds:
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html
+
+# Three bugs in Anthropic's verified Rattle parser
+
+> Three programs Rattle’s parser, proved against its grammar, wrongly rejects; in the author’s view the grammar is not what was meant. test, full text.
+
+Source · Valauskas 2026 · LLM reviewed · updated 2026-12-20 · https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html
+
+Modestas Valauskas, blog post, 19 December 2026; the post says [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md) was released "yesterday". [Post](https://modulovalue.com/blog/bugs-in-a-verified-parser/). Read in full from the page as saved on 20 December 2026.
+
+## What it shows
+
+Rattle's parser is proved to agree with its specification, a grammar written as an executable program; the parser "appears to do exactly what the specification says", which "just says something slightly different from what its authors probably meant". The author gives three programs that Rattle rejects, each beside a control that differs in a few tokens and is accepted:
+
+1. **A hint before a literal.** An attribute such as `#[allow(unreachable_patterns)]` before a match arm whose pattern is a char, string or byte literal makes the file fail; before a number it passes. The check for stray tokens in a hint also looks at the token after the closing `]`.
+2. **A trait named like a contract keyword.** `trait Shown: spec {}` is rejected, `trait Shown: spec + Sized {}` accepted. Words such as `spec` start contract clauses but are ordinary names elsewhere, and after a list of bounds the parser stops at such a word followed by `{`.
+3. **A target clause after bounds.** `fn f() -> impl Copy for "x86-64-v3" { .. } { 1 }` is rejected, because after bounds the parser takes any `for` as the start of a higher-ranked bound.
+
+The author's conclusion: "Formal verification proves that a parser does what its specification says. It can't prove that the specification says what its authors meant." An addendum reports that a Hacker News user built the compiler and reproduced all three bugs.
+
+## How
+
+Hand-built pairs of programs that differ minimally, compared against the parser's behaviour; the post does not say how the author found them. The author works on compiler development derived from specifications and reports similar findings in other parsers.
+
+## Limits
+
+What the author says: one can argue the rejected programs are by definition not Rattle; the author calls them bugs because, in the author's view, nobody meant them to be rejected.
+
+A careful reader adds: all three are programs wrongly rejected. None makes Rattle accept a wrong program or prove a false statement, so they concern completeness and intent, not soundness. They are about the parser, which Rattle's threat model counts as part of the trusted front end. The post is one author's, a day after the release by its own account; the author also offers consulting on grammars in the post.
+
+## Against the wiki
+
+- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md): confirms, with a new case, the point already there that a proof says nothing about whether the specification is what was wanted.
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md): an independent finding about the release, within days of it.
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md): our reading, a gap of the same kind as the vacuous theorem statement that the seL4 news item of 18 December reports (["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)). In both cases the checker did its work, and the statement still had to be read by someone who knew what was meant.
+
+## For Silent Zero
+
+No `design/` page changes state. Our reading: the [The broker](https://silentzero.ooo/wiki/design/broker.html.md)'s policy language, if it is ever specified and proved, would face the same gap between specification and intent; the paper's rule to label what is proved does not close that gap.
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+- ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)
+- [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html
 
 # three specification bugs in seL4
@@ -15607,6 +16245,7 @@ A careful reader adds:
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)
 
