@@ -45,3 +45,4 @@ The paper's Section 6 cites this source for the sentence that, in three verified
 - [The static system](https://silentzero.ooo/wiki/design/static-system.html.md)
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)

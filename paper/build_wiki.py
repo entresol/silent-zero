@@ -26,6 +26,8 @@ iv = hashlib.sha256(b"".join((root / f).read_bytes() for f in ("favicon.ico", "a
 wiki = root / "wiki"
 REPO = "https://github.com/entresol/silent-zero"
 SITE = "https://silentzero.ooo"
+# who publishes the site, for the structured data: the account the repository belongs to, no personal names
+PUBLISHER = {"@type": "Organization", "@id": SITE + "/#publisher", "name": "entresol", "url": "https://github.com/entresol"}
 
 GROUPS = [("design", "Design", "The parts of the design: what each must do, what exists, and what is proven, tested or assumed."),
           ("concept", "Concepts", "The ideas the design relies on."),
@@ -157,7 +159,8 @@ def social(title, description, path, ld_type):
         '<meta name="twitter:card" content="summary_large_image">'])
 
 def jsonld(title, description, path, ld_type, modified, in_wiki):
-    """Structured data for search engines and assistants (schema.org), without names: the page, where it sits, its licence and date."""
+    """Structured data for search engines and assistants (schema.org), without personal names: the page, where it sits, its licence,
+    date and publisher."""
     url = SITE + path
     crumbs = [("Silent Zero OS", SITE + "/")] + ([("Wiki", SITE + "/wiki/")] if in_wiki and path != "/wiki/" else []) + [(title.split(" · ")[0], url)]
     node = {"@type": ld_type, "@id": url + "#page", "url": url, ("headline" if ld_type == "TechArticle" else "name"): title.split(" · ")[0],
@@ -167,10 +170,13 @@ def jsonld(title, description, path, ld_type, modified, in_wiki):
         node["description"] = description[0].upper() + description[1:]
     if modified:
         node["dateModified"] = modified
+    if ld_type == "TechArticle":
+        node["author"] = node["publisher"] = {"@id": PUBLISHER["@id"]}
     trail = {"@type": "BreadcrumbList", "@id": url + "#crumbs",
              "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}
-    site = {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": PUBLIC_NAME + " OS", "inLanguage": "en"}
-    data = {"@context": "https://schema.org", "@graph": [node, trail, site]}
+    site = {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": PUBLIC_NAME + " OS", "inLanguage": "en",
+            "publisher": {"@id": PUBLISHER["@id"]}}
+    data = {"@context": "https://schema.org", "@graph": [node, trail, site, PUBLISHER]}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 def page(title, head, body, crumb, path="/", description="", markdown=True, full_title=None, in_wiki=True, modified=None, ld_type="WebPage", noindex=False):
@@ -368,7 +374,18 @@ for _n in sheets.NAMES:
 # --- what assistants and search engines read: sitemap.xml and llms.txt (the format: https://llmstxt.org/) ---
 version = changelog.current(changelog.parse())
 todate = version[:10]
-urls = [("/", todate), ("/wiki/", pages["index"]["meta"].get("updated", todate)), ("/lexicon/", None)] + [(f"/{sheets.DATA[n]['dir']}/", None) for n in sheets.NAMES]
+
+def last_commit(*paths):
+    """The date of the last commit that touched these sources, as YYYY-MM-DD; None without git history, and the entry then has no lastmod.
+    The workflow Build page checks out the full history (fetch-depth: 0), so the date is the same there as in a local clone."""
+    out = subprocess.run(["git", "-C", str(root), "log", "-1", "--format=%cs", "--", *paths], capture_output=True, text=True)
+    return (out.stdout.strip() or None) if out.returncode == 0 else None
+
+# the lexicon is collected from the glossary and the wiki's pages (lexicon.py), each door from sheets.json (sheets.py);
+# the PDF is the newest paper version, so its date is that version's
+urls = [("/", todate), ("/silent-zero.pdf", todate), ("/wiki/", pages["index"]["meta"].get("updated", todate)),
+        ("/lexicon/", last_commit("paper/glossary.md", "paper/lexicon.py", ":(glob)wiki/*/*.md"))]
+urls += [(f"/{sheets.DATA[n]['dir']}/", last_commit("paper/sheets.json", "paper/sheets.py")) for n in sheets.NAMES]
 urls += [(p["url"], p["meta"].get("updated")) for _, p, _ in catalogue]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u, mod in urls:

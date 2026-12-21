@@ -1,8 +1,8 @@
 # Functional correctness
 
-> What seL4’s refinement proof gives, what it assumes, where it holds; proofs to the binary on a tested machine model; a proved parser whose grammar says other than meant.
+> What seL4’s refinement proof gives, what it assumes, where it holds; proofs to the binary on a tested machine model; a proved parser whose grammar says other than meant; why a theorem needs a witness.
 
-Concept · LLM reviewed · updated 2026-12-20 · 9 sources · https://silentzero.ooo/wiki/concepts/functional-correctness.html
+Concept · LLM reviewed · updated 2026-12-20 · 11 sources · https://silentzero.ooo/wiki/concepts/functional-correctness.html
 
 A program is functionally correct when every behaviour of its implementation is allowed by its specification. For [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) it is proved as refinement: the C code refines an abstract specification, so every property proved as a Hoare triple about the specification also holds for the code ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), §2.3).
 
@@ -16,7 +16,8 @@ A program is functionally correct when every behaviour of its implementation is 
 - In a 2017 study of three verified distributed systems, most bugs lay at the seams: 11 of 16 lay in the shim between verified and unverified code and two in the specifications; no protocol bugs were found in them. Distributed systems, not kernels, and known here only through a blog summary of the paper ([an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)).
 - How far down a proof reaches differs. seL4's functional correctness is proved at C level for most verified configurations and at binary level for AArch32 ([seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)). [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md), a research preview of December 2026, proves user programs down to the bytes of an x86-64 Linux executable, on a model of x86 and Linux whose match with real systems is tested, not proved, and with a trusted front end and a proof checker days old ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)). Our reading: reaching the binary moves trust from the compiler to the machine model; it does not remove it.
 - An outside author showed in December 2026 three programs that Rattle's parser, proved against its grammar, wrongly rejects, because the specification, in the author's view, says "something slightly different from what its authors probably meant" ([Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)). The case is about rejection, not about a false proof, but it repeats the point above about specifications.
-- Our reading: the statement of the top-level theorem has to say something too. On 18 December 2026 the seL4 project reported, in answer to a blog post it does not name, that a theorem statement was vacuous, which it fixed without effect on the proofs' validity, and that it is now proving that vacuity cannot occur; this is the project's own account and the wiki has not seen the fix (["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)).
+- It means nothing if its hypotheses cannot all hold at once. Then the theorem is vacuously true, and only a witness, a state shown to satisfy them, rules this out. seL4 had such a case: three parts of the design-level invariant `invs'` contradicted each other from at least 2014 until November 2026, so the refinement theorem from the abstract specification to the C code held vacuously. No proof used the contradiction, and the fix deleted one unused part ([three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md); the project's account in ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)). Since December 2026 a proof on the l4v branch `master` shows that the end-to-end refinement relation for functional correctness is not empty. Whether the assumptions about machine operations are consistent is a separate step, still under way then ([making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)).
+- An assumption can fail in a verified configuration. On x86-64 the proof assumed that the C code for masking an interrupt line did what the model said; it did not for lines numbered 32 and above, and the bug was fixed in November 2026 ([three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)).
 
 ## State for seL4, October 2026
 
@@ -32,10 +33,12 @@ Proved at C level for AArch32, AArch64, RISC-V and x86-64 in their verified conf
 - [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)
 - [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
+- [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
 - [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md)
 - [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)
 - [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)
 - [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)
+- [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)
 - [two interfaces for seL4 kernel verification](https://silentzero.ooo/wiki/sources/2026-sison-two-interfaces-sel4.html.md)
 
 ## Related pages
