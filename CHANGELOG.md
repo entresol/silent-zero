@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-25 · Site
+
+The Developers page opens with the recordings: under "See it run", four videos made from this repository in QEMU and not edited, newest first, each with a poster and a line on which machine it runs. The newest shows the inspector taking over the display from the zOS loader and showing the running system, then writing where it may only read: the kernel stops it, and the loop runs on (37 seconds). The page also no longer calls the broker a design without code, and its pointer to the code now covers the slice.
+
 ## 2026-12-25 · Project
 
 The slice has a window. A fifth protection domain, the inspector, takes over the display after the zOS loader and shows, four times a second, the protection domains as the system description declares them, with priority, budget and what each may write and read, and what the system is doing: the loop's period and decision, the lease and when it ends, the joint's position against envelope and lease, and the counts of passed and held setpoints, grants, revocations and faults. It reads every slot read-only and writes only to its display, at the lowest priority on its own budget of 1 ms per 50 ms. A new test scenario shows what that buys: the inspector writes to a slot it may only read, the kernel stops it there, and the loop runs on as if nothing happened; all nine scenarios and six ablations pass with the inspector drawing. It shares its drawing code with the boot screen and costs 12,309 bytes of code, 4,927 of them glyphs; the image grows from 412,704 to 438,176 bytes, as `SIZES.md` records with every other part.

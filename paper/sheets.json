@@ -94,6 +94,44 @@
   "title": "Develop with Silent Zero",
   "description": "For people who build, verify or want to look inside Silent Zero: where to start, what works, how to take part.",
   "lede": "For people who build, verify or just want to look inside. Everything here is open; the label says what works today.",
+  "watch": {
+   "heading": "See it run",
+   "text": "Recordings made from this repository, in QEMU and not edited: the serial console, and beside it the screen where there is one. Each says on which machine it runs. Newest first.",
+   "videos": [
+    [
+     "A window onto the running system",
+     "2026-12-25",
+     "The zOS loader checks the image and starts the slice; the inspector, a protection domain that only reads, takes over the display and shows what the system description declares and what the loop does. Then it writes where it may only read: the kernel stops it, and the loop never notices. QEMU virt, seL4 Microkit 2.4.0 with MCS; not seL4's verified configuration.",
+     "/assets/video/slice-inspector.mp4",
+     "/assets/video/slice-inspector.jpg",
+     37
+    ],
+    [
+     "The loader starts the first slice",
+     "2026-12-25",
+     "OpenSBI, the zOS loader with its hash check, Microkit's loader, seL4 with MCS and the slice's protection domains, until the control loop runs; then the same image with one bit flipped, stopped by the loader. QEMU virt; not seL4's verified configuration.",
+     "/assets/video/loader-slice-boot.mp4",
+     "/assets/video/loader-slice-boot.jpg",
+     21
+    ],
+    [
+     "The loader starts the official seL4 kernel",
+     "2026-10-31",
+     "On QEMU's model of the HiFive Unleashed, the board seL4's MCS proof is for: the image checks out and seL4 runs to user space; then the same image tampered with, stopped before the kernel starts.",
+     "/assets/video/loader-sel4-boot.mp4",
+     "/assets/video/loader-sel4-boot.jpg",
+     24
+    ],
+    [
+     "seL4 boots on RISC-V",
+     "2026-10-30",
+     "Where it started: an unmodified seL4 release kernel boots to user space in QEMU, seen on its serial console.",
+     "/assets/video/sel4-riscv-boot.mp4",
+     "/assets/video/sel4-riscv-boot.jpg",
+     41
+    ]
+   ]
+  },
   "involved": {
    "heading": "Get involved",
    "text": "We are looking for people who know firmware, formal verification or robots, and who want to test this argument before the architecture hardens around it.",
@@ -155,10 +193,10 @@
    [
     "now",
     "Read the code",
-    "The loader (under 8 KB on RISC-V), the splash renderer and the build scripts.",
+    "The loader (under 8 KB on RISC-V), the first slice on seL4 Microkit with its inspector, the boot screen and the build scripts. SIZES.md counts every part in bytes.",
     [
      "Code",
-     "https://github.com/entresol/silent-zero/tree/main/loader"
+     "https://github.com/entresol/silent-zero"
     ]
    ],
    [
@@ -200,7 +238,7 @@
    [
     "wip",
     "The broker: how authority is handed out",
-    "A design, no code yet, nothing proven.",
+    "A first broker runs in the slice: it grants, narrows and revokes leases, and the loop enforces them. Tested in QEMU, nothing proven; the design goes further.",
     [
      "Design",
      "/wiki/design/broker.html"

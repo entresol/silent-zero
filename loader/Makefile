@@ -86,6 +86,12 @@ record-chain: chain
 	python3 -I record_chain.py && python3 -I record_chain.py --tamper
 video-chain:
 	python3 -I render_chain.py
+# The inspector taking over the display, and stopped by the kernel at a forbidden write (scenario 9 of the slice's tests);
+# needs the slice's debug build. ../assets/video/slice-inspector.mp4 holds a copy.
+record-inspector: chain
+	python3 -I record_chain.py --inspector && python3 -I record_chain.py --inspector-crash
+video-inspector:
+	python3 -I render_chain.py --inspector
 # Boots the good and a tampered image and records both (asserts on the outcome); then the video of both runs.
 test-hifive: hifive
 	python3 -I record_hifive.py && python3 -I record_hifive.py --tamper

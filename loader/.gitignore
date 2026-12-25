@@ -15,3 +15,5 @@ release/
 chain/
 /chain-*.png
 recording-chain/loader-slice-boot.mp4
+recording-inspector/inspector.mp4
+recording-inspector*/screen-*.png
