@@ -8,7 +8,7 @@ updated: 2026-12-25
 
 # Many robots
 
-zOS starts with one robot doing one task. Robots that work together are likely to follow: a swarm of drones that decides as a group, or a cell on a factory floor where robots from manufacturing, logistics and storage hand work to each other. This page treats them as scenarios built on top of zOS, like any other application. They do not change the base or its claim. The page says what the base already brings to such scenarios, what has to be built on top, and what is open. Nothing on it is built or tested.
+zOS starts with one robot doing one task. Robots that work together are likely to follow: a swarm of drones that decides as a group, or a cell on a factory floor where robots from manufacturing, logistics and storage hand work to each other. This page treats them as scenarios built on top of zOS, like any other application, as the paper does since version 2026-12-25-v0.20 (Section 4, "From one robot to many"). They do not change the base or its claim. The page says what the base already brings to such scenarios, what has to be built on top, and what is open. Nothing on it is built or tested.
 
 ## What such a scenario needs
 
@@ -52,4 +52,4 @@ Our reading: the weight lies in the first three rows. Fast IPC keeps the path fr
 
 - Whether a peer lease is issued by each robot's own broker, or by a broker for the cell, and how revocation reaches a robot that is out of range.
 - What a robot does when a peer's grant expires in the middle of a joint motion: VDA 5050 stops by default with a critical error when a release is lost ([[2026-vda-interface-communication-mobile]], §6.9). The same rule is a candidate for zOS.
-- How the weapons declaration in Section 6 of the paper applies to swarms.
+- How the weapons declaration in Section 6 of the paper applies to swarms. Since version 2026-12-25-v0.20 the paragraph says that it holds for robots that coordinate, on a factory floor or in a swarm of drones; what that means for the reference design is not stated.
