@@ -52,6 +52,40 @@ hifive/sel4.zimg: $(SEL4_ELFLOADER) mkimage.py | hifive-dir
 	python3 -I mkimage.py hifive/sel4.bin $@
 hifive-dir:
 	@mkdir -p hifive
+# QEMU "virt" behind OpenSBI, in front of the slice's seL4 Microkit system: build ../slice first (make there).
+# The Microkit image is a U-Boot image whose 64-byte header is dropped; its payload starts with a 64-byte Linux image
+# header, so the entry is 128 bytes into the zOS image.
+XPACK   ?= ../slice/deps/riscv-gcc/bin/riscv-none-elf-
+VCC     := $(XPACK)gcc -march=rv64imac_zicsr_zifencei -mabi=lp64 -mcmodel=medany -DPLAT_VIRT_SBI
+VOBJ    := chain/start.o chain/loader.o chain/sha256.o chain/splash.o
+SLICE_IMG := ../slice/build/loader.img
+
+chain: chain/loader.elf chain/slice.zimg
+chain/%.o: %.c sha256.h sha256_tables.h | chain-dir
+	$(VCC) $(CFLAGS) -c $< -o $@
+chain/splash.o: ../splash/splash.c ../splash/glyphs.h | chain-dir
+	$(VCC) $(CFLAGS) -c $< -o $@
+chain/start.o: start.S | chain-dir
+	$(VCC) -c $< -o $@
+chain/loader.elf: $(VOBJ) loader-hifive.ld
+	$(VCC) -nostdlib -Wl,--gc-sections -T loader-hifive.ld -o $@ $(VOBJ) -lgcc   # GCC calls libgcc to swap bytes
+chain/slice.zimg: $(SLICE_IMG) mkimage.py | chain-dir
+	tail -c +65 $< > chain/slice.bin
+	python3 -I mkimage.py chain/slice.bin $@ 128
+chain-dir:
+	@mkdir -p chain
+# OpenSBI (QEMU's default firmware) starts the loader at 0x80200000; the image goes 128 bytes below 0x90000000.
+run-chain: chain
+	qemu-system-riscv64 -machine virt -m 2G -serial mon:stdio -device ramfb -kernel chain/loader.elf \
+		-device loader,file=chain/slice.zimg,addr=0x8fffff80,force-raw=on
+# The six cases of `make test`, on the chain: the good image must reach the slice's control loop.
+test-chain: chain
+	python3 -I test.py --chain
+# The chain recorded, good and tampered (asserts on the outcome), and the video of both runs; ../assets/video holds a copy.
+record-chain: chain
+	python3 -I record_chain.py && python3 -I record_chain.py --tamper
+video-chain:
+	python3 -I render_chain.py
 # Boots the good and a tampered image and records both (asserts on the outcome); then the video of both runs.
 test-hifive: hifive
 	python3 -I record_hifive.py && python3 -I record_hifive.py --tamper
@@ -66,4 +100,4 @@ test-sha:
 
 clean:
 	rm -f *.o *.elf *.bin *.zimg *.ppm *.log *.sock test_sha sha256_tables.h bad-*.png
-	rm -rf hifive
+	rm -rf hifive chain

@@ -96,6 +96,24 @@ Three of these break the invariant itself. The staleness check protects freshnes
 
 Not every check has its own ablation. The lease-id match, the `id == 0` test, the joint check and the sequence numbers of the slots are exercised by scenario 7's random lease ids and by scenarios 2 and 4, but no patch removes them and shows a failure.
 
+## Sizes
+
+`make sizes` counts every part of the image, in bytes; `make sizes CONFIG=release BUILD=build-release` the release build. Counted on 25 December 2026, release configuration:
+
+| Part | Code (text) | Data | BSS | Whose |
+|---|---:|---:|---:|---|
+| control, the loop | 2,759 | 16 | 240 | ours |
+| broker | 3,781 | 40 | 184 | ours |
+| agent | 4,247 | 32 | 152 | ours |
+| plant | 2,059 | 8 | 160 | ours |
+| seL4 kernel | 50,784 | 4,976 | 91,492 | seL4 17.0.0 |
+| CapDL initialiser | 95,328 | 64 | 65,600 | Microkit 2.4.0 |
+| monitor | 4,773 | 8 | 8,720 | Microkit 2.4.0 |
+| Microkit loader | 1,751 | 8 | 20,480 | Microkit 2.4.0 |
+| **image** (`loader.img`) | | | | **412,704 bytes** |
+
+Our four protection domains hold 12,846 bytes of code. The largest single part is the initialiser that sets the system up from its description, almost twice the kernel's code. Code and data of all parts add up to about 170 KB, so more than half of the image is something else, probably zero-filled memory and alignment; that is the first thing to look into. The zOS loader in front of it (`../loader`, `make chain`) is 7,821 bytes.
+
 ## Results
 
 ![Joint position over the loop's periods in three runs: a lease expires and a second is revoked, and the loop holds from that period on; the same run without the expiry check, where the joint keeps moving; a broker granting beyond the envelope, where the joint stops at the envelope](figure/lease.svg)
