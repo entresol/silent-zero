@@ -522,7 +522,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <div class="layout">
   <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li class="toc-back"><a href="/wiki/">← Wiki index</a></li><li class="toc-back"><a href="/lexicon/">A to Z: Lexicon</a></li><li><a href="#top">↑ Top</a></li><li><a href="#what-such-a-scenario-needs">What such a scenario needs</a></li><li><a href="#what-the-base-brings">What the base brings</a></li><li><a href="#what-the-sources-show-from-outside">What the sources show from outside</a></li><li><a href="#what-has-to-be-built-on-top-and-is-open">What has to be built on top, and is open</a></li><li><a href="#related">Related</a></li><li><a href="#open">Open</a></li><li><a href="#page-sources">Sources</a></li><li><a href="#related-pages">Related pages</a></li></ol></nav>
   <article>
-<p>Silent Zero starts with one robot doing one task. Robots that work together are likely to follow: a swarm of drones that decides as a group, or a cell on a factory floor where robots from manufacturing, logistics and storage hand work to each other. This page treats them as scenarios built on top of Silent Zero, like any other application. They do not change the base or its claim. The page says what the base already brings to such scenarios, what has to be built on top, and what is open. Nothing on it is built or tested.</p>
+<p>Silent Zero starts with one robot doing one task. Robots that work together are likely to follow: a swarm of drones that decides as a group, or a cell on a factory floor where robots from manufacturing, logistics and storage hand work to each other. This page treats them as scenarios built on top of Silent Zero, like any other application, as the paper does since version 2026-12-25-v0.20 (Section 4, “From one robot to many”). They do not change the base or its claim. The page says what the base already brings to such scenarios, what has to be built on top, and what is open. Nothing on it is built or tested.</p>
 <h2 id="what-such-a-scenario-needs">What such a scenario needs</h2>
 <ul>
 <li><strong>Rights between robots.</strong> One robot must be able to give another a narrow right for a short time: to enter a zone, to take a part from its gripper. The right must be revocable, and a robot must be able to refuse a peer.</li>
@@ -606,7 +606,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <ul>
 <li>Whether a peer lease is issued by each robot’s own broker, or by a broker for the cell, and how revocation reaches a robot that is out of range.</li>
 <li>What a robot does when a peer’s grant expires in the middle of a joint motion: VDA 5050 stops by default with a critical error when a release is lost (<a href="/wiki/sources/2026-vda-interface-communication-mobile.html">VDA 5050 version 3.0.1, the interface between mobile robots and a fleet control</a>, §6.9). The same rule is a candidate for Silent Zero.</li>
-<li>How the weapons declaration in Section 6 of the paper applies to swarms.</li>
+<li>How the weapons declaration in Section 6 of the paper applies to swarms. Since version 2026-12-25-v0.20 the paragraph says that it holds for robots that coordinate, on a factory floor or in a swarm of drones; what that means for the reference design is not stated.</li>
 </ul>
 
 <h2 id="page-sources">Sources</h2>

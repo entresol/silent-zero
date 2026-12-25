@@ -31,7 +31,7 @@ The account reports what the speakers said and does not check it. It covers `pri
 
 ## For Silent Zero
 
-Section 6 of the paper names an agent on hardened Linux plus a separate safety controller as the obvious alternative to Silent Zero, and says Linux supports real time with PREEMPT_RT. The article confirms that the alternative is real and was nearly complete in 2023, and it shows how much work real time took in Linux. It gives no latency bound, so it does not change the comparison. No `design/` page changes state.
+Section 6 of the paper names an agent on hardened Linux plus a separate safety controller as the obvious alternative to Silent Zero, and says Linux supports real time with PREEMPT_RT. The article confirms that the alternative is real and was nearly complete in 2023, and it shows how much work real time took in Linux. It gives no latency bound, so it does not change the comparison. Since version 2026-12-25-v0.20 the paper cites the article in Section 4 for how long real time took in Linux. No `design/` page changes state.
 
 ## Related pages
 

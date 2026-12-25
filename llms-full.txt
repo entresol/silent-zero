@@ -823,7 +823,7 @@ Source: https://silentzero.ooo/wiki/design/many-robots.html
 
 Design · LLM reviewed · updated 2026-12-25 · 13 sources · https://silentzero.ooo/wiki/design/many-robots.html
 
-Silent Zero starts with one robot doing one task. Robots that work together are likely to follow: a swarm of drones that decides as a group, or a cell on a factory floor where robots from manufacturing, logistics and storage hand work to each other. This page treats them as scenarios built on top of Silent Zero, like any other application. They do not change the base or its claim. The page says what the base already brings to such scenarios, what has to be built on top, and what is open. Nothing on it is built or tested.
+Silent Zero starts with one robot doing one task. Robots that work together are likely to follow: a swarm of drones that decides as a group, or a cell on a factory floor where robots from manufacturing, logistics and storage hand work to each other. This page treats them as scenarios built on top of Silent Zero, like any other application, as the paper does since version 2026-12-25-v0.20 (Section 4, "From one robot to many"). They do not change the base or its claim. The page says what the base already brings to such scenarios, what has to be built on top, and what is open. Nothing on it is built or tested.
 
 ## What such a scenario needs
 
@@ -867,7 +867,7 @@ Our reading: the weight lies in the first three rows. Fast IPC keeps the path fr
 
 - Whether a peer lease is issued by each robot's own broker, or by a broker for the cell, and how revocation reaches a robot that is out of range.
 - What a robot does when a peer's grant expires in the middle of a joint motion: VDA 5050 stops by default with a critical error when a release is lost ([VDA 5050 version 3.0.1, the interface between mobile robots and a fleet control](https://silentzero.ooo/wiki/sources/2026-vda-interface-communication-mobile.html.md), §6.9). The same rule is a candidate for Silent Zero.
-- How the weapons declaration in Section 6 of the paper applies to swarms.
+- How the weapons declaration in Section 6 of the paper applies to swarms. Since version 2026-12-25-v0.20 the paragraph says that it holds for robots that coordinate, on a factory floor or in a swarm of drones; what that means for the reference design is not stated.
 
 ## Sources
 
@@ -2960,7 +2960,7 @@ The sources in this wiki do not yet define the two terms. Stankovic uses "hard r
 
 ## In Silent Zero
 
-The paper defines real time as computing in which a result counts only if it arrives before its deadline, and says the kernel protects processor time "from the first line of code" (Section 1). Our reading: Stankovic's article supports both the definition and the order, and it can serve the paper as a citation for the difference between real time and speed. In seL4 MCS, processor time is a capability with a budget the kernel enforces ([MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md); [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)). A budget is no end-to-end bound on its own (Section 4), and a sound bound on the current kernel's worst-case execution time is still missing ([WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md), [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)). Between machines, the network joins the path, and its bound joins the end-to-end deadline ([Time-Sensitive Networking (TSN)](https://silentzero.ooo/wiki/concepts/time-sensitive-networking.html.md), [Many robots](https://silentzero.ooo/wiki/design/many-robots.html.md)).
+The paper defines real time as computing in which a result counts only if it arrives before its deadline, and says the kernel protects processor time "from the first line of code" (Section 1). Our reading: Stankovic's article supports both the definition and the order. Since version 2026-12-25-v0.20 the paper cites it at the opening of Section 4 for the difference between real time and speed, together with Linux's twenty years to PREEMPT_RT ([the real realtime preemption end game](https://silentzero.ooo/wiki/sources/2023-corbet-real-realtime-preemption.html.md), [the pull request that enabled PREEMPT_RT in mainline Linux](https://silentzero.ooo/wiki/sources/2024-gleixner-git-pull-sched.html.md)). In seL4 MCS, processor time is a capability with a budget the kernel enforces ([MCS safety, an OS perspective](https://silentzero.ooo/wiki/sources/2026-heiser-mcs-safety-os.html.md); [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)). A budget is no end-to-end bound on its own (Section 4), and a sound bound on the current kernel's worst-case execution time is still missing ([WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md), [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)). Between machines, the network joins the path, and its bound joins the end-to-end deadline ([Time-Sensitive Networking (TSN)](https://silentzero.ooo/wiki/concepts/time-sensitive-networking.html.md), [Many robots](https://silentzero.ooo/wiki/design/many-robots.html.md)).
 
 ## Open questions
 
@@ -12476,7 +12476,7 @@ A careful reader adds:
 
 ## For Silent Zero
 
-The paper defines real time in Section 1 as computing in which a result counts only if it arrives before its deadline, and says the kernel protects processor time "from the first line of code". Stankovic's definition makes the time of a result part of its correctness. Our reading: it is broader than the paper's and consistent with it, the article's "cannot be an afterthought" supports the paper's ordering, and the article can serve as the paper's citation for the definition and for the difference between real time and speed.
+The paper defines real time in Section 1 as computing in which a result counts only if it arrives before its deadline, and says the kernel protects processor time "from the first line of code". Stankovic's definition makes the time of a result part of its correctness. Our reading: it is broader than the paper's and consistent with it, the article's "cannot be an afterthought" supports the paper's ordering, Since version 2026-12-25-v0.20 the paper cites the article at the opening of Section 4, for the difference between real time and speed and for time as a principle that cannot be added later.
 
 The article's call for end-to-end bounds across processor, communication and input and output bears on [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md) and [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md); it adds requirements and changes no state. No `design/` page changes state.
 
@@ -16830,7 +16830,7 @@ The pull request shows the final switch, not the work behind it. The two decades
 
 ## For Silent Zero
 
-Section 6 of the paper says Linux supports real time with PREEMPT_RT, citing the kernel documentation. This source confirms that the support is in the mainline kernel since September 2024 for three architectures, RISC-V among them. It gives no worst-case latency, so the comparison in Section 6 stays as it is. No `design/` page changes state.
+Section 6 of the paper says Linux supports real time with PREEMPT_RT, citing the kernel documentation. This source confirms that the support is in the mainline kernel since September 2024 for three architectures, RISC-V among them. It gives no worst-case latency, so the comparison in Section 6 stays as it is. Since version 2026-12-25-v0.20 the paper cites the pull request in Section 4 for the twenty years of development. No `design/` page changes state.
 
 ## Related pages
 
@@ -16877,7 +16877,7 @@ The account reports what the speakers said and does not check it. It covers `pri
 
 ## For Silent Zero
 
-Section 6 of the paper names an agent on hardened Linux plus a separate safety controller as the obvious alternative to Silent Zero, and says Linux supports real time with PREEMPT_RT. The article confirms that the alternative is real and was nearly complete in 2023, and it shows how much work real time took in Linux. It gives no latency bound, so it does not change the comparison. No `design/` page changes state.
+Section 6 of the paper names an agent on hardened Linux plus a separate safety controller as the obvious alternative to Silent Zero, and says Linux supports real time with PREEMPT_RT. The article confirms that the alternative is real and was nearly complete in 2023, and it shows how much work real time took in Linux. It gives no latency bound, so it does not change the comparison. Since version 2026-12-25-v0.20 the paper cites the article in Section 4 for how long real time took in Linux. No `design/` page changes state.
 
 ## Related pages
 

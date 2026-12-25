@@ -56,6 +56,6 @@ A careful reader adds:
 
 ## For zOS
 
-The paper defines real time in Section 1 as computing in which a result counts only if it arrives before its deadline, and says the kernel protects processor time "from the first line of code". Stankovic's definition makes the time of a result part of its correctness. Our reading: it is broader than the paper's and consistent with it, the article's "cannot be an afterthought" supports the paper's ordering, and the article can serve as the paper's citation for the definition and for the difference between real time and speed.
+The paper defines real time in Section 1 as computing in which a result counts only if it arrives before its deadline, and says the kernel protects processor time "from the first line of code". Stankovic's definition makes the time of a result part of its correctness. Our reading: it is broader than the paper's and consistent with it, the article's "cannot be an afterthought" supports the paper's ordering, Since version 2026-12-25-v0.20 the paper cites the article at the opening of Section 4, for the difference between real time and speed and for time as a principle that cannot be added later.
 
 The article's call for end-to-end bounds across processor, communication and input and output bears on [[real-time-loops]] and [[safety-path]]; it adds requirements and changes no state. No `design/` page changes state.

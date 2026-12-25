@@ -34,4 +34,4 @@ The pull request shows the final switch, not the work behind it. The two decades
 
 ## For zOS
 
-Section 6 of the paper says Linux supports real time with PREEMPT_RT, citing the kernel documentation. This source confirms that the support is in the mainline kernel since September 2024 for three architectures, RISC-V among them. It gives no worst-case latency, so the comparison in Section 6 stays as it is. No `design/` page changes state.
+Section 6 of the paper says Linux supports real time with PREEMPT_RT, citing the kernel documentation. This source confirms that the support is in the mainline kernel since September 2024 for three architectures, RISC-V among them. It gives no worst-case latency, so the comparison in Section 6 stays as it is. Since version 2026-12-25-v0.20 the paper cites the pull request in Section 4 for the twenty years of development. No `design/` page changes state.
