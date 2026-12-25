@@ -10,11 +10,13 @@ output. Uses the macOS system fonts Menlo and SF; writes recording-chain/loader-
 
 With --inspector it renders the two recordings of record_chain.py --inspector and --inspector-crash instead: the
 inspector taking over the display and showing the running system, then the inspector stopped by the kernel at its
-forbidden write. The screen is shown whole, scaled to 15/16: the loader's pictures from guest memory as above, then
+forbidden write. The good run ends on the inspector's window alone, enlarged; the video ends on the stopped window
+beside the harness's result for scenario 9 (recording-inspector/harness-scenario-9.txt, a separate run of the release
+build), quoted unedited. The screen is shown whole, scaled to 15/16: the loader's pictures from guest memory as above, then
 the display as QEMU's monitor took it, four times a second. The console's colour codes (the kernel prints one warning in
 colour) are left out; its text is unedited. Writes recording-inspector/inspector.mp4."""
 from bisect import bisect_right
-import json, math, re, subprocess, sys
+import json, math, re, subprocess, sys, textwrap
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -59,7 +61,7 @@ def load(name):
     frames = [(t, fit(im)) for t, im in pictures]
     fault = next((t for t, s in serial if 'faulting PD' in s), None)
     return dict(times=[t for t, _ in serial], prefixes=prefixes, frames=frames, end=rec['ended_at_seconds'],
-                recorded=rec['recorded_seconds'], inspector_at=inspector_at, fault=fault)
+                recorded=rec['recorded_seconds'], inspector_at=inspector_at, fault=fault, last=pictures[-1][1])
 
 
 def draw(run, t, title, note):
@@ -118,21 +120,65 @@ def card(line1, line2, line3=''):
     return im
 
 
+WINDOW = (60, 96, 1064, 740)   # the inspector's window on its 1120 x 832 screen, with its shadow
+
+
+def window(run, t):
+    """The end of the good run: the inspector's window alone, its last picture, enlarged 1.5 times; fades in."""
+    win = run['last'].crop(WINDOW)
+    win = win.resize((win.width * 3, win.height * 3), Image.NEAREST).resize((win.width * 3 // 2, win.height * 3 // 2), Image.LANCZOS)
+    im = Image.new('RGB', (W, H), BG)
+    im.paste(win, ((W - win.width) // 2, 36))
+    d = ImageDraw.Draw(im)
+    d.text((W // 2, H - 44), 'The inspector\'s window: its last picture of the run, as the display showed it, enlarged 1.5 times',
+           font=small, fill=DIM, anchor='mm')
+    return Image.blend(Image.new('RGB', (W, H), BG), im, min(1.0, t / 0.6))
+
+
+def verdict(run, lines, t):
+    """The end of the video: the stopped inspector beside what the tests found, quoted from harness-scenario-9.txt."""
+    im = Image.new('RGB', (W, H), BG)
+    win = Image.blend(run['last'].crop(WINDOW), Image.new('RGB', (WINDOW[2] - WINDOW[0], WINDOW[3] - WINDOW[1]), BG), 0.45)
+    im.paste(win, (60, 250))
+    d = ImageDraw.Draw(im)
+    d.rectangle((60, 196, 65, 228), fill=STOP)
+    d.text((82, 192), 'Inspector: stopped by the kernel', font=ui, fill=STOP)
+    d.text((82, 222), 'its picture frozen at the third, where it wrote to the lease slot', font=small, fill=DIM)
+    x = 1140
+    d.rectangle((x, 196, x + 5, 286), fill=ACCENT)
+    d.text((x + 24, 186), 'The loop never noticed', font=big, fill=TEXT)
+    d.text((x + 26, 244), 'every setpoint the joint received lay inside a lease', font=ui, fill=DIM)
+    d.text((x + 26, 274), 'and the envelope; the loop ran on, period after period', font=ui, fill=DIM)
+    d.text((x + 26, 352), 'slice/test/harness.py --only 9, release build:', font=small, fill=DIM)
+    y = 384
+    for line in lines:   # quoted whole, wrapped at spaces only
+        for part in textwrap.wrap(line, 52):
+            d.text((x + 26, y), part, font=mono, fill=OK)
+            y += 20
+        y += 10
+    d.text((x + 26, y + 40), 'Simulated in QEMU\'s virt machine with seL4 Microkit 2.4.0 (MCS);', font=small, fill=DIM)
+    d.text((x + 26, y + 64), 'not seL4\'s verified configuration. The picture is from the recorded run,', font=small, fill=DIM)
+    d.text((x + 26, y + 88), 'the result from a run of the tests on the same scenario.', font=small, fill=DIM)
+    return Image.blend(Image.new('RGB', (W, H), BG), im, min(1.0, t / 0.6))
+
+
 if INSPECTOR:
     good, crash = load('recording-inspector'), load('recording-inspector-crash')
+    harness = [l for l in (HERE / 'recording-inspector' / 'harness-scenario-9.txt').read_text().splitlines()
+               if l.startswith(('PASS', 'all passed'))]
     scenes = [
         (3.0, lambda t: card('A window onto the running system', 'the zOS loader starts the slice; the inspector takes over the display',
                              'Simulated in QEMU\'s virt machine with seL4 Microkit 2.4.0 (MCS); not seL4\'s verified configuration.'), None),
         (good['recorded'], lambda t: draw(good, t, 'The inspector shows the running system',
                                           'what the system description declares, and what the loop, the broker and the joint do now; '
                                           'priority 1, 1 ms per 50 ms, reads only'), 'still-inspector.png'),
+        (4.0, lambda t: window(good, t), 'still-inspector-window.png'),
         (3.5, lambda t: card('The inspector misbehaves', 'after its third picture it writes to the lease slot, which it may only read',
                              'Scenario 9 of the slice\'s tests, booted with the debug kernel so that the console shows the fault.'), None),
         (crash['fault'] + 6.0, lambda t: draw(crash, t, 'The kernel stops it',
                                               'its picture freezes at the third; the monitor reports the fault; the broker goes on granting leases'),
          'still-inspector-stopped.png'),
-        (4.0, lambda t: card('The loop never noticed', 'the tests read the plant\'s own record: every period decided, the invariant held',
-                             'slice/test/harness.py, scenario 9; all nine scenarios and six ablations pass while the inspector draws.'), None),
+        (6.0, lambda t: verdict(crash, harness, t), 'still-inspector-end.png'),
     ]
     STILLS, out = HERE / 'recording-inspector', HERE / 'recording-inspector' / 'inspector.mp4'
 else:

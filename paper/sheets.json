@@ -101,10 +101,10 @@
     [
      "A window onto the running system",
      "2026-12-25",
-     "The zOS loader checks the image and starts the slice; the inspector, a protection domain that only reads, takes over the display and shows what the system description declares and what the loop does. Then it writes where it may only read: the kernel stops it, and the loop never notices. QEMU virt, seL4 Microkit 2.4.0 with MCS; not seL4's verified configuration.",
+     "The zOS loader checks the image and starts the slice; the inspector, a protection domain that only reads, takes over the display and shows what the system description declares and what the loop does. Then it writes where it may only read: the kernel stops it, and the loop never notices. The video ends on the stopped window beside the tests' result for that case. QEMU virt, seL4 Microkit 2.4.0 with MCS; not seL4's verified configuration.",
      "/assets/video/slice-inspector.mp4",
      "/assets/video/slice-inspector.jpg",
-     37
+     43
     ],
     [
      "The loader starts the first slice",

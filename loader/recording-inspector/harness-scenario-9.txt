@@ -1,0 +1,4 @@
+# python3 -I slice/test/harness.py --only 9 --no-ablations, release build, 2026-12-25; the end frame of inspector.mp4 quotes it
+seed 1798211004 (scenario 7)
+PASS scenario 9: the inspector writes to a slot it may only read: 462 periods, 459 setpoints passed, 3 safe; 4 actuations not seen by the plant, max late 5651 us; inspector: 3 pictures
+all passed

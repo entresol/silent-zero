@@ -64,14 +64,14 @@ def videos(w):
 def article(name):
     d = DATA[name]
     out = []
-    if d.get("watch"):
-        out.append(videos(d["watch"]))
     inv = d.get("involved")
     if inv:
         bullets = "".join("<li>" + "".join(_link(*p) if isinstance(p, list) else p for p in b) + "</li>" for b in inv["bullets"])
         out.append(f'<h2 id="get-involved">{_h.escape(inv["heading"])}</h2>\n<p>{_h.escape(inv["text"])}</p>\n<ul>{bullets}</ul>')
         out.append(f'<h2 id="start-here">{_h.escape(d["start"])}</h2>')
     out.append(points(d["items"]))
+    if d.get("watch"):   # after the list: the recordings show what it promises, they do not stand in front of it
+        out.append(videos(d["watch"]))
     other = DATA[d["other"]]
     out.append(f'<p class="other">Looking for the other door? <a href="/{other["dir"]}/">{_h.escape(other["tab"])}</a></p>')
     return "\n".join(out)
@@ -80,12 +80,6 @@ def article(name):
 def markdown(name):
     d = DATA[name]
     md = [f"# {d['title']}", "", f"> {d['lede']}", ""]
-    w = d.get("watch")
-    if w:
-        md += [f"## {w['heading']}", "", w["text"], ""]
-        for title, date, text, src, _, seconds in w["videos"]:
-            md.append(f"- [{title}]({SITE}{src}) ({date}, {seconds} s): {text}")
-        md.append("")
     inv = d.get("involved")
     if inv:
         md += [f"## {inv['heading']}", "", inv["text"], ""]
@@ -99,6 +93,11 @@ def markdown(name):
             u = link[0][1]
             url = f" [{link[0][0]}]({u if u.startswith('http') else SITE + u})"
         md.append(f"- **{title}** ({STATUS[status]}): {text}{url}")
+    w = d.get("watch")
+    if w:
+        md += ["", f"## {w['heading']}", "", w["text"], ""]
+        for title, date, text, src, _, seconds in w["videos"]:
+            md.append(f"- [{title}]({SITE}{src}) ({date}, {seconds} s): {text}")
     other = DATA[d["other"]]
     md += ["", f"Looking for the other door? [{other['tab']}]({SITE}/{other['dir']}/index.html.md)", ""]
     return "\n".join(md)
