@@ -1,6 +1,6 @@
 # Silent Zero OS: everything in one file
 
-> The working paper (2026-11-24-v0.19), the two doors and every page of the wiki, as Markdown. Generated from the repository https://github.com/entresol/silent-zero; text CC BY 4.0. Each part starts with a line that gives its address.
+> The working paper (2026-12-25-v0.20), the two doors and every page of the wiki, as Markdown. Generated from the repository https://github.com/entresol/silent-zero; text CC BY 4.0. Each part starts with a line that gives its address.
 
 ---
 
@@ -28,7 +28,7 @@ AI agents no longer just give answers; they deliver work. They read email, hold 
 
 This paper proposes Silent Zero, an operating system reduced to what cannot be removed. Silent Zero does not try to make AI trustworthy. It is built to stay safe although the agent is not, so the agent never holds more authority than a person granted and no motion leaves a verified loop. Silent Zero consists of a bootloader, a formally verified microkernel, and the bare minimum needed to run AI agents safely and in real time. Nothing at its base is new. The seL4 microkernel with its mixed-criticality extensions, its system framework and drivers, capability-based security, open roots of trust and open agent protocols all exist as open-source work. What has to be built is the layer between agents and the world: a broker that turns human intent into bounded authority, and a safety path that keeps every motion under a verified loop. Whatever is not needed to run agents is left out, and for every part that remains we state whether a guarantee depends on it and whether it is proven, tested or assumed.
 
-The history of 1991 frames the case. Three shifts visible in 2026 carry it, together with the physical turn of agents into robots, which makes real time a first principle. Silent Zero therefore starts where agents act physically, with one robot and one task. We also state where the design can fail, and we look only five years ahead, to 2031.
+The history of 1991 frames the case. Three shifts visible in 2026 carry it, together with the physical turn of agents into robots, which makes real time a first principle. Silent Zero therefore starts where agents act physically, with one robot and one task; robots that work together are built on top of the same base. We also state where the design can fail, and we look only five years ahead, to 2031.
 
 **Keywords:** microkernel, seL4, formal verification, real time, mixed criticality, object capabilities, AI agents, robotics, open source
 
@@ -129,6 +129,8 @@ A guarantee depends on every framed part: firmware and hardware, bootloader, ker
 
 Agents are slow and make mistakes, while control loops are fast and must not fail. Silent Zero is designed around that difference.
 
+**Real time is not speed.** A real-time system is correct only if its result is right and also arrives in time; the goal is predictability, and faster hardware alone does not show that a deadline is met (Stankovic 1988). A loop that answers in a millisecond on average and misses its deadline once an hour is fast, and it has failed. A loop that moves a motor needs hard real time, in which a missed deadline counts as a failure of the system. Stankovic argued in 1988 that time must be a central principle of an operating system and "cannot be an afterthought", because every primitive and every interaction has to be bounded and resources have to be planned together. Linux shows what the other order costs. Its real-time preemption was first reported on in 2004, its developers rewrote much of the core kernel, and the last big obstacle, the kernel's logging, took about 300 patches from 2018 on (Corbet 2023). The pull request that enabled it in the mainline kernel, for Linux 6.12 in September 2024, speaks of "twenty years of development" (Gleixner 2024). Neither it nor the kernel's documentation names a bound on latency (Linux kernel n.d.-b).
+
 **Time is a protected resource.** In seL4 MCS, CPU time is handed out through capabilities, with budgets the kernel enforces (Heiser 2026). An agent that loops, stalls or is hijacked uses up its own budget and leaves the arm controller's untouched. Memory isolation keeps a compromised agent from writing into the loop, and time isolation keeps it from taking the loop's processor time. A CPU budget is still no end-to-end guarantee. Memory contention, interrupts, devices and communication also decide whether a loop meets its deadline, and each of them needs its own bound.
 
 **The agent proposes, the verified loop disposes.** Robotics described the structural pattern twenty-five years ago. In the Simplex architecture, a complex high-performance controller runs the system as long as the plant stays inside a safe envelope; a simple, high-assurance controller takes over before it leaves the region from which it can still recover (Sha 2001). Silent Zero maps this onto its layers. The agent and its action model play the complex controller, powerful and unproven, isolated and lower in criticality. The safety controller and the switching logic play the simple one. They are small, run at the highest criticality and are candidates for proof. The agent may suggest any motion. Only the loop moves the motor. Regulation points the same way: from January 2027, EU machinery law lists safety components whose behaviour evolves through machine learning among the machinery that needs third-party assessment (EU 2023). A safety function that stays deterministic stays out of that class.
@@ -136,6 +138,8 @@ Agents are slow and make mistakes, while control loops are fast and must not fai
 **Three goals.** Security means the agent cannot exceed its authority. Safety means the system violates no safety condition under stated assumptions. Usefulness means the task still gets done. None of them follows from the others, and a controller that stops at every doubt is safe and useless. Most of the engineering lies in deciding what it can reliably detect, for one robot and one task.
 
 **It has worked under attack.** In DARPA's HACMS programme, the mission computer of Boeing's Unmanned Little Bird helicopter was rebuilt on seL4. In flight tests in 2017 the helicopter came under cyberattack mid-flight; compromised subsystems could not affect safe operation, and a red team given root access to the camera's virtual machine stayed confined to it (Klein et al. 2018).
+
+**From one robot to many.** Robots that work together are likely to follow the first one: drones that decide as a swarm, or a factory cell in which robots from manufacturing, logistics and storage hand work to each other. Industry coordinates such fleets from a centre today. VDA 5050, the interface recommendation of the German automotive and machinery associations, connects mobile robots to a central fleet control, which can grant a robot entry to a zone until a lease expires; without an answer in time, the robot does not enter (VDA 2026). Swarms without a centre can outvote faulty or hostile members. On 24 real robots, 9 of them Byzantine, a token economy on a blockchain kept the median error of a shared estimate below 2.2 per cent, and the authors advise keeping time-critical control off the chain (Strobel et al. 2023). For Silent Zero these are applications built on top of the base, and the base is meant to carry them. Capabilities limited in scope and time let one robot grant another a narrow right, such as entry to a zone for the next few seconds. Processor-time budgets keep a flood of messages from a faulty peer from taking the safety loop's time. And each robot's loop keeps the last word over its own motion, whatever the others agree. The base does not bring a time bound between machines. On wired Ethernet with Time-Sensitive Networking (TSN), IEEE standards for scheduled traffic and a shared clock, a measurement over two hops kept the spread of delays below a microsecond (Gutiérrez et al. 2018). Over 5G, a 2026 study observed worst cases from 18 ms upwards and could state its bound only as a percentile (Rodriguez-Martin et al. 2026). A guarantee between robots is never stronger than the network beneath it.
 
 **Where real time is not yet provable.** A real-time guarantee needs a bound on the kernel's worst-case execution time (WCET). seL4 has had a sound and complete WCET analysis, but only for the ARM11 processor. The work is archived because Arm stopped publishing worst-case instruction latencies for its out-of-order cores; open RISC-V cores such as CVA6 are named as the way forward (Trustworthy Systems n.d.-b). That analysis is now being rebuilt for the current kernel on 64-bit RISC-V, so far with placeholder instruction latencies and loop bounds (Sillitoe et al. 2026). Open RISC-V cores also matter for timing side channels, through which one program learns another's secrets from how long its operations take. Closing them needs a hardware instruction that so far exists only as prototypes on such cores (Wistoff et al. 2022; Wistoff et al. 2024). Provable schedulability for MCS remains ongoing research (Heiser 2026).
 
@@ -183,11 +187,13 @@ An earlier draft of this design was attacked by seven AI-assisted red-team revie
 
 **Hardening may win instead.** Writing new code in a memory-safe language, without rewriting the old, can work. In Android, memory-safety flaws fell below 20 per cent of all vulnerabilities in 2025 for the first time, and Google says the data support its focus on new and actively developed code (Vander Stoep 2025). Linux won in 1991 the same way, by being good enough, improving step by step and staying invisible to users. Linux restricts processes with Landlock (Linux kernel n.d.-a) and supports real time with PREEMPT_RT (Linux kernel n.d.-b); the ELISA project works on making Linux usable in safety applications (ELISA 2026). The obvious alternative to Silent Zero is an agent on hardened Linux plus a separate safety controller for the motors. For the actuators that split is sound, and Silent Zero adopts it; stacks built for certification already sell it (Section 5). Sandboxes for agents have moved as well. OpenShell denies what a policy does not allow, and so do Microsoft's Execution Containers in their enforcement mode; Microsoft keeps the policy outside the agent's control, while in OpenShell the agent may propose rules that others approve. OpenShell hands the agent placeholders in place of credentials and limits where model traffic may go. Our reading is that together they cover part of the authority the agent holds over files, credentials and network traffic. The pages we read describe policy by resource, destination, endpoint and request method. They do not describe a grant bound to the recipient, the data and the parameters of a single call, a check on the content a request carries, or a proof that the enforcement holds, and a safety controller only guards motion. Silent Zero makes sense where hardening cannot reach, which means explicit authority for agents, provable timing for machines that move, and a small trusted base for systems that must not fail.
 
+**A dedicated chip may look simpler.** A fixed-function chip in the robot, with the application on top, seems leaner and safer. For one fixed function it often is, and Silent Zero keeps such controllers. Its first step for pib moves limits into the servo firmware (Section 7). Such a chip cannot run an agent, take on a new task, or grant and revoke authority, so once an agent sits on top, something has to stand between it and the hardware. An inference accelerator makes the model faster and adds firmware that has to be trusted. The question can also be turned around. The hardware profile of Section 3, an open RISC-V core with known timing, an IOMMU and a root of trust, could itself become a chip. Parts of it already have. OpenTitan ships in Chromebooks (Google 2026), and the first chips with CHERIoT, CHERI for small RISC-V cores, came back from the fab in March 2026, by their vendor's account (Chisnall 2026). A chip built to the profile would turn assumed hardware into known hardware, and the system on it would still be needed.
+
 **Certification is open.** A proof and a certificate are different things. The seL4 Foundation calls certification "a process to assess a system against a pre-existing standard", with verification typically one key component among other requirements (seL4 Foundation n.d.-c). It argues that the proofs of seL4 go beyond what Common Criteria (a scheme for evaluating security) at evaluation assurance level 7 (EAL 7) and ISO 26262 (road vehicles) at automotive safety integrity level D (ASIL D) require, and that they fit the evidence DO-178C (airborne software) asks for at its Level A. It adds that, to its knowledge, the proof tool Isabelle/HOL has not been qualified for DO-178C. Its page names no certificate and no certified product, and it does not mention IEC 61508. SYSGO lists that standard for industrial automation, and NVIDIA names it, with ISO 13849 and ISO/IEC TR 5469 among others, as a functional safety standard for Agility, the first company to team up with NVIDIA on Halos for Robotics (SYSGO n.d.-a; NVIDIA 2026a). The sources we read name no seL4-based product with a safety certificate. It is open how a proof becomes evidence that a certification body accepts for a robot, and how a small open-source project would carry a certificate; none of the sources discusses either. Silent Zero therefore promises no route to a certificate. Our design leaves room for coexistence: a partition certified as in the stacks above could carry the safety loop, and Silent Zero the authority path that reaches it. Whether a certification body would accept that composition is as open as the rest.
 
 **We may be wrong about the glue.** The case for Silent Zero rests on the claim that the parts exist and that what remains is putting them together. We do not know how much of the vision is really in place, how much connecting work lies between the parts, or whether AI can already do that work to the standard a proof demands. The progress of the last two years makes the plan look feasible, and that impression may be an illusion. There is a plainer risk as well. A project like this needs people who stay with it for years while everything else competes for their time, and it needs money to pay for at least part of the work; so far we have secured neither.
 
-**Silent Zero can make weapons more reliable, too.** An agent that cannot exceed its authority and a control loop that keeps its deadline under attack are what a care robot needs, and they are just as useful in a weapon. Two of the projects Silent Zero builds on show it. seL4's best-known field test was a DARPA programme for an unmanned helicopter, and ROS 2 on seL4 is being developed for US Army ground vehicles (Klein et al. 2018; Lide 2026). We cannot prevent that kind of use. An open-source licence may not exclude any field of use (Open Source Initiative n.d.), and an open project has no way of checking who builds on it. We can say where we stand. The broker is there to carry out what people decided, so the reference design has no configuration in which an agent picks a target and engages it, or acts against a person, unless a human decision is bound to that very act. The broker logs every grant of authority, so that afterwards one can trace who allowed what. And we, the authors, do not work on deployments meant to harm people. No proof or test enforces any of this. It is a declaration, and we list it as one, next to the parts that are proven, tested or assumed.
+**Silent Zero can make weapons more reliable, too.** An agent that cannot exceed its authority and a control loop that keeps its deadline under attack are what a care robot needs, and they are just as useful in a weapon. The same holds for robots that coordinate with one another (Section 4), on a factory floor or in a swarm of drones. Two of the projects Silent Zero builds on show it. seL4's best-known field test was a DARPA programme for an unmanned helicopter, and ROS 2 on seL4 is being developed for US Army ground vehicles (Klein et al. 2018; Lide 2026). We cannot prevent that kind of use. An open-source licence may not exclude any field of use (Open Source Initiative n.d.), and an open project has no way of checking who builds on it. We can say where we stand. The broker is there to carry out what people decided, so the reference design has no configuration in which an agent picks a target and engages it, or acts against a person, unless a human decision is bound to that very act. The broker logs every grant of authority, so that afterwards one can trace who allowed what. And we, the authors, do not work on deployments meant to harm people. No proof or test enforces any of this. It is a declaration, and we list it as one, next to the parts that are proven, tested or assumed.
 
 **Small does not mean frugal.** A small static system needs less memory and storage, carries no layers it does not use, and runs on boards such as the Raspberry Pi 4 (seL4 Microkit n.d.). A verified base also does not have to grow with every patch cycle, which could keep devices in service for longer; from December 2027 the EU's Cyber Resilience Act generally requires security updates for at least five years (EU 2024). Most of an agent's energy, though, goes into its model, on a local accelerator or in a data centre. Google puts the median text prompt to Gemini at 0.24 watt-hours (Elsworth et al. 2025), and the kernel underneath changes nothing about that figure. So we claim no saving we have not measured. From 2027 on, each station of the path in Section 7 is to report what the device draws at rest and at work, how that compares with the same task on Linux, and how long the hardware is supported. If minimality turns out to save nothing, we will report that as well.
 
@@ -223,6 +229,8 @@ The announcement of 1991 promised a system that "won't be big". Silent Zero make
 - Bower, L. (2026): [Cohesix: a research operating system for edge AI](https://lukeb-aidev.github.io/cohesix/). Project page, accessed 20 October 2026.
 - Chen, G.; Schott, A.; Zhong, L. (2026): [TypeGo: An OS Runtime for Embodied Agents](https://arxiv.org/abs/2607.05482). arXiv:2607.05482; AgenticOS workshop at SOSP 2026.
 - Chen, X. et al. (2025): [Atmosphere: Practical Verified Kernels with Rust and Verus](https://doi.org/10.1145/3731569.3764821). Proc. SOSP '25.
+- Chisnall, D. (2026): [First CHERIoT Silicon!](https://cheriot.org/silicon/2026/03/04/cheriot-first-silicon.html). CHERIoT project blog, 4 March 2026; the author declares an interest as a co-founder of SCI Semiconductor.
+- Corbet, J. (2023): [The real realtime preemption end game](https://lwn.net/Articles/951337/). LWN.net, 16 November 2023.
 - Costa, M. et al. (2025): [Securing AI Agents with Information-Flow Control](https://arxiv.org/abs/2505.23643). arXiv:2505.23643.
 - DARPA (2025): [AI Cyber Challenge marks pivotal inflection point for cyber defense](https://www.darpa.mil/news/2025/aixcc-results). August 2025.
 - Debenedetti, E. et al. (2025): [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813). arXiv:2503.18813.
@@ -234,10 +242,12 @@ The announcement of 1991 promised a system that "won't be big". Silent Zero make
 - EU (2024): [Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act)](https://eur-lex.europa.eu/eli/reg/2024/2847/oj). Official Journal of the European Union; main obligations apply from 11 December 2027.
 - Felt, A. P.; Ha, E.; Egelman, S.; Haney, A.; Chin, E.; Wagner, D. (2012): [Android Permissions: User Attention, Comprehension, and Behavior](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2012/EECS-2012-26.html). UC Berkeley, UCB/EECS-2012-26.
 - Fonseca, P. et al. (2017): [An Empirical Study on the Correctness of Formally Verified Distributed Systems](https://blog.acolyer.org/2017/05/29/an-empirical-study-on-the-correctness-of-formally-verified-distributed-systems/). Proc. EuroSys '17.
+- Gleixner, T. (2024): [GIT pull: sched/rt for v6.12-rc1](https://lists.openwall.net/linux-kernel/2024/09/20/15). Linux kernel mailing list, 20 September 2024.
 - Google (2022): [Announcing KataOS and Sparrow](https://opensource.googleblog.com/2022/10/announcing-kataos-and-sparrow.html). Google Open Source Blog, October 2022.
 - Google (2025): [Building the next generation of physical agents with Gemini Robotics-ER 1.5](https://developers.googleblog.com/building-the-next-generation-of-physical-agents-with-gemini-robotics-er-15/). 25 September 2025.
 - Google (2026): [OpenTitan shipping in production](https://opensource.googleblog.com/2026/03/opentitan-shipping-in-production.html). Google Open Source Blog, March 2026.
 - Greshake, K. et al. (2023): Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. Proc. AISec '23, 79–90. [arXiv:2302.12173](https://arxiv.org/abs/2302.12173).
+- Gutiérrez, C. S. V. et al. (2018): [Time-Sensitive Networking for robotics](https://arxiv.org/abs/1804.07643). arXiv:1804.07643.
 - Hardy, N. (1988): [The Confused Deputy (or why capabilities might have been invented)](https://css.csail.mit.edu/6.566/2011/readings/confused-deputy.html). ACM SIGOPS Operating Systems Review 22(4), 36–38.
 - He, B.; Li, Z.; Sun, W.; Yao, Y.; Chen, T.; Ma, X.; Su, Z. (2026): [Neuro-Symbolic Proof Generation for Scaling Systems Software Verification](https://www.usenix.org/conference/osdi26/presentation/he-baoding). Proc. OSDI '26. Preprint arXiv:2603.19715.
 - Heiser, G. (2026): [MCS safety – an OS perspective](https://trustworthy.systems/publications/papers/Heiser_26:rtas.abstract). Award talk, RTAS '26.
@@ -268,12 +278,15 @@ The announcement of 1991 promised a system that "won't be big". Silent Zero make
 - pib.rocks (2026): [pib-backend: software for the pib robot](https://github.com/pib-rocks/pib-backend). Source repository, accessed 20 October 2026.
 - QNX (2026): [QNX and NVIDIA Deepen Collaboration to Advance Safety-Critical Edge AI Across Robotics, Medical, and Industrial Systems](https://www.newswire.com/news/qnx-and-nvidia-deepen-collaboration-to-advance-safety-critical-edge-ai-across). Press release, 20 April 2026.
 - Red Hat (2026): [Beyond container boundaries: Kernel-level agent security in Red Hat OpenShift AI 3.5](https://www.redhat.com/en/blog/beyond-container-boundaries-kernel-level-agent-security-red-hat-openshift-ai-35). Blog post, 8 September 2026.
+- Rodriguez-Martin, P. et al. (2026): [Impact of 5G Latency and Jitter on TAS Scheduling in a 5G-TSN Network: An Empirical Study](https://arxiv.org/abs/2603.07309). arXiv:2603.07309.
 - seL4 Foundation (n.d.-a): [Verified Configurations](https://docs.sel4.systems/projects/sel4/verified-configurations.html). Accessed 19 October 2026.
 - seL4 Foundation (n.d.-b): [seL4 Roadmap](https://sel4.systems/roadmap.html). Accessed 19 October 2026.
 - seL4 Foundation (n.d.-c): [seL4 Proofs & Certification](https://sel4.systems/Verification/certification.html). Accessed 21 November 2026.
 - seL4 Microkit (n.d.): [Microkit User Manual, v2.3.0](https://docs.sel4.systems/projects/microkit/manual/2.3.0/). Accessed 19 October 2026.
 - Sha, L. (2001): [Using Simplicity to Control Complexity](https://experts.illinois.edu/en/publications/using-simplicity-to-control-complexity/). IEEE Software 18(4), 20–28. doi:10.1109/MS.2001.936213.
 - Sillitoe, S.; Basit, A.; Giacometti, M.; Heiser, G. (2026): [Resurrecting seL4's WCET Analysis](https://trustworthy.systems/publications/papers/Sillitoe_BGH_26.abstract). OSPERT 2026.
+- Stankovic, J. A. (1988): [Misconceptions about real-time computing: a serious problem for next-generation systems](https://doi.org/10.1109/2.7053). IEEE Computer 21(10), 10–19.
+- Strobel, V.; Pacheco, A.; Dorigo, M. (2023): [Robot swarms neutralize harmful Byzantine robots using a blockchain-based token economy](https://doi.org/10.1126/scirobotics.abm4636). Science Robotics 8, eabm4636.
 - SYSGO (n.d.-a): [Safety Certification](https://sysgo.com/safety-certification). Product page, accessed 21 November 2026.
 - SYSGO (n.d.-b): [Robotics & Humanoids](https://www.sysgo.com/robotics). Product page, accessed 21 November 2026.
 - Tanenbaum, A. S. (2017): [An Open Letter to Intel](https://www.cs.vu.nl/~ast/intel/). Vrije Universiteit Amsterdam.
@@ -285,6 +298,7 @@ The announcement of 1991 promised a system that "won't be big". Silent Zero make
 - Trustworthy Systems (n.d.-b): [WCET: Worst-Case Execution-Time Analysis of seL4](https://trustworthy.systems/projects/OLD/wcet/). UNSW Sydney.
 - Tyler, S.; Legnani, A.; Zhao, J.; Shen, Z.; Wu, R.; Tanaka, M.; Heiser, G. (2026): [SMT-based Deductive Verification of Device Drivers using the Pancake-to-Viper Transpiler](https://trustworthy.systems/publications/papers/Tyler_LZSWTH_26.pdf). Proc. PLOS '26, Prague.
 - Vander Stoep, J. (2025): [Rust in Android: move fast and fix things](https://blog.google/security/rust-in-android-move-fast-fix-things/). Google, 13 November 2025.
+- VDA (2026): [VDA 5050: Interface for the Communication between Mobile Robots and a Fleet Control](https://github.com/VDA5050/VDA5050/blob/release/3.0.1/VDA5050_EN.md). Version 3.0.1, VDA and VDMA, 2 December 2026.
 - W3C (2016): [25 years ago the world changed forever](https://www.w3.org/blog/2016/08/25-years-ago-the-world-changed-forever). W3C Blog, August 2016.
 - Wistoff, N.; Schneider, M.; Gürkaynak, F. K.; Heiser, G.; Benini, L. (2022): [Systematic Prevention of On-Core Timing Channels by Full Temporal Partitioning](https://arxiv.org/abs/2202.12029). doi:10.1109/TC.2022.3212636.
 - Wistoff, N.; Heiser, G.; Benini, L. (2024): [fence.t.s: Closing Timing Channels in High-Performance Out-of-Order Cores through ISA-Supported Temporal Partitioning](https://pulp-platform.org/docs/applepies2024/Nils_Wistoff_APPLEPIES24_fencets.pdf). APPLEPIES 2024, Turin.
@@ -357,7 +371,7 @@ Source: https://silentzero.ooo/wiki/
 
 > What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed.
 
-This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 226 sources, 24 concepts, 43 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
+This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 227 sources, 24 concepts, 43 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
 
 ## How this wiki is made
 
@@ -430,7 +444,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 ## Concepts
 
 - [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md) · slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison, a split of slow meaning from fast actions; no bound on delay. 9 sources.
-- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed. 25 sources.
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed. 26 sources.
 - [AI vulnerability discovery](https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html.md) · AI models finding software flaws at scale: DARPA's challenge and Anthropic's figures, the bottleneck moving to patching; bugs found by proof attempts. 4 sources.
 - [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md) · a part that may fail in any way, lying included: what Lamport's article proves and why Silent Zero does not answer with votes. 1 source.
 - [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md) · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources.
@@ -608,6 +622,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [release 17.0.0](https://silentzero.ooo/wiki/sources/2026-sel4-release-17.html.md) (seL4 Foundation 2026) · seL4 17.0.0: C-level proof on every 64-bit platform, MCS on `hifive` only; an icache fix. report, CAVEATS and 17.0.0 notes.
 - [seL4 Foundation: the news page, January to October 2026](https://silentzero.ooo/wiki/sources/2026-sel4-sel4-16-0.html.md) · the seL4 news page for 2026: releases 15.0.0, 16.0.0 and 17.0.0 with their breaking changes, the AArch64 confidentiality item, Foundation members. report, full text.
 - [the AOS reference architecture](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system.html.md) (Sharma and Shah 2026) · AOS-0001: a two-plane reference architecture for agent systems over Linux or Windows; monotone delegation; verification planned. design, partly read.
+- [the AOS layer and control-plane specification](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system-layer.html.md) (Sharma and Shah 2026) · AOS-0002: a four-layer specification (control, runtime, services, infrastructure) under the AOS boundary; delegation only narrows; no measurement. design, partly read.
 - [Agent Operating Systems](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-systems.html.md) (Sharma and Shah 2026) · AOS: an agentic control plane over Linux or Windows; reasoning untrusted, deny-by-default tool mediation; no implementation. design, partly read.
 - [MCP-38](https://silentzero.ooo/wiki/sources/2026-shen-mcp-38-comprehensive.html.md) (Shen, Toyoda and Leung 2026) · MCP-38: 38 threat categories for the Model Context Protocol and the coverage of five tools; preprint. survey, full text.
 - [Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md) (Sillitoe et al. 2026) · seL4's WCET analysis runs again on RV64 MCS, with placeholder values; sound CVA6 latencies expected Q1 2027. progress, full text.
@@ -1294,6 +1309,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md)
 - [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [the (in)security of Secure ROS 2](https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html.md)
+- [the AOS layer and control-plane specification](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system-layer.html.md)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)
 - [the OWASP MCP Top 10](https://silentzero.ooo/wiki/sources/2026-owasp-owasp-mcp-top.html.md)
 - [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)
@@ -1726,7 +1742,7 @@ Source: https://silentzero.ooo/wiki/concepts/agent-operating-systems.html
 
 > Designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed.
 
-Concept · LLM reviewed · updated 2026-12-18 · 25 sources · https://silentzero.ooo/wiki/concepts/agent-operating-systems.html
+Concept · LLM reviewed · updated 2026-12-25 · 26 sources · https://silentzero.ooo/wiki/concepts/agent-operating-systems.html
 
 Designs that give language-model agents a runtime in which the operating-system layer, not the agent or an application framework, limits what the agent may do. The wiki's sources show a spread, from a kernel of its own to a library inside a Python process.
 
@@ -1767,6 +1783,8 @@ Four of the eighteen build on seL4 (the three above and [Taming AI Agents with s
 - OpenShell and MXC grant by resource, such as a path, an endpoint, a binary, a method or a network destination; the pages read do not describe a grant bound to the recipient and data of one call (OpenShell's HTTP rules look at the URL path, method and headers of each request, which is a narrower thing).
 - AgenticOS requires that every external effect be recorded, and Agent libOS records the effects that pass through its primitives.
 
+- AOS-0002 by the authors of the AOS reference architecture is a specification, not a system: four layers (control, runtime, system services, infrastructure), of which only the first two belong to AOS, and operating systems and hardware are outside it. It states that delegation may only narrow and that a policy conflict with no safe intersection must end in denial or escalation. It reports no measurement or proof in the parts read ([the AOS layer and control-plane specification](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system-layer.html.md)).
+
 - A workshop paper on automated science, [human attention in an agent OS layer](https://silentzero.ooo/wiki/sources/2026-goo-resource-not-list.html.md), asks how much review a design places on one person. Its authors say three agent OS proposals they compared provide for approval but do not record that load, and propose five interface requirements, among them expiring delegation, which has no verified basis in their application NOS. Our reading: the other designs on this page were not part of that comparison, and none of their sources read here states such a criterion. The paper tests no attack such as prompt injection.
 
 ## Open questions
@@ -1796,6 +1814,7 @@ Four of the eighteen build on seL4 (the three above and [Taming AI Agents with s
 - [Quine](https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html.md)
 - [securing agentic AI with OS-level intent-driven capabilities](https://silentzero.ooo/wiki/sources/2026-lourenco-securing-agentic-ai.html.md)
 - [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
+- [the AOS layer and control-plane specification](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system-layer.html.md)
 - [the irreversibility budget](https://silentzero.ooo/wiki/sources/2026-mohammadi-irreversibility-budget.html.md)
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
 - [TypeGo, an OS runtime for embodied agents](https://silentzero.ooo/wiki/sources/2026-chen-typego-os-runtime.html.md)
@@ -15381,6 +15400,52 @@ Our reading: by its own count ROS is large and still growing, and almost all of 
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system-layer.html
+
+# the AOS layer and control-plane specification
+
+> AOS-0002: a four-layer specification (control, runtime, services, infrastructure) under the AOS boundary; delegation only narrows; no measurement. design, partly read.
+
+Source · Sharma and Shah 2026 · LLM reviewed · updated 2026-12-25 · https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system-layer.html
+
+Ankur Sharma and Deep Shah. "The Agent Operating System (AOS): Layer Definitions and Control Plane Specification". [arXiv:2612.32076](https://arxiv.org/abs/2612.32076); the document calls itself AOS-0002 of an "AOS Specification Series" and is dated August 2026. It refines [the AOS reference architecture](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system.html.md) (AOS-0001) by the same authors. Read in part: the front matter, abstract, executive summary, sections 3 to 5, the security section (22), the federation profile (24.4), the open questions and conclusion (27, 28), the first part of the layer definitions and the reference list entries for Linux. The functional chapters on the seven control-plane functions, the data model, interfaces, worked scenarios and appendices were searched for key terms only, and this page makes no claim about them.
+
+## What it shows
+
+- **Four layers by responsibility.** Layer 1 is the Control Plane, Layer 2 the Runtime Plane, Layer 3 the System Services Plane and Layer 4 the Infrastructure Plane. Only Layers 1 and 2 lie inside the AOS boundary; operating systems, containers, databases, model servers and identity providers count as Layer 3, hardware as Layer 4 (abstract, §2, §4).
+- **Authorisation apart from execution.** Layer 1 decides what is admissible and issues an authorised execution directive; it must not run the workflow or act as executor of record. Layer 2 must not widen authority or substitute a provider outside the directive (§2, §5.1).
+- **Delegation only narrows.** Delegated authority must not exceed its parent in action scope, data scope, budget, geography or validity; revocation must reach dependent directives within the profile's declared bound (§5.1, §22.3). Across organisations the effective authorisation is a monotonic intersection of five constraints, and a conflict with no safe intersection must produce denial or escalation (§24.4).
+- **Enforcement sits below the plane.** Layer 1 states obligations in semantic form; Layer 2 must bind each to an available enforcement mechanism or refuse the directive, and a declared but unenforced policy is a configuration defect (§5.4). Linux cgroups, seccomp and security modules are named as Layer 3 mechanisms (§8).
+- **Bypass.** The specification says AOS governs only calls that cross its mediation boundary; a `gateway_required` flag is a declaration, not proof, and a profile claiming enforcement must show that direct callers are rejected (§22.7).
+- **Fail closed.** High-impact actions must fail closed when authority, policy, trust, approval, descriptor integrity or mandatory audit requirements cannot be established (§22.10).
+- **Open items the authors name.** Policy-language mapping, explanation portability and interoperable wire formats; and tests the architecture requires, among them of decision latency, revocation, recovery, audit completeness and cost (§27.3, §27.6). The authors also caution that a confidence score can mislead as an opaque scalar (§27.4).
+
+## How
+
+A normative specification in the style of an RFC, with requirement words used as in BCP 14. It reports no experiment, measurement or proof in the parts read. It describes a reference implementation, aos-core, as evolving; the document says it validates selected concepts but does not define the architecture (document control).
+
+## Limits
+
+The authors say conformance tests can check deterministic boundaries and cannot show that open-ended model reasoning is universally correct (§27.6). A careful reader adds, as our reading of the parts read: the specification asks for evidence that a control was applied (§5.4, §22.7) but not for any assurance that the isolation mechanism itself is sound. It names Linux and Windows only as examples of host services and puts an operating-system kernel out of scope (§3.4); in the parts read it has no hard real-time deadline and no actuator model, and deadlines appear only as constraints on a request.
+
+## Against the wiki
+
+- [the AOS reference architecture](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system.html.md): refines it. The two share the same plane boundary and the same delegation rule; this document adds layers 3 and 4 and the rule on federated authority. No contradiction.
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md): one more design above a host kernel, with no kernel of its own.
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md): the monotone intersection of §24.4 and the bypass rule of §22.7 state, for organisations and gateways, what the broker page says about attenuation and about checks on every tool call. They are requirements, not results.
+
+## For Silent Zero
+
+It bears on the *broker* page as a further statement of the authority layer in policy terms, and it changes the state of no `design/` page. The paper's related-work wording on agent operating systems is not affected. Whether to cite it is for the team.
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
+- [the AOS reference architecture](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system.html
 
 # the AOS reference architecture
@@ -15427,6 +15492,7 @@ It bears on the *broker* page as one more design of the authority layer, with a 
 - [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md)
 - [Agent Operating Systems](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-systems.html.md)
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)
+- [the AOS layer and control-plane specification](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system-layer.html.md)
 
 ---
 

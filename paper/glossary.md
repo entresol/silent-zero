@@ -68,6 +68,15 @@ Computing in which a result is only correct if it arrives before its deadline.
 In Silent Zero: required for every loop that moves something; provable timing is a goal, not yet a property (Sections 1, 4).
 Short: A result counts only if it arrives on time
 
+**Hard real time** | hard real time
+Real time in which a missed deadline counts as a failure of the system; in soft real time a late result only loses value.
+In Silent Zero: what every loop that moves a motor needs (Sections 1, 4).
+Short: A missed deadline counts as a failure
+
+**Time-Sensitive Networking (TSN)** | Time-Sensitive Networking; TSN
+IEEE standards for Ethernet that give chosen traffic a bounded delay and every device a shared clock.
+In Silent Zero: not part of the base; what robots that coordinate a motion in time would need between them (Section 4).
+
 **Worst-case execution time (WCET)** | WCET; worst-case execution time
 The longest a piece of code can take to run; a safe upper bound on it is needed to prove that deadlines hold.
 In Silent Zero: exists for seL4 only on an old Arm core; being rebuilt for RISC-V (Section 4).
@@ -166,6 +175,10 @@ Short: The simple controller with the last word
 The Robot Operating System, the most common middleware that connects the software parts of a robot.
 In Silent Zero: shown running on seL4 in proofs of concept (Section 2.4).
 Short: Common middleware linking a robot's software
+
+**Swarm** | swarm
+Many robots that reach decisions among themselves, without a central controller.
+In Silent Zero: a scenario built on top of the base, like robots that work together in a factory cell (Section 4).
 
 ## Hardware
 
