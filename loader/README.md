@@ -87,7 +87,7 @@ Text + data, `-Os`, `rv64imac`, measured with GCC 15.2 (xPack); the earlier clan
 
 For `virt` add the two byte-swap routines GCC takes from `libgcc.a`; they are in the whole-loader figure.
 
-Behind OpenSBI on `virt` (`make chain`, above) the whole loader is 7,821 bytes, 12 more than in machine mode; the parts have not been counted separately.
+Behind OpenSBI on `virt` (`make chain`, above) the whole loader is 7,821 bytes, 12 more than in machine mode; the parts have not been counted separately. [`SIZES.md`](../SIZES.md) counts the loader beside every other part of the system.
 
 ## Releases
 
