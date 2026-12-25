@@ -16,11 +16,17 @@ STATUS = {"now": "available now", "wip": "in progress", "plan": "planned", "open
 SITE = "https://silentzero.ooo"
 
 
+ROOT = Path(__file__).resolve().parent.parent
+
+
 def _check():
     for name in NAMES:
         for it in DATA[name]["items"]:
             assert it[0] in STATUS, (name, it)
             assert it[0] != "now" or len(it) > 3, ("an item that is available now needs a link", it[1])
+        for title, _, _, src, poster, _ in DATA[name].get("watch", {}).get("videos", []):
+            for f in (src, poster):
+                assert (ROOT / f.lstrip("/")).is_file(), ("a video and its poster must exist", title, f)
 
 
 _check()
@@ -45,9 +51,21 @@ def head(name):
             f'      <p class="sub">{_h.escape(d["lede"])}</p>\n    </div>')
 
 
+def videos(w):
+    """The recordings: a player each, which loads nothing but its poster until it is started, and works without JavaScript."""
+    out = []
+    for title, date, text, src, poster, seconds in w["videos"]:
+        out.append(f'<figure class="video"><video controls preload="none" playsinline width="1920" height="1080" poster="{_h.escape(poster)}">'
+                   f'<source src="{_h.escape(src)}" type="video/mp4"><a href="{_h.escape(src)}">{_h.escape(title)}</a></video>'
+                   f'<figcaption><strong>{_h.escape(title)}</strong> <span class="when">{date} · {seconds} s</span><br>{_h.escape(text)}</figcaption></figure>')
+    return f'<h2 id="see-it-run">{_h.escape(w["heading"])}</h2>\n<p>{_h.escape(w["text"])}</p>\n<div class="videos">{"".join(out)}</div>'
+
+
 def article(name):
     d = DATA[name]
     out = []
+    if d.get("watch"):
+        out.append(videos(d["watch"]))
     inv = d.get("involved")
     if inv:
         bullets = "".join("<li>" + "".join(_link(*p) if isinstance(p, list) else p for p in b) + "</li>" for b in inv["bullets"])
@@ -62,6 +80,12 @@ def article(name):
 def markdown(name):
     d = DATA[name]
     md = [f"# {d['title']}", "", f"> {d['lede']}", ""]
+    w = d.get("watch")
+    if w:
+        md += [f"## {w['heading']}", "", w["text"], ""]
+        for title, date, text, src, _, seconds in w["videos"]:
+            md.append(f"- [{title}]({SITE}{src}) ({date}, {seconds} s): {text}")
+        md.append("")
     inv = d.get("involved")
     if inv:
         md += [f"## {inv['heading']}", "", inv["text"], ""]

@@ -64,6 +64,9 @@ make chain        # the loader behind OpenSBI on virt, and the slice's image wra
 make test-chain   # the six cases of make test on the chain; the good image must reach the slice's loop
 make record-chain # also needs riscv-none-elf-gdb (../slice/deps); records recording-chain/ and recording-chain-tampered/
 make video-chain  # needs ffmpeg and the macOS fonts Menlo and SF; the video is ../assets/video/loader-slice-boot.mp4
+make record-inspector # the inspector taking over the display, then stopped by the kernel (scenario 9 of the slice);
+                      # the screens taken four times a second (about 2 MB) are not kept in the repository
+make video-inspector  # the video of both; ../assets/video/slice-inspector.mp4
 make hifive       # needs the xPack RISC-V GCC (riscv-none-elf-) and sel4-demo/build.sh run first
 make test-hifive  # also needs riscv-none-elf-gdb; records recording/ and recording-tampered/
 make video-hifive # needs ffmpeg and the macOS fonts Menlo and SF
