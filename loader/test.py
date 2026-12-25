@@ -3,9 +3,13 @@
 """Boot the loader in QEMU (RISC-V virt) with a good and with a tampered kernel image.
 
 For each run: wait for the serial verdict, take a screenshot of the ram framebuffer through the
-QEMU monitor, convert it to PNG, and check what happened (kernel reached or not)."""
+QEMU monitor, convert it to PNG, and check what happened (kernel reached or not).
+
+With --chain the same cases run on "virt" behind OpenSBI, in front of the slice's seL4 Microkit
+system (make chain): the good image must reach the slice's control loop."""
 import os, socket, subprocess, sys, time
 
+CHAIN = "--chain" in sys.argv
 REJECTED = ["halt: image rejected"]
 NOT_STARTED = ["jump", "kernel stub reached"]
 CASES = [  # tag, byte offset whose lowest bit is flipped (None = untouched), must appear on serial, must not appear
@@ -19,7 +23,7 @@ CASES = [  # tag, byte offset whose lowest bit is flipped (None = untouched), mu
 
 
 def run(tag, flip, must, mustnot):
-    data = bytearray(open("kernel.zimg", "rb").read())
+    data = bytearray(open(IMAGE, "rb").read())
     if flip is not None:
         data[flip] ^= 1
     image = f"{tag}.zimg"
@@ -28,12 +32,12 @@ def run(tag, flip, must, mustnot):
         if os.path.exists(f):
             os.remove(f)
     q = subprocess.Popen(
-        ["qemu-system-riscv64", "-machine", "virt", "-m", "128M", "-bios", "none", "-kernel", "loader.elf",
-         "-device", f"loader,file={image},addr=0x80400000,force-raw=on", "-device", "ramfb",
+        ["qemu-system-riscv64", "-machine", "virt", *QEMU, "-kernel", LOADER,
+         "-device", f"loader,file={image},addr={ADDR},force-raw=on", "-device", "ramfb",
          "-display", "none", "-serial", f"file:{tag}.log", "-monitor", f"unix:{tag}.sock,server,nowait",
          "-no-shutdown"], stderr=subprocess.PIPE)
     try:
-        done = ("kernel stub reached", "halt: image rejected")
+        done = (REACHED, "halt: image rejected")
         for _ in range(100):
             time.sleep(0.2)
             log = open(f"{tag}.log").read() if os.path.exists(f"{tag}.log") else ""
@@ -44,7 +48,7 @@ def run(tag, flip, must, mustnot):
         s.connect(f"{tag}.sock")
         s.settimeout(5)
         s.recv(4096)
-        s.send(f"screendump {os.path.abspath(tag + '.ppm')}\n".encode())
+        s.send(f"screendump {tag}.ppm\n".encode())   # relative: the monitor splits a path at spaces
         for _ in range(50):
             time.sleep(0.2)
             if os.path.exists(f"{tag}.ppm") and os.path.getsize(f"{tag}.ppm") > 1000:
@@ -76,5 +80,17 @@ def run(tag, flip, must, mustnot):
         print("  ", p)
     return not problems
 
+
+if CHAIN:   # the slice's loop running is the kernel reached; Microkit's loader must not start on a rejected image
+    REACHED = "CONTROL|INFO: running"
+    CASES = [(f"chain-{t}", flip, [REACHED if m == "kernel stub reached" else m for m in must],
+              [m if m != "kernel stub reached" else "LDR|" for m in mustnot]) for t, flip, must, mustnot in CASES]
+    CASES[1] = (CASES[1][0], 200, *CASES[1][2:])   # past the zOS and Linux headers, into Microkit's loader
+    IMAGE, LOADER, ADDR = "chain/slice.zimg", "chain/loader.elf", "0x8fffff80"
+    QEMU = ["-m", "2G"]
+else:
+    REACHED = "kernel stub reached"
+    IMAGE, LOADER, ADDR = "kernel.zimg", "loader.elf", "0x80400000"
+    QEMU = ["-m", "128M", "-bios", "none"]
 
 sys.exit(0 if all([run(*c) for c in CASES]) else 1)

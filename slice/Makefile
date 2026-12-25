@@ -46,9 +46,16 @@ run: $(BUILD)/loader.img
 test:
 	python3 -I test/harness.py
 
+# Every part of the image, in bytes: our protection domains, then what Microkit brings (kernel, initialiser, monitor,
+# its loader), then the whole image. Every byte has to earn its place; README.md, "Sizes", keeps the last count.
+sizes: $(BUILD)/loader.img
+	@$(CROSS)size $(ELFS) $(BOARD_DIR)/elf/sel4.elf $(BOARD_DIR)/elf/initialiser.elf $(BOARD_DIR)/elf/monitor.elf \
+		$(BOARD_DIR)/elf/loader.elf | sed 's|$(BOARD_DIR)/elf/|microkit/|'
+	@wc -c < $(BUILD)/loader.img | sed 's/^ */image (loader.img): /; s/$$/ bytes/'
+
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: all run test clean
+.PHONY: all run test sizes clean
 .SECONDARY:
 .DELETE_ON_ERROR:

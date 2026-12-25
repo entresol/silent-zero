@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: BSD-2-Clause */
-/* The loader behind OpenSBI on the HiFive Unleashed model: OpenSBI starts its payload at 0x80200000. */
+/* The loader behind OpenSBI, on the HiFive Unleashed model and on "virt": OpenSBI starts its payload at 0x80200000. */
 ENTRY(_start)
 MEMORY { RAM (rwx) : ORIGIN = 0x80200000, LENGTH = 0x100000 }   /* loader and its stack: 1 MiB */
 SECTIONS {

@@ -1,8 +1,9 @@
 /* SPDX-License-Identifier: BSD-2-Clause */
 /*
- * zOS loader, prototype for two QEMU RISC-V machines: "virt" (the default) and,
- * built with -DPLAT_HIFIVE, the model of the HiFive Unleashed, the platform of
- * seL4's verified RISC-V configurations.
+ * zOS loader, prototype for QEMU RISC-V machines: "virt" in machine mode (the
+ * default); built with -DPLAT_HIFIVE, the model of the HiFive Unleashed, the
+ * platform of seL4's verified RISC-V configurations; and built with
+ * -DPLAT_VIRT_SBI, "virt" behind OpenSBI, in front of a seL4 Microkit system.
  *
  * Shows the boot screen, checks the kernel image against the hash in its
  * header, shows the result, and starts the kernel only if the hash matches.
@@ -37,6 +38,13 @@ void zos_splash_footer(uint8_t *px, int w, int h, const char *s);
  * header sits 64 bytes before 0x82000000, so that a payload linked there, such as seL4's ELF loader, starts in place. */
 #define UART      0x10010000UL      /* SiFive UART: txdata +0, bit 31 = full */
 #define IMG_BASE  0x81ffffc0UL
+#elif defined(PLAT_VIRT_SBI)
+/* "virt" behind OpenSBI, in supervisor mode. Microkit's loader for qemu_virt_riscv64 is linked at 0x90000000 and is
+ * preceded by a 64-byte Linux image header; the zOS header sits 64 bytes before that, so the payload lies in place and
+ * the entry is 128 bytes in. Serial and display as on plain "virt". */
+#define UART      0x10000000UL      /* ns16550a */
+#define FWCFG     0x10100000UL      /* QEMU fw_cfg: data +0, selector +8, DMA +16 */
+#define IMG_BASE  0x8fffff80UL
 #else
 #define UART      0x10000000UL      /* ns16550a */
 #define FWCFG     0x10100000UL      /* QEMU fw_cfg: data +0, selector +8, DMA +16 */

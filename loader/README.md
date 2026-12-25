@@ -50,12 +50,18 @@ What is different on this machine:
 
 `make test-hifive` boots the good image and the same image with one payload bit flipped and fails unless the good one reaches user space (five heartbeats from the root task) and the tampered one stops before seL4's ELF loader. `make video-hifive` renders both runs into `recording/loader-sel4-boot.mp4`: the serial console left, the loader's panel right, at the time they were recorded. QEMU stands still while a picture is copied, so those pauses are in the timing.
 
+## In front of the slice, on "virt" behind OpenSBI
+
+`make chain` builds the loader for QEMU's `virt` machine in supervisor mode (`-DPLAT_VIRT_SBI`) and wraps the slice's Microkit image (`../slice/build/loader.img`, build it there first) as a zOS image. Microkit writes a U-Boot image; its payload starts with a 64-byte Linux image header, followed by Microkit's loader, linked at `0x90000000`. The chain drops the U-Boot header and puts the zOS header 64 bytes below the Linux one, so the payload lies in place and the entry is 128 bytes into the zOS image. The chain is then: OpenSBI in machine mode, this loader at `0x80200000` with the ram framebuffer, the hash check, Microkit's loader, seL4 with MCS, and the slice's four protection domains. `make run-chain` boots it; `make test-chain` runs the six cases of `make test` on it, and the good image must reach the slice's control loop. This is not seL4's verified configuration, whose platform is the HiFive Unleashed; `virt` has a display, the HiFive model has none.
+
 ## Build and test
 
 ```
 make              # needs clang with the RISC-V target and ld.lld
 make test         # needs qemu-system-riscv64 and Pillow; writes a screenshot per case
 make test-sha     # our SHA-256 against Python's hashlib
+make chain        # the loader behind OpenSBI on virt, and the slice's image wrapped (build ../slice first)
+make test-chain   # the six cases of make test on the chain; the good image must reach the slice's loop
 make hifive       # needs the xPack RISC-V GCC (riscv-none-elf-) and sel4-demo/build.sh run first
 make test-hifive  # also needs riscv-none-elf-gdb; records recording/ and recording-tampered/
 make video-hifive # needs ffmpeg and the macOS fonts Menlo and SF
@@ -78,6 +84,8 @@ Text + data, `-Os`, `rv64imac`, measured with GCC 15.2 (xPack); the earlier clan
 | whole loader | 7,809 | 7,333 |
 
 For `virt` add the two byte-swap routines GCC takes from `libgcc.a`; they are in the whole-loader figure.
+
+Behind OpenSBI on `virt` (`make chain`, above) the whole loader is 7,821 bytes, 12 more than in machine mode; the parts have not been counted separately.
 
 ## Releases
 

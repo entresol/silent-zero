@@ -12,3 +12,5 @@ test_sha
 hifive/
 recording-tampered/tampered.zimg
 release/
+chain/
+/chain-*.png
