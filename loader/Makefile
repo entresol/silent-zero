@@ -81,6 +81,11 @@ run-chain: chain
 # The six cases of `make test`, on the chain: the good image must reach the slice's control loop.
 test-chain: chain
 	python3 -I test.py --chain
+# The chain recorded, good and tampered (asserts on the outcome), and the video of both runs; ../assets/video holds a copy.
+record-chain: chain
+	python3 -I record_chain.py && python3 -I record_chain.py --tamper
+video-chain:
+	python3 -I render_chain.py
 # Boots the good and a tampered image and records both (asserts on the outcome); then the video of both runs.
 test-hifive: hifive
 	python3 -I record_hifive.py && python3 -I record_hifive.py --tamper
