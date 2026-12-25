@@ -2,8 +2,7 @@
 type: concept
 status: reviewed
 sources: [nd-ieee-time-sensitive-networking, 2018-gutierrez-time-sensitive-networking, 2026-rodriguez-martin-impact-5g-latency]
-short: Ethernet with bounded delay and a shared clock
-abbr: TSN
+glossary: Time-Sensitive Networking (TSN)
 updated: 2026-12-25
 ---
 
