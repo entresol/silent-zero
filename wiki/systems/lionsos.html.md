@@ -49,6 +49,7 @@ Not yet covered by the wiki's sources.
 
 ## Related pages
 
+- [Many robots](https://silentzero.ooo/wiki/design/many-robots.html.md)
 - [The static system](https://silentzero.ooo/wiki/design/static-system.html.md)
 - [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md)
 - [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md)

@@ -56,6 +56,7 @@ A careful reader adds:
 ## Related pages
 
 - [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md)
+- [Many robots](https://silentzero.ooo/wiki/design/many-robots.html.md)
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
 - [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md)
 - [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md)
@@ -71,6 +72,7 @@ A careful reader adds:
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Trusted Firmware-A](https://silentzero.ooo/wiki/systems/tf-a.html.md)
 - [coreboot: payloads](https://silentzero.ooo/wiki/sources/nd-coreboot-payloads.html.md)
+- [HENSOLDT Cyber: MiG-V, "Made in Germany RISC-V"](https://silentzero.ooo/wiki/sources/nd-hensoldt-mig-v-made.html.md)
 - [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md)
 - [OpenBIOS: free Open Firmware implementations](https://silentzero.ooo/wiki/sources/nd-openbios.html.md)
 - [OpenSBI](https://silentzero.ooo/wiki/sources/nd-opensbi.html.md)

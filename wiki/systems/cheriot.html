@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CHERIoT · Silent Zero wiki</title>
-<meta name="description" content="CHERI capabilities on small RISC-V cores with its own RTOS: memory safety in hardware, measured, not proven; the 1.0 ISA of November 2025; CHERI for RISC-V in architecture review in April 2026, not ratified in any source here.">
+<meta name="description" content="CHERI capabilities on small RISC-V cores with its own RTOS: memory safety in hardware, measured, not proven; the 1.0 ISA of November 2025; CHERI for RISC-V in architecture review in April 2026, not ratified in any source here; first silicon on a development board in March 2026, the vendor’s own word.">
 <link rel="canonical" href="https://silentzero.ooo/wiki/systems/cheriot.html">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://silentzero.ooo/wiki/systems/cheriot.html">
 <meta property="og:site_name" content="Silent Zero OS">
 <meta property="og:title" content="CHERIoT · Silent Zero wiki">
-<meta property="og:description" content="CHERI capabilities on small RISC-V cores with its own RTOS: memory safety in hardware, measured, not proven; the 1.0 ISA of November 2025; CHERI for RISC-V in architecture review in April 2026, not ratified in any source here.">
+<meta property="og:description" content="CHERI capabilities on small RISC-V cores with its own RTOS: memory safety in hardware, measured, not proven; the 1.0 ISA of November 2025; CHERI for RISC-V in architecture review in April 2026, not ratified in any source here; first silicon on a development board in March 2026, the vendor’s own word.">
 <meta property="og:image" content="https://silentzero.ooo/assets/og.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Silent Zero OS: Bare minimum. Verified. Real-time. An OS for the AI era.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/systems/cheriot.html#page", "url": "https://silentzero.ooo/wiki/systems/cheriot.html", "headline": "CHERIoT", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/systems/cheriot.html#crumbs"}, "description": "CHERI capabilities on small RISC-V cores with its own RTOS: memory safety in hardware, measured, not proven; the 1.0 ISA of November 2025; CHERI for RISC-V in architecture review in April 2026, not ratified in any source here.", "dateModified": "2026-11-23", "author": {"@id": "https://silentzero.ooo/#publisher"}, "publisher": {"@id": "https://silentzero.ooo/#publisher"}}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/systems/cheriot.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "CHERIoT", "item": "https://silentzero.ooo/wiki/systems/cheriot.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en", "publisher": {"@id": "https://silentzero.ooo/#publisher"}}, {"@type": "Organization", "@id": "https://silentzero.ooo/#publisher", "name": "entresol", "url": "https://github.com/entresol"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://silentzero.ooo/wiki/systems/cheriot.html#page", "url": "https://silentzero.ooo/wiki/systems/cheriot.html", "headline": "CHERIoT", "inLanguage": "en", "isPartOf": {"@id": "https://silentzero.ooo/#site"}, "license": "https://creativecommons.org/licenses/by/4.0/", "breadcrumb": {"@id": "https://silentzero.ooo/wiki/systems/cheriot.html#crumbs"}, "description": "CHERI capabilities on small RISC-V cores with its own RTOS: memory safety in hardware, measured, not proven; the 1.0 ISA of November 2025; CHERI for RISC-V in architecture review in April 2026, not ratified in any source here; first silicon on a development board in March 2026, the vendor’s own word.", "dateModified": "2026-12-25", "author": {"@id": "https://silentzero.ooo/#publisher"}, "publisher": {"@id": "https://silentzero.ooo/#publisher"}}, {"@type": "BreadcrumbList", "@id": "https://silentzero.ooo/wiki/systems/cheriot.html#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Silent Zero OS", "item": "https://silentzero.ooo/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://silentzero.ooo/wiki/"}, {"@type": "ListItem", "position": 3, "name": "CHERIoT", "item": "https://silentzero.ooo/wiki/systems/cheriot.html"}]}, {"@type": "WebSite", "@id": "https://silentzero.ooo/#site", "url": "https://silentzero.ooo/", "name": "Silent Zero OS", "inLanguage": "en", "publisher": {"@id": "https://silentzero.ooo/#publisher"}}, {"@type": "Organization", "@id": "https://silentzero.ooo/#publisher", "name": "entresol", "url": "https://github.com/entresol"}]}</script>
 <link rel="alternate" type="text/markdown" href="/wiki/systems/cheriot.html.md">
 <link rel="icon" href="/favicon.ico?v=227f1130" sizes="32x32">
 <link rel="icon" href="/assets/favicon.svg?v=227f1130" type="image/svg+xml">
@@ -513,8 +513,8 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <p class="crumbs"><a href="/">Silent Zero OS</a> · <a href="/wiki/">Wiki</a></p>
     <div class="titleblock">
       <h1 class="name">CHERIoT</h1>
-      <p class="sub">CHERI capabilities on small RISC-V cores with its own RTOS: memory safety in hardware, measured, not proven; the 1.0 ISA of November 2025; CHERI for RISC-V in architecture review in April 2026, not ratified in any source here.</p>
-      <p class="ver">System · <a href="/wiki/#how">LLM reviewed</a> · updated 23 Nov 2026 · 4 sources</p>
+      <p class="sub">CHERI capabilities on small RISC-V cores with its own RTOS: memory safety in hardware, measured, not proven; the 1.0 ISA of November 2025; CHERI for RISC-V in architecture review in April 2026, not ratified in any source here; first silicon on a development board in March 2026, the vendor’s own word.</p>
+      <p class="ver">System · <a href="/wiki/#how">LLM reviewed</a> · updated 25 Dec 2026 · 5 sources</p>
     </div>
   </div>
 </header>
@@ -540,13 +540,13 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <h2 id="open-questions">Open questions</h2>
 <ul>
 <li>Whether CHERI for RISC-V is ratified. A talk of March 2026 calls it “being standardised” (<a href="/wiki/sources/2026-moore-cheri-is-being.html">CHERI is being standardised</a>). Slides of 6 April 2026 put the specification in architecture review before its freeze, with ratification intended for the second quarter and thought more likely in the third, and call that timetable out of date (<a href="/wiki/sources/2026-kurd-cheri-standardisation-status.html">CHERI standardisation status</a>). The pool holds nothing later, so the state after April is not known here.</li>
-<li>Whether CHERIoT silicon is available beyond the one company’s plan for 2026.</li>
+<li>Whether CHERIoT silicon is available in volume. On 4 March 2026 the first ICENI chips from SCI Semiconductor, with a CHERIoT Ibex core at up to 250 MHz, were back from the fab, one of them on a development board; the post is by a co-founder of the company and gives no availability (<a href="/wiki/sources/2026-chisnall-first-cheriot-silicon.html">First CHERIoT silicon</a>).</li>
 <li>Whether a Silent Zero board could use capability hardware below seL4, and what that would add to the kernel’s proofs.</li>
 </ul>
 
 <h2 id="page-sources">Sources</h2>
 <p class="links-note">What this page rests on.</p>
-<ul class="linked-from"><li><a href="/wiki/sources/2026-moore-cheri-is-being.html">CHERI is being standardised</a> <span class="kind">Moore 2026</span></li><li><a href="/wiki/sources/2026-kurd-cheri-standardisation-status.html">CHERI standardisation status</a> <span class="kind">Kurd 2026</span></li><li><a href="/wiki/sources/2023-amar-cheriot-complete-memory.html">CHERIoT, complete memory safety for embedded devices</a> <span class="kind">Amar et al. 2023</span></li><li><a href="/wiki/sources/2025-cheriot-cheriot-isa-1.html">ISA 1.0 released</a> <span class="kind">CHERIoT 2025</span></li></ul>
+<ul class="linked-from"><li><a href="/wiki/sources/2026-moore-cheri-is-being.html">CHERI is being standardised</a> <span class="kind">Moore 2026</span></li><li><a href="/wiki/sources/2026-kurd-cheri-standardisation-status.html">CHERI standardisation status</a> <span class="kind">Kurd 2026</span></li><li><a href="/wiki/sources/2023-amar-cheriot-complete-memory.html">CHERIoT, complete memory safety for embedded devices</a> <span class="kind">Amar et al. 2023</span></li><li><a href="/wiki/sources/2026-chisnall-first-cheriot-silicon.html">First CHERIoT silicon</a> <span class="kind">Chisnall 2026</span></li><li><a href="/wiki/sources/2025-cheriot-cheriot-isa-1.html">ISA 1.0 released</a> <span class="kind">CHERIoT 2025</span></li></ul>
 <h2 id="related-pages">Related pages</h2>
 <p class="links-note">Pages this one links to, and pages that link here.</p>
 <ul class="linked-from"><li><a href="/wiki/concepts/object-capabilities.html">Object capabilities</a> <span class="kind">Concept</span></li><li><a href="/wiki/concepts/risc-v.html">RISC-V</a> <span class="kind">Concept</span></li><li><a href="/wiki/concepts/wcet-analysis.html">WCET analysis</a> <span class="kind">Concept</span></li><li><a href="/wiki/systems/opentitan.html">OpenTitan</a> <span class="kind">System</span></li></ul>

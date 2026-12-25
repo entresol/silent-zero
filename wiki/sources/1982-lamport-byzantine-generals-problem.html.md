@@ -35,6 +35,9 @@ The paper (Section 1) uses "Byzantine" for an agent that may be wrong, manipulat
 
 ## Related pages
 
+- [Many robots](https://silentzero.ooo/wiki/design/many-robots.html.md)
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
 - [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md)
+- [Blockchain technology secures robot swarms](https://silentzero.ooo/wiki/sources/2020-strobel-blockchain-technology-secures.html.md)
+- [misconceptions about real-time computing](https://silentzero.ooo/wiki/sources/1988-stankovic-misconceptions-real-time.html.md)

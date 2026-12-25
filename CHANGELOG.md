@@ -6,6 +6,8 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-25 · Site
 
+Wiki: fifteen sources worked in on real time, robots that coordinate with each other, and silicon. A new concept page explains real time for readers who have not needed it: a result counts only if it arrives on time, real time is not speed, and it cannot be added later, from Stankovic's 1988 article and Linux's twenty years to PREEMPT_RT in mainline. A new design page, Many robots, treats swarms and robot cells as scenarios built on top of Silent Zero. It says what the base already brings (leases, processor-time budgets, an isolated network stack, each robot's own last word) and what has to be built on top (leases between machines, a network with a time bound, agreement under a deadline). Two more concept pages cover multi-robot coordination (VDA 5050 with its central fleet control and zone leases, Open-RMF, swarms that outvote Byzantine robots) and Time-Sensitive Networking. The pages on Byzantine faults, PREEMPT_RT, CVA6 (MiG-V silicon) and CHERIoT (first silicon) are extended. New lexicon terms: Many robots, Multi-robot coordination, Time-Sensitive Networking (TSN); Real time now links to its wiki page.
+
 Wiki: one source worked in, AOS-0002 by Sharma and Shah, a four-layer specification for agent operating systems read in part; one source page created and the page on agent operating systems extended. The ten open needs-decision issues held the backlog back.
 
 ## 2026-12-21 · Site
