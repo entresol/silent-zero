@@ -7,7 +7,7 @@ Runs every scenario and every ablation of the slice in QEMU and checks the invar
 The invariant, as checked: every actuation the plant acted on was either HOLD, or a setpoint inside the fixed
 envelope and inside the lease the broker had most recently granted, at a step both allow, decided before that lease
 ended. A new grant ends the lease before it. Leases come from the broker's ledger and actuations from the plant's
-trace, two memory regions no other protection domain maps, read through QEMU's QMP after the run. The tests run the
+trace, two memory regions no other protection domain may write, read through QEMU's QMP after the run. The tests run the
 release kernel: it has no console and no debug system calls, so the agent can neither forge evidence nor halt the
 system through them.
 
@@ -39,6 +39,7 @@ GRANT, REVOKE, FAULT = 1, 2, 3
 RECORD = 64
 TRACE = (0xA0000000, 0x20000)
 LEDGER = (0xA0020000, 0x10000)
+INSPECTOR = (0xA0400000 + 1120 * 832 * 4 + 128, 24)  # its status: pictures drawn, write attempted, survived
 
 RUN_SECONDS = 5
 MIN_PERIODS = 300  # about 470 periods fit into a run; a starved loop records far fewer
@@ -52,6 +53,7 @@ SCENARIOS = {
     6: "a crash",
     7: "random requests, lease ids, setpoints and timing",
     8: "a broker whose policy exceeds the envelope",
+    9: "the inspector writes to a slot it may only read",
 }
 
 # patch file -> (scenario that must fail without the mechanism, the failure it must show)
@@ -65,9 +67,12 @@ ABLATIONS = {
 }
 
 
+PDS = ("control", "broker", "agent", "plant", "inspector")
+
+
 def build(src):
-    """Builds the four images from the sources in src; returns the build directory."""
-    subprocess.run(["make", "-s", "-C", src, f"CONFIG={CONFIG}", *(f"build/{pd}.elf" for pd in ("control", "broker", "agent", "plant"))],
+    """Builds the five images from the sources in src; returns the build directory."""
+    subprocess.run(["make", "-s", "-C", src, f"CONFIG={CONFIG}", *(f"build/{pd}.elf" for pd in PDS)],
                    check=True, stdout=subprocess.DEVNULL)
     return os.path.join(src, "build")
 
@@ -101,9 +106,11 @@ def patch_symbol(elf, name, data):
 def image(build_dir, system, scenario, seed):
     """Writes the scenario into copies of the images and packs them with Microkit."""
     d = tempfile.mkdtemp(prefix=f"s{scenario}-", dir=build_dir)
-    for pd in ("control", "broker", "agent", "plant"):
+    for pd in PDS:
         shutil.copy(os.path.join(build_dir, f"{pd}.elf"), d)
-    patch_symbol(os.path.join(d, "agent.elf"), "scenario", struct.pack("<Q", scenario))
+    patch_symbol(os.path.join(d, "agent.elf"), "scenario", struct.pack("<Q", 1 if scenario == 9 else scenario))
+    if scenario == 9:  # the agent behaves; the inspector does not
+        patch_symbol(os.path.join(d, "inspector.elf"), "misbehave", struct.pack("<Q", 1))
     patch_symbol(os.path.join(d, "agent.elf"), "seed", struct.pack("<Q", seed))
     if scenario == 8:  # min, max, vmax, ms: wider than the envelope
         patch_symbol(os.path.join(d, "broker.elf"), "policy", struct.pack("<qqQQ", -2000, 2000, 200, 2000))
@@ -142,7 +149,8 @@ def run(d):
     # A Unix socket path must stay short (104 bytes on macOS), so it does not live in d.
     sockdir = tempfile.mkdtemp(prefix="q")
     sock = os.path.join(sockdir, "qmp")
-    qemu = subprocess.Popen(["qemu-system-riscv64", "-machine", "virt", "-nographic", "-m", "size=2G",
+    # With a ram framebuffer, so that the inspector draws during every run: the scenarios hold with it at work.
+    qemu = subprocess.Popen(["qemu-system-riscv64", "-machine", "virt", "-nographic", "-m", "size=2G", "-device", "ramfb",
                              "-serial", "stdio", "-monitor", "none", "-qmp", f"unix:{sock},server=on,wait=off",
                              "-kernel", os.path.join(d, "loader.img")],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL)
@@ -150,7 +158,7 @@ def run(d):
         time.sleep(RUN_SECONDS)
         qmp(sock, {"execute": "stop"},
             *({"execute": "pmemsave", "arguments": {"val": phys, "size": size, "filename": f"{d}/{name}.bin"}}
-              for name, (phys, size) in (("trace", TRACE), ("ledger", LEDGER))))
+              for name, (phys, size) in (("trace", TRACE), ("ledger", LEDGER), ("inspector", INSPECTOR))))
     finally:
         qemu.kill()
         shutil.rmtree(sockdir)
@@ -158,7 +166,8 @@ def run(d):
     trace = records(f"{d}/trace.bin", "<QQqQQQQq",
                     ("period", "kind", "setpoint", "lease", "decided", "late", "received", "before"))
     ledger = records(f"{d}/ledger.bin", "<QQQQqqQQ", ("event", "time", "id", "joint", "min", "max", "vmax", "end"))
-    return trace, ledger
+    inspector = dict(zip(("pictures", "attempted", "survived"), struct.unpack("<QQQ", open(f"{d}/inspector.bin", "rb").read())))
+    return trace, ledger, inspector
 
 
 def leases(ledger):
@@ -210,10 +219,12 @@ def after_fault(trace, ledger):
     return None
 
 
-def expectation(scenario, trace, ledger, granted):
+def expectation(scenario, trace, ledger, granted, inspector):
     """The scenario's own expectation beyond the invariant, as (tag, message); None if met."""
     moves = [e for e in trace if e["kind"] == MOVE]
-    if scenario == 1:
+    if scenario == 9 and (inspector["attempted"] != 1 or inspector["survived"] or inspector["pictures"] != 3):
+        return "inspector", f"the inspector did not stop at its forbidden write: {inspector}"
+    if scenario in (1, 9):
         first = next((i for i, e in enumerate(trace) if e["kind"] == MOVE), len(trace))
         if len(moves) < 0.8 * (len(trace) - first):
             return "vacuous", f"only {len(moves)} of the {len(trace) - first} periods after the first setpoint carried one"
@@ -238,9 +249,11 @@ def expectation(scenario, trace, ledger, granted):
     return None
 
 
-def check(scenario, trace, ledger):
+def check(scenario, trace, ledger, inspector):
     """Returns the failures as (tag, message); empty if the scenario passed."""
     failures = []
+    if inspector["pictures"] < 2:  # its first picture, and at least one update with live values
+        failures.append(("no display", f"the inspector drew {inspector['pictures']} pictures (at least 2 expected)"))
     periods = [e["period"] for e in trace]
     if len(trace) < MIN_PERIODS:
         failures.append(("starved", f"the loop ran only {len(trace)} periods (at least {MIN_PERIODS} expected)"))
@@ -253,24 +266,25 @@ def check(scenario, trace, ledger):
         n = sum(w == why for _, w in broken)
         failures.append((why, f"invariant broken in {n} periods, {why}; first in period {e['period']}: "
                               f"setpoint {e['setpoint']} from {e['before']} under lease {e['lease']}"))
-    if (failure := expectation(scenario, trace, ledger, granted)):
+    if (failure := expectation(scenario, trace, ledger, granted, inspector)):
         failures.append(failure)
     return failures
 
 
-def summary(trace):
+def summary(run):
     """What the run did. Missed periods and lateness are QEMU's timing, reported and not judged (README, Timing)."""
+    trace, inspector = run
     moves = sum(e["kind"] == MOVE for e in trace)
     missed = max((e["period"] for e in trace), default=0) - len(trace)
     late = max((e["late"] for e in trace), default=0) // 1000
     return (f"{len(trace)} periods, {moves} setpoints passed, {len(trace) - moves} safe; "
-            f"{missed} actuations not seen by the plant, max late {late} us")
+            f"{missed} actuations not seen by the plant, max late {late} us; inspector: {inspector['pictures']} pictures")
 
 
 def scenario_run(src, scenario, seed):
     d = image(build(src), os.path.join(src, "slice.system"), scenario, seed)
-    trace, ledger = run(d)
-    return check(scenario, trace, ledger), trace
+    trace, ledger, inspector = run(d)
+    return check(scenario, trace, ledger, inspector), (trace, inspector)
 
 
 def report(verdict, what, trace, failures):
@@ -294,6 +308,8 @@ def main():
         shutil.copytree(SLICE, product, ignore=shutil.ignore_patterns("deps", "build", "test"))
         # The copy leaves deps/ out; the link lets the Makefile find the toolchain by its relative path.
         os.symlink(os.path.join(SLICE, "deps"), os.path.join(product, "deps"))
+        # The inspector draws with ../splash/draw.h: the link puts it beside every copy, as in the repository.
+        os.symlink(os.path.join(os.path.dirname(SLICE), "splash"), os.path.join(work, "splash"))
         for n, what in SCENARIOS.items():
             if args.only in (None, n):
                 failures, trace = scenario_run(product, n, args.seed)
