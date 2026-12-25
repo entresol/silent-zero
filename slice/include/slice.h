@@ -72,7 +72,8 @@ _Static_assert(sizeof(struct lease) % 8 == 0 && sizeof(struct command) % 8 == 0 
 /*
  * Records the harness reads from the guest's memory after a run, from regions at physical addresses fixed in
  * slice.system: the plant's record of every actuation it acted on, and the broker's ledger of what it granted. No
- * other protection domain maps them, so nothing the agent does can forge the evidence. Each region starts with a
+ * other protection domain may write them (the inspector maps them read-only), so nothing the agent does can forge the
+ * evidence. Each region starts with a
  * count, padded to one entry; the entries form a ring.
  */
 struct trace_entry {

@@ -11,9 +11,16 @@
     <memory_region name="command" size="0x1000" />
     <memory_region name="actuation" size="0x1000" />
     <memory_region name="state" size="0x1000" />
-    <!-- Fixed in RAM so that the harness finds the plant's trace and the broker's ledger in the guest's memory. -->
+    <!-- Fixed in RAM so that the harness finds the plant's trace and the broker's ledger in the guest's memory. Only
+         their writers map them writable; the inspector reads them. -->
     <memory_region name="trace" size="0x20000" phys_addr="0xa0000000" />
     <memory_region name="ledger" size="0x10000" phys_addr="0xa0020000" />
+    <!-- The inspector's display: QEMU's fw_cfg device, through which it sets up the ram framebuffer; the framebuffer,
+         fixed in RAM so that the harness finds the inspector's status after the picture (its last page also holds the request
+         to the device); and the canvas it draws on. -->
+    <memory_region name="fw_cfg" size="0x1000" phys_addr="0x10100000" />
+    <memory_region name="framebuffer" size="0x400000" page_size="0x200000" phys_addr="0xa0400000" />
+    <memory_region name="canvas" size="0x200000" page_size="0x200000" />
 
     <!-- Grants leases. Passive: it runs on the scheduling context of the agent that calls it or faults. -->
     <protection_domain name="broker" priority="252" passive="true">
@@ -47,6 +54,22 @@
         <map mr="actuation" vaddr="0x2003000" perms="r" setvar_vaddr="actuation_slot" />
         <map mr="state" vaddr="0x2004000" perms="rw" setvar_vaddr="state_slot" />
         <map mr="trace" vaddr="0x2100000" perms="rw" setvar_vaddr="trace_base" />
+    </protection_domain>
+
+    <!-- Shows what the system is and does. Reads the slots and the records; writes only to its own display. The lowest
+         priority and its own budget: whatever it does, it cannot delay the loop. -->
+    <protection_domain name="inspector" priority="1" budget="1000" period="50000">
+        <program_image path="inspector.elf" />
+        <map mr="fw_cfg" vaddr="0x2000000" perms="rw" cached="false" setvar_vaddr="fw_cfg_base" />
+        <map mr="lease" vaddr="0x2001000" perms="r" setvar_vaddr="lease_slot" />
+        <map mr="command" vaddr="0x2002000" perms="r" setvar_vaddr="command_slot" />
+        <map mr="actuation" vaddr="0x2003000" perms="r" setvar_vaddr="actuation_slot" />
+        <map mr="state" vaddr="0x2004000" perms="r" setvar_vaddr="state_slot" />
+        <map mr="trace" vaddr="0x2100000" perms="r" setvar_vaddr="trace_base" />
+        <map mr="ledger" vaddr="0x2120000" perms="r" setvar_vaddr="ledger_base" />
+        <map mr="framebuffer" vaddr="0x4000000" perms="rw" setvar_vaddr="fb_base" />
+        <map mr="canvas" vaddr="0x4400000" perms="rw" setvar_vaddr="canvas_base" />
+        <setvar symbol="fb_paddr" region_paddr="framebuffer" />
     </protection_domain>
 
     <channel>

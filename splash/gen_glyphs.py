@@ -2,8 +2,12 @@
 # SPDX-License-Identifier: BSD-2-Clause
 """Rasterise the few glyphs the splash needs into 2-bit coverage, as a C header.
 
+With --inspector it writes the inspector's tables instead (../slice/include/inspector_glyphs.h): its text is made at
+run time, from the system description and live values, so it gets the lower-case alphabet, digits, the punctuation it
+uses and only the capitals it needs.
+
 Inter and Nunito Sans are licensed under the SIL Open Font License 1.1; the rasterised subsets carry that licence."""
-import os
+import os, sys
 from PIL import Image, ImageDraw, ImageFont
 
 # Same typography as the site: Inter only as Thin and only large (the name),
@@ -33,6 +37,10 @@ STRINGS_SEMIBOLD = ["zOS", "assumed", "proven", "tested", "untrusted",
                     "well-formed", "malformed", "hash matches", "hash differs", "first 128 bits"]
 
 STRINGS_THIN = ["silent zero OS"]
+
+INSPECTOR = "abcdefghijklmnopqrstuvwxyz0123456789 .,:;_-+/()%\u00b7CDEHLMOQSUV"
+if "--inspector" in sys.argv:
+    STRINGS_REGULAR = STRINGS_SEMIBOLD = [INSPECTOR]
 
 FONTS = [  # name, file, pixel size, strings
     ("regular", "nunito-regular.ttf", 14, STRINGS_REGULAR),
@@ -84,5 +92,6 @@ for name, path, size, strings in FONTS:
     lines.append(f"static const struct glyph {name}_glyphs[{len(table)}] = {{" +
                  ",".join(f"{{{c},{w},{a},{l},{o}}}" for c, w, a, l, o in table) + "};")
     lines.append(f"static const struct font font_{name} = {{{height},{len(table)},{len(data)},{name}_glyphs,{name}_data}};")
-open("glyphs.h", "w").write("\n".join(lines) + "\n")
+out = os.path.join("..", "slice", "include", "inspector_glyphs.h") if "--inspector" in sys.argv else "glyphs.h"
+open(out, "w").write("\n".join(lines) + "\n")
 print("glyph bytes (data + table):", total)

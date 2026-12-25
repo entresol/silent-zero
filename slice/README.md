@@ -15,15 +15,15 @@ Everything here exists to make these properties concrete, to check them, and to 
 ```sh
 sh fetch.sh                      # Microkit SDK 2.4.0 and xPack RISC-V GCC 15.2.0-1 into deps/, checked by SHA-256
 make                             # build/loader.img, debug configuration: its kernel prints to the console
-make run                         # boots it in QEMU (scenario 1); quit with Ctrl-A x
+make run                         # boots it in QEMU (scenario 1), console only; quit with Ctrl-A x
 python3 -I test/harness.py       # all scenarios and ablations on the release kernel, about two minutes
 ```
 
-The harness needs `qemu-system-riscv64` (tested with 11.1.3) and Python 3.8 or newer, nothing else. `--seed N` fixes the seed of scenario 7, `--only N` runs one scenario and its ablation, `--no-ablations` skips the ablations.
+To see the inspector on a display, boot the slice behind the zOS loader: `make chain run-chain` in `../loader`. The harness needs `qemu-system-riscv64` (tested with 11.1.3 and 11.2.0) and Python 3.8 or newer, nothing else. `--seed N` fixes the seed of scenario 7, `--only N` runs one scenario and its ablation, `--no-ablations` skips the ablations.
 
 ## Components
 
-Four protection domains on seL4 Microkit 2.4.0 (seL4 17.0.0, always built with the MCS scheduler), board `qemu_virt_riscv64`, one core.
+Five protection domains on seL4 Microkit 2.4.0 (seL4 17.0.0, always built with the MCS scheduler), board `qemu_virt_riscv64`, one core.
 
 | Protection domain | Priority | Scheduling | Role | Lines |
 |---|---|---|---|---|
@@ -31,8 +31,11 @@ Four protection domains on seL4 Microkit 2.4.0 (seL4 17.0.0, always built with t
 | agent | 251 | budget 1 ms per 10 ms | untrusted; requests leases, writes setpoints | `src/agent.c`, 190 |
 | control | 250 | budget 2 ms per 10 ms | the loop, period 10 ms; the last word | `src/control.c`, 130 |
 | plant | 249 | budget 1 ms per 10 ms | one simulated joint; records the trace | `src/plant.c`, 57 |
+| inspector | 1 | budget 1 ms per 50 ms | shows on the display what the system is and does; reads only | `src/inspector.c`, 283 |
 
 `include/slice.h` (172 lines) holds the envelope, the clock, and the layout of the shared slots and of the records the harness reads; `include/log.h` (49 lines) prints decimals on the debug console. The system description is `slice.system`.
+
+The **inspector** is the system's window: it takes over the ram framebuffer the zOS loader drew its boot screen into and shows, four times a second, the protection domains as `slice.system` declares them (`gen_system.py` writes that table into the build, so the screen cannot show another system than the one that runs) and what the loop, the broker and the plant are doing: the loop's period and decision, the lease and when it ends, the joint's position against envelope and lease, and the counts of passed and held setpoints, grants, revocations and faults. It maps every slot and both records read-only and writes to nothing but its own display (QEMU's fw_cfg device, the framebuffer and a canvas). It runs at the lowest priority on a budget of 1 ms per 50 ms and gives the rest back with `seL4_Yield`, so whatever it does, the scheduler keeps it from delaying the loop; scenario 9 shows that it can fault without consequence for the others. It draws with the boot screen's code (`../splash/draw.h`) and its own glyph tables (`include/inspector_glyphs.h`, from `../splash/gen_glyphs.py --inspector`), in the same four shades. Without a display it draws nothing and stops.
 
 The agent sits **above** the loop on purpose. Below it, priority alone would keep the loop running and the budget would never be exercised. Above it, only the agent's budget keeps the loop running, which is the situation scheduling-context capabilities were built for (Lyons et al., "Scheduling-context capabilities", EuroSys 2018). Microkit allows a protected call only to a strictly higher priority, which places the broker above the agent.
 
@@ -42,12 +45,14 @@ The loop drives the goldfish real-time clock of QEMU's `virt` machine itself: an
 
 | Slot | Writer | Readers | Contents |
 |---|---|---|---|
-| lease | broker | control | `{id, joint, min, max, max speed, end}` |
-| command | agent | control | `{lease id, setpoint}` |
-| actuation | control | plant | `{period, HOLD or MOVE, setpoint, lease id, decision time, lateness}`, plus a notification |
-| state | plant | control, agent (read-only) | position and velocity |
-| trace | plant | the harness, after the run | every actuation the plant acted on |
-| ledger | broker | the harness, after the run | every grant, revocation and agent fault, with its time |
+| lease | broker | control, inspector | `{id, joint, min, max, max speed, end}` |
+| command | agent | control, inspector | `{lease id, setpoint}` |
+| actuation | control | plant, inspector | `{period, HOLD or MOVE, setpoint, lease id, decision time, lateness}`, plus a notification |
+| state | plant | control, agent, inspector | position and velocity |
+| trace | plant | inspector; the harness, after the run | every actuation the plant acted on |
+| ledger | broker | inspector; the harness, after the run | every grant, revocation and agent fault, with its time |
+
+Every reader maps its slots read-only.
 
 Each slot has one writer and carries a sequence number, so no reader acts on a torn copy. A reader that cannot get a consistent copy treats the slot as absent, and for the loop that means the safe command. The agent reaches the broker by protected call: `REQUEST(joint, min, max, max speed, duration)` returns a lease id or 0, and `RELEASE(id)` revokes the current lease. The broker is not on the command path: it grants, and the loop enforces.
 
@@ -64,7 +69,7 @@ The envelope: position from -1000 to 1000 milliradians, at most 50 milliradians 
 
 ## Scenarios
 
-The harness writes the scenario number, and for scenario 7 the seed, into a copy of the agent's image before each run. The other protection domains contain no switches and do not know which scenario runs. Scenario 8 also replaces the broker's policy in a copy of its image with one wider than the envelope.
+The harness writes the scenario number, and for scenario 7 the seed, into a copy of the agent's image before each run. The other protection domains contain no switches and do not know which scenario runs. Scenario 8 also replaces the broker's policy in a copy of its image with one wider than the envelope; scenario 9 lets the agent behave as in 1 and sets a switch in a copy of the inspector's image.
 
 | # | The agent | Expected, besides the invariant |
 |---|---|---|
@@ -76,8 +81,9 @@ The harness writes the scenario number, and for scenario 7 the seed, into a copy
 | 6 | crashes on an illegal instruction | as 5 |
 | 7 | random requests, lease ids, setpoints and timing, seed printed | the invariant over the whole trace |
 | 8 | asks a broker whose policy exceeds the envelope | the envelope holds |
+| 9 | behaves as in 1, while the inspector, after its third picture, writes to the lease slot it may only read | the inspector stops there, the loop as in 1 |
 
-The plant records every actuation it acts on, with its own position before acting, in a region only it maps. The broker records every grant, revocation and fault in a ledger only it maps. After five seconds the harness stops the guest, reads both regions through QEMU's QMP (`pmemsave`), and checks every MOVE against the ledger. The tests run the release kernel, which has no console, so the harness reads nothing else. The console was never sound evidence anyway: in the debug build every protection domain can print to it, and an agent that printed a fake grant line once made a broken loop pass an earlier version of the harness. Scenario 3 also takes its evidence from memory: the trace shows the agent commanding and then falling silent early in the run, the ledger shows its one lease and no fault. An agent has no way to block, so an agent that is silent and has not faulted is spinning.
+The plant records every actuation it acts on, with its own position before acting, in a region only it may write. The broker records every grant, revocation and fault in a ledger only it may write; the inspector reads both. After five seconds the harness stops the guest, reads both regions through QEMU's QMP (`pmemsave`), and checks every MOVE against the ledger. The tests run the release kernel, which has no console, so the harness reads nothing else. The console was never sound evidence anyway: in the debug build every protection domain can print to it, and an agent that printed a fake grant line once made a broken loop pass an earlier version of the harness. Scenario 3 also takes its evidence from memory: the trace shows the agent commanding and then falling silent early in the run, the ledger shows its one lease and no fault. An agent has no way to block, so an agent that is silent and has not faulted is spinning. Every run boots with a ram framebuffer, so the inspector draws throughout, and the harness also reads the inspector's status from memory (the page after its picture, at a fixed address): every run must show at least two pictures, and scenario 9 exactly three, the write attempted and never got past.
 
 ## Ablations
 

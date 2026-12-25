@@ -17,18 +17,29 @@ CROSS := deps/riscv-gcc/bin/riscv-none-elf-
 CC := $(CROSS)gcc
 LD := $(CROSS)ld
 CFLAGS := -nostdlib -ffreestanding -g -O2 -Wall -Wextra -Wno-unused-parameter -Werror -march=rv64imafdc_zicsr_zifencei -mabi=lp64d \
-	-Iinclude -I$(BOARD_DIR)/include
+	-Iinclude -I$(BOARD_DIR)/include -I$(BUILD) -I../splash
 # Entry points have fixed signatures, hence -Wno-unused-parameter. The xPack linker defaults to 32-bit RISC-V.
 LDFLAGS := -m elf64lriscv -L$(BOARD_DIR)/lib
 LIBS := -lmicrokit -Tmicrokit.ld
 
-PDS := control broker agent plant
+PDS := control broker agent plant inspector
 ELFS := $(PDS:%=$(BUILD)/%.elf)
 
 all: $(BUILD)/loader.img
 
 $(BUILD)/%.o: src/%.c include/*.h Makefile | $(BUILD)
 	$(CC) -c $(CFLAGS) $< -o $@
+
+# The inspector shows the protection domains as slice.system declares them.
+$(BUILD)/inspector.o: $(BUILD)/system.h ../splash/draw.h
+# Drawing is not on any deadline: the inspector is built for size.
+$(BUILD)/inspector.o: CFLAGS += -Os
+$(BUILD)/system.h: slice.system gen_system.py | $(BUILD)
+	python3 -I gen_system.py $< $@
+
+# Linked through GCC, which finds libgcc for the byte swaps that talking to fw_cfg needs.
+$(BUILD)/inspector.elf: $(BUILD)/inspector.o
+	$(CC) $(CFLAGS) -L$(BOARD_DIR)/lib $< $(LIBS) -lgcc -o $@
 
 $(BUILD)/%.elf: $(BUILD)/%.o
 	$(LD) $(LDFLAGS) $< $(LIBS) -o $@

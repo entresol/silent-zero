@@ -35,11 +35,13 @@ def lines(*files):
 
 ours = [  # name, what it is, ELF, its own source files
     ("zOS loader", "checks the image, draws the screen, starts Microkit's loader", ROOT / "loader/chain/loader.elf",
-     ["loader/loader.c", "loader/start.S", "loader/sha256.c", "loader/sha256.h", "splash/splash.c"]),
+     ["loader/loader.c", "loader/start.S", "loader/sha256.c", "loader/sha256.h", "splash/splash.c", "splash/draw.h"]),
     ("control", "the loop: the last word over every setpoint", BUILD / "control.elf", ["slice/src/control.c"]),
     ("broker", "grants and ends leases", BUILD / "broker.elf", ["slice/src/broker.c"]),
     ("agent", "test agent, untrusted", BUILD / "agent.elf", ["slice/src/agent.c"]),
     ("plant", "simulated joint, for the tests only", BUILD / "plant.elf", ["slice/src/plant.c"]),
+    ("inspector", "shows the running system on the display; reads only", BUILD / "inspector.elf",
+     ["slice/src/inspector.c"]),
 ]
 theirs = [
     ("seL4 kernel", "MCS, release", SDK_ELF / "sel4.elf"),
@@ -57,6 +59,8 @@ for name, what, elf, src in ours:
     rows.append(f"| {name} | {what} | {n(s)} | {n(t)} | {n(d)} | {n(b)} |")
     for i, v in enumerate((s, t, d, b)):
         total[i] += v
+glyphs = sum(int(f[1], 16) for f in (l.split() for l in subprocess.check_output(
+    [f"{CROSS}nm", "-S", str(BUILD / "inspector.elf")], text=True).splitlines()) if len(f) == 4 and f[3].endswith(("_data", "_glyphs")))
 safety = sum(size(e)[0] for name, _, e, _ in ours if name in ("zOS loader", "control", "broker"))
 rows.append(f"| **together** | | **{n(total[0])}** | **{n(total[1])}** | **{n(total[2])}** | **{n(total[3])}** |")
 rows2 = []
@@ -71,9 +75,11 @@ figures = f"""## What we wrote
 {chr(10).join(rows)}
 
 The parts that carry the safety argument, the loader, the broker and the loop, hold {n(safety)} bytes of code; agent and plant
-are the scenery of the tests. Not counted above: the headers the protection domains share (`slice/include/`,
-{n(lines("slice/include/slice.h", "slice/include/log.h"))} lines), the loader's glyphs (`splash/glyphs.h`, data, part of
-the loader's code figure) and the system description (`slice/slice.system`, {n(lines("slice/slice.system"))} lines).
+are the scenery of the tests, and the inspector, built for size (`-Os`), is the window onto it all; {n(glyphs)} bytes of its
+code are glyph tables, and it draws with the loader's `splash/draw.h`, whose lines count with the loader. Not counted above: the headers the protection domains share (`slice/include/`,
+{n(lines("slice/include/slice.h", "slice/include/log.h"))} lines), the generator of the inspector's table
+(`slice/gen_system.py`, {n(lines("slice/gen_system.py"))} lines), the glyph tables (`splash/glyphs.h`, `slice/include/inspector_glyphs.h`, data, part of
+the code figures) and the system description (`slice/slice.system`, {n(lines("slice/slice.system"))} lines).
 
 ## What we use, and the whole image
 

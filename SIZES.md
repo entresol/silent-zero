@@ -4,7 +4,7 @@ Every part of Silent Zero, in bytes. Every byte has to earn its place, so the co
 renewed with every change to a part: `python3 -I slice/sizes.py` builds everything and rewrites this file,
 `--check` says whether it is still true.
 
-Counted on 2026-12-25 at commit `3a0ff1b`: release configuration, RISC-V 64 (`rv64imac` for the loader,
+Counted on 2026-12-25 at commit `53efeff`: release configuration, RISC-V 64 (`rv64imac` for the loader,
 `rv64imafdc` for the protection domains), riscv-none-elf-gcc (xPack GNU RISC-V Embedded GCC arm64) 15.2.0, seL4 Microkit 2.4.0, QEMU's `virt` machine. Code is `text`
 (instructions and constants), data is initialised memory, BSS is memory that starts as zeros.
 
@@ -12,17 +12,20 @@ Counted on 2026-12-25 at commit `3a0ff1b`: release configuration, RISC-V 64 (`rv
 
 | Part | What it is | Source lines | Code | Data | BSS |
 |---|---|---:|---:|---:|---:|
-| zOS loader | checks the image, draws the screen, starts Microkit's loader | 444 | 7,821 | 0 | 0 |
+| zOS loader | checks the image, draws the screen, starts Microkit's loader | 454 | 7,821 | 0 | 0 |
 | control | the loop: the last word over every setpoint | 130 | 2,759 | 16 | 240 |
 | broker | grants and ends leases | 138 | 3,781 | 40 | 184 |
 | agent | test agent, untrusted | 190 | 4,247 | 32 | 152 |
 | plant | simulated joint, for the tests only | 57 | 2,059 | 8 | 160 |
-| **together** | | **959** | **20,667** | **96** | **736** |
+| inspector | shows the running system on the display; reads only | 283 | 12,309 | 16 | 400 |
+| **together** | | **1,252** | **32,976** | **112** | **1,136** |
 
 The parts that carry the safety argument, the loader, the broker and the loop, hold 14,361 bytes of code; agent and plant
-are the scenery of the tests. Not counted above: the headers the protection domains share (`slice/include/`,
-221 lines), the loader's glyphs (`splash/glyphs.h`, data, part of
-the loader's code figure) and the system description (`slice/slice.system`, 60 lines).
+are the scenery of the tests, and the inspector, built for size (`-Os`), is the window onto it all; 4,927 bytes of its
+code are glyph tables, and it draws with the loader's `splash/draw.h`, whose lines count with the loader. Not counted above: the headers the protection domains share (`slice/include/`,
+222 lines), the generator of the inspector's table
+(`slice/gen_system.py`, 34 lines), the glyph tables (`splash/glyphs.h`, `slice/include/inspector_glyphs.h`, data, part of
+the code figures) and the system description (`slice/slice.system`, 83 lines).
 
 ## What we use, and the whole image
 
@@ -32,9 +35,9 @@ the loader's code figure) and the system description (`slice/slice.system`, 60 l
 | CapDL initialiser | sets the system up from its description | 95,328 | 64 | 65,600 |
 | monitor | reports faults of the protection domains | 4,773 | 8 | 8,720 |
 | Microkit loader | copies kernel and system into place | 1,751 | 8 | 20,480 |
-| **image** | `slice/build-release/loader.img`, what the zOS loader checks and starts | | | **412,704 bytes** |
+| **image** | `slice/build-release/loader.img`, what the zOS loader checks and starts | | | **438,176 bytes** |
 
-Runs of at least 4 KiB of zeros in the image: 185,954 bytes, 45 % of it; the
+Runs of at least 4 KiB of zeros in the image: 185,882 bytes, 42 % of it; the
 two largest are 91,492 and 65,605 bytes.
 
 ## What the figures say
