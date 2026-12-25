@@ -2,7 +2,7 @@
 
 > The loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, no proven bound yet.
 
-Design · LLM reviewed · updated 2026-12-11 · 22 sources · https://silentzero.ooo/wiki/design/real-time-loops.html
+Design · LLM reviewed · updated 2026-12-25 · 22 sources · https://silentzero.ooo/wiki/design/real-time-loops.html
 
 The control loops at the bottom of Silent Zero move the motors on a fixed period and have the last word over motion. Learned models above them are slower and deliver commands early, in chunks; the loops execute them on time or fall back (paper, Sections 2.4 and 4).
 
@@ -46,6 +46,8 @@ Two barrier filters give per-step costs. AEGIS's constraint layer took 0.356 ms 
 
 - A robot's ROS 2 graph has a scheduler of its own above the kernel's: the ROS 2 executor runs callbacks non-preemptively and looks for new messages and requests only at polling points (timers excepted), which causes priority inversion; a response-time analysis for its processing chains needs a reservation scheduler below and was shown on one navigation component ([response times of ROS 2 processing chains](https://silentzero.ooo/wiki/sources/2019-casini-ros2-response-time.html.md), §3, §5). Our reading: a motion loop inside ROS would have its timing shaped by both schedulers; Silent Zero keeps the loop in its own protection domain, below any ROS graph. No state changes. See [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md).
 
+- What real time means, and why it cannot be added later, is on [Real time](https://silentzero.ooo/wiki/concepts/real-time.html.md). When a motion depends on another robot, the end-to-end deadline includes the network between them. In the measurements read so far, that is a spread of microseconds on a wired TSN path and only a percentile over 5G in one shielded testbed ([Time-Sensitive Networking (TSN)](https://silentzero.ooo/wiki/concepts/time-sensitive-networking.html.md), [Many robots](https://silentzero.ooo/wiki/design/many-robots.html.md)).
+
 ## Open
 
 - A fixed-delay comparison of four methods leaves late chunks beyond the sweep untested, and its authors name varying delay as a limit ([asynchronous inference methods for VLAs, compared](https://silentzero.ooo/wiki/sources/2026-agouzoul-understanding-asynchronous-inference.html.md), §7). Fine-tuning answers (REMAC, Legato, RAVEL) train for a delay range or lower the delay's median; our reading is that none of the three bounds the delay (RAVEL reports a 95th percentile, REMAC's authors state both that a maximum delay must be specified and that their training bounds are not limits; [REMAC, masked action chunking](https://silentzero.ooo/wiki/sources/2026-wang-real-time-robot.html.md), [RAVEL, rolling inference for flow-based VLAs](https://silentzero.ooo/wiki/sources/2026-chen-ravel-asynchronous-rolling.html.md)). The loop's rule for a late chunk stays undecided.
@@ -82,6 +84,7 @@ Two barrier filters give per-step costs. AEGIS's constraint layer took 0.356 ms 
 
 ## Related pages
 
+- [Many robots](https://silentzero.ooo/wiki/design/many-robots.html.md)
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
 - [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md)
@@ -89,7 +92,9 @@ Two barrier filters give per-step costs. AEGIS's constraint layer took 0.356 ms 
 - [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md)
 - [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md)
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)
+- [Real time](https://silentzero.ooo/wiki/concepts/real-time.html.md)
 - [Simplex architecture](https://silentzero.ooo/wiki/concepts/simplex.html.md)
+- [Time-Sensitive Networking (TSN)](https://silentzero.ooo/wiki/concepts/time-sensitive-networking.html.md)
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
@@ -97,12 +102,20 @@ Two barrier filters give per-step costs. AEGIS's constraint layer took 0.356 ms 
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [TypeGo](https://silentzero.ooo/wiki/systems/typego.html.md)
+- [5G latency and jitter against time-aware schedules](https://silentzero.ooo/wiki/sources/2026-rodriguez-martin-impact-5g-latency.html.md)
 - [acting while understanding, splitting slow semantics from fast actions](https://silentzero.ooo/wiki/sources/2026-yan-acting-while-understanding.html.md)
 - [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)
 - [Anytime-valid monitoring of learned barrier certificates](https://silentzero.ooo/wiki/sources/2026-cao-anytime-valid-runtime.html.md)
 - [ARSENAL](https://silentzero.ooo/wiki/sources/2026-lide-arsenal-assured-robotics.html.md)
+- [Blockchain technology secures robot swarms](https://silentzero.ooo/wiki/sources/2020-strobel-blockchain-technology-secures.html.md)
 - [CoreFi](https://silentzero.ooo/wiki/sources/2026-liu-corefi-core-calculus.html.md)
 - [Fast, Secure, Adaptable: LionsOS Design, Implementation and Performance](https://silentzero.ooo/wiki/sources/2025-heiser-fast-secure-adaptable.html.md)
+- [IEEE 802.1: the Time-Sensitive Networking Task Group](https://silentzero.ooo/wiki/sources/nd-ieee-time-sensitive-networking.html.md)
 - [LIBERO-Safety, a benchmark for physical and semantic safety of VLA models](https://silentzero.ooo/wiki/sources/2026-tsinghua-libero-safety-comprehensive.html.md)
+- [misconceptions about real-time computing](https://silentzero.ooo/wiki/sources/1988-stankovic-misconceptions-real-time.html.md)
+- [Robot swarms neutralize harmful Byzantine robots using a blockchain-based token economy](https://silentzero.ooo/wiki/sources/2023-strobel-robot-swarms-neutralize.html.md)
 - [SafeVLA-Bench, the gap between success and safety in VLA policies](https://silentzero.ooo/wiki/sources/2026-fan-safevla-bench.html.md)
+- [the real realtime preemption end game](https://silentzero.ooo/wiki/sources/2023-corbet-real-realtime-preemption.html.md)
+- [Time-Sensitive Networking for robotics](https://silentzero.ooo/wiki/sources/2018-gutierrez-time-sensitive-networking.html.md)
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
+- [Traffic Management Interfaces for the Next Generation (Open-RMF)](https://silentzero.ooo/wiki/sources/2025-grey-traffic-management-interfaces.html.md)

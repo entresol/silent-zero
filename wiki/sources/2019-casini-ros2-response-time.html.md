@@ -37,3 +37,4 @@ Our reading: the paper shows that timing in a ROS 2 system depends on two schedu
 
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
+- [misconceptions about real-time computing](https://silentzero.ooo/wiki/sources/1988-stankovic-misconceptions-real-time.html.md)

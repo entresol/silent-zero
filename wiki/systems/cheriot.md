@@ -1,9 +1,9 @@
 ---
 type: system
 status: reviewed
-sources: [2023-amar-cheriot-complete-memory, 2026-moore-cheri-is-being, 2025-cheriot-cheriot-isa-1, 2026-kurd-cheri-standardisation-status]
+sources: [2023-amar-cheriot-complete-memory, 2026-moore-cheri-is-being, 2025-cheriot-cheriot-isa-1, 2026-kurd-cheri-standardisation-status, 2026-chisnall-first-cheriot-silicon]
 short: CHERI capabilities on small RISC-V cores
-updated: 2026-11-23
+updated: 2026-12-25
 ---
 
 # CHERIoT
@@ -35,5 +35,5 @@ The paper links the RTOS source on GitHub (`microsoft/CHERIoT-RTOS`); its licenc
 ## Open questions
 
 - Whether CHERI for RISC-V is ratified. A talk of March 2026 calls it "being standardised" ([[2026-moore-cheri-is-being]]). Slides of 6 April 2026 put the specification in architecture review before its freeze, with ratification intended for the second quarter and thought more likely in the third, and call that timetable out of date ([[2026-kurd-cheri-standardisation-status]]). The pool holds nothing later, so the state after April is not known here.
-- Whether CHERIoT silicon is available beyond the one company's plan for 2026.
+- Whether CHERIoT silicon is available in volume. On 4 March 2026 the first ICENI chips from SCI Semiconductor, with a CHERIoT Ibex core at up to 250 MHz, were back from the fab, one of them on a development board; the post is by a co-founder of the company and gives no availability ([[2026-chisnall-first-cheriot-silicon]]).
 - Whether a zOS board could use capability hardware below seL4, and what that would add to the kernel's proofs.

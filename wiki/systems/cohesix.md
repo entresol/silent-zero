@@ -3,7 +3,7 @@ type: system
 status: reviewed
 sources: [2026-bower-cohesix-research-operating]
 short: seL4-based control layer for edge AI fleets
-updated: 2026-10-31
+updated: 2026-12-25
 ---
 
 # Cohesix
@@ -26,7 +26,7 @@ Apache-2.0, as the page's licence section says; it links a GitHub repository and
 
 ## Related
 
-[[broker]] for the same job in zOS, [[sel4]], [[raspberry-pi]], and [[agentos]], another agent system on seL4.
+[[broker]] for the same job in zOS, [[multi-robot-coordination]] and [[many-robots]] for fleets without a central Queen, [[sel4]], [[raspberry-pi]], and [[agentos]], another agent system on seL4.
 
 ## Open questions
 

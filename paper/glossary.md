@@ -76,6 +76,7 @@ Short: A missed deadline counts as a failure
 **Time-Sensitive Networking (TSN)** | Time-Sensitive Networking; TSN
 IEEE standards for Ethernet that give chosen traffic a bounded delay and every device a shared clock.
 In Silent Zero: not part of the base; what robots that coordinate a motion in time would need between them (Section 4).
+Short: Ethernet with bounded delay and a shared clock
 
 **Worst-case execution time (WCET)** | WCET; worst-case execution time
 The longest a piece of code can take to run; a safe upper bound on it is needed to prove that deadlines hold.
@@ -179,6 +180,7 @@ Short: Common middleware linking a robot's software
 **Swarm** | swarm
 Many robots that reach decisions among themselves, without a central controller.
 In Silent Zero: a scenario built on top of the base, like robots that work together in a factory cell (Section 4).
+Short: Many robots deciding among themselves
 
 ## Hardware
 

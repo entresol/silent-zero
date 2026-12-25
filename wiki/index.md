@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 # zOS wiki
@@ -17,6 +17,7 @@ The catalogue of every page, with one line each. Read this first.
 - [[root-of-trust]] · the firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all *assumed* in the paper's terms; AMD PSP through coreboot's documentation, Intel FSP binaries and ME, AMD's open library; the TCG's PC profile. 21 sources.
 - [[bootloader]] · where the zOS loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot's payloads, Heads and LinuxBoot; Asahi's loader, the TCG's PC profile. 25 sources.
 - [[drivers]] · user-mode drivers, the first verified Ethernet driver, DMA and the IOMMU as assumed, attacked in 2019 although enabled; device models from Verilog and Windows on x86-64 as first steps; the Pancake paper adds the language and its limits; Rattle models no device memory. 17 sources.
+- [[many-robots]] · swarms and robot cells as scenarios on top of zOS: what the base brings (leases, time budgets, isolated network stack, the robot's own last word), what has to be built on top (leases between machines, a time-bounded network, agreement under a deadline); nothing built. 13 sources.
 
 ## Not yet covered
 
@@ -44,12 +45,12 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[agentos]] · seL4-based I/O platform for agents: device-owning domains, Linux and FreeBSD guests under QEMU; agent services not yet booted. 1 source.
 - [[verus]] · verifier for Rust code with SMT solving; case studies, and a kernel (Atmosphere); AutoVerus writes proofs for it; a Verus-proved Python interpreter by Claude; Rattle's debt to it; its soundness issues as AnTT counts them. 7 sources.
 - [[landlock]] · Linux sandbox a process applies to itself: filesystem, network, capability and namespace rules; part of the hardened-Linux route, and the base of OpenShell's filesystem layer. 4 sources.
-- [[preempt-rt]] · the Linux real-time configuration: preemptible kernel, threaded interrupts; no latency bound stated. 1 source.
+- [[preempt-rt]] · the Linux real-time configuration: preemptible kernel, threaded interrupts; twenty years from first patches to mainline in Linux 6.12 (2024); no latency bound stated. 3 sources.
 - [[elisa]] · the Linux Foundation's project for Linux in safety applications; NVIDIA joined as a premier member in February 2026; no certificate named. 1 source.
-- [[cohesix]] · seL4-based control layer for edge AI fleets: a Queen decides what hosts' models may do; landing page only. 1 source.
+- [[cohesix]] · seL4-based control layer for edge AI fleets: a Queen decides what hosts' models may do; landing page only; see [[many-robots]] for fleets without a centre. 1 source.
 - [[kataos]] · Google's seL4 and Rust OS for machine-learning devices, 2022; OpenTitan in its Sparrow plan. 1 source.
-- [[cheriot]] · CHERI capabilities on small RISC-V cores with its own RTOS: memory safety in hardware, measured, not proven; the 1.0 ISA of November 2025; CHERI for RISC-V in architecture review in April 2026, not ratified in any source here. 4 sources.
-- [[cva6]] · open 64-bit RISC-V core whose design lets latency bounds be proved; fence.t prototype. 7 sources.
+- [[cheriot]] · CHERI capabilities on small RISC-V cores with its own RTOS: memory safety in hardware, measured, not proven; the 1.0 ISA of November 2025; CHERI for RISC-V in architecture review in April 2026, not ratified in any source here; first silicon on a development board in March 2026, the vendor's own word. 5 sources.
+- [[cva6]] · open 64-bit RISC-V core whose design lets latency bounds be proved; fence.t prototype; MiG-V, a chip with one Ariane core and seL4 in ROM, from an archived vendor page. 9 sources.
 - [[sifive-hifive]] · SiFive and its boards: the discontinued HiFive Unleashed with seL4's MCS proof, the HiFive Premier P550 one can buy. 5 sources.
 - [[nvidia-halos]] · NVIDIA's safety stack for robots: IGX Thor with a safety island, Halos Core with Linux or Linux plus QNX; inspected for certification readiness, no robotics certificate claimed. 3 sources.
 - [[qnx]] · commercial microkernel RTOS, the safety side of Halos on IGX Thor; leader in an analyst's ranking for robot safety. 3 sources.
@@ -70,6 +71,9 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 
 ## Concepts
 
+- [[real-time]] · what real time is and is not: correct only if on time; not speed; why it cannot be added later (Stankovic 1988, and Linux's twenty years to PREEMPT_RT); hard and soft not yet defined from a source. 6 sources.
+- [[multi-robot-coordination]] · many robots sharing space and tasks: VDA 5050's central fleet control and its zone leases, Open-RMF's shared schedule and judge, swarms that outvote Byzantine robots; no source coordinates robots of different owners without a centre under a time bound. 8 sources.
+- [[time-sensitive-networking]] · Ethernet with bounded delay and a shared clock (802.1Qbv, 802.1AS): sub-microsecond spread measured over two hops; over 5G only a percentile. 3 sources.
 - [[risc-v]] · the open instruction set: what is open (the ISA) and what need not be (cores, chips, boards); privilege levels and the SBI. 12 sources.
 - [[iommu]] · the memory management unit for devices: what it limits, and the 2019 attacks that worked although it was on. 3 sources.
 - [[translation-validation]] · checking each result of a translator instead of proving it: loop bounds carried to the seL4 binary, credible compilation, Trivet, CompCert's validated register allocator, checks inside Rattle's proved backend. 7 sources.
@@ -77,7 +81,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[functional-correctness]] · what seL4's refinement proof gives, what it assumes, where it holds; proofs to the binary on a tested machine model; a proved parser whose grammar says other than meant; why a theorem needs a witness. 11 sources.
 - [[object-capabilities]] · references that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model. 8 sources.
 - [[reference-monitor]] · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies; a verified HTTP gate on seL4. 7 sources.
-- [[byzantine-faults]] · a part that may fail in any way, lying included: what Lamport's article proves and why zOS does not answer with votes. 1 source.
+- [[byzantine-faults]] · a part that may fail in any way, lying included: what Lamport's article proves and why zOS does not answer with votes; Byzantine robots in swarms, outvoted through a blockchain in simulation and on 24 real robots. 3 sources.
 - [[confused-deputy]] · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources.
 - [[prompt-injection]] · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback; the defences tested against the agent's own model; a kernel-enforced limit on AgentDojo, 48 to 7 per cent. 22 sources.
 - [[verified-boot]] · each stage checks the next against a key the attacker cannot change; proofs about boot code so far. 6 sources.
@@ -97,6 +101,21 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 
 ## Sources
 
+- [[1988-stankovic-misconceptions-real-time]] · real time is not fast computing; time must be a first principle of the OS and "cannot be an afterthought"; end-to-end deadlines for teams of robots. position, full text.
+- [[2023-corbet-real-realtime-preemption]] · LWN on the end game of real-time Linux: twenty years, much of the core kernel rewritten, `printk()` the last holdout. report, full text.
+- [[2024-gleixner-git-pull-sched]] · the pull request that enabled PREEMPT_RT in mainline Linux 6.12 "after twenty years of development". report, full text.
+- [[2025-vda-interface-communication-automated]] · VDA 5050 2.1.0: AGVs and a central master control; "not completely decentralized (swarm intelligence)". design, full text.
+- [[2026-vda-interface-communication-mobile]] · VDA 5050 3.0.1: still a central fleet control; zones granted with a lease expiry; safety and cybersecurity out of scope. design, read in part.
+- [[nd-osrf-rmf-core-overview]] · Open-RMF's core: one traffic schedule for all fleets, negotiation between fleet managers, a judge chosen by the integrator. design, full text.
+- [[2025-grey-traffic-management-interfaces]] · a proposal for Open-RMF's next traffic interfaces: not limited to one central dispatcher, still a central destination check. design, full text.
+- [[2020-strobel-blockchain-technology-secures]] · blockchain consensus against Byzantine robots, 20 simulated robots: largely unaffected with up to seven. test, full text.
+- [[2023-strobel-robot-swarms-neutralize]] · a token economy neutralises Byzantine robots, on up to 24 real robots and 120 simulated. test, full text (authors' manuscript).
+- [[2018-gutierrez-time-sensitive-networking]] · TSN for robots, measured over two hops: the time-aware shaper keeps the spread at or below 0.56 µs. measurement, full text.
+- [[nd-ieee-time-sensitive-networking]] · the IEEE 802.1 TSN task group's list of standards and profiles. report, full text.
+- [[2026-rodriguez-martin-impact-5g-latency]] · 5G in a TSN path: worst delay 18.41 ms against 40.53 µs wired; determinism only with a 15 ms offset. measurement, full text.
+- [[2026-chisnall-first-cheriot-silicon]] · the first CHERIoT chips, ICENI, on a development board, March 2026; the vendor's co-founder writes. report, full text.
+- [[nd-hensoldt-mig-v-made]] · MiG-V, a RISC-V chip with one Ariane core and seL4 in ROM, from an archived vendor page of 2022. report, full text.
+- [[2021-hensoldt-extended-trustworthiness-binary]] · press release on a proof that seL4's 64-bit RISC-V binary correctly translates its source code; the vendor's word. report, full text.
 - [[2011-waterman-risc-v-instruction]] · the first RISC-V manual, Berkeley, May 2011: an open ISA for research and teaching. design, introduction only.
 - [[2014-asanovic-instruction-sets-free]] · why instruction sets should be free, and why RISC-V. position, full text.
 - [[2024-riscv-unprivileged-isa-manual]] · the ratified ISA: base ISAs, standard extensions, harts. design, introduction only.

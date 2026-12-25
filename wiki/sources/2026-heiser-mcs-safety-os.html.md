@@ -44,10 +44,12 @@ A careful reader adds:
 ## Related pages
 
 - [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md)
+- [Many robots](https://silentzero.ooo/wiki/design/many-robots.html.md)
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)
+- [Real time](https://silentzero.ooo/wiki/concepts/real-time.html.md)
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
