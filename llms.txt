@@ -300,6 +300,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [TCG PC Client Platform Firmware Profile, version 1.06 revision 52](https://silentzero.ooo/wiki/sources/2023-tcg-pc-client-firmware-profile.html.md)
 - [the (in)security of Secure ROS 2](https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html.md) (Deng et al. 2022)
 - [the 2025 ROS metrics report](https://silentzero.ooo/wiki/sources/2026-osrf-ros-metrics-report.html.md) (OSRF 2026)
+- [the AOS layer and control-plane specification](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system-layer.html.md) (Sharma and Shah 2026)
 - [the AOS reference architecture](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system.html.md) (Sharma and Shah 2026)
 - [The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md) (Nasr et al. 2026)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md) (Rinard 2026)
