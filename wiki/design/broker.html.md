@@ -183,6 +183,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [SPA, plan-first information-flow control for agents that persist](https://silentzero.ooo/wiki/sources/2026-girrens-spa-securing-persistent.html.md)
 - [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [the (in)security of Secure ROS 2](https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html.md)
+- [the AOS layer and control-plane specification](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system-layer.html.md)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)
 - [the OWASP MCP Top 10](https://silentzero.ooo/wiki/sources/2026-owasp-owasp-mcp-top.html.md)
 - [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)

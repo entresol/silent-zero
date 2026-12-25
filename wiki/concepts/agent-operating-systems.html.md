@@ -2,7 +2,7 @@
 
 > Designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed.
 
-Concept · LLM reviewed · updated 2026-12-18 · 25 sources · https://silentzero.ooo/wiki/concepts/agent-operating-systems.html
+Concept · LLM reviewed · updated 2026-12-25 · 26 sources · https://silentzero.ooo/wiki/concepts/agent-operating-systems.html
 
 Designs that give language-model agents a runtime in which the operating-system layer, not the agent or an application framework, limits what the agent may do. The wiki's sources show a spread, from a kernel of its own to a library inside a Python process.
 
@@ -43,6 +43,8 @@ Four of the eighteen build on seL4 (the three above and [Taming AI Agents with s
 - OpenShell and MXC grant by resource, such as a path, an endpoint, a binary, a method or a network destination; the pages read do not describe a grant bound to the recipient and data of one call (OpenShell's HTTP rules look at the URL path, method and headers of each request, which is a narrower thing).
 - AgenticOS requires that every external effect be recorded, and Agent libOS records the effects that pass through its primitives.
 
+- AOS-0002 by the authors of the AOS reference architecture is a specification, not a system: four layers (control, runtime, system services, infrastructure), of which only the first two belong to AOS, and operating systems and hardware are outside it. It states that delegation may only narrow and that a policy conflict with no safe intersection must end in denial or escalation. It reports no measurement or proof in the parts read ([the AOS layer and control-plane specification](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system-layer.html.md)).
+
 - A workshop paper on automated science, [human attention in an agent OS layer](https://silentzero.ooo/wiki/sources/2026-goo-resource-not-list.html.md), asks how much review a design places on one person. Its authors say three agent OS proposals they compared provide for approval but do not record that load, and propose five interface requirements, among them expiring delegation, which has no verified basis in their application NOS. Our reading: the other designs on this page were not part of that comparison, and none of their sources read here states such a criterion. The paper tests no attack such as prompt injection.
 
 ## Open questions
@@ -72,6 +74,7 @@ Four of the eighteen build on seL4 (the three above and [Taming AI Agents with s
 - [Quine](https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html.md)
 - [securing agentic AI with OS-level intent-driven capabilities](https://silentzero.ooo/wiki/sources/2026-lourenco-securing-agentic-ai.html.md)
 - [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
+- [the AOS layer and control-plane specification](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system-layer.html.md)
 - [the irreversibility budget](https://silentzero.ooo/wiki/sources/2026-mohammadi-irreversibility-budget.html.md)
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
 - [TypeGo, an OS runtime for embodied agents](https://silentzero.ooo/wiki/sources/2026-chen-typego-os-runtime.html.md)

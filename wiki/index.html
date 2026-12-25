@@ -514,7 +514,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
     <div class="titleblock">
       <h1 class="name">Wiki</h1>
       <p class="sub">What the sources behind the paper show, page by page.</p>
-      <p class="ver">301 pages · updated 20 Dec 2026 · <a href="#how">How this wiki is made</a></p>
+      <p class="ver">302 pages · updated 20 Dec 2026 · <a href="#how">How this wiki is made</a></p>
     </div>
   </div>
 </header>
@@ -524,7 +524,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
   <article>
 <p class="az-lead">Looking for a term? The <a href="/lexicon/">lexicon</a> has every concept, system and part of the design in one line, A to Z, with a link to its page. Below, systems and concepts are listed by name and sources by year.</p>
 <nav class="az" aria-label="Lexicon A to Z"><a href="/lexicon/#a">A</a><a href="/lexicon/#b">B</a><a href="/lexicon/#c">C</a><a href="/lexicon/#d">D</a><a href="/lexicon/#e">E</a><a href="/lexicon/#f">F</a><span aria-hidden="true">G</span><a href="/lexicon/#h">H</a><a href="/lexicon/#i">I</a><span aria-hidden="true">J</span><a href="/lexicon/#k">K</a><a href="/lexicon/#l">L</a><a href="/lexicon/#m">M</a><a href="/lexicon/#n">N</a><a href="/lexicon/#o">O</a><a href="/lexicon/#p">P</a><a href="/lexicon/#q">Q</a><a href="/lexicon/#r">R</a><a href="/lexicon/#s">S</a><a href="/lexicon/#t">T</a><span aria-hidden="true">U</span><a href="/lexicon/#v">V</a><a href="/lexicon/#w">W</a><span aria-hidden="true">X</span><span aria-hidden="true">Y</span><span aria-hidden="true">Z</span></nav>
-<p>This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 226 sources, 24 concepts, 43 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.</p>
+<p>This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 227 sources, 24 concepts, 43 systems and 8 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.</p>
 <h2 id="how">How this wiki is made</h2>
 <p>A language model writes the wiki and keeps it up to date from the sources in the project’s research pool, after Andrej Karpathy’s idea of a wiki that a language model maintains. A daily run adds new sources and works older ones in.</p>
 <ul>
@@ -593,7 +593,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <h2 id="concepts">Concepts</h2>
 <ul>
 <li><a href="/wiki/concepts/action-chunking.html">Action chunking</a> · slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison, a split of slow meaning from fast actions; no bound on delay. 9 sources.</li>
-<li><a href="/wiki/concepts/agent-operating-systems.html">Agent operating systems</a> · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed. 25 sources.</li>
+<li><a href="/wiki/concepts/agent-operating-systems.html">Agent operating systems</a> · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM’s Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed. 26 sources.</li>
 <li><a href="/wiki/concepts/ai-vulnerability-discovery.html">AI vulnerability discovery</a> · AI models finding software flaws at scale: DARPA’s challenge and Anthropic’s figures, the bottleneck moving to patching; bugs found by proof attempts. 4 sources.</li>
 <li><a href="/wiki/concepts/byzantine-faults.html">Byzantine faults</a> · a part that may fail in any way, lying included: what Lamport’s article proves and why Silent Zero does not answer with votes. 1 source.</li>
 <li><a href="/wiki/concepts/confused-deputy.html">Confused deputy</a> · a program misusing one party’s authority for another’s request; capabilities as the remedy. 4 sources.</li>
@@ -771,6 +771,7 @@ p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 <li><a href="/wiki/sources/2026-sel4-release-17.html">release 17.0.0</a> (seL4 Foundation 2026) · seL4 17.0.0: C-level proof on every 64-bit platform, MCS on <code>hifive</code> only; an icache fix. report, CAVEATS and 17.0.0 notes.</li>
 <li><a href="/wiki/sources/2026-sel4-sel4-16-0.html">seL4 Foundation: the news page, January to October 2026</a> · the seL4 news page for 2026: releases 15.0.0, 16.0.0 and 17.0.0 with their breaking changes, the AArch64 confidentiality item, Foundation members. report, full text.</li>
 <li><a href="/wiki/sources/2026-sharma-agent-operating-system.html">the AOS reference architecture</a> (Sharma and Shah 2026) · AOS-0001: a two-plane reference architecture for agent systems over Linux or Windows; monotone delegation; verification planned. design, partly read.</li>
+<li><a href="/wiki/sources/2026-sharma-agent-operating-system-layer.html">the AOS layer and control-plane specification</a> (Sharma and Shah 2026) · AOS-0002: a four-layer specification (control, runtime, services, infrastructure) under the AOS boundary; delegation only narrows; no measurement. design, partly read.</li>
 <li><a href="/wiki/sources/2026-sharma-agent-operating-systems.html">Agent Operating Systems</a> (Sharma and Shah 2026) · AOS: an agentic control plane over Linux or Windows; reasoning untrusted, deny-by-default tool mediation; no implementation. design, partly read.</li>
 <li><a href="/wiki/sources/2026-shen-mcp-38-comprehensive.html">MCP-38</a> (Shen, Toyoda and Leung 2026) · MCP-38: 38 threat categories for the Model Context Protocol and the coverage of five tools; preprint. survey, full text.</li>
 <li><a href="/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html">Resurrecting seL4’s WCET Analysis</a> (Sillitoe et al. 2026) · seL4’s WCET analysis runs again on RV64 MCS, with placeholder values; sound CVA6 latencies expected Q1 2027. progress, full text.</li>
