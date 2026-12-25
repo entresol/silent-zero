@@ -6,6 +6,10 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-25 · Project
 
+The slice has a window. A fifth protection domain, the inspector, takes over the display after the zOS loader and shows, four times a second, the protection domains as the system description declares them, with priority, budget and what each may write and read, and what the system is doing: the loop's period and decision, the lease and when it ends, the joint's position against envelope and lease, and the counts of passed and held setpoints, grants, revocations and faults. It reads every slot read-only and writes only to its display, at the lowest priority on its own budget of 1 ms per 50 ms. A new test scenario shows what that buys: the inspector writes to a slot it may only read, the kernel stops it there, and the loop runs on as if nothing happened; all nine scenarios and six ablations pass with the inspector drawing. It shares its drawing code with the boot screen and costs 12,309 bytes of code, 4,927 of them glyphs; the image grows from 412,704 to 438,176 bytes, as `SIZES.md` records with every other part.
+
+## 2026-12-25 · Project
+
 Every part of the system is now counted in bytes in `SIZES.md`, at the root of the repository: what we wrote (the loader, the loop, the broker, the test agent and the simulated joint, with their source lines) and what we use (the seL4 kernel and Microkit's initialiser, monitor and loader), with the whole image. `slice/sizes.py` builds everything and rewrites the file, and says whether it still holds. The first count: the loader, the broker and the loop hold 14,361 bytes of code; the largest part is Microkit's initialiser, with almost twice the kernel's code; and 45 % of the image is zeros, memory that starts empty and is carried as bytes.
 
 ## 2026-12-25-v0.20 · Paper
