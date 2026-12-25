@@ -35,6 +35,10 @@ Section 6 of the paper says Linux supports real time with PREEMPT_RT, citing thi
 
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)
+- [Real time](https://silentzero.ooo/wiki/concepts/real-time.html.md)
 - [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md)
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
+- [misconceptions about real-time computing](https://silentzero.ooo/wiki/sources/1988-stankovic-misconceptions-real-time.html.md)
+- [the pull request that enabled PREEMPT_RT in mainline Linux](https://silentzero.ooo/wiki/sources/2024-gleixner-git-pull-sched.html.md)
+- [the real realtime preemption end game](https://silentzero.ooo/wiki/sources/2023-corbet-real-realtime-preemption.html.md)

@@ -48,6 +48,7 @@ Proved at C level for AArch32, AArch64, RISC-V and x86-64 in their verified conf
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [binary verification of seL4 on RISC-V](https://silentzero.ooo/wiki/sources/2021-hensoldt-extended-trustworthiness-binary.html.md)
 - [limitations on formal verification for AI safety](https://silentzero.ooo/wiki/sources/2024-dickson-limitations-formal-verification.html.md)
 - [Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md)
 - [OSVBench](https://silentzero.ooo/wiki/sources/2025-li-osvbench-benchmarking-llms.html.md)

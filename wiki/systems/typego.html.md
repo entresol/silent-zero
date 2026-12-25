@@ -32,3 +32,4 @@ The parts of the paper read name no repository or licence.
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
 - [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md)
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
+- [misconceptions about real-time computing](https://silentzero.ooo/wiki/sources/1988-stankovic-misconceptions-real-time.html.md)

@@ -43,3 +43,4 @@ Caliptra provides a root of trust for measurement integrated into data-centre So
 - [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md)
 - [CHERIoT](https://silentzero.ooo/wiki/systems/cheriot.html.md)
 - [KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md)
+- [First CHERIoT silicon](https://silentzero.ooo/wiki/sources/2026-chisnall-first-cheriot-silicon.html.md)

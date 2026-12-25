@@ -41,3 +41,4 @@ A careful reader adds:
 - [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md)
 - [CHERIoT](https://silentzero.ooo/wiki/systems/cheriot.html.md)
 - [CHERI standardisation status](https://silentzero.ooo/wiki/sources/2026-kurd-cheri-standardisation-status.html.md)
+- [First CHERIoT silicon](https://silentzero.ooo/wiki/sources/2026-chisnall-first-cheriot-silicon.html.md)

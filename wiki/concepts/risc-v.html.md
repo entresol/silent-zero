@@ -61,3 +61,5 @@ Three levels: Machine (M), the only mandatory one, whose code is "usually inhere
 - [CVA6](https://silentzero.ooo/wiki/systems/cva6.html.md)
 - [OpenSBI](https://silentzero.ooo/wiki/systems/opensbi.html.md)
 - [SiFive and the HiFive boards](https://silentzero.ooo/wiki/systems/sifive-hifive.html.md)
+- [First CHERIoT silicon](https://silentzero.ooo/wiki/sources/2026-chisnall-first-cheriot-silicon.html.md)
+- [HENSOLDT Cyber: MiG-V, "Made in Germany RISC-V"](https://silentzero.ooo/wiki/sources/nd-hensoldt-mig-v-made.html.md)

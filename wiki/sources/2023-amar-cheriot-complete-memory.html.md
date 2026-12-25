@@ -48,3 +48,4 @@ The paper's Table 1 (Section 5) cites this source: "CHERIoT pairs CHERI with a c
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [CHERIoT](https://silentzero.ooo/wiki/systems/cheriot.html.md)
 - [OpenTitan](https://silentzero.ooo/wiki/systems/opentitan.html.md)
+- [First CHERIoT silicon](https://silentzero.ooo/wiki/sources/2026-chisnall-first-cheriot-silicon.html.md)
