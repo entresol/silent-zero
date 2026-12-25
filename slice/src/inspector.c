@@ -64,11 +64,12 @@ static bool fw_find(const char *name, uint16_t *sel)
 struct fwdma { uint32_t control, length; uint64_t address; };
 struct ramfb { uint64_t addr; uint32_t fourcc, flags, width, height, stride; } __attribute__((packed));
 
-/* The device reads request and configuration by physical address: both sit in the page after the picture. */
-static bool display_init(void)
+/*
+ * Points the display at this framebuffer. The device reads request and configuration by physical address: both sit in
+ * the page after the picture.
+ */
+static bool display_take(uint16_t sel)
 {
-    uint16_t sel;
-    if (!fw_find("etc/ramfb", &sel)) return false;
     volatile struct fwdma *d = (volatile struct fwdma *)(fb_base + FB_BYTES);
     struct ramfb *c = (struct ramfb *)(fb_base + FB_BYTES + 64);
     c->addr = __builtin_bswap64(fb_paddr);
@@ -261,11 +262,15 @@ static void now(uint64_t frames)
 void init(void)
 {
     volatile struct status *st = (volatile struct status *)(fb_base + FB_BYTES + 128);
+    uint16_t sel;
     canvas = (struct fb){ (uint8_t *)canvas_base, W, H };
-    if (!display_init()) return; /* no display: nothing to show */
+    if (!fw_find("etc/ramfb", &sel)) return; /* no display: nothing to show */
+    /* The whole first picture before the display switches over: until then it keeps the loader's screen, so no
+     * black or half-drawn frame comes between the two. */
     frame();
     now(1);
     present(0, 0, W, H);
+    if (!display_take(sel)) return;
     st->pictures = 1;
     for (uint64_t frames = 2;; frames++) {
         uint64_t next = rdtime() + REFRESH_TICKS;

@@ -4,7 +4,7 @@ Every part of Silent Zero, in bytes. Every byte has to earn its place, so the co
 renewed with every change to a part: `python3 -I slice/sizes.py` builds everything and rewrites this file,
 `--check` says whether it is still true.
 
-Counted on 2026-12-25 at commit `53efeff`: release configuration, RISC-V 64 (`rv64imac` for the loader,
+Counted on 2026-12-25 at commit `c8cf99c`: release configuration, RISC-V 64 (`rv64imac` for the loader,
 `rv64imafdc` for the protection domains), riscv-none-elf-gcc (xPack GNU RISC-V Embedded GCC arm64) 15.2.0, seL4 Microkit 2.4.0, QEMU's `virt` machine. Code is `text`
 (instructions and constants), data is initialised memory, BSS is memory that starts as zeros.
 
@@ -17,8 +17,8 @@ Counted on 2026-12-25 at commit `53efeff`: release configuration, RISC-V 64 (`rv
 | broker | grants and ends leases | 138 | 3,781 | 40 | 184 |
 | agent | test agent, untrusted | 190 | 4,247 | 32 | 152 |
 | plant | simulated joint, for the tests only | 57 | 2,059 | 8 | 160 |
-| inspector | shows the running system on the display; reads only | 283 | 12,309 | 16 | 400 |
-| **together** | | **1,252** | **32,976** | **112** | **1,136** |
+| inspector | shows the running system on the display; reads only | 288 | 12,317 | 16 | 400 |
+| **together** | | **1,257** | **32,984** | **112** | **1,136** |
 
 The parts that carry the safety argument, the loader, the broker and the loop, hold 14,361 bytes of code; agent and plant
 are the scenery of the tests, and the inspector, built for size (`-Os`), is the window onto it all; 4,927 bytes of its
