@@ -6,7 +6,7 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-25 · Site
 
-The Developers page opens with the recordings: under "See it run", four videos made from this repository in QEMU and not edited, newest first, each with a poster and a line on which machine it runs. The newest shows the inspector taking over the display from the zOS loader and showing the running system, then writing where it may only read: the kernel stops it, and the loop runs on (37 seconds). The page also no longer calls the broker a design without code, and its pointer to the code now covers the slice.
+The Developers page ends with the recordings: under "See it run", after the list of what works today, four videos made from this repository in QEMU and not edited, newest first, two side by side on a wide screen, each with a poster and a line on which machine it runs. The newest shows the inspector taking over the display from the zOS loader and showing the running system, then writing where it may only read: the kernel stops it, and the loop runs on (43 seconds). It ends on two pictures instead of the last one recorded: the inspector's window alone, enlarged, which is also its poster; then the stopped window beside the result the tests give for that case, quoted unedited. The page also no longer calls the broker a design without code, and its pointer to the code now covers the slice.
 
 ## 2026-12-25 · Project
 
