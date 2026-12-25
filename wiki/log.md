@@ -395,3 +395,7 @@ A session's reading of Anthropic's Rattle, committed on 17 December 2026 and pub
 ## [2026-12-21] lint
 
 Mechanical lint (`paper/wiki_lint.py`): nothing found. Reading half, done by searches across pages and by reading the pages concerned, not by a full read of every page: no `drafted` page exists, so none is held back; no contradiction or replaced claim found in the pages read; the multicore row of [[sel4]] still states the verified scope as single-core, as the sources of September 2026 do. Found, as on 14 December: CAmkES (39 pages), AgentDojo (66) and Heptane (12) are named on many pages without a page of their own. Fixed: nothing; each needs its sources read in full first (the schema's Ingest). Left open: system pages for CAmkES and Heptane and a concept page for AgentDojo. Nothing for the team. No source was worked in today: the day's searches found nothing new for the pool, and ten open needs-decision issues hold the backlog back.
+
+## [2026-12-25] ingest | 2026-sharma-agent-operating-system-layer
+
+Source added to the pool today (found by the arXiv sweep), daily run. The limit held the backlog back: ten open needs-decision issues. Created: one source page, read in part (the layer definitions, security, federation and open-question sections; the functional chapters and appendices only searched). Changed: [[agent-operating-systems]] (a bullet on the specification). [[broker]] is not changed: the page is at the 20 KB limit. No question for the team.

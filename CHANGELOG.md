@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-25 · Site
+
+Wiki: one source worked in, AOS-0002 by Sharma and Shah, a four-layer specification for agent operating systems read in part; one source page created and the page on agent operating systems extended. The ten open needs-decision issues held the backlog back.
+
 ## 2026-12-21 · Site
 
 Wiki: Monday lint. The mechanical check found nothing, and the reading check found no contradiction, no replaced claim and no held-back page; CAmkES, AgentDojo and Heptane are still named on many pages without a page of their own, which waits for their sources to be read. No source worked in.
