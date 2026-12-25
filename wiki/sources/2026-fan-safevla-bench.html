@@ -479,12 +479,12 @@ html.sh-open { overflow: hidden; }
 :root[data-theme="dark"] .st-now { color: #6fbf87; }
 p.other { margin-top: 2.2rem; color: var(--muted); font-size: 0.95rem; }
 /* the recordings on the Devel door: one below the other, as wide as the text, the poster until the player is started */
-.videos { display: grid; gap: 2.2rem; margin: 1.4rem 0 0.6rem; }
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.8rem 1.4rem; margin: 1.4rem 0 0.6rem; }
 figure.video { margin: 0; }
 figure.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #1c1e1f; border: 1px solid var(--rule); }
-figure.video figcaption { max-width: none; margin: 0.7rem 0 0; }
+figure.video figcaption { max-width: none; margin: 0.6rem 0 0; font-size: 0.92rem; line-height: 1.5; }
 figure.video figcaption strong { color: var(--ink-deep); font-weight: 600; }
-figure.video .when { color: var(--muted); font-size: 0.85rem; margin-left: 0.4rem; }
+figure.video .when { color: var(--muted); font-size: 0.85rem; margin-left: 0.4rem; white-space: nowrap; }
 /* the same tabs on every width: they scale with it, the page gets a margin of their width so they have free space, and below 64 rem the sheet
    that lies on the page keeps its own tab, labelled and in the strip beside it, and the other door's tab steps aside while it is open (a tap beside the sheet
    closes it and cannot open the other door); the way to the other door is the link at the end of the sheet */
