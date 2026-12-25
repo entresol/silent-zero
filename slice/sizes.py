@@ -20,8 +20,9 @@ BUILD = HERE / "build-release"
 OUT = ROOT / "SIZES.md"
 
 subprocess.run(["make", "-s", "CONFIG=release", "BUILD=build-release"], cwd=HERE, check=True, stdout=subprocess.DEVNULL)
-subprocess.run(["make", "-s", "chain", f"SLICE_IMG=../slice/build-release/loader.img"], cwd=ROOT / "loader", check=True,
-               stdout=subprocess.DEVNULL)
+# Only the loader itself: wrapping the release image as chain/slice.zimg would replace the debug one that
+# `make test-chain` in ../loader boots and waits on for console output, which the release kernel does not print.
+subprocess.run(["make", "-s", "chain/loader.elf"], cwd=ROOT / "loader", check=True, stdout=subprocess.DEVNULL)
 
 
 def size(elf):
