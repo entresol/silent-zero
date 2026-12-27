@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # zOS wiki
@@ -12,7 +12,7 @@ The catalogue of every page, with one line each. Read this first.
 - [[kernel]] · seL4 with MCS as the zOS kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027; which theorems have a non-vacuity proof; Rattle, a language proving to the binary, no rival yet. 29 sources.
 - [[static-system]] · one description, one image: what Microkit checks, what is not proved, and the run-time swap in LionsOS, the kernel underneath. 7 sources.
 - [[broker]] · the only component that hands out authority: capability patterns, CaMeL and FIDES, why model-based defences fail, three agent-OS designs for the same job, CaMeL between agents; nothing proven yet; the industry's agent sandboxes grant by resource; IntentCap and Agate are the nearest published neighbours; a budget for cumulative irreversible exposure. 35 sources.
-- [[real-time-loops]] · the loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, no proven bound yet. 21 sources.
+- [[real-time-loops]] · the loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, a forecast of the future image, no proven bound yet. 22 sources.
 - [[safety-path]] · Simplex in zOS: the agent proposes, the loop disposes; tested, not proven; the paper's 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry; an interface standard states the same split. 30 sources.
 - [[root-of-trust]] · the firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all *assumed* in the paper's terms; AMD PSP through coreboot's documentation, Intel FSP binaries and ME, AMD's open library; the TCG's PC profile. 21 sources.
 - [[bootloader]] · where the zOS loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot's payloads, Heads and LinuxBoot; Asahi's loader, the TCG's PC profile. 25 sources.
@@ -88,7 +88,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[measured-boot]] · each stage records what runs next; TPM and DICE; a verified DICE implementation; the TCG's PC layout. 5 sources.
 - [[time-protection]] · closing timing channels between domains; prototypes on CVA6, proof for seL4 in progress. 5 sources.
 - [[simplex]] · a simple safe controller guarding an untrusted one; tested with learned controllers. 5 sources.
-- [[action-chunking]] · slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison, a split of slow meaning from fast actions; no bound on delay. 9 sources.
+- [[action-chunking]] · slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison, a split of slow meaning from fast actions; no bound on delay. 10 sources.
 - [[ai-vulnerability-discovery]] · AI models finding software flaws at scale: DARPA's challenge and Anthropic's figures, the bottleneck moving to patching; bugs found by proof attempts. 4 sources.
 - [[information-flow-control]] · labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS; SPA and GAAP across tasks. 12 sources.
 - [[proof-automation]] · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs; CompCert's port to Lean; proofs at industrial scale in late 2026: Anthropic's binary-level proofs, AlphaProof Code, the Lean RH check, Rattle, and statements that said other than meant; the statement as the weak point once proofs are cheap. 28 sources.
@@ -259,6 +259,7 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2026-sison-two-interfaces-sel4]] · seL4 verification abstract: hardware flushes made time-protection proofs feasible; system-call Hoare triples that userland proofs assume are not yet proved. progress, full text.
 - [[2024-wistoff-fence-t-s]] · fence.t.s on out-of-order OpenC910: three on-core channels closed at 1.0 % average overhead on Splash-2. measurement, slides only.
 - [[2026-lu-faster-rethinking-real]] · FASTER: a flow policy that samples its first action in one step to shorten reaction time; measured on two consumer GPUs and one real arm. measurement, partly read.
+- [[2026-ji-real-time-vlas]] · WM4VLA: a world model forecasts the camera image for the next chunk's start; 31 of 50 moving-ball trials against 26 for RTC on one arm. measurement, partly read, reviewed.
 - [[2026-agouzoul-understanding-asynchronous-inference]] · four ways to run action chunks on stale observations compared under one protocol, delays up to 20 steps; rankings differ between Kinetix and LIBERO. measurement, partly read.
 - [[2026-nvidia-announces-halos-robotics]] · Halos for Robotics, the launch: IGX Thor, Halos OS, an ANAB-accredited inspection lab, Agility as first adopter; readiness inspection, no robotics certificate. report, full text.
 - [[2026-nvidia-inside-halos-robotics]] · the architecture: SIL 3 capable safety island, Halos Core with Linux or Linux plus QNX under a hypervisor, an open outside-in safety blueprint, the lab's route to certification. report, full text.

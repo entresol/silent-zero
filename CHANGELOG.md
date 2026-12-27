@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-27 · Site
+
+The wiki worked in one source, a December 2026 preprint on real-time VLA execution (WM4VLA), which forecasts the camera image expected when the next action chunk starts: one source page, and two pages changed in substance, the concept page on action chunking and the design page on the real-time loops. No new lexicon terms.
+
 ## 2026-12-25 · Site
 
 The Developers page ends with the recordings: under "See it run", after the list of what works today, four videos made from this repository in QEMU and not edited, newest first, two side by side on a wide screen, each with a poster and a line on which machine it runs. The newest shows the inspector taking over the display from the zOS loader and showing the running system, then writing where it may only read: the kernel stops it, and the loop runs on (43 seconds). It ends on two pictures instead of the last one recorded: the inspector's window alone, enlarged, which is also its poster; then the stopped window beside the result the tests give for that case, quoted unedited. The page also no longer calls the broker a design without code, and its pointer to the code now covers the slice.
