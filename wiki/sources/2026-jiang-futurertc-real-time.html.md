@@ -37,3 +37,4 @@ The authors state three limits (Limitations). The observation module relies on t
 - [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md)
 - [asynchronous inference methods for VLAs, compared](https://silentzero.ooo/wiki/sources/2026-agouzoul-understanding-asynchronous-inference.html.md)
 - [Real-Time Execution of Action Chunking Flow Policies](https://silentzero.ooo/wiki/sources/2025-black-real-time-execution.html.md)
+- [WM4VLA, a world model that forecasts what the robot will see](https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html.md)

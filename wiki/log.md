@@ -407,3 +407,7 @@ A session on three themes: what real time is, robots that coordinate with each o
 ## [2026-12-25] query | pages after paper v0.20
 
 A check of the wiki against paper version 2026-12-25-v0.20, merged the same day. Changed: [[real-time]], [[1988-stankovic-misconceptions-real-time]], [[2023-corbet-real-realtime-preemption]], [[2024-gleixner-git-pull-sched]] and [[many-robots]] now say where the paper cites them or takes up their subject; three of them had still said the article "can serve" as a citation, or listed the weapons paragraph as silent on swarms. No claim about a source changed; no question for the team.
+
+## [2026-12-27] ingest | 2026-ji-real-time-vlas
+
+Source added to the pool today, daily run. The limit held the backlog back: twelve open needs-decision issues. Created: one source page, read in part (abstract, introduction, §5, §6 and the latency appendix). Changed: [[action-chunking]] (a third kind of answer to stale inputs, a forecast of the future image), [[real-time-loops]] (one table row). No state of a design page changes. No question raised.

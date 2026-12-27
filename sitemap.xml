@@ -2,8 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://silentzero.ooo/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://silentzero.ooo/silent-zero.pdf</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://silentzero.ooo/lexicon/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://silentzero.ooo/lexicon/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://silentzero.ooo/use/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://silentzero.ooo/devel/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/action-chunking.html</loc><lastmod>2026-12-03</lastmod></url>
@@ -38,7 +38,7 @@
   <url><loc>https://silentzero.ooo/wiki/design/drivers.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/design/kernel.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/design/many-robots.html</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/design/real-time-loops.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/design/real-time-loops.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/design/root-of-trust.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/design/safety-path.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/design/static-system.html</loc><lastmod>2026-12-04</lastmod></url>
@@ -156,6 +156,7 @@
   <url><loc>https://silentzero.ooo/wiki/sources/2026-hubbard-agentos-operating-system.html</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-jager-context-dependent-runtime.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-jiang-futurertc-real-time.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html</loc><lastmod>2026-12-03</lastmod></url>

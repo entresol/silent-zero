@@ -228,3 +228,4 @@ Systems and sources the wiki will need that the pool lacks. They go into the poo
 - [x] 2026-xu-safel4-rethinking-safe
 - [x] 2026-wang-agentic-os-kernel
 - [x] 2026-chen-ravel-asynchronous-rolling
+- [x] 2026-ji-real-time-vlas (added to the pool 2026-12-27 and worked in the same day)
