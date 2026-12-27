@@ -139,3 +139,4 @@ A different kind of guard watches the certificate behind a filter instead of the
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
 - [VDA 5050 version 2.1.0, the interface between AGVs and a master control](https://silentzero.ooo/wiki/sources/2025-vda-interface-communication-automated.html.md)
 - [VDA 5050 version 3.0.1, the interface between mobile robots and a fleet control](https://silentzero.ooo/wiki/sources/2026-vda-interface-communication-mobile.html.md)
+- [WM4VLA, a world model that forecasts what the robot will see](https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html.md)
