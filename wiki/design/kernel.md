@@ -20,7 +20,7 @@ In zOS the kernel is [[sel4]] with its mixed-criticality extensions. It isolates
 
 | Claim | State | Evidence | Source |
 | --- | --- | --- | --- |
-| Functional correctness of the C code | proven, for the verified configurations | refinement proof in Isabelle/HOL | [[2009-klein-sel4-formal-verification]], [[nd-sel4-verified-configurations]] |
+| Functional correctness of the C code | proven, for the verified configurations | refinement proof in [[isabelle|Isabelle/HOL]] | [[2009-klein-sel4-formal-verification]], [[nd-sel4-verified-configurations]] |
 | Functional correctness of the MCS kernel on RISC-V | proven, announced June 2026 (the announcement names neither the level nor 64-bit; RISC-V verified configurations are 64-bit and C-level, per [[nd-sel4-verified-configurations]]) | proof, announced | [[2026-sel4-functional-correctness-proof]] |
 | Platforms of the MCS proof on RISC-V | `hifive` (HiFive Unleashed, no longer sold) only; the proof without MCS covers further RISC-V boards, among them the HiFive Premier P550, since release 17.0.0 | release notes | [[2026-sel4-release-17]], [[sifive-hifive]] |
 | MCS on 64-bit Arm | under way; the roadmap plans C-level verification for the third quarter of 2027 | plan, none yet | [[2026-sel4-functional-correctness-proof]], [[nd-sel4-sel4-roadmap]] |

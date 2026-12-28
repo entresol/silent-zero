@@ -40,7 +40,7 @@ Context, from another source: on 21 November 2026 the Lean FRO and the Mathlib I
 
 ## For Silent Zero
 
-Our reading: AnTT matters to Silent Zero only through Rattle. A proof checker days old, with known open faults and unpublished consistency proofs, would put anything proved with it under *assumed* in the paper's terms. seL4's proofs, by contrast, are checked in Isabelle/HOL ([seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)). AnTT's README suggests bootstrapping, writing its fast kernel in Rattle; that is AnTT's proof kernel, not an operating-system kernel.
+Our reading: AnTT matters to Silent Zero only through Rattle. A proof checker days old, with known open faults and unpublished consistency proofs, would put anything proved with it under *assumed* in the paper's terms. seL4's proofs, by contrast, are checked in [Isabelle/HOL](https://silentzero.ooo/wiki/systems/isabelle.html.md) ([seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)). AnTT's README suggests bootstrapping, writing its fast kernel in Rattle; that is AnTT's proof kernel, not an operating-system kernel.
 
 ## Open questions
 
@@ -57,6 +57,8 @@ Our reading: AnTT matters to Silent Zero only through Rattle. A proof checker da
 
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)

@@ -38,5 +38,7 @@ None directly. No `design/` page changes state.
 
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
+- [Lean (undated): Validating a Lean Proof](https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html.md)

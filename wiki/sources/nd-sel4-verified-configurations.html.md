@@ -59,6 +59,7 @@ A careful reader adds:
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
 - [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md)
 - [CVA6](https://silentzero.ooo/wiki/systems/cva6.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
 - [Raspberry Pi](https://silentzero.ooo/wiki/systems/raspberry-pi.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Announcing KataOS and Sparrow](https://silentzero.ooo/wiki/sources/2022-google-announcing-kataos-sparrow.html.md)

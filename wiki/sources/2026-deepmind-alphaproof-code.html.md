@@ -35,5 +35,6 @@ Support for the paper's Section 2.3 at the level of application code. No `design
 ## Related pages
 
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)

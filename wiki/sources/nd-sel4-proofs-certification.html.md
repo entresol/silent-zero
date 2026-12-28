@@ -35,6 +35,7 @@ It supports a careful statement: the proofs are strong evidence, and the way fro
 
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Halos for Robotics, the announcement](https://silentzero.ooo/wiki/sources/2026-nvidia-announces-halos-robotics.html.md)
 - [SYSGO: PikeOS safety certification](https://silentzero.ooo/wiki/sources/nd-sysgo-safety-certification.html.md)

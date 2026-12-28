@@ -380,7 +380,7 @@ Source: https://silentzero.ooo/wiki/
 
 > What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed.
 
-This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 246 sources, 28 concepts, 43 systems and 9 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
+This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 251 sources, 28 concepts, 46 systems and 9 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
 
 ## How this wiki is made
 
@@ -424,8 +424,10 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Intel Firmware Support Package (FSP)](https://silentzero.ooo/wiki/systems/intel-fsp.html.md) · Intel's binary initialisation code that coreboot calls; seven bugs collected by coreboot; Intel posts the binaries per platform. 2 sources.
 - [Intel Management Engine (ME)](https://silentzero.ooo/wiki/systems/intel-me.html.md) · Intel's signed co-processor in PC chipsets; a script reduces its firmware but cannot remove it. 1 source.
 - [Intent-bound capabilities (IntentCap and its neighbour)](https://silentzero.ooo/wiki/systems/intentcap.html.md) · capability leases from task intent, checked outside the model (IntentCap), and a vision paper on the same idea. 2 sources.
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md) · the proof assistant that checks the seL4 proofs: LCF approach, Isabelle/HOL, what a proof in it still assumes; not qualified for DO-178C as far as the seL4 Foundation knows. 6 sources.
 - [KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md) · Google's seL4 and Rust OS for machine-learning devices, 2022; OpenTitan in its Sparrow plan. 1 source.
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md) · Linux sandbox a process applies to itself: filesystem, network, capability and namespace rules; part of the hardened-Linux route, and the base of OpenShell's filesystem layer. 4 sources.
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md) · proof assistant and programming language: Mathlib, machine-written proofs of 2026, three levels of checking and what no kernel decides. 6 sources.
 - [LinuxBoot](https://silentzero.ooo/wiki/systems/linuxboot.html.md) · a Linux kernel and initramfs as the bootloader instead of UEFI's late stages; a Linux Foundation project. 2 sources.
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md) · static OS from small components on seL4 and Microkit; first driver verified; Summit 2026 talks on x86-64 VMs and driver specifications. 9 sources.
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md) · the build system for static seL4 systems: protection domains, channels, budgets, one image; a third-party process-calculus model with deadlock-freedom and determinism proofs. 9 sources.
@@ -443,6 +445,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Raspberry Pi](https://silentzero.ooo/wiki/systems/raspberry-pi.html.md) · the pib's board: closed ROM and EEPROM boot, secure-boot key in OTP on the Pi 4, seL4 verified without MCS. 4 sources.
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md) · Anthropic's Rust-like language whose contracts are proved down to x86-64 Linux executables: what is proved, trusted and assumed, known holes, preliminary benchmarks, where it comes from, what it could and cannot mean for Silent Zero; research preview, not maintained. 8 sources.
 - [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md) · a formal model of x86 and Linux processes in Lean and AnTT; Linux boots on it; tested on server chips, not proved; no device memory. 3 sources.
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md) · the proof assistant called Coq until 2025: a small kernel checks what tactics build; CompCert, the xv6 kernel proof, Claude's proofs about compiled libraries. 5 sources.
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md) · ROS and ROS 2: an SDK and middleware on a host OS, not an operating system; downloads, ecosystem, governance since the sale of the OSRF's for-profit arm, its executor's timing, broken SROS2, a certified fork of 24 packages, partial ports to seL4, LLM agents acting through it. 12 sources.
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) · the verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects; Anthropic's cost figure; the vacuous invariant of 2014 to 2026 and its fix. 26 sources.
 - [SiFive and the HiFive boards](https://silentzero.ooo/wiki/systems/sifive-hifive.html.md) · SiFive and its boards: the discontinued HiFive Unleashed with seL4's MCS proof, the HiFive Premier P550 one can buy. 5 sources.
@@ -509,6 +512,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Towards a Verified First-Stage Bootloader in Coq](https://silentzero.ooo/wiki/sources/2020-straznickas-verified-first-stage.html.md) (Straznickas 2020) · a RISC-V measurement root in Coq that signs what it loads; theorem stated, not fully proved. progress, full text.
 - [Blockchain technology secures robot swarms](https://silentzero.ooo/wiki/sources/2020-strobel-blockchain-technology-secures.html.md) (Strobel, Castelló Ferrer and Dorigo 2020) · blockchain consensus against Byzantine robots, 20 simulated robots: largely unaffected with up to seven. test, full text.
 - [binary verification of seL4 on RISC-V](https://silentzero.ooo/wiki/sources/2021-hensoldt-extended-trustworthiness-binary.html.md) (HENSOLDT Cyber 2021) · press release on a proof that seL4's 64-bit RISC-V binary correctly translates its source code; the vendor's word. report, full text.
+- [The Lean 4 Theorem Prover and Programming Language](https://silentzero.ooo/wiki/sources/2021-moura-lean-4-theorem.html.md) (de Moura and Ullrich 2021) · Lean 4, a prover and language written in itself, with a relatively small trusted kernel. design, read in part.
 - [how Apex.AI certified ROS 2](https://silentzero.ooo/wiki/sources/2021-pangercic-apex-ros2-iso26262.html.md) (Pangercic 2021) · a vendor's fork of ROS 2 certified to ISO 26262 ASIL D: 24 packages, static memory, full MC/DC coverage. report, slides only.
 - [DICE\*, a Formally Verified Implementation of DICE Measured Boot](https://silentzero.ooo/wiki/sources/2021-tao-dice-formally-verified.html.md) (Tao et al. 2021) · DICE, verify-and-measure boot, verified at the level of generated C; on an STM32. proof, full text.
 - [the (in)security of Secure ROS 2](https://silentzero.ooo/wiki/sources/2022-deng-insecurity-secure-ros2.html.md) (Deng et al. 2022) · four vulnerabilities in SROS2 found by model checking and exploited on robot testbeds; a defence by broadcast encryption. test, full text.
@@ -703,6 +707,8 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [HENSOLDT Cyber: MiG-V, "Made in Germany RISC-V"](https://silentzero.ooo/wiki/sources/nd-hensoldt-mig-v-made.html.md) · MiG-V, a RISC-V chip with one Ariane core and seL4 in ROM, from an archived vendor page of 2022. report, full text.
 - [IEEE 802.1: the Time-Sensitive Networking Task Group](https://silentzero.ooo/wiki/sources/nd-ieee-time-sensitive-networking.html.md) · the IEEE 802.1 TSN task group's list of standards and profiles. report, full text.
 - [Intel FSP binaries (repository README)](https://silentzero.ooo/wiki/sources/nd-intel-fsp-binaries.html.md) · Intel's repository of FSP binaries, seventeen platform directories; the binaries' licence not stated. report, full text.
+- [Isabelle (undated): What is Isabelle?](https://silentzero.ooo/wiki/sources/nd-isabelle-what-is-isabelle.html.md) · Isabelle's own description: a generic proof assistant in the LCF approach; release and licence. report, full text.
+- [Lean (undated): Validating a Lean Proof](https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html.md) · how to check a Lean proof one does not trust: axioms, comparator, several kernels, and what stays assumed. report, read in part.
 - [Linux kernel documentation: Landlock](https://silentzero.ooo/wiki/sources/nd-linux-landlock-unprivileged-access.html.md) · Landlock, the Linux self-sandboxing module, kernel documentation of October 2026. report, partly read.
 - [Linux kernel documentation: real-time preemption](https://silentzero.ooo/wiki/sources/nd-linux-real-time-preemption.html.md) · PREEMPT_RT in the kernel documentation: sleeping locks, threaded interrupts, shared-hardware limits. report, partly read.
 - [LinuxBoot: the project page](https://silentzero.ooo/wiki/sources/nd-linuxboot.html.md) · the LinuxBoot project page: Linux as the bootloader, reasons without figures. report, full text.
@@ -715,6 +721,8 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Open Robotics (undated): RMF Core Overview, in "Programming Multiple Robots with ROS 2"](https://silentzero.ooo/wiki/sources/nd-osrf-rmf-core-overview.html.md) · Open-RMF's core: one traffic schedule for all fleets, negotiation between fleet managers, a judge chosen by the integrator. design, full text.
 - [Raspberry Pi documentation: boot](https://silentzero.ooo/wiki/sources/nd-raspberrypi-boot.html.md) · ROM and EEPROM bootloader on Pi 4 and 5; secure-boot key hash in the Pi 4's OTP. report, boot chapters.
 - [RISC-V International: About](https://silentzero.ooo/wiki/sources/nd-riscv-international-about.html.md) · who keeps the RISC-V standard: a Swiss non-profit; royalty-free ISA, no implementations. report, full text.
+- [Rocq (undated): About The Rocq Prover](https://silentzero.ooo/wiki/sources/nd-rocq-about-rocq-prover.html.md) · Rocq's own description: kernel, history, the new name for Coq, licence. report, full text.
+- [Rocq 9.0 (undated): Reference manual, Core language](https://silentzero.ooo/wiki/sources/nd-rocq-core-language.html.md) · Rocq's manual on its kernel: tactics build a proof term, the kernel checks its type. report, read in part.
 - [seL4 Microkit: User Manual, v2.3.0](https://silentzero.ooo/wiki/sources/nd-sel4-microkit-user-manual.html.md) · Microkit 2.3.0: the static model, its rules for real time, build-time checks, what is not enforced. report, main chapters (board notes and API skimmed).
 - ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md) (seL4 news, 18 December 2026) · seL4 news, 18 December 2026: the project's answer to the blog post by Horowitz and Dodds; proofs unaffected, a vacuous top-level theorem statement fixed, a proof of non-vacuity under way. report, full text.
 - [seL4 Foundation: seL4 proofs and certification](https://silentzero.ooo/wiki/sources/nd-sel4-proofs-certification.html.md) · the seL4 Foundation on proof and certification: beyond EAL 7 and ASIL-D evidence by its reading, no certificate named, Isabelle/HOL not yet DO-178C qualified. position, full text.
@@ -1387,6 +1395,7 @@ The table holds the evidence the broker's design rests on. Results of single pub
 - [Agate](https://silentzero.ooo/wiki/systems/agate.html.md)
 - [Cohesix](https://silentzero.ooo/wiki/systems/cohesix.html.md)
 - [Intent-bound capabilities (IntentCap and its neighbour)](https://silentzero.ooo/wiki/systems/intentcap.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
 - [KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md)
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [Microsoft Execution Containers (MXC)](https://silentzero.ooo/wiki/systems/mxc.html.md)
@@ -1480,7 +1489,7 @@ In Silent Zero the kernel is [seL4](https://silentzero.ooo/wiki/systems/sel4.htm
 
 | Claim | State | Evidence | Source |
 | --- | --- | --- | --- |
-| Functional correctness of the C code | proven, for the verified configurations | refinement proof in Isabelle/HOL | [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md) |
+| Functional correctness of the C code | proven, for the verified configurations | refinement proof in [Isabelle/HOL](https://silentzero.ooo/wiki/systems/isabelle.html.md) | [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md) |
 | Functional correctness of the MCS kernel on RISC-V | proven, announced June 2026 (the announcement names neither the level nor 64-bit; RISC-V verified configurations are 64-bit and C-level, per [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)) | proof, announced | [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md) |
 | Platforms of the MCS proof on RISC-V | `hifive` (HiFive Unleashed, no longer sold) only; the proof without MCS covers further RISC-V boards, among them the HiFive Premier P550, since release 17.0.0 | release notes | [release 17.0.0](https://silentzero.ooo/wiki/sources/2026-sel4-release-17.html.md), [SiFive and the HiFive boards](https://silentzero.ooo/wiki/systems/sifive-hifive.html.md) |
 | MCS on 64-bit Arm | under way; the roadmap plans C-level verification for the third quarter of 2027 | plan, none yet | [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md), [seL4 Foundation: Development roadmap](https://silentzero.ooo/wiki/sources/nd-sel4-sel4-roadmap.html.md) |
@@ -1584,6 +1593,7 @@ The multicore proof itself. See also [Time protection](https://silentzero.ooo/wi
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
 - [Raspberry Pi](https://silentzero.ooo/wiki/systems/raspberry-pi.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
@@ -1730,6 +1740,7 @@ A different kind of guard watches the certificate behind a filter instead of the
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
 - [Simplex architecture](https://silentzero.ooo/wiki/concepts/simplex.html.md)
 - [ELISA](https://silentzero.ooo/wiki/systems/elisa.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
 - [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [NVIDIA Halos for Robotics](https://silentzero.ooo/wiki/systems/nvidia-halos.html.md)
 - [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md)
@@ -2581,6 +2592,7 @@ Writing new code in a language such as Rust that prevents memory errors, instead
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 - [Linux, soon to weigh 40 million lines of code](https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html.md)
 - [oreboot: the README](https://silentzero.ooo/wiki/sources/nd-oreboot.html.md)
@@ -2966,7 +2978,7 @@ Source: https://silentzero.ooo/wiki/concepts/proof-automation.html
 
 Concept · LLM reviewed · updated 2026-12-28 · 29 sources · https://silentzero.ooo/wiki/concepts/proof-automation.html
 
-Generating the proofs of a formal verification by machine instead of by hand. A proof checker such as Isabelle accepts only correct proofs, so a model that proposes proof steps may be wrong as often as the time budget allows; only what the checker accepts counts ([Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md), §1, §3).
+Generating the proofs of a formal verification by machine instead of by hand. A proof checker such as [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md), [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md) or [Lean](https://silentzero.ooo/wiki/systems/lean.html.md) accepts only correct proofs, so a model that proposes proof steps may be wrong as often as the time budget allows; only what the checker accepts counts ([Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md), §1, §3).
 
 ## State, November 2026
 
@@ -3052,11 +3064,16 @@ Our reading: these cases move the cost question from writing proofs to two other
 - [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md)
 - [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 - [CoreFi](https://silentzero.ooo/wiki/sources/2026-liu-corefi-core-calculus.html.md)
+- [Lean (undated): Validating a Lean Proof](https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html.md)
+- [Rocq 9.0 (undated): Reference manual, Core language](https://silentzero.ooo/wiki/sources/nd-rocq-core-language.html.md)
 
 ---
 
@@ -3292,6 +3309,7 @@ Certification is "a process to assess a system against a pre-existing standard",
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)
 - [ELISA](https://silentzero.ooo/wiki/systems/elisa.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
 - [NVIDIA Halos for Robotics](https://silentzero.ooo/wiki/systems/nvidia-halos.html.md)
 - [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md)
 - [QNX](https://silentzero.ooo/wiki/systems/qnx.html.md)
@@ -3496,6 +3514,7 @@ Our reading: the pattern is the compiler-sized form of the project's own stance,
 
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [access control as verified parse constraints](https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html.md)
 - [binary verification of seL4 on RISC-V](https://silentzero.ooo/wiki/sources/2021-hensoldt-extended-trustworthiness-binary.html.md)
 - [Resurrecting seL4's WCET Analysis](https://silentzero.ooo/wiki/sources/2026-sillitoe-resurrecting-sel4-wcet.html.md)
@@ -3843,7 +3862,7 @@ Context, from another source: on 21 November 2026 the Lean FRO and the Mathlib I
 
 ## For Silent Zero
 
-Our reading: AnTT matters to Silent Zero only through Rattle. A proof checker days old, with known open faults and unpublished consistency proofs, would put anything proved with it under *assumed* in the paper's terms. seL4's proofs, by contrast, are checked in Isabelle/HOL ([seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)). AnTT's README suggests bootstrapping, writing its fast kernel in Rattle; that is AnTT's proof kernel, not an operating-system kernel.
+Our reading: AnTT matters to Silent Zero only through Rattle. A proof checker days old, with known open faults and unpublished consistency proofs, would put anything proved with it under *assumed* in the paper's terms. seL4's proofs, by contrast, are checked in [Isabelle/HOL](https://silentzero.ooo/wiki/systems/isabelle.html.md) ([seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)). AnTT's README suggests bootstrapping, writing its fast kernel in Rattle; that is AnTT's proof kernel, not an operating-system kernel.
 
 ## Open questions
 
@@ -3860,6 +3879,8 @@ Our reading: AnTT matters to Silent Zero only through Rattle. A proof checker da
 
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
@@ -4433,6 +4454,67 @@ Neither paper links code or names a licence in the text read.
 
 ---
 
+Source: https://silentzero.ooo/wiki/systems/isabelle.html
+
+# Isabelle
+
+> The proof assistant that checks the seL4 proofs: LCF approach, Isabelle/HOL, what a proof in it still assumes; not qualified for DO-178C as far as the seL4 Foundation knows.
+
+System · Draft · updated 2026-12-28 · 6 sources · https://silentzero.ooo/wiki/systems/isabelle.html
+
+A generic proof assistant: a person or a program writes the proof, and Isabelle checks it. Its most used form is Isabelle/HOL, for higher-order logic ([Isabelle (undated): What is Isabelle?](https://silentzero.ooo/wiki/sources/nd-isabelle-what-is-isabelle.html.md)). Silent Zero depends on it through [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md), whose proofs are written in it.
+
+## State, December 2026
+
+The current release is Isabelle2026 of October 2026 ([Isabelle (undated): What is Isabelle?](https://silentzero.ooo/wiki/sources/nd-isabelle-what-is-isabelle.html.md)).
+
+## What it carries
+
+- **seL4.** The proof that seL4's C code refines its specification is in Isabelle/HOL, about 200,000 lines in 2009 ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), Table 1). The proofs are in the repository `seL4/l4v` ([seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)).
+- **Boot.** A protocol for authenticating processors in multiprocessor secure boot is proved in it at the model level ([PA-Boot, a Formally Verified Authentication Protocol for Multiprocessor Secure Boot under Hardware Supply-chain Attacks](https://silentzero.ooo/wiki/sources/2022-zhang-pa-boot-formally.html.md)).
+
+## What has to be trusted
+
+Isabelle follows the LCF approach, so users can add their own proof procedures "without breaking system soundness" ([Isabelle (undated): What is Isabelle?](https://silentzero.ooo/wiki/sources/nd-isabelle-what-is-isabelle.html.md)). A proof can still say less than it seems to. The command `axiomatization` assumes any statement, and seL4's team is replacing its uses with `specification`, which demands a proof that the statement can be satisfied ([making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)).
+
+The seL4 Foundation says that, to its knowledge, Isabelle/HOL has not been qualified for a DO-178C certification ([seL4 Foundation: seL4 proofs and certification](https://silentzero.ooo/wiki/sources/nd-sel4-proofs-certification.html.md)). See [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md).
+
+## Licence and code
+
+Free, under several open-source licences, with the main code base under BSD-style terms. A large collection of proofs is in the Archive of Formal Proofs ([Isabelle (undated): What is Isabelle?](https://silentzero.ooo/wiki/sources/nd-isabelle-what-is-isabelle.html.md)).
+
+## Related
+
+[Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md) and [Lean](https://silentzero.ooo/wiki/systems/lean.html.md) are the other two proof assistants the wiki's sources use most. [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) covers models that write Isabelle proofs. [Verus](https://silentzero.ooo/wiki/systems/verus.html.md) takes another route, with an SMT solver.
+
+## Open questions
+
+- Which tool the proofs of the [The broker](https://silentzero.ooo/wiki/design/broker.html.md) and the [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md) would use. Our reading: Isabelle is the natural choice where a proof has to connect to seL4's, and nothing in the sources settles it.
+
+## Sources
+
+- [Isabelle (undated): What is Isabelle?](https://silentzero.ooo/wiki/sources/nd-isabelle-what-is-isabelle.html.md)
+- [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
+- [PA-Boot, a Formally Verified Authentication Protocol for Multiprocessor Secure Boot under Hardware Supply-chain Attacks](https://silentzero.ooo/wiki/sources/2022-zhang-pa-boot-formally.html.md)
+- [seL4 Foundation: seL4 proofs and certification](https://silentzero.ooo/wiki/sources/nd-sel4-proofs-certification.html.md)
+- [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)
+- [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
+- [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/systems/kataos.html
 
 # KataOS
@@ -4528,6 +4610,63 @@ Part of the Linux kernel; the sources read do not state the licence.
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
 - [Agate, capability microkernels for AI agents](https://silentzero.ooo/wiki/sources/2026-zhao-agate-capability-microkernels.html.md)
 - [SYSGO: PikeOS for robotics and humanoids](https://silentzero.ooo/wiki/sources/nd-sysgo-robotics-humanoids.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/systems/lean.html
+
+# Lean
+
+> Proof assistant and programming language: Mathlib, machine-written proofs of 2026, three levels of checking and what no kernel decides.
+
+System · Draft · updated 2026-12-28 · 6 sources · https://silentzero.ooo/wiki/systems/lean.html
+
+A proof assistant that is also a functional programming language. Lean 4, released in 2021, is written in Lean itself ([The Lean 4 Theorem Prover and Programming Language](https://silentzero.ooo/wiki/sources/2021-moura-lean-4-theorem.html.md)). Many of the machine-written proofs of 2026 in this wiki are in Lean.
+
+## What it carries
+
+- **Mathematics.** The library Mathlib, begun in 2017 ([The Lean 4 Theorem Prover and Programming Language](https://silentzero.ooo/wiki/sources/2021-moura-lean-4-theorem.html.md), §1). In November 2026 the Lean FRO and the Mathlib Initiative certified a proof of the Riemann Hypothesis of 17 million lines ([Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md)).
+- **Compilers.** CompCert's verified core was ported from [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md) in about six weeks by one expert directing agents ([CompCert4Lean](https://silentzero.ooo/wiki/sources/2026-wang-compcert4lean-porting-verified.html.md)). Trivet has a model write Lean proofs that single LLVM transformations are correct ([Trivet](https://silentzero.ooo/wiki/sources/2026-liao-llvm-translation-validation.html.md)).
+- **Protocol code.** Google DeepMind reports over six million lines of Lean on Signal's protocol implementation, down to the compiled code ([Introducing AlphaProof Code](https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html.md); the post only).
+- **A machine model.** The formal x86 model behind [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md) is written in Lean and in [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md). See [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md).
+
+## What has to be trusted
+
+Lean's documentation names three levels of checking. The strictest, `comparator`, compares the proved statement with a trusted one and can run the proof through several kernels, two of them verified ([Lean (undated): Validating a Lean Proof](https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html.md)). It needs this because code inside a proof can add a theorem past the kernel, and the simpler check does not notice.
+
+What no kernel decides is whether the statement is the intended one ([Lean (undated): Validating a Lean Proof](https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html.md)). The first audit of the CompCert port found 1,091 theorem statements reduced to `True` that the build had accepted ([CompCert4Lean](https://silentzero.ooo/wiki/sources/2026-wang-compcert4lean-porting-verified.html.md)).
+
+## Licence and code
+
+Apache 2.0, at [github.com/leanprover/lean4](https://github.com/leanprover/lean4) (GitHub's licence field, 28 December 2026).
+
+## Related
+
+[Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md), which holds the seL4 proofs, and [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md). [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) and [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md) cover the work with models.
+
+## Open questions
+
+- Whether Silent Zero has a use for Lean. seL4's proofs are in [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md), and the wiki has no source on a proof about seL4 in Lean.
+
+## Sources
+
+- [CompCert4Lean](https://silentzero.ooo/wiki/sources/2026-wang-compcert4lean-porting-verified.html.md)
+- [Introducing AlphaProof Code](https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html.md)
+- [Lean (undated): Validating a Lean Proof](https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html.md)
+- [Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md)
+- [The Lean 4 Theorem Prover and Programming Language](https://silentzero.ooo/wiki/sources/2021-moura-lean-4-theorem.html.md)
+- [Trivet](https://silentzero.ooo/wiki/sources/2026-liao-llvm-translation-validation.html.md)
+
+## Related pages
+
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md)
+- [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
+- [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+- [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
+- [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 
 ---
 
@@ -5384,6 +5523,7 @@ What would change this reading: a freestanding or RISC-V target, a model of devi
 - [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 
@@ -5447,7 +5587,59 @@ Our reading: the model is x86 only, and Silent Zero starts on 64-bit RISC-V. Its
 
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/systems/rocq.html
+
+# Rocq
+
+> The proof assistant called Coq until 2025: a small kernel checks what tactics build; CompCert, the xv6 kernel proof, Claude’s proofs about compiled libraries.
+
+System · Draft · updated 2026-12-28 · 5 sources · https://silentzero.ooo/wiki/systems/rocq.html
+
+A proof assistant, called Coq until version 9.0 of March 2025 ([Rocq (undated): About The Rocq Prover](https://silentzero.ooo/wiki/sources/nd-rocq-about-rocq-prover.html.md)). Tactics build a proof step by step, and a kernel, a type checker, verifies the result ([Rocq 9.0 (undated): Reference manual, Core language](https://silentzero.ooo/wiki/sources/nd-rocq-core-language.html.md)). Older sources use the old name.
+
+## What it carries
+
+- **A verified compiler.** CompCert's verified core is about 149,000 lines of Rocq; it has since been ported to [Lean](https://silentzero.ooo/wiki/systems/lean.html.md) ([CompCert4Lean](https://silentzero.ooo/wiki/sources/2026-wang-compcert4lean-porting-verified.html.md), §1).
+- **A small kernel.** MIT proved the teaching kernel xv6 on its RISC-V binary in Rocq, with most of the proof written by agents ([MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md); read in part). It is a neighbour to [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md) on Silent Zero's first architecture, for safety only.
+- **Compiled libraries.** Claude wrote about 180 million lines of Rocq proving that 239 fuzzing entry points never crash on inputs up to 64 MB ([LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)).
+
+## What has to be trusted
+
+The kernel, described by the project as relatively small ([Rocq (undated): About The Rocq Prover](https://silentzero.ooo/wiki/sources/nd-rocq-about-rocq-prover.html.md)). The manual says that tactics may therefore contain bugs without harm ([Rocq 9.0 (undated): Reference manual, Core language](https://silentzero.ooo/wiki/sources/nd-rocq-core-language.html.md)). The statement and the models it speaks about stay outside: in the xv6 work the trusted base is Rocq and the authors' model of the RISC-V system ([MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md)).
+
+## Licence and code
+
+LGPL 2.1, written in OCaml ([Rocq (undated): About The Rocq Prover](https://silentzero.ooo/wiki/sources/nd-rocq-about-rocq-prover.html.md)). Code at [github.com/rocq-prover/rocq](https://github.com/rocq-prover/rocq).
+
+## Related
+
+[Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md), which holds the seL4 proofs, and [Lean](https://silentzero.ooo/wiki/systems/lean.html.md). [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) covers agents that write Rocq proofs, [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md) a tool that uses Rocq to check translations from C to Rust.
+
+## Open questions
+
+- Whether results in Rocq, such as the xv6 proof, can be used beside seL4's Isabelle proofs without a new seam between two logics. No source in the wiki answers it.
+
+## Sources
+
+- [CompCert4Lean](https://silentzero.ooo/wiki/sources/2026-wang-compcert4lean-porting-verified.html.md)
+- [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
+- [MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md)
+- [Rocq (undated): About The Rocq Prover](https://silentzero.ooo/wiki/sources/nd-rocq-about-rocq-prover.html.md)
+- [Rocq 9.0 (undated): Reference manual, Core language](https://silentzero.ooo/wiki/sources/nd-rocq-core-language.html.md)
+
+## Related pages
+
+- [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md)
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 
 ---
 
@@ -5637,11 +5829,13 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
 - [Cohesix](https://silentzero.ooo/wiki/systems/cohesix.html.md)
 - [DDS](https://silentzero.ooo/wiki/systems/dds.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
 - [KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md)
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md)
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md)
 - [NVIDIA Halos for Robotics](https://silentzero.ooo/wiki/systems/nvidia-halos.html.md)
 - [PikeOS](https://silentzero.ooo/wiki/systems/pikeos.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [access control as verified parse constraints](https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html.md)
@@ -5659,6 +5853,7 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 - [HENSOLDT Cyber: MiG-V, "Made in Germany RISC-V"](https://silentzero.ooo/wiki/sources/nd-hensoldt-mig-v-made.html.md)
 - [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
 - [Inside Halos for Robotics](https://silentzero.ooo/wiki/sources/2026-nvidia-inside-halos-robotics.html.md)
+- [Isabelle (undated): What is Isabelle?](https://silentzero.ooo/wiki/sources/nd-isabelle-what-is-isabelle.html.md)
 - [Linux, soon to weigh 40 million lines of code](https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html.md)
 - [MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md)
 - [OSVBench](https://silentzero.ooo/wiki/sources/2025-li-osvbench-benchmarking-llms.html.md)
@@ -5868,7 +6063,7 @@ The paper says Verus, its artifact and its case studies are open source ([Verus,
 
 ## Related
 
-[Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) for models that write proofs for tools like this one. AutoVerus, which writes Verus proofs, is described in [AutoVerus](https://silentzero.ooo/wiki/sources/2025-yang-autoverus-automated-proof.html.md). [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md) for the wider case for Rust.
+[Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) for models that write proofs for tools like this one. AutoVerus, which writes Verus proofs, is described in [AutoVerus](https://silentzero.ooo/wiki/sources/2025-yang-autoverus-automated-proof.html.md). [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md) for the wider case for Rust. [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md), [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md) and [Lean](https://silentzero.ooo/wiki/systems/lean.html.md) check proofs written out by a person or a model.
 
 ## Open questions
 
@@ -5892,7 +6087,10 @@ The paper says Verus, its artifact and its case studies are open source ([Verus,
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
 - [Rust in Android](https://silentzero.ooo/wiki/sources/2025-vander-rust-android-move.html.md)
 - [Verifying Device Drivers with Pancake](https://silentzero.ooo/wiki/sources/2025-zhao-verifying-device-drivers.html.md)
@@ -9177,6 +9375,9 @@ Context only. No `design/` page changes. [The kernel](https://silentzero.ooo/wik
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
+- [Lean (undated): Validating a Lean Proof](https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html.md)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)
 
 ---
@@ -11359,6 +11560,7 @@ Support for the paper's Section 2.3 at the level of application code. No `design
 ## Related pages
 
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
 
@@ -11410,6 +11612,50 @@ A careful reader adds:
 - [CHERIoT](https://silentzero.ooo/wiki/systems/cheriot.html.md)
 - [CHERI standardisation status](https://silentzero.ooo/wiki/sources/2026-kurd-cheri-standardisation-status.html.md)
 - [First CHERIoT silicon](https://silentzero.ooo/wiki/sources/2026-chisnall-first-cheriot-silicon.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/nd-isabelle-what-is-isabelle.html
+
+# Isabelle (undated): What is Isabelle?
+
+> Isabelle’s own description: a generic proof assistant in the LCF approach; release and licence. report, full text.
+
+Source · Draft · updated 2026-12-28 · https://silentzero.ooo/wiki/sources/nd-isabelle-what-is-isabelle.html
+
+The project's own home page and overview page. [Overview](https://isabelle.in.tum.de/overview.html), [home](https://isabelle.in.tum.de/index.html). The overview says it was last updated on 29 February 2024, the home page on 5 October 2026. Both read in full as saved on 28 December 2026.
+
+## What it shows
+
+- **What it is.** "Isabelle is a generic proof assistant": formulas are written in a formal language and proved in a logical calculus. The overview names formal verification of hardware, software, languages and protocols as a main application.
+- **Its main form.** Isabelle/HOL, a proving environment for higher-order logic, is its "most widespread instance". Proofs are written in the structured language Isar. Sledgehammer calls external first-order provers.
+- **Why own proof procedures do not break it.** Users may write proof procedures in ML "without breaking system soundness", because Isabelle follows "the well-known LCF system approach".
+- **Code.** Isabelle/HOL turns executable specifications into SML, OCaml, Haskell and Scala.
+- **Origin and state.** First developed at the University of Cambridge and Technische Universität München, now with contributions worldwide. The home page offers Isabelle2026 (October 2026).
+- **Licence.** Free, "under a conglomerate of open-source licenses", with the main code base under BSD-style terms. A large collection of proofs is in the Archive of Formal Proofs.
+
+## How
+
+Two pages of the project about itself.
+
+## Limits
+
+The pages report no measurement and name no soundness bugs. They do not mention seL4. The LCF approach is named and not explained.
+
+## Against the wiki
+
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md): the source for what the system is, its licence and its release.
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): related. The seL4 proofs are written in Isabelle/HOL ([seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)).
+
+## For Silent Zero
+
+The tool under seL4's proofs. No `design/` page changes state.
+
+## Related pages
+
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)
 
 ---
 
@@ -11697,6 +11943,53 @@ The paper (Section 1) uses "Byzantine" for an agent that may be wrong, manipulat
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html
+
+# Lean (undated): Validating a Lean Proof
+
+> How to check a Lean proof one does not trust: axioms, comparator, several kernels, and what stays assumed. report, read in part.
+
+Source · Draft · updated 2026-12-28 · https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html
+
+A section of the Lean language reference. [Section](https://lean-lang.org/doc/reference/latest/ValidatingProofs/). Read in part, as saved on 28 December 2026: everything up to the closing remarks on native evaluation. The page belongs to the documentation of a 4.38.0 release candidate.
+
+## What it shows
+
+- **What Lean cannot check.** "Lean can establish that a statement has been proven, but not whether it is the intended statement."
+- **Honest and malicious proofs.** The page separates mistakes from attempts to mislead, and counts unreviewed AI-generated proofs among the malicious.
+- **Three levels of checking.** The marks in the editor show that the kernel accepted a proof. `#print axioms` lists the axioms it rests on; three are standard, and `sorryAx` marks an unfinished proof. The strictest level, `comparator`, builds the proof in a sandbox, exports it, compares its statement with a trusted one and runs it through one or more kernels.
+- **Why the second level is not enough.** In the page's own example a metaprogram adds a false theorem past the kernel, `#print axioms` reports no axioms, and `comparator` rejects it.
+- **More than one kernel.** Lean ships its official kernel and two verified ones, con-leche and con-ron. Independent checkers can be added.
+- **What stays assumed.** Among other things the soundness of Lean's logic, the comparator's plumbing and its sandbox, no bug shared by all checkers used, and a trusted statement that is not misleading.
+
+## How
+
+Documentation of the project's own software, with worked examples.
+
+## Limits
+
+The page describes checks and does not measure them. What exactly is proved about con-leche and con-ron it does not say in the part read; the Lean FRO describes it as a proof relative to set theory ([Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md)).
+
+## Against the wiki
+
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md): **extends**. The page's cases of statements weakened to pass, such as the 1,091 reduced to `True` in [CompCert4Lean](https://silentzero.ooo/wiki/sources/2026-wang-compcert4lean-porting-verified.html.md), are what comparing statements is meant to catch. The link is our reading.
+- [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md): related. seL4's team answers the same question for Isabelle, how to stay safe when the author of a proof is not trusted.
+
+## For Silent Zero
+
+Our reading: the list of what stays assumed fits the paper's rule to label every part. A proof is *proven* only relative to its statement, its axioms and its checker. No `design/` page changes state.
+
+## Related pages
+
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
+- [CompCert4Lean](https://silentzero.ooo/wiki/sources/2026-wang-compcert4lean-porting-verified.html.md)
+- [Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md)
+- [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
+- [The Lean 4 Theorem Prover and Programming Language](https://silentzero.ooo/wiki/sources/2021-moura-lean-4-theorem.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html
 
 # Lean verification of the Riemann Hypothesis
@@ -11739,8 +12032,10 @@ None directly. No `design/` page changes state.
 
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
+- [Lean (undated): Validating a Lean Proof](https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html.md)
 
 ---
 
@@ -12182,6 +12477,7 @@ Our reading: support for the paper's Section 2.3, that proving correctness is ge
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 - [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
@@ -12294,6 +12590,7 @@ A careful reader adds the following (inference).
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [CVA6](https://silentzero.ooo/wiki/systems/cva6.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
 - [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)
@@ -12418,7 +12715,9 @@ A careful reader adds:
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Lean (undated): Validating a Lean Proof](https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html.md)
 - [security proofs complete on AArch64](https://silentzero.ooo/wiki/sources/2026-proofcraft-sel4-security-proofs.html.md)
 
 ---
@@ -13629,6 +13928,7 @@ A careful reader adds: the setting assumes processors in physically separate chi
 
 - [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md)
 - [Verified boot](https://silentzero.ooo/wiki/concepts/verified-boot.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
 
 ---
 
@@ -14760,6 +15060,85 @@ A careful reader adds:
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/nd-rocq-about-rocq-prover.html
+
+# Rocq (undated): About The Rocq Prover
+
+> Rocq’s own description: kernel, history, the new name for Coq, licence. report, full text.
+
+Source · Draft · updated 2026-12-28 · https://silentzero.ooo/wiki/sources/nd-rocq-about-rocq-prover.html
+
+The project's own description, with its release page for version 9.0. [About](https://rocq-prover.org/about), [release 9.0.0](https://rocq-prover.org/releases/9.0.0). Both read in full as saved on 28 December 2026.
+
+## What it shows
+
+- **What it is.** A language for specifications and mathematics, Gallina, on a formal language called the Polymorphic, Cumulative Calculus of Inductive Constructions. Users state theorems, develop proofs interactively, and have them checked by a "relatively small" kernel. Programs can be extracted to OCaml, Haskell or Scheme.
+- **The name.** Formerly the Coq Proof Assistant. The new name honours Inria Rocquencourt, where it was first developed. Version 9.0 of 12 March 2025 "marks the completion of the renaming".
+- **History.** Begun in 1984 by Thierry Coquand and Gérard Huet; extended to the Calculus of Inductive Constructions by Christine Paulin in 1991; more than 200 contributors. It received the ACM Software System Award in 2013.
+- **Licence.** Written in OCaml, under LGPL 2.1.
+
+## How
+
+Two pages of the project about itself.
+
+## Limits
+
+The pages report no measurement and name no soundness bugs.
+
+## Against the wiki
+
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md): the source for what the system is, its name and its licence.
+
+## For Silent Zero
+
+Background to proofs the wiki already describes. No `design/` page changes state.
+
+## Related pages
+
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/nd-rocq-core-language.html
+
+# Rocq 9.0 (undated): Reference manual, Core language
+
+> Rocq’s manual on its kernel: tactics build a proof term, the kernel checks its type. report, read in part.
+
+Source · Draft · updated 2026-12-28 · https://silentzero.ooo/wiki/sources/nd-rocq-core-language.html
+
+The opening of the chapter on the core language in the reference manual of Rocq 9.0.0. [Chapter](https://rocq-prover.org/doc/V9.0.0/refman/language/core/index.html). Read in part, as saved on 28 December 2026: the introduction only.
+
+## What it shows
+
+- **The kernel.** "At the heart of the Rocq Prover is the Rocq kernel." Notations and other conveniences are translated into the core language, the Calculus of Inductive Constructions, which is what the kernel understands.
+- **Tactics build, the kernel checks.** Tactics build a proof term step by step. The kernel is a type checker: it verifies that the term has the type that corresponds to the theorem.
+- **What has to be trusted.** The manual gives this separation as the reason why trust can rest on a small component and not on the whole system, so tactics may contain bugs.
+
+## How
+
+Documentation of the project's own software.
+
+## Limits
+
+The introduction describes the design. It does not say how large the kernel is or list its bugs.
+
+## Against the wiki
+
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md): the source for what the kernel does.
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md): consistent with the page's premise that only what the checker accepts counts.
+
+## For Silent Zero
+
+None directly. No `design/` page changes state.
+
+## Related pages
+
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html
 
 # ROS 2, design and uses in the wild
@@ -15573,6 +15952,7 @@ It supports a careful statement: the proofs are strong evidence, and the way fro
 
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
 - [Safety certification](https://silentzero.ooo/wiki/concepts/safety-certification.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Halos for Robotics, the announcement](https://silentzero.ooo/wiki/sources/2026-nvidia-announces-halos-robotics.html.md)
 - [SYSGO: PikeOS safety certification](https://silentzero.ooo/wiki/sources/nd-sysgo-safety-certification.html.md)
@@ -15742,6 +16122,7 @@ A careful reader adds:
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
 - [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md)
 - [CVA6](https://silentzero.ooo/wiki/systems/cva6.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
 - [Raspberry Pi](https://silentzero.ooo/wiki/systems/raspberry-pi.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Announcing KataOS and Sparrow](https://silentzero.ooo/wiki/sources/2022-google-announcing-kataos-sparrow.html.md)
@@ -15953,9 +16334,11 @@ A careful reader adds: the result is from 2009, for ARMv6. Later work closed sev
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
+- [Isabelle (undated): What is Isabelle?](https://silentzero.ooo/wiki/sources/nd-isabelle-what-is-isabelle.html.md)
 - [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
 - [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
 - [OSVBench](https://silentzero.ooo/wiki/sources/2025-li-osvbench-benchmarking-llms.html.md)
@@ -17070,6 +17453,46 @@ Our reading: the paper's Section 5 binds each permitted action to recipients, da
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
 - [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md)
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2021-moura-lean-4-theorem.html
+
+# The Lean 4 Theorem Prover and Programming Language
+
+> Lean 4, a prover and language written in itself, with a relatively small trusted kernel. design, read in part.
+
+Source · de Moura and Ullrich 2021 · Draft · updated 2026-12-28 · https://silentzero.ooo/wiki/sources/2021-moura-lean-4-theorem.html
+
+Leonardo de Moura (Microsoft Research) and Sebastian Ullrich (Karlsruhe Institute of Technology), system description, CADE 2021. [PDF](https://lean-lang.org/papers/lean4.pdf). Read in part: the abstract, the introduction (§1), the start of §2 and the conclusion (§5).
+
+## What it shows
+
+- **What it is.** Lean 4 is a reimplementation of the Lean theorem prover in Lean itself, and "also an efficient functional programming language" (abstract). Its compiler produces C code (§1).
+- **History.** The project started in 2013 on the Calculus of Inductive Constructions. The mathematical library mathlib began in 2017 with Lean 3 and had roughly half a million lines at the time of writing. Lean 4 was released at the beginning of 2021 (§1).
+- **Extensible.** Users can change the parser, elaborator, tactics and code generator from within Lean (abstract).
+- **What has to be trusted.** Lean has "a relatively small trusted kernel", and developments can be exported so that others can write their own checkers (§5).
+
+## How
+
+A system description by its authors, with examples.
+
+## Limits
+
+The parts read give no measurement of the kernel and no soundness argument. The paper is from 2021; newer facts need newer sources ([Lean (undated): Validating a Lean Proof](https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html.md)).
+
+## Against the wiki
+
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md): the source for its design and history.
+
+## For Silent Zero
+
+None directly. No `design/` page changes state.
+
+## Related pages
+
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
+- [Lean (undated): Validating a Lean Proof](https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html.md)
 
 ---
 
@@ -18220,6 +18643,7 @@ Context only. No `design/` page changes. [The kernel](https://silentzero.ooo/wik
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md)
 - [R2C2, checking C-to-Rust translations with proofs](https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html.md)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)

@@ -16,7 +16,7 @@ In Silent Zero the kernel is [seL4](https://silentzero.ooo/wiki/systems/sel4.htm
 
 | Claim | State | Evidence | Source |
 | --- | --- | --- | --- |
-| Functional correctness of the C code | proven, for the verified configurations | refinement proof in Isabelle/HOL | [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md) |
+| Functional correctness of the C code | proven, for the verified configurations | refinement proof in [Isabelle/HOL](https://silentzero.ooo/wiki/systems/isabelle.html.md) | [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md), [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md) |
 | Functional correctness of the MCS kernel on RISC-V | proven, announced June 2026 (the announcement names neither the level nor 64-bit; RISC-V verified configurations are 64-bit and C-level, per [seL4 Foundation: Verified Configurations](https://silentzero.ooo/wiki/sources/nd-sel4-verified-configurations.html.md)) | proof, announced | [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md) |
 | Platforms of the MCS proof on RISC-V | `hifive` (HiFive Unleashed, no longer sold) only; the proof without MCS covers further RISC-V boards, among them the HiFive Premier P550, since release 17.0.0 | release notes | [release 17.0.0](https://silentzero.ooo/wiki/sources/2026-sel4-release-17.html.md), [SiFive and the HiFive boards](https://silentzero.ooo/wiki/systems/sifive-hifive.html.md) |
 | MCS on 64-bit Arm | under way; the roadmap plans C-level verification for the third quarter of 2027 | plan, none yet | [MCS functional-correctness proof completed on RISC-V](https://silentzero.ooo/wiki/sources/2026-sel4-functional-correctness-proof.html.md), [seL4 Foundation: Development roadmap](https://silentzero.ooo/wiki/sources/nd-sel4-sel4-roadmap.html.md) |
@@ -120,6 +120,7 @@ The multicore proof itself. See also [Time protection](https://silentzero.ooo/wi
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
 - [Raspberry Pi](https://silentzero.ooo/wiki/systems/raspberry-pi.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)

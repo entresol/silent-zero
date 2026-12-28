@@ -8,7 +8,7 @@ updated: 2026-12-28
 
 # Proof automation
 
-Generating the proofs of a formal verification by machine instead of by hand. A proof checker such as Isabelle accepts only correct proofs, so a model that proposes proof steps may be wrong as often as the time budget allows; only what the checker accepts counts ([[2026-he-neuro-symbolic-proof]], §1, §3).
+Generating the proofs of a formal verification by machine instead of by hand. A proof checker such as [[isabelle]], [[rocq]] or [[lean]] accepts only correct proofs, so a model that proposes proof steps may be wrong as often as the time budget allows; only what the checker accepts counts ([[2026-he-neuro-symbolic-proof]], §1, §3).
 
 ## State, November 2026
 

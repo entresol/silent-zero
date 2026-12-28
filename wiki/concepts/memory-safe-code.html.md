@@ -44,6 +44,7 @@ Writing new code in a language such as Rust that prevents memory errors, instead
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [PREEMPT_RT](https://silentzero.ooo/wiki/systems/preempt-rt.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 - [Linux, soon to weigh 40 million lines of code](https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html.md)
 - [oreboot: the README](https://silentzero.ooo/wiki/sources/nd-oreboot.html.md)

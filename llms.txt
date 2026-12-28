@@ -82,8 +82,10 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [Intel Firmware Support Package (FSP)](https://silentzero.ooo/wiki/systems/intel-fsp.html.md): Intel’s binary initialisation code that coreboot calls; seven bugs collected by coreboot; Intel posts the binaries per platform.
 - [Intel Management Engine (ME)](https://silentzero.ooo/wiki/systems/intel-me.html.md): Intel’s signed co-processor in PC chipsets; a script reduces its firmware but cannot remove it.
 - [Intent-bound capabilities (IntentCap and its neighbour)](https://silentzero.ooo/wiki/systems/intentcap.html.md): capability leases from task intent, checked outside the model (IntentCap), and a vision paper on the same idea.
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md): the proof assistant that checks the seL4 proofs: LCF approach, Isabelle/HOL, what a proof in it still assumes; not qualified for DO-178C as far as the seL4 Foundation knows.
 - [KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md): Google’s seL4 and Rust OS for machine-learning devices, 2022; OpenTitan in its Sparrow plan.
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md): Linux sandbox a process applies to itself: filesystem, network, capability and namespace rules; part of the hardened-Linux route, and the base of OpenShell’s filesystem layer.
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md): proof assistant and programming language: Mathlib, machine-written proofs of 2026, three levels of checking and what no kernel decides.
 - [LinuxBoot](https://silentzero.ooo/wiki/systems/linuxboot.html.md): a Linux kernel and initramfs as the bootloader instead of UEFI’s late stages; a Linux Foundation project.
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md): static OS from small components on seL4 and Microkit; first driver verified; Summit 2026 talks on x86-64 VMs and driver specifications.
 - [Microkit](https://silentzero.ooo/wiki/systems/microkit.html.md): the build system for static seL4 systems: protection domains, channels, budgets, one image; a third-party process-calculus model with deadlock-freedom and determinism proofs.
@@ -101,6 +103,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [Raspberry Pi](https://silentzero.ooo/wiki/systems/raspberry-pi.html.md): the pib’s board: closed ROM and EEPROM boot, secure-boot key in OTP on the Pi 4, seL4 verified without MCS.
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md): Anthropic’s Rust-like language whose contracts are proved down to x86-64 Linux executables: what is proved, trusted and assumed, known holes, preliminary benchmarks, where it comes from, what it could and cannot mean for Silent Zero; research preview, not maintained.
 - [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md): a formal model of x86 and Linux processes in Lean and AnTT; Linux boots on it; tested on server chips, not proved; no device memory.
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md): the proof assistant called Coq until 2025: a small kernel checks what tactics build; CompCert, the xv6 kernel proof, Claude’s proofs about compiled libraries.
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md): ROS and ROS 2: an SDK and middleware on a host OS, not an operating system; downloads, ecosystem, governance since the sale of the OSRF’s for-profit arm, its executor’s timing, broken SROS2, a certified fork of 24 packages, partial ports to seL4, LLM agents acting through it.
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md): the verified microkernel Silent Zero builds on: proofs per architecture and platform, cost, MCS, timing, HACMS; what its foundation says about certification; the 2026 releases; the cost of a user-level allocator; ROS on seL4 in two projects; Anthropic’s cost figure; the vacuous invariant of 2014 to 2026 and its fix.
 - [SiFive and the HiFive boards](https://silentzero.ooo/wiki/systems/sifive-hifive.html.md): SiFive and its boards: the discontinued HiFive Unleashed with seL4’s MCS proof, the HiFive Premier P550 one can buy.
@@ -219,11 +222,13 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [IntentOS, an agentic OS kernel](https://silentzero.ooo/wiki/sources/2026-wang-agentic-os-kernel.html.md) (Wang et al. 2026)
 - [Introducing AlphaProof Code](https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html.md) (Kohli and Chaudhuri 2026)
 - [ISA 1.0 released](https://silentzero.ooo/wiki/sources/2025-cheriot-cheriot-isa-1.html.md) (CHERIoT 2025)
+- [Isabelle (undated): What is Isabelle?](https://silentzero.ooo/wiki/sources/nd-isabelle-what-is-isabelle.html.md)
 - [ISO 10218:2025](https://silentzero.ooo/wiki/sources/2025-iso-iso-10218-2025.html.md) (TÜV Rheinland 2025)
 - [Kernel-level agent security in OpenShift AI 3.5](https://silentzero.ooo/wiki/sources/2026-red-hat-beyond-container-boundaries.html.md) (Red Hat 2026)
 - [KNOWS, a safety filter steered by the policy's attention](https://silentzero.ooo/wiki/sources/2026-park-your-model-already.html.md) (Park et al. 2026)
 - [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md) (Heiser and Elphinstone 2016)
 - [Lamport, Shostak and Pease: The Byzantine Generals Problem (1982)](https://silentzero.ooo/wiki/sources/1982-lamport-byzantine-generals-problem.html.md)
+- [Lean (undated): Validating a Lean Proof](https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html.md)
 - [Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md) (Lean FRO and Mathlib Initiative 2026)
 - [LeftoverLocals](https://silentzero.ooo/wiki/sources/2024-trail-leftoverlocals-listening-llm.html.md) (Khlaaf and Sorensen 2024)
 - [Legato, native continuation for chunked policies](https://silentzero.ooo/wiki/sources/2026-liu-learning-native-continuation.html.md) (Liu et al. 2026)
@@ -282,6 +287,8 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [RISC-V International: About](https://silentzero.ooo/wiki/sources/nd-riscv-international-about.html.md)
 - [Robot swarms neutralize harmful Byzantine robots using a blockchain-based token economy](https://silentzero.ooo/wiki/sources/2023-strobel-robot-swarms-neutralize.html.md) (Strobel, Pacheco and Dorigo 2023)
 - [Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md) (Miller 2006)
+- [Rocq (undated): About The Rocq Prover](https://silentzero.ooo/wiki/sources/nd-rocq-about-rocq-prover.html.md)
+- [Rocq 9.0 (undated): Reference manual, Core language](https://silentzero.ooo/wiki/sources/nd-rocq-core-language.html.md)
 - [ROS 2, design and uses in the wild](https://silentzero.ooo/wiki/sources/2022-macenski-ros2-design-architecture.html.md) (Macenski et al. 2022)
 - [ROSA, the Robot Operating System Agent](https://silentzero.ooo/wiki/sources/2024-royce-rosa-robot-agent.html.md) (Royce et al. 2024)
 - [ROSClaw](https://silentzero.ooo/wiki/sources/2026-cardenas-rosclaw-agentic-control.html.md) (Cardenas et al. 2026)
@@ -324,6 +331,7 @@ This is a design, not a release: the paper makes the argument and says what is p
 - [The Confused Deputy](https://silentzero.ooo/wiki/sources/1988-hardy-confused-deputy-or.html.md) (Hardy 1988)
 - [the HiFive Premier P550](https://silentzero.ooo/wiki/sources/2024-sifive-hifive-premier-p550.html.md) (SiFive 2024)
 - [the irreversibility budget](https://silentzero.ooo/wiki/sources/2026-mohammadi-irreversibility-budget.html.md) (Mohammadi and Bindschaedler 2026)
+- [The Lean 4 Theorem Prover and Programming Language](https://silentzero.ooo/wiki/sources/2021-moura-lean-4-theorem.html.md) (de Moura and Ullrich 2021)
 - [the Open Source Robotics Alliance FAQ](https://silentzero.ooo/wiki/sources/2024-osrf-osra-faq.html.md) (OSRF 2024)
 - [the OWASP MCP Top 10](https://silentzero.ooo/wiki/sources/2026-owasp-owasp-mcp-top.html.md) (Cycode 2026)
 - [the pull request that enabled PREEMPT_RT in mainline Linux](https://silentzero.ooo/wiki/sources/2024-gleixner-git-pull-sched.html.md) (Gleixner 2024)

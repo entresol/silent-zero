@@ -6,6 +6,10 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-28 · Site
 
+The wiki has pages for the three proof assistants its sources use most: Isabelle, which checks the seL4 proofs, Rocq, called Coq until 2025, and Lean. Each says what has been proved with it and what a proof in it still leaves to trust. Five sources worked in: the projects' own descriptions of Isabelle and Rocq, Rocq's manual on its kernel, the Lean 4 paper of 2021 and Lean's guide to checking a proof one does not trust. New lexicon terms: Isabelle, Rocq (with Coq pointing to it) and Lean.
+
+## 2026-12-28 · Site
+
 The site has a search. It covers the paper, the glossary, the two doors and every wiki page, by title, heading and full text, and opens from the contents, the A to Z line, the wiki's front page and the lexicon, or with Ctrl+K or Cmd+K. It runs in the browser on two index files the build writes, with no server and no outside service, and a page loads nothing for it until it is opened. Exact terms come first, then the design, concept and system pages, and source pages last. Without JavaScript the lexicon stays the way in.
 
 ## 2026-12-28 · Site

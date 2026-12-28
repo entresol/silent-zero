@@ -54,4 +54,5 @@ Our reading: the model is x86 only, and Silent Zero starts on 64-bit RISC-V. Its
 
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
