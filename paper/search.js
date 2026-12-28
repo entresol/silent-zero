@@ -73,7 +73,8 @@ input.setAttribute('autocapitalize', 'off');
 const status = el('p', { className: 'sr-status' }), list = el('ol', { className: 'sr-list' });
 status.setAttribute('role', 'status');
 const close = el('button', { type: 'button', className: 'sr-close', textContent: 'Close' });
-const label = el('label', { htmlFor: 'sr-q', textContent: 'Search' });
+const label = el('label', { htmlFor: 'sr-q' });   // the lens is the label a reader sees; its name is for screen readers
+label.innerHTML = '<svg class="sr-lens" viewBox="0 0 20 20" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75"/><path d="M12.8 12.8 17.5 17.5"/></svg><span>Search</span>';
 const box = el('dialog', { className: 'sr' }, el('form', { className: 'sr-top' }, label, input, close), status, list);
 box.setAttribute('aria-label', 'Search');
 
@@ -116,7 +117,7 @@ box.querySelector('form').addEventListener('submit', e => {   // Enter opens the
   if (lines) list.querySelector('a')?.click();
 });
 close.addEventListener('click', () => box.close());
-box.addEventListener('click', e => { if (e.target === box || e.target.closest('a')) box.close(); });   // beside the box, or a hit on this page
+box.addEventListener('click', e => { if (e.target === box || e.target.closest('a')) box.close(); });   // the empty margin, or a hit on this page
 box.addEventListener('keydown', e => {
   if (e.key === 'Escape') { e.stopPropagation(); return; }   // closes this dialog only, not a sheet under it
   if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
