@@ -45,4 +45,7 @@ Context only. No `design/` page changes. [The kernel](https://silentzero.ooo/wik
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
+- [Lean (undated): Validating a Lean Proof](https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html.md)
 - [the Axon compiler](https://silentzero.ooo/wiki/sources/2026-rinard-testing-credible-compilation.html.md)

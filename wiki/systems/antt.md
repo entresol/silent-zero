@@ -44,7 +44,7 @@ Context, from another source: on 21 November 2026 the Lean FRO and the Mathlib I
 
 ## For zOS
 
-Our reading: AnTT matters to zOS only through Rattle. A proof checker days old, with known open faults and unpublished consistency proofs, would put anything proved with it under *assumed* in the paper's terms. seL4's proofs, by contrast, are checked in Isabelle/HOL ([[sel4]]). AnTT's README suggests bootstrapping, writing its fast kernel in Rattle; that is AnTT's proof kernel, not an operating-system kernel.
+Our reading: AnTT matters to zOS only through Rattle. A proof checker days old, with known open faults and unpublished consistency proofs, would put anything proved with it under *assumed* in the paper's terms. seL4's proofs, by contrast, are checked in [[isabelle|Isabelle/HOL]] ([[sel4]]). AnTT's README suggests bootstrapping, writing its fast kernel in Rattle; that is AnTT's proof kernel, not an operating-system kernel.
 
 ## Open questions
 

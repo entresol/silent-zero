@@ -140,6 +140,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [Agate](https://silentzero.ooo/wiki/systems/agate.html.md)
 - [Cohesix](https://silentzero.ooo/wiki/systems/cohesix.html.md)
 - [Intent-bound capabilities (IntentCap and its neighbour)](https://silentzero.ooo/wiki/systems/intentcap.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
 - [KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md)
 - [Landlock](https://silentzero.ooo/wiki/systems/landlock.html.md)
 - [Microsoft Execution Containers (MXC)](https://silentzero.ooo/wiki/systems/mxc.html.md)

@@ -26,7 +26,7 @@ The paper says Verus, its artifact and its case studies are open source ([[2024-
 
 ## Related
 
-[[proof-automation]] for models that write proofs for tools like this one. AutoVerus, which writes Verus proofs, is described in [[2025-yang-autoverus-automated-proof]]. [[memory-safe-code]] for the wider case for Rust.
+[[proof-automation]] for models that write proofs for tools like this one. AutoVerus, which writes Verus proofs, is described in [[2025-yang-autoverus-automated-proof]]. [[memory-safe-code]] for the wider case for Rust. [[isabelle]], [[rocq]] and [[lean]] check proofs written out by a person or a model.
 
 ## Open questions
 

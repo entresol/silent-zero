@@ -40,3 +40,4 @@ A careful reader adds: the setting assumes processors in physically separate chi
 
 - [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md)
 - [Verified boot](https://silentzero.ooo/wiki/concepts/verified-boot.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)

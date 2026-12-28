@@ -56,6 +56,7 @@ A careful reader adds the following (inference).
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [CVA6](https://silentzero.ooo/wiki/systems/cva6.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
 - [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)

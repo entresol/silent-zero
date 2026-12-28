@@ -22,7 +22,7 @@ The paper says Verus, its artifact and its case studies are open source ([Verus,
 
 ## Related
 
-[Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) for models that write proofs for tools like this one. AutoVerus, which writes Verus proofs, is described in [AutoVerus](https://silentzero.ooo/wiki/sources/2025-yang-autoverus-automated-proof.html.md). [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md) for the wider case for Rust.
+[Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) for models that write proofs for tools like this one. AutoVerus, which writes Verus proofs, is described in [AutoVerus](https://silentzero.ooo/wiki/sources/2025-yang-autoverus-automated-proof.html.md). [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md) for the wider case for Rust. [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md), [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md) and [Lean](https://silentzero.ooo/wiki/systems/lean.html.md) check proofs written out by a person or a model.
 
 ## Open questions
 
@@ -46,7 +46,10 @@ The paper says Verus, its artifact and its case studies are open source ([Verus,
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
 - [Rust in Android](https://silentzero.ooo/wiki/sources/2025-vander-rust-android-move.html.md)
 - [Verifying Device Drivers with Pancake](https://silentzero.ooo/wiki/sources/2025-zhao-verifying-device-drivers.html.md)

@@ -6,6 +6,10 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-28 · Site
 
+The wiki has pages for the three proof assistants its sources use most: Isabelle, which checks the seL4 proofs, Rocq, called Coq until 2025, and Lean. Each says what has been proved with it and what a proof in it still leaves to trust. Five sources worked in: the projects' own descriptions of Isabelle and Rocq, Rocq's manual on its kernel, the Lean 4 paper of 2021 and Lean's guide to checking a proof one does not trust. New lexicon terms: Isabelle, Rocq (with Coq pointing to it) and Lean.
+
+## 2026-12-28 · Site
+
 The wiki ran its lint and worked in three sources: the MIT proof of the xv6 kernel on RISC-V with AI agents (MachCSL), AgentCap and DelegateGuard, two capability monitors for LLM agents. Three source pages created; four concept pages changed in substance, proof automation, object capabilities, confused deputy and prompt injection. No new lexicon terms. The lint found nothing mechanical and fixed nothing; it lists CAmkES, Heptane, Progent and AgentDojo as named on many pages without a page of their own.
 
 ## 2026-12-27 · Site

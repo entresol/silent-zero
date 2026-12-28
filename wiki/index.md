@@ -44,6 +44,9 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[opentitan]] · open-source silicon root of trust, shipping in Chromebooks since March 2026. 5 sources.
 - [[agentos]] · seL4-based I/O platform for agents: device-owning domains, Linux and FreeBSD guests under QEMU; agent services not yet booted. 1 source.
 - [[verus]] · verifier for Rust code with SMT solving; case studies, and a kernel (Atmosphere); AutoVerus writes proofs for it; a Verus-proved Python interpreter by Claude; Rattle's debt to it; its soundness issues as AnTT counts them. 7 sources.
+- [[isabelle]] · the proof assistant that checks the seL4 proofs: LCF approach, Isabelle/HOL, what a proof in it still assumes; not qualified for DO-178C as far as the seL4 Foundation knows. 6 sources.
+- [[rocq]] · the proof assistant called Coq until 2025: a small kernel checks what tactics build; CompCert, the xv6 kernel proof, Claude's proofs about compiled libraries. 5 sources.
+- [[lean]] · proof assistant and programming language: Mathlib, machine-written proofs of 2026, three levels of checking and what no kernel decides. 6 sources.
 - [[landlock]] · Linux sandbox a process applies to itself: filesystem, network, capability and namespace rules; part of the hardened-Linux route, and the base of OpenShell's filesystem layer. 4 sources.
 - [[preempt-rt]] · the Linux real-time configuration: preemptible kernel, threaded interrupts; twenty years from first patches to mainline in Linux 6.12 (2024); no latency bound stated. 3 sources.
 - [[elisa]] · the Linux Foundation's project for Linux in safety applications; NVIDIA joined as a premier member in February 2026; no certificate named. 1 source.
@@ -348,3 +351,8 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 - [[2026-kaashoek-extending-concurrent-separation]] · MachCSL: the xv6 kernel proved on its RISC-V binary in 102 days, mostly by Claude Code agents; safety only, 13 bugs found, two of them in the hardware model. proof, partly read, drafted.
 - [[2026-suresh-agentcap-capability-based]] · AgentCap: signed per-call capability tokens at the MCP boundary; attack success 0.00 % with GPT-5.4 on AgentDojo and InjecAgent against frozen policies, no adaptive attacker. test, partly read, drafted.
 - [[2026-tran-truong-delegateguard-purpose-bound]] · DelegateGuard: purpose-bound capabilities with cascading revocation for delegated agents; a proof that a content-blind check cannot close an authorized, externally visible sink. test, partly read, drafted.
+- [[nd-isabelle-what-is-isabelle]] · Isabelle's own description: a generic proof assistant in the LCF approach; release and licence. report, full text.
+- [[nd-rocq-about-rocq-prover]] · Rocq's own description: kernel, history, the new name for Coq, licence. report, full text.
+- [[nd-rocq-core-language]] · Rocq's manual on its kernel: tactics build a proof term, the kernel checks its type. report, read in part.
+- [[2021-moura-lean-4-theorem]] · Lean 4, a prover and language written in itself, with a relatively small trusted kernel. design, read in part.
+- [[nd-lean-validating-proofs]] · how to check a Lean proof one does not trust: axioms, comparator, several kernels, and what stays assumed. report, read in part.

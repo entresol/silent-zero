@@ -4,7 +4,7 @@
 
 Concept · LLM reviewed · updated 2026-12-28 · 29 sources · https://silentzero.ooo/wiki/concepts/proof-automation.html
 
-Generating the proofs of a formal verification by machine instead of by hand. A proof checker such as Isabelle accepts only correct proofs, so a model that proposes proof steps may be wrong as often as the time budget allows; only what the checker accepts counts ([Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md), §1, §3).
+Generating the proofs of a formal verification by machine instead of by hand. A proof checker such as [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md), [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md) or [Lean](https://silentzero.ooo/wiki/systems/lean.html.md) accepts only correct proofs, so a model that proposes proof steps may be wrong as often as the time budget allows; only what the checker accepts counts ([Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md), §1, §3).
 
 ## State, November 2026
 
@@ -90,8 +90,13 @@ Our reading: these cases move the cost question from writing proofs to two other
 - [Translation validation](https://silentzero.ooo/wiki/concepts/translation-validation.html.md)
 - [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
 - [Atmosphere](https://silentzero.ooo/wiki/systems/atmosphere.html.md)
+- [Isabelle](https://silentzero.ooo/wiki/systems/isabelle.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 - [CoreFi](https://silentzero.ooo/wiki/sources/2026-liu-corefi-core-calculus.html.md)
+- [Lean (undated): Validating a Lean Proof](https://silentzero.ooo/wiki/sources/nd-lean-validating-proofs.html.md)
+- [Rocq 9.0 (undated): Reference manual, Core language](https://silentzero.ooo/wiki/sources/nd-rocq-core-language.html.md)

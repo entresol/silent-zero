@@ -43,6 +43,7 @@ Our reading: support for the paper's Section 2.3, that proving correctness is ge
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
+- [Rocq](https://silentzero.ooo/wiki/systems/rocq.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 - [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)

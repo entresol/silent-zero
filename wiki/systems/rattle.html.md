@@ -93,5 +93,6 @@ What would change this reading: a freestanding or RISC-V target, a model of devi
 - [Memory-safe code](https://silentzero.ooo/wiki/concepts/memory-safe-code.html.md)
 - [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
 - [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md)
+- [Lean](https://silentzero.ooo/wiki/systems/lean.html.md)
 - [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md)
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
