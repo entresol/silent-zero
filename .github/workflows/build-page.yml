@@ -101,7 +101,7 @@ jobs:
             others=""
             for f in $(git diff --name-only --diff-filter=U); do
               case "$f" in
-                index.html|llms.txt|sitemap.xml|silent-zero.pdf|zos-zero-os.pdf|versions/*|lexicon/*|wiki/*.html|wiki/*/*.html|wiki/*.html.md|wiki/*/*.html.md)
+                index.html|llms.txt|sitemap.xml|silent-zero.pdf|zos-zero-os.pdf|versions/*|lexicon/*|search/*|wiki/*.html|wiki/*/*.html|wiki/*.html.md|wiki/*/*.html.md)
                   git checkout --theirs -- "$f" 2>/dev/null || git rm -q -- "$f"
                   git add -- "$f";;
                 *)
@@ -137,7 +137,7 @@ jobs:
         env:
           SAME_REPO: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
-          git add -A index.html wiki lexicon use devel versions silent-zero.pdf zos-zero-os.pdf sitemap.xml llms.txt
+          git add -A index.html wiki lexicon search use devel versions silent-zero.pdf zos-zero-os.pdf sitemap.xml llms.txt
           if ! git diff --cached --quiet; then
             git diff --cached --stat
             if [ "$SAME_REPO" != "true" ]; then

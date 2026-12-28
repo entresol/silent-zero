@@ -400,6 +400,16 @@ nav.az a { text-decoration: none; color: var(--ink-deep); }
 nav.az a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
 nav.az span { color: var(--muted); opacity: 0.45; }
 article > nav.az { margin-bottom: 1rem; }
+/* what opens the search (paper/search.py); the script shows it, without JavaScript it stays hidden */
+button.sr-open { padding: 0.45rem 0.9rem; border: 1px solid var(--rule); border-radius: 4px; background: none; color: var(--ink-deep); font: 500 0.95rem/1.2 var(--font-text); cursor: pointer; }
+button.sr-open[hidden] { display: none; }
+button.sr-open:hover { border-color: var(--accent); }
+button.sr-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+nav.toc li.toc-search { margin-bottom: 1.2rem; }
+nav.toc li.toc-search:has([hidden]) { display: none; }
+article > button.sr-open, article > .wide > button.sr-open { display: block; width: 100%; max-width: 24rem; margin: 0 0 1.2rem; text-align: left; color: var(--muted); }
+article > button.sr-open[hidden], article > .wide > button.sr-open[hidden] { display: none; }
+@media print { button.sr-open { display: none; } }
 h2.lx-letter { font: 600 0.95rem/1 var(--font-text); color: var(--accent); margin: 1.6rem 0 0.3rem; letter-spacing: 0.04em; }
 h2.lx-letter::before { display: none; }
 dl.lexicon { margin: 0; }
@@ -526,9 +536,10 @@ figure.video .when { color: var(--muted); font-size: 0.85rem; margin-left: 0.4re
 </header>
 <button class="menu" type="button" aria-controls="toc" aria-expanded="false" aria-label="Contents" hidden><span></span></button>
 <div class="layout">
-  <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li class="toc-back"><a href="/wiki/">← Wiki index</a></li><li><a href="#top">↑ Top</a></li></ol></nav>
+  <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-search"><button type="button" class="sr-open" hidden>Search</button></li><li class="toc-back"><a href="/">← The paper</a></li><li class="toc-back"><a href="/wiki/">← Wiki index</a></li><li><a href="#top">↑ Top</a></li></ol></nav>
   <article>
 <div class="wide">
+<button type="button" class="sr-open" hidden>Search</button>
 <nav class="az" aria-label="Lexicon A to Z"><a href="#a">A</a><a href="#b">B</a><a href="#c">C</a><a href="#d">D</a><a href="#e">E</a><a href="#f">F</a><span aria-hidden="true">G</span><a href="#h">H</a><a href="#i">I</a><span aria-hidden="true">J</span><a href="#k">K</a><a href="#l">L</a><a href="#m">M</a><a href="#n">N</a><a href="#o">O</a><a href="#p">P</a><a href="#q">Q</a><a href="#r">R</a><a href="#s">S</a><a href="#t">T</a><span aria-hidden="true">U</span><a href="#v">V</a><a href="#w">W</a><span aria-hidden="true">X</span><span aria-hidden="true">Y</span><span aria-hidden="true">Z</span></nav>
 
 <h2 class="lx-letter" id="a">A</h2>
@@ -733,6 +744,19 @@ function mark() {
 }
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
 mark();
+</script>
+<script>
+// the search (paper/search.js) is fetched when it is first opened, never before
+(() => {
+  let ready;
+  function open() {
+    if (typeof setMenu === 'function' && isOpen()) setMenu(false);
+    ready ??= import('/search/search.js').catch(() => { ready = undefined; location.href = '/lexicon/'; });
+    ready.then(m => m?.open());
+  }
+  document.querySelectorAll('button.sr-open').forEach(b => { b.hidden = false; b.addEventListener('click', open); });
+  addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); } });
+})();
 </script>
 </body>
 </html>

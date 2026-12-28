@@ -1,0 +1,34 @@
+/* SPDX-License-Identifier: BSD-2-Clause */
+/* The search dialog (paper/search.js); colours and fonts are the page's own (paper/site.css). */
+dialog.sr {
+  box-sizing: border-box; width: min(44rem, calc(100vw - 2rem)); max-height: min(46rem, calc(100dvh - 6rem)); margin: 4rem auto auto; padding: 0;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); font: 400 1rem/1.5 var(--font-text);
+}
+dialog.sr[open] { display: flex; flex-direction: column; }
+dialog.sr::backdrop { background: rgb(0 0 0 / 0.35); }
+.sr-top { display: flex; align-items: center; gap: 0.8rem; padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--rule); }
+.sr-top label { font-weight: 600; color: var(--ink-deep); }
+.sr-top input {
+  flex: 1; min-width: 0; padding: 0.55rem 0.7rem; border: 1px solid var(--muted); border-radius: 4px; background: var(--paper); color: var(--ink-deep);
+  font: 400 1.05rem/1.3 var(--font-text); -webkit-appearance: none; appearance: none;
+}
+.sr-top input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+.sr-top input::placeholder { color: var(--muted); opacity: 1; }
+.sr-close { padding: 0.55rem 0; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+.sr-close:hover { color: var(--ink-deep); }
+.sr-status { margin: 0; padding: 0.7rem 1.2rem; font-size: 0.9rem; color: var(--muted); }
+.sr-status:empty { display: none; }
+.sr-list { list-style: none; margin: 0; padding: 0 1.2rem 0.8rem; overflow-y: auto; overscroll-behavior: contain; }
+.sr-list:empty { display: none; }
+.sr-list li { margin: 0; padding: 0.75rem 0; border-top: 1px solid var(--rule); }
+.sr-list li > a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; color: var(--ink-deep); text-decoration: none; }
+.sr-list li > a:hover .sr-title, .sr-list li > a:focus-visible .sr-title { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+.sr-title { font-weight: 600; overflow-wrap: anywhere; }
+.sr-kind { font-size: 0.85rem; color: var(--muted); }
+.sr-list p { margin: 0.15rem 0 0; font-size: 0.92rem; line-height: 1.45; overflow-wrap: anywhere; }
+.sr-sec, .sr-sec a { color: var(--muted); }
+@media (max-width: 40rem) {
+  dialog.sr { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
+  .sr-top { padding-inline: 1rem; } .sr-top label { display: none; }
+  .sr-status { padding-inline: 1rem; } .sr-list { padding-inline: 1rem; }
+}
