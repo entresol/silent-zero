@@ -1,5 +1,7 @@
 # Log
 
+**The newest entries are in [`log/`](log/), one file each. This file holds the entries up to 28 December 2026.**
+
 What happened in the wiki, newest last. Find the last entries with `grep "^## \[" log.md | tail -5`.
 
 ## [2026-10-25] setup | schema, index, log

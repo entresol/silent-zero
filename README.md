@@ -2,7 +2,7 @@
 
 **Bare minimum. Verified. Real-time. An OS for the AI era.**
 
-Every change in substance is listed in [`CHANGELOG.md`](CHANGELOG.md) and at the end of the page; every change at all in the commit history.
+Every change in substance is listed in [`changelog/`](changelog/), up to 28 December 2026 in [`CHANGELOG.md`](CHANGELOG.md), and at the end of the page; every change at all in the commit history.
 
 > Imagine it's 1991. We are about to release a few lines of code into a world that will be very different from today.
 

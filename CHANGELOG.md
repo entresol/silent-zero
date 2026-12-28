@@ -2,7 +2,9 @@
 
 What changed in substance, newest first: in the paper, on its page and in the project. Every change is also in the commit history; this list says what a reader or contributor should know.
 
-Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
+**The newest entries are in [`changelog/`](changelog/), one file each, the date first in the name. This file holds the entries up to 28 December 2026.**
+
+Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns both into the list at the end of the page.
 
 ## 2026-12-28 · Project
 

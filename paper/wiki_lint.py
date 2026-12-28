@@ -32,6 +32,10 @@ def check(root, today=None):
             pages[f.stem] = (f.relative_to(wiki.parent).as_posix(), meta, body)
     catalogue = {t.strip() for t in LINK.findall(pages["index"][2])}
     problems, linked = [], set()
+    sources = re.findall(r"^- \[\[([^\]|]+)", pages["index"][2].partition("\n## Sources")[2], re.M)
+    for a, b in zip(sources, sources[1:]):   # in order, so that two pull requests rarely add a line at the same place
+        if a > b:
+            problems.append(f"wiki/index.md: {b} stands after {a}; the sources are sorted by their name")
     for name, (path, meta, body) in pages.items():
         for target in sorted({t.strip() for t in LINK.findall(body)}):
             if target not in pages:

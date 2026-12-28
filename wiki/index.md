@@ -1,6 +1,5 @@
 ---
 type: index
-updated: 2026-12-28
 ---
 
 # zOS wiki
@@ -105,255 +104,255 @@ The zOS part *agents* has no page yet; [[agent-operating-systems]] covers the de
 
 ## Sources
 
-- [[1988-stankovic-misconceptions-real-time]] · real time is not fast computing; time must be a first principle of the OS and "cannot be an afterthought"; end-to-end deadlines for teams of robots. position, full text.
-- [[2023-corbet-real-realtime-preemption]] · LWN on the end game of real-time Linux: twenty years, much of the core kernel rewritten, `printk()` the last holdout. report, full text.
-- [[2024-gleixner-git-pull-sched]] · the pull request that enabled PREEMPT_RT in mainline Linux 6.12 "after twenty years of development". report, full text.
-- [[2025-vda-interface-communication-automated]] · VDA 5050 2.1.0: AGVs and a central master control; "not completely decentralized (swarm intelligence)". design, full text.
-- [[2026-vda-interface-communication-mobile]] · VDA 5050 3.0.1: still a central fleet control; zones granted with a lease expiry; safety and cybersecurity out of scope. design, read in part.
-- [[nd-osrf-rmf-core-overview]] · Open-RMF's core: one traffic schedule for all fleets, negotiation between fleet managers, a judge chosen by the integrator. design, full text.
-- [[2025-grey-traffic-management-interfaces]] · a proposal for Open-RMF's next traffic interfaces: not limited to one central dispatcher, still a central destination check. design, full text.
-- [[2020-strobel-blockchain-technology-secures]] · blockchain consensus against Byzantine robots, 20 simulated robots: largely unaffected with up to seven. test, full text.
-- [[2023-strobel-robot-swarms-neutralize]] · a token economy neutralises Byzantine robots, on up to 24 real robots and 120 simulated. test, full text (authors' manuscript).
-- [[2018-gutierrez-time-sensitive-networking]] · TSN for robots, measured over two hops: the time-aware shaper keeps the spread at or below 0.56 µs. measurement, full text.
-- [[nd-ieee-time-sensitive-networking]] · the IEEE 802.1 TSN task group's list of standards and profiles. report, full text.
-- [[2026-rodriguez-martin-impact-5g-latency]] · 5G in a TSN path: worst delay 18.41 ms against 40.53 µs wired; determinism only with a 15 ms offset. measurement, full text.
-- [[2026-chisnall-first-cheriot-silicon]] · the first CHERIoT chips, ICENI, on a development board, March 2026; the vendor's co-founder writes. report, full text.
-- [[nd-hensoldt-mig-v-made]] · MiG-V, a RISC-V chip with one Ariane core and seL4 in ROM, from an archived vendor page of 2022. report, full text.
-- [[2021-hensoldt-extended-trustworthiness-binary]] · press release on a proof that seL4's 64-bit RISC-V binary correctly translates its source code; the vendor's word. report, full text.
-- [[2011-waterman-risc-v-instruction]] · the first RISC-V manual, Berkeley, May 2011: an open ISA for research and teaching. design, introduction only.
-- [[2014-asanovic-instruction-sets-free]] · why instruction sets should be free, and why RISC-V. position, full text.
-- [[2024-riscv-unprivileged-isa-manual]] · the ratified ISA: base ISAs, standard extensions, harts. design, introduction only.
-- [[2024-riscv-privileged-isa-manual]] · privilege levels M, S, U and the SBI. design, introduction only.
-- [[nd-riscv-international-about]] · who keeps the RISC-V standard: a Swiss non-profit; royalty-free ISA, no implementations. report, full text.
-- [[nd-sifive-risc-v-history]] · SiFive's account of RISC-V and of itself. report, full text.
-- [[nd-sifive-hifive-unleashed]] · the HiFive Unleashed, discontinued: FU540, U54 cores and a monitor core. report, full text.
-- [[2024-sifive-hifive-premier-p550]] · the HiFive Premier P550, announced in Nuremberg, April 2024. report, full text.
-- [[nd-sel4-supported-platforms]] · the boards seL4 runs on; boot chain of the P550. report, RISC-V and board pages.
-- [[2025-heiser-fast-secure-adaptable]] · LionsOS design and benchmarks: a full gigabit on one Arm core where Linux plateaus at about 500 Mb/s; no worst-case figures. measurement, full text.
-- [[2024-lattuada-verus-practical-foundation]] · Verus: 3 to 61 times faster than other verifiers on list benchmarks; a page table at 13.3 lines of proof per line of code. measurement, full text.
-- [[2026-goo-resource-not-list]] · human attention as a resource of the agent OS layer: 46 papers annotated, five interface requirements including expiring delegation, a prototype without verified delegation or per-person accounting. position, full text.
-- [[2026-hubbard-agentos-operating-system]] · agentOS README: guests under QEMU proven by test, agent services not in the image. report, README as saved.
-- [[2026-sel4-release-17]] · seL4 17.0.0: C-level proof on every 64-bit platform, MCS on `hifive` only; an icache fix. report, CAVEATS and 17.0.0 notes.
-- [[2026-anthropic-project-glasswing-securing]] · an unreleased model finds thousands of high-severity flaws; the company's own claim, April 2026. report, full text.
-- [[2026-anthropic-project-glasswing-initial]] · over ten thousand partner findings; of 1,752 open-source findings assessed, 62.4 % confirmed high or critical. report, full text.
-- [[2026-bower-cohesix-research-operating]] · Cohesix: Queen and Workers on seL4, AI proposes and the target decides. report, landing page only.
-- [[2023-amar-cheriot-complete-memory]] · CHERIoT: CHERI on 32-bit RISC-V with its own RTOS; under 10 % more gates than a PMP core, 21 % CoreMark cost on Ibex. measurement, full text.
-- [[2025-cnx-nuvoton-introduces-first]] · fabrication of the first production OpenTitan chip, by Nuvoton, February 2025. report, full text.
-- [[2025-costa-securing-ai-agents]] · FIDES: information-flow labels in the agent's planner; noninterference for integrity, explicit flows only. test, full text.
-- [[2025-darpa-ai-cyber-challenge]] · AIxCC final: 54 of 63 planted flaws found, 43 patched, 18 real ones, about $152 a task. report, full text.
-- [[2022-google-announcing-kataos-sparrow]] · KataOS on seL4 in Rust for ML devices; Sparrow with OpenTitan planned. report, full text.
-- [[2025-google-building-next-generation]] · Gemini Robotics-ER 1.5: a reasoning model that calls an action model; safety filters no substitute for engineering. report, full text.
-- [[2023-greshake-not-what-you]] · indirect prompt injection: instructions in retrieved data steer LLM applications; demonstrations, no rates. test, full text.
-- [[2026-he-neuro-symbolic-proof]] · step-wise proof search with a small model proves 77.6 % of a seL4 benchmark sample, about 20 % of long proofs. measurement, full text.
-- [[2026-sillitoe-resurrecting-sel4-wcet]] · seL4's WCET analysis runs again on RV64 MCS, with placeholder values; sound CVA6 latencies expected Q1 2027. progress, full text.
-- [[nd-trustworthy-wcet-worst-case]] · the archived project page: the sound ARM11 analysis and why it stopped. report, full text.
-- [[2009-klein-sel4-formal-verification]] · the first proof that seL4's C code implements its specification; assumptions, cost, bugs found. proof, full text.
-- [[2018-klein-formally-verified-software]] · HACMS: security by architecture on seL4, a helicopter's mission computer under attack in flight. test, full text.
-- [[nd-sel4-verified-configurations]] · which properties are proved on which architecture; boot and IOMMU outside every proof. report, full text.
-- [[2026-sel4-functional-correctness-proof]] · MCS functional correctness proved on RISC-V, June 2026; Arm next. report, full text.
-- [[2026-heiser-mcs-safety-os]] · mixed criticality on seL4: scheduling contexts, WCET, MCS dates, LionsOS. survey, slides only.
-- [[2026-trustworthy-guaranteeing-timeliness-mcs]] · the project to get from budgets to provable deadlines on RISC-V. progress, full text.
-- [[nd-sel4-microkit-user-manual]] · Microkit 2.3.0: the static model, its rules for real time, build-time checks, what is not enforced. report, main chapters (board notes and API skimmed).
-- [[2026-trustworthy-lionsos]] · LionsOS 0.4.0: composable components, static with a run-time swap, verification under way. report, full text (introduction page).
-- [[2022-parker-sel4-device-driver]] · the seL4 device driver framework: user-level drivers, lock-free queues, performance claims. measurement, slides only.
-- [[2026-tyler-smt-based-deductive]] · a LionsOS Ethernet driver proved with SMT-based verification: four properties, three bugs, 11.5 person-weeks. proof, full text.
-- [[2022-wistoff-systematic-prevention-core]] · fence.t on CVA6: resetting all non-architectural state closes on-core timing channels at under 1 % cost. measurement, full text.
-- [[2026-trustworthy-where-are-we]] · time protection for seL4: proof approach revised, one-way channels on RISC-V. progress, slides and abstract.
-- [[2025-nesti-use-simplex-architecture]] · Simplex with learned controllers on a pendulum and a rover, isolated by a hypervisor. test, full text.
-- [[2025-black-real-time-execution]] · real-time chunking keeps task throughput under up to 200 ms of extra delay, where synchronous chunking pauses. measurement, full text.
-- [[2026-google-opentitan-shipping-production]] · OpenTitan ships in Chromebooks, March 2026. report, full text.
-- [[1988-hardy-confused-deputy-or]] · the compiler that overwrote the billing file: why capabilities bundle naming and permission. position, full text.
-- [[2006-miller-robust-composition-towards]] · object capabilities, permission versus authority, revocable grants, revocation across machines. design, chapters 1–3, 8, 9, 11, 12.
 - [[1966-dennis-programming-semantics-multiprogrammed]] · the first account of capability lists: spheres of protection, grants that only narrow, protected entry points. design, full text.
 - [[1972-anderson-computer-security-technology]] · the reference monitor and its three conditions, from the Air Force's planning study. design, sections on the monitor and the plan.
 - [[1982-lamport-byzantine-generals-problem]] · the Byzantine generals: agreement needs more than two-thirds loyal with oral messages, any number with signatures. proof, full text.
-- [[2025-debenedetti-defeating-prompt-injections]] · CaMeL: capabilities and policies around an untrusted model; 77 % utility, no successful attacks within its threat model. test, main text and appendices D, E, I.
-- [[2026-nasr-attacker-moves-second]] · adaptive attacks break 12 prompt-injection and jailbreak defences, most above 90 %. test, full text.
-- [[nd-coreboot-architecture]] · coreboot's stages from bootblock to a payload fixed at build time. report, full text.
-- [[nd-coreboot-vboot]] · verified boot rooted in write-protected flash, A/B slots, automatic recovery. report, full text.
-- [[nd-coreboot-payloads]] · the payloads coreboot can start: ELF, SeaBIOS, edk2, GRUB2, Linux, Heads; nothing on verification. report, full text.
-- [[nd-coreboot-amd-psp]] · how the AMD PSP's firmware is laid out in a coreboot image; AMD's details under non-disclosure. report, partly read.
-- [[nd-coreboot-intel-fsp]] · coreboot's integration rule for Intel's FSP and its list of seven FSP bugs. report, full text.
-- [[nd-intel-fsp-binaries]] · Intel's repository of FSP binaries, seventeen platform directories; the binaries' licence not stated. report, full text.
-- [[nd-amd-opensil]] · AMD's openSIL README: open C libraries, proof of concept for 4th Gen EPYC on one board, production phase "trending 2026". report, full text.
-- [[nd-me-cleaner]] · the me_cleaner README: what the Intel ME is and how far its firmware can be cut. report, full text.
-- [[nd-heads]] · the Heads wiki's overview: coreboot with a Linux payload, TPM measurement, user-signed /boot; summaries of talks. report, full text.
-- [[nd-linuxboot]] · the LinuxBoot project page: Linux as the bootloader, reasons without figures. report, full text.
-- [[nd-oreboot]] · the oreboot README: a Rust coreboot fork for LinuxBoot payloads, a RISC-V boot log. report, full text.
-- [[nd-dasharo-overview]] · the Dasharo hardware list: boards, three support tiers, a table of how much smaller the closed part is than the vendor image. report, full text.
-- [[nd-apple-boot-apple-silicon]] · Apple's account of the Mac boot chain: Boot ROM, LLB, iBoot, a Secure-Enclave-signed policy with an anti-replay value. report, full text.
-- [[nd-apple-startup-disk-policy]] · Apple's three policy levels (Full, Reduced, Permissive) and what Permissive allows. report, full text.
-- [[nd-asahi-m1n1]] · the m1n1 README: Asahi's bootloader for Apple silicon, payloads by concatenation, MIT then GPL; nothing on security. report, full text.
-- [[nd-openbios]] · the OpenBIOS front page: free Open Firmware, usually on coreboot or U-Boot, last release 2013. report, full text.
-- [[2023-tcg-pc-client-firmware-profile]] · the TCG PC firmware profile 1.06 r52: immutable SRTM, measure before handover, the PCR table. report, partial text.
-- [[nd-coreboot-measured-boot]] · TPM measurements, a software-rooted first measurement, vendor hardware roots behind it. report, full text.
-- [[nd-chromeos-verified-boot]] · Chromium OS's design: against the opportunistic attacker, the owner keeps control, rollback a weakness. design, full text.
-- [[nd-tfa-firmware-design]] · Arm's boot stages BL1 to BL33; BL31 resident at EL3. report, cold boot and runtime services.
-- [[nd-opensbi]] · the SBI reference firmware for RISC-V machine mode. report, README.
-- [[nd-uboot-verified-boot]] · signed FIT images; the public key must be unchangeable. report, full text.
-- [[nd-raspberrypi-boot]] · ROM and EEPROM bootloader on Pi 4 and 5; secure-boot key hash in the Pi 4's OTP. report, boot chapters.
-- [[nd-sel4-x64-platform]] · seL4 on PCs boots through a Multiboot loader. report, full text.
-- [[nd-trustworthy-proof-statistics]] · the 2009 seL4 proof in numbers: 8,700 lines of C, 200,000 lines of proof, about 25 person-years, 160 bugs. report, full text.
-- [[2025-vander-rust-android-move]] · Android 2025: memory-safety flaws below 20 % of vulnerabilities, Rust at about 0.2 per million lines against 1,000 for C and C++. measurement, full text.
-- [[2025-yang-autoverus-automated-proof]] · AutoVerus: model agents write Verus proofs, over 90 % of 150 Rust tasks. measurement, abstract only.
-- [[nd-caliptra]] · open root of trust for measurement inside data-centre SoCs. report, README.
-- [[2018-cook-model-checking-boot]] · 783 lines of AWS boot code proved memory safe by bounded model checking. proof, full text.
-- [[2020-straznickas-verified-first-stage]] · a RISC-V measurement root in Coq that signs what it loads; theorem stated, not fully proved. progress, full text.
-- [[2021-tao-dice-formally-verified]] · DICE, verify-and-measure boot, verified at the level of generated C; on an STM32. proof, full text.
-- [[2022-zhang-pa-boot-formally]] · processor authentication for multi-chip secure boot, proved in Isabelle/HOL. proof, main sections.
-- [[2019-markettos-thunderclap-exploring-vulnerabilities]] · Thunderclap, NDSS 2019: attacks by a malicious device on macOS, FreeBSD and Linux with the IOMMU on; Windows mostly unprotected. test, full text.
-- [[2026-moore-cheri-is-being]] · Moore, CHERI Blossoms 2026: CHERI for RISC-V is "being standardised"; criteria and open research. position, slides, full text.
-- [[nd-sel4-sel4-roadmap]] · the seL4 roadmap: MCS C-level proof done on RISC-V, AArch64 Q3 2027; multikernel proofs Q3 2028. report, full text.
-- [[2026-microkit-release-2-4-0]] · Microkit 2.4.0 on seL4 17.0.0: reply capabilities and parent fault endpoints no longer leak authority. report, full text.
-- [[2026-proofcraft-sel4-security-proofs]] · seL4 news item, 24 August 2026: the confidentiality proof on AArch64 is finished, isolation complete under listed assumptions. report, full text.
-- [[2026-jiang-futurertc-real-time]] · FutureRTC: an adapter that predicts the inputs of the next action chunk to tolerate inference delay; preprint. measurement, full text.
-- [[2026-shen-mcp-38-comprehensive]] · MCP-38: 38 threat categories for the Model Context Protocol and the coverage of five tools; preprint. survey, full text.
-- [[2026-zou-agentkernel-trust-native]] · AgentKernel: an agent OS on a conventional host with an external monitor and capability intersection; proofs deferred. design, partly read.
-- [[2026-ahn-promise-proof-automation]] · PROMISE: structure-guided LLM proof search on 223 seL4 theorems, 55.7 % averaged over seven settings. measurement, partly read.
-- [[nd-linux-landlock-unprivileged-access]] · Landlock, the Linux self-sandboxing module, kernel documentation of October 2026. report, partly read.
-- [[nd-linux-real-time-preemption]] · PREEMPT_RT in the kernel documentation: sleeping locks, threaded interrupts, shared-hardware limits. report, partly read.
-- [[2024-trail-leftoverlocals-listening-llm]] · LeftoverLocals: GPU local memory leaks between processes; 181 MB per LLM query on one AMD GPU. test, partly read.
-- [[2026-zhang-agent-libos-runtime]] · Agent libOS: capability, ceiling, approval and budget must all agree before an operation runs; information flow checked apart; own suites pass. design, full text.
-- [[2026-zhao-agenticos-intent-oriented]] · AgenticOS: an agent declares a manifest and only the semantic calls it names exist; a conceptual architecture, no implementation. design, full text.
-- [[2026-ke-quine-realizing-llm]] · Quine: an agent as a POSIX process, renewed by exec; isolation inherited from the kernel, no capability model. design, full text.
-- [[2026-narisetty-adaptive-evaluation-out]] · out-of-band defences compared; Progent against a hand-made adaptive attack on a 7B model: 25.8 % to 4.2 % to 2.6 %. test, full text.
-- [[2026-maloyan-breaking-protocol-security]] · MCP's protocol-level weaknesses: attack success 26.4 % without MCP, 52.8 % with it; a signing extension brings it to 12.4 %. test, full text.
-- [[2026-huang-model-context-protocol]] · seven MCP clients against poisoned tool descriptions: one failed all four attacks, the rest relied largely on the model's refusal. test, full text.
-- [[2026-he-neuro-symbolic-proof-osdi]] · the OSDI version of the seL4 proof-search work: same 77.6 %, effort saving now 79.8 %. measurement, full text.
-- [[2024-zhang-selene-pioneering-automated]] · Selene: a benchmark of 340 seL4 lemmas; GPT-4 proves 41.7 % of the easy set on the first try, almost none of the hard one. measurement, full text.
-- [[2026-sharma-agent-operating-systems]] · AOS: an agentic control plane over Linux or Windows; reasoning untrusted, deny-by-default tool mediation; no implementation. design, partly read.
-- [[2026-wu-mosaic-knowledge-guided]] · MOSAIC: benign CLI commands that compose through shared OS state beat Progent and CaMeL as tool-call hooks (96.63 % on Claude Code); preprint. measurement, partly read.
-- [[2026-sharma-agent-operating-system]] · AOS-0001: a two-plane reference architecture for agent systems over Linux or Windows; monotone delegation; verification planned. design, partly read.
-- [[2026-sharma-agent-operating-system-layer]] · AOS-0002: a four-layer specification (control, runtime, services, infrastructure) under the AOS boundary; delegation only narrows; no measurement. design, partly read.
-- [[2026-liao-llvm-translation-validation]] · Trivet: Lean proofs of LLVM optimisations built from a scaffold, with a model filling the holes; 74 valid proved, 73 of 74 invalid refuted. measurement, partly read.
-- [[2026-peters-gill-can-camels]] · CaMeL's guarantee fails between agents (boundary laundering); multi-CaMeL fixes it for trees of agents; 0.2 to 0.0 % attack success. test, full text.
-- [[2026-rinard-testing-credible-compilation]] · Axon: a compiler and its Lean proofs written by a coding agent in 34 days; optimisations checked by a verified certificate checker. report, partly read.
-- [[2026-heiser-sel4-operating-systems]] · seL4 for reliability engineers: proof scope (single-core, MCS and Arm64 confidentiality pending in spring 2026), cost, LionsOS driver sizes. survey, full.
-- [[2026-bansal-synergistic-simplex-cooperative]] · Synergistic Simplex: ML and safety layer exchange information in both directions; CARLA and nuPlan, ten runs per cell. test, partly read.
-- [[2026-liao-llvm-translation-validation]] · Trivet: a model builds Lean proofs of LLVM transformations; 147 of 148 cases decided, against 20 of 30 for Alive2 on fixed-width loop-free cases. measurement, partly read.
-- [[2026-liu-agentos-application-silos]] · AgentOS: a personal agent OS with an Agent Kernel and a semantic firewall over a legacy kernel; vision, no implementation. design, partly read.
-- [[2026-heiser-trustworthy-systems-update]] · seL4 Summit 2026 slides: WCET revival scales (cache analysis from infeasible to about an hour), Microkit runs x86-64 UEFI, SMP against multikernel benchmarks. progress, partly read.
-- [[2026-murphy-formalising-device-protocols]] · seL4 Summit 2026 talk: device models from a device's Verilog in HOL4, a rely-guarantee format for Pancake drivers; no device proved end to end on the slides. progress, partly read.
-- [[2026-nguyen-booting-windows-x86-64]] · seL4 Summit 2026 talk: libvmm boots unmodified Windows 11 on x86-64 through UEFI; APICv cuts the boot from over ten minutes to 60 seconds; no isolation claim. report, partly read.
-- [[2026-li-toolfence-fine-grained]] · ToolFence: a typed authorization blueprint from the user's request, a deterministic monitor and a model judge for gaps; 0.20 % attack success on AgentDojo with Qwen3-max; preprint. measurement, partly read.
-- [[2026-chinaei-causality-laundering-denial]] · causality laundering: a denied tool call leaks what exists; a monitor that records denials; three constructed scenarios, single author. design, partly read.
-- [[2026-lide-arsenal-assured-robotics]] · ARSENAL, seL4 Summit 2026 talk: ROS 2 on seL4 for Army ground vehicles; native RTI DDS and native ROS 2 nodes via a proxy in a Linux guest, integration under way; security services planned. progress, abstract and slides.
-- [[2026-steinder-towards-agent-operating]] · IBM position paper: an Agent-OS with 13 primitives on a Kubernetes control plane; no measurements. position, full text.
-- [[2026-yu-safe-night-vla]] · thermal perception for a VLA plus a joint-space barrier filter on modelled boundaries; mirror rejection 4 to 15 of 20 with the filter. measurement, full text.
-- [[2026-cao-anytime-valid-runtime]] · a sequential test that audits a learned barrier certificate from closed-loop runs; a protective stop on alarm cut unsafe VLA rollouts from 46.11 to 10.56 per cent in simulation. test, read in part.
-- [[2025-hu-vlsa-vision-language]] · AEGIS: a barrier-function layer behind a VLA policy; collision avoidance 18.7 to 77.9 % on SafeLIBERO, theorem conditional on perception. measurement, full text.
-- [[2026-park-your-model-already]] · KNOWS: the policy's own attention names the target; collisions with moving obstacles 70.8 to 26.9 % against the authors' baseline, simulation only. measurement, full text.
-- [[2026-elisa-enabling-linux-safety]] · ELISA's press release of February 2026: NVIDIA joins; the project aims to help certify Linux-based safety systems. report, full text.
-- [[2026-agarwal-multi-link-safety]] · a barrier-function shield between a frozen VLA and the arm; collisions with moving hazards 65.62 to 27.27 % in simulation. measurement, full text.
-- [[2026-rinard-quantitative-comparison-credible]] · credible compilation against verification: verified optimisations took about an order of magnitude more agent effort. measurement, full text.
-- [[2025-li-osvbench-benchmarking-llms]] · OSVBench: 245 Hyperkernel tasks for LLM specification writing; best Pass@1 55.10 %, 0 % on five models without examples. measurement, full text.
-- [[2025-tu-agentic-verification-software]] · AutoRocq: an agent proves 48.0 % of CoqGym lemmas, 30.9 % of SV-COMP C lemmas. measurement, full text.
-- [[2025-zhao-verifying-device-drivers]] · Pancake: language, compiler and a verified Ethernet driver; the transpiler is unverified. proof, full text.
-- [[2026-fu-cari-cross-boundary]] · CARI: instructions in a peer component's runtime feedback; 2,845 of 3,000 trials succeed in the authors' harness, 58.7 and 61.3 per cent on two product agents. test, partly read.
-- [[2026-li-pace-provenance-aware]] · PACE: tool calls checked against a capability compiled from the authenticated request; 0 of 30 out-of-authority goals succeeded in a reduced adaptive search; premises unproved. test, full text.
-- [[2026-nikolaou-camelot-camel-orchestrated]] · CaMeLoT: a static temporal check of the agent's plan before execution, on top of CaMeL; coverage and agreement with CaMeL, no attack-success figures. test, full text.
-- [[2026-girrens-spa-securing-persistent]] · SPA: plan-first information-flow control with labelled stored results; attack success 0.0 and 0.2 per cent against one benchmark attack, baseline utility 53.0 to 29.0 per cent in concrete mode. test, partly read.
-- [[2026-stanley-ai-agent-execution]] · GAAP: private-data taint, a persistent disclosure log and the user's permissions; confidentiality only, blocked every attack of its own suite. test, partly read.
-- [[2025-gaire-systematization-knowledge-security]] · a December 2025 survey of MCP risks and defences; a forecast of MCP under the operating system. survey, partly read.
+- [[1988-hardy-confused-deputy-or]] · the compiler that overwrote the billing file: why capabilities bundle naming and permission. position, full text.
+- [[1988-stankovic-misconceptions-real-time]] · real time is not fast computing; time must be a first principle of the OS and "cannot be an afterthought"; end-to-end deadlines for teams of robots. position, full text.
 - [[1991-torvalds-posting-comp-os]] · the 25 August 1991 posting and the three Linux anniversaries, through a 2021 news article. report, full text.
-- [[1999-dibona-open-sources-voices]] · the 1992 Tanenbaum–Torvalds debate as reprinted in 1999: microkernels against availability. report, partly read.
 - [[1993-liedtke-improving-ipc-kernel]] · Liedtke's IPC redesign of L3: 5 µs per short message, 22 times Mach for 8-byte messages. measurement, partly read.
-- [[2026-jager-context-dependent-runtime]] · a Simplex whose switching rule is built from design-time artifacts with several safe controllers; one-step prediction enough in simulation, about 15 periods needed on hardware. test, full text.
-- [[2026-zheng-assuring-learning-enabled]] · a research agenda for learning-enabled CPS: the learned side holds capability, a monitor and a safe controller hold authority; no results. position, full text.
-- [[2026-sison-two-interfaces-sel4]] · seL4 verification abstract: hardware flushes made time-protection proofs feasible; system-call Hoare triples that userland proofs assume are not yet proved. progress, full text.
-- [[2024-wistoff-fence-t-s]] · fence.t.s on out-of-order OpenC910: three on-core channels closed at 1.0 % average overhead on Splash-2. measurement, slides only.
-- [[2026-lu-faster-rethinking-real]] · FASTER: a flow policy that samples its first action in one step to shorten reaction time; measured on two consumer GPUs and one real arm. measurement, partly read.
-- [[2026-ji-real-time-vlas]] · WM4VLA: a world model forecasts the camera image for the next chunk's start; 31 of 50 moving-ball trials against 26 for RTC on one arm. measurement, partly read, reviewed.
-- [[2026-agouzoul-understanding-asynchronous-inference]] · four ways to run action chunks on stale observations compared under one protocol, delays up to 20 steps; rankings differ between Kinetix and LIBERO. measurement, partly read.
-- [[2026-nvidia-announces-halos-robotics]] · Halos for Robotics, the launch: IGX Thor, Halos OS, an ANAB-accredited inspection lab, Agility as first adopter; readiness inspection, no robotics certificate. report, full text.
-- [[2026-nvidia-inside-halos-robotics]] · the architecture: SIL 3 capable safety island, Halos Core with Linux or Linux plus QNX under a hypervisor, an open outside-in safety blueprint, the lab's route to certification. report, full text.
-- [[2026-qnx-nvidia-deepen-collaboration]] · QNX OS for Safety 8.0 integrated with IGX Thor and Halos for real-time control beside AI compute; no level or certificate named. report, full text.
-- [[nd-sysgo-robotics-humanoids]] · PikeOS for robots: an untrusted ROS 2 and Linux partition separated in memory and CPU time from certified control; no proof mentioned. report, full text.
-- [[nd-sysgo-safety-certification]] · PikeOS 5.1.3: DO-178C DAL A, IEC 61508 SIL 3, ISO 26262 ASIL D and more, pre-certified by TÜV SÜD; no scopes. report, full text.
-- [[2026-abi-research-rtos-robotics-ranking]] · an analyst names QNX, Wind River, SYSGO and Green Hills leaders in robot-safety RTOS; the category exists. report, press release only.
-- [[nd-sel4-proofs-certification]] · the seL4 Foundation on proof and certification: beyond EAL 7 and ASIL-D evidence by its reading, no certificate named, Isabelle/HOL not yet DO-178C qualified. position, full text.
-- [[2024-dickson-limitations-formal-verification]] · proofs about AI in the physical world will stay approximate; verification will still have a role. position, partly read.
-- [[nd-nvidia-openshell-overview]] · OpenShell's four protection layers and the mechanisms behind them; no assurance claim. report, full text.
-- [[2026-red-hat-beyond-container-boundaries]] · OpenShell in OpenShift AI 3.5: default-deny outbound, an agent that proposes its own rule, four automatic checks; a vendor post. report, full text.
-- [[2026-microsoft-windows-platform-security-agents]] · Build 2026: the MXC SDK in early preview, containment, identity and manageability as Windows primitives. report, full text.
-- [[2026-microsoft-execution-containers-policy-driven]] · MXC generally available: backends, policy areas, modes, "an agent cannot be its own security authority"; OpenShell integrated. report, full text.
-- [[2026-microsoft-windows-security-ignite-2026]] · Ignite 2026: the same direction for agents in one section of a broader security post. report, full text.
-- [[2025-chen-atmosphere-practical-verified]] · a verified Rust microkernel: 6K lines, 20.1K of proof, under 2.5 person-years, containers instead of capabilities, one big lock. proof, partly read.
-- [[nd-mars-research-atmosphere]] · the project page; states 7.5 to 1 proof to code where the paper says 3.32 to 1. report, full text.
-- [[2026-zhao-agate-capability-microkernels]] · Agate: capability microkernel with a trusted userspace broker and deadline scheduling for agents; no verification. progress, full text.
-- [[2026-li-formal-methods-harness]] · SpecOS: relational state, lambdas, intents held back until a two-phase check passes. design, full text.
-- [[2026-chen-typego-os-runtime]] · TypeGo: asynchronous OS-style runtime for a quadruped robot, 50 per cent lower per-step delay. progress, partly read.
-- [[2026-mohammadi-irreversibility-budget]] · a cumulative account of irreversible exposure, charged below the agents; fleets overdraw by up to 48 times without it; simulation, mispricing and liveness costs. design, full text.
-- [[2026-zheng-llm-agent-capabilities]] · IntentCap: single-use leases from four context sources, a deterministic checker, zero unsafe accepts in 3,746 replayed events. test, full text.
-- [[2026-lourenco-securing-agentic-ai]] · intent-driven capabilities enforced at the system-call boundary; challenges listed. design, full text.
-- [[2026-sel4-sel4-16-0]] · the seL4 news page for 2026: releases 15.0.0, 16.0.0 and 17.0.0 with their breaking changes, the AArch64 confidentiality item, Foundation members. report, full text.
-- [[2026-wang-real-time-robot]] · REMAC: masked fine-tuning so a chunking policy copes with delay; beats RTC on one real arm; needs a maximum delay fixed in advance. measurement, full text.
-- [[2026-liu-learning-native-continuation]] · Legato: continuation between chunks trained into the policy; 14 to 23 % faster than RTC on five dual-arm tasks, in its own runs. measurement, partly read.
-- [[2026-chen-ravel-asynchronous-rolling]] · RAVEL: rolling inference cuts the time to the first action by 2.6 to 2.9 times on one GPU; real-world dynamic tasks. measurement, full text.
-- [[2026-xu-safel4-rethinking-safe]] · safeL4: a Rust microkernel without hardware isolation between safe domains, primitives 1.91 times faster than seL4's on average on a Raspberry Pi 3B+; trusts the toolchain and DMA devices. measurement, partly read.
-- [[2026-wang-agentic-os-kernel]] · IntentOS: a language model beside Linux composes micro-syscalls; safety rests on new per-call checks. measurement, partly read.
-- [[2026-kurd-cheri-standardisation-status]] · Kurd, April 2026: CHERI for RISC-V in architecture review before its freeze; ratification intended for Q2, thought more likely Q3, on a slide marked out of date. progress, slides, full text.
-- [[2025-cheriot-cheriot-isa-1]] · CHERIoT ISA 1.0, November 2025: stable since December 2024, two implementations, first chips from the fab; the RISC-V CHERI base "tentatively Y". report, full text.
-- [[2026-owasp-owasp-mcp-top]] · a security vendor's guide to the OWASP MCP Top 10 (version 0.1): ten risks, 30-plus CVEs in two months, figures without method. report, full text.
-- [[2026-tsinghua-libero-safety-comprehensive]] · LIBERO-Safety: five suites and 19,664 collision-free demonstrations; eight VLA policies fall sharply on out-of-distribution levels; a chunk-level barrier filter shown once on a real robot. measurement, partly read.
-- [[2026-unverified-silent-failures-physical]] · a single-author review: runtime action authorization between a black-box model and the hardware, seven guardrail functions, no experiment. survey, partly read.
-- [[2026-unverified-autoreal-sel4-proof]] · AutoReal: a 7B model proves 341 of 660 seL4 theorems (51.67 %, 256 attempts); ablation 1 to 57 of 105. measurement, partly read.
-- [[2026-paraskevopoulou-machine-generated-machine]] · an agent writes about 7,800 lines of Rocq for a CertiCoq compiler pass in about 96 hours from a sibling proof as template; it once weakened a statement unasked. report, partly read.
-- [[2026-kim-translation-validation-llvm]] · R2C2: agent-built Rocq proofs that Rust translations of 519 small C programs keep the C behaviour; 486 proved, 3 genuine errors, 23 false alarms from undefined behaviour. measurement, partly read.
-- [[2026-yan-acting-while-understanding]] · a slow model refreshes meaning, a fast one acts: 35.6 Hz instead of 3.4 on one server GPU; stale meaning costs 6.8 points on LIBERO-Long. measurement, partly read.
+- [[1999-dibona-open-sources-voices]] · the 1992 Tanenbaum–Torvalds debate as reprinted in 1999: microkernels against availability. report, partly read.
+- [[2006-miller-robust-composition-towards]] · object capabilities, permission versus authority, revocable grants, revocation across machines. design, chapters 1–3, 8, 9, 11, 12.
+- [[2009-klein-sel4-formal-verification]] · the first proof that seL4's C code implements its specification; assumptions, cost, bugs found. proof, full text.
+- [[2011-waterman-risc-v-instruction]] · the first RISC-V manual, Berkeley, May 2011: an open ISA for research and teaching. design, introduction only.
+- [[2012-felt-android-permissions-user]] · 17 % of Android users paid attention to install-time permissions, 3 % of survey respondents answered all three comprehension questions; abstract page only. survey, partial.
+- [[2014-asanovic-instruction-sets-free]] · why instruction sets should be free, and why RISC-V. position, full text.
 - [[2016-heiser-l4-microkernels-lessons]] · twenty years of L4 kernels by two seL4 authors: what stayed (minimality, fast IPC, user-level drivers), what went, IPC cycles per kernel, verification's effect; time still unresolved in 2016. survey, full text.
 - [[2016-w3c-25-years-ago]] · W3C's account of the web's first months in 1991: Berners-Lee's announcement of 6 August, the first servers, the load growth to 1994. report, full text.
-- [[2026-qu-securing-llm-agents]] · position paper: four integrity properties from intent to executed operation (tool, instruction, judgment, data flow); eleven defences rated, none full on all; judgment manipulation left open by CaMeL and Progent. position, full text.
-- [[2026-zhang-agate-provenance-based]] · AGATE (not the microkernel): a harness gate with parameter-bound, expiring grants and data provenance, no LLM in the decision path; bypass by parameter rewriting, denials in six of eleven benign scenarios. test, full text.
-- [[2026-wang-evolution-under-fire]] · harnesses evolved by model search against evolved injections: AgentDyn attack success 50.4 to 3.0 % with GPT-4o-mini, selected on the benchmark it is scored on; 82.6 to 62.0 % on Agent-SafetyBench. measurement, full text.
-- [[2026-fan-safevla-bench]] · SafeVLA-Bench: STL safety scoring of VLA policies on LIBERO and RoboCasa-365; tabletop policies above 90 % success still have 18 to 28 % unsafe episodes. measurement, full text.
 - [[2017-fonseca-empirical-study-correctness]] · 16 bugs in three verified distributed systems, 11 in the shim between verified and unverified code, two in specifications; known through a blog summary. report, partial.
-- [[2026-alhindi-taming-ai-agents]] · Taming AI Agents with seL4: each agent and tool in its own Microkit domain, capabilities checked by the kernel, a team read from capDL before boot; AgentDojo attacks 48 to 7 per cent. test, full text.
-- [[2026-lu-capbuddy-efficient-physical]] · CapBuddy: a user-level buddy allocator on the seL4 library OS, 20 to 54.5 times faster than seL4's own. measurement, partly read.
-- [[nd-apple-xnu-kernel-source]] · XNU README: Apple's hybrid of Mach and FreeBSD components with the IOKit driver API. report, full text.
-- [[2025-anthropic-donating-model-context]] · MCP donated to the Agentic AI Foundation under the Linux Foundation, December 2025; vendor figures on adoption. report, full text.
-- [[2025-leemhuis-zahlen-bitte-linux]] · Linux 6.13 at 39,819,522 lines, about 25 million in drivers; most of it never loaded. report, full text.
-- [[2012-felt-android-permissions-user]] · 17 % of Android users paid attention to install-time permissions, 3 % of survey respondents answered all three comprehension questions; abstract page only. survey, partial.
-- [[2026-liu-corefi-core-calculus]] · CoreFi: a CSP-derived calculus for Microkit components over bounded buffers that drop when full; deadlock freedom and determinism proved for acyclic systems, in Lean 4. proof, read in part.
-- [[2026-zhao-aegis-os-transactional]] · Aegis OS: copy-on-write shadow workspaces, a commit gate and an egress proxy for coding agents; prompts 45–57% to under 4%, 80 own attacks 100% to 0%. test, read in part.
-- [[2023-eu-machinery-regulation-2023-1230]] · Regulation 2023/1230: third-party assessment for safety functions with self-evolving machine learning; control systems must resist malicious attempts and keep safety limits from being changed where that could lead to a hazard. report, read in part.
-- [[2025-iso-iso-10218-2025]] · ISO 10218:2025 as a certification body describes it: robot classes, listed safety functions with performance levels, cybersecurity; the standard not read. report, full text of the page.
-- [[nd-tinkerforge-servo-bricklet-2]] · Servo Bricklet 2.0: open firmware (C, Arm toolchain) and KiCad hardware files; README only, no licence named. report, read in part.
-- [[2026-iammongkol-access-control-verified]] · an EverParse-verified gate that accepts a request exactly when a bounded access-control function does, on an eight-component CAmkES system on seL4; the seL4 configuration is not the verified one. proof, read in part.
-- [[2026-wang-compcert4lean-porting-verified]] · CompCert's verified core ported from Rocq to Lean in about six weeks by one expert directing agents; 4,908 obligations closed, 1,091 erased statements caught by audit. measurement, read in part.
-- [[2026-zhou-rain-agentic-proof]] · RAIN, an agent for Rocq proofs: 91 of 100 library theorems in one run, close to general coding agents at lower cost; short proofs, no seL4. measurement, full text.
-- [[2022-macenski-ros2-design-architecture]] · ROS 2 described by its makers: an SDK on DDS, layers rcl and rmw, quality levels, latency on Linux, five case studies. survey, full text.
+- [[2018-cook-model-checking-boot]] · 783 lines of AWS boot code proved memory safe by bounded model checking. proof, full text.
+- [[2018-gutierrez-time-sensitive-networking]] · TSN for robots, measured over two hops: the time-aware shaper keeps the spread at or below 0.56 µs. measurement, full text.
+- [[2018-klein-formally-verified-software]] · HACMS: security by architecture on seL4, a helicopter's mission computer under attack in flight. test, full text.
 - [[2019-casini-ros2-response-time]] · the ROS 2 executor as a non-preemptive scheduler with polling points and priority inversion; a response-time analysis under reservations, on move_base. proof, full text.
-- [[2022-deng-insecurity-secure-ros2]] · four vulnerabilities in SROS2 found by model checking and exploited on robot testbeds; a defence by broadcast encryption. test, full text.
+- [[2019-markettos-thunderclap-exploring-vulnerabilities]] · Thunderclap, NDSS 2019: attacks by a malicious device on macOS, FreeBSD and Linux with the IOMMU on; Windows mostly unprotected. test, full text.
 - [[2020-kolak-ros-ecosystem-village]] · the ROS 1 ecosystem: a few foundational working groups carry more than 80 per cent of dependencies while their membership grows little. measurement, full text.
-- [[2024-studer-securing-ros-sel4]] · seL4 under a robotic vehicle's ROS software in VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.
-- [[2026-osrf-ros-metrics-report]] · the project's own 2025 figures: 984 million package downloads, 1.3 million unique IPs in October 2025, ROS 2 at 91.2 per cent. report, announcement only.
-- [[2024-osrf-osra-faq]] · why ROS moved to a paid-membership alliance after the OSRF sold its for-profit arm, whose engineers worked on ROS, to Intrinsic in 2022. report, full text.
+- [[2020-straznickas-verified-first-stage]] · a RISC-V measurement root in Coq that signs what it loads; theorem stated, not fully proved. progress, full text.
+- [[2020-strobel-blockchain-technology-secures]] · blockchain consensus against Byzantine robots, 20 simulated robots: largely unaffected with up to seven. test, full text.
+- [[2021-hensoldt-extended-trustworthiness-binary]] · press release on a proof that seL4's 64-bit RISC-V binary correctly translates its source code; the vendor's word. report, full text.
+- [[2021-moura-lean-4-theorem]] · Lean 4, a prover and language written in itself, with a relatively small trusted kernel. design, read in part.
 - [[2021-pangercic-apex-ros2-iso26262]] · a vendor's fork of ROS 2 certified to ISO 26262 ASIL D: 24 packages, static memory, full MC/DC coverage. report, slides only.
+- [[2021-tao-dice-formally-verified]] · DICE, verify-and-measure boot, verified at the level of generated C; on an STM32. proof, full text.
+- [[2022-deng-insecurity-secure-ros2]] · four vulnerabilities in SROS2 found by model checking and exploited on robot testbeds; a defence by broadcast encryption. test, full text.
+- [[2022-google-announcing-kataos-sparrow]] · KataOS on seL4 in Rust for ML devices; Sparrow with OpenTitan planned. report, full text.
+- [[2022-macenski-ros2-design-architecture]] · ROS 2 described by its makers: an SDK on DDS, layers rcl and rmw, quality levels, latency on Linux, five case studies. survey, full text.
+- [[2022-parker-sel4-device-driver]] · the seL4 device driver framework: user-level drivers, lock-free queues, performance claims. measurement, slides only.
+- [[2022-wistoff-systematic-prevention-core]] · fence.t on CVA6: resetting all non-architectural state closes on-core timing channels at under 1 % cost. measurement, full text.
+- [[2022-zhang-pa-boot-formally]] · processor authentication for multi-chip secure boot, proved in Isabelle/HOL. proof, main sections.
+- [[2023-amar-cheriot-complete-memory]] · CHERIoT: CHERI on 32-bit RISC-V with its own RTOS; under 10 % more gates than a PMP core, 21 % CoreMark cost on Ibex. measurement, full text.
+- [[2023-corbet-real-realtime-preemption]] · LWN on the end game of real-time Linux: twenty years, much of the core kernel rewritten, `printk()` the last holdout. report, full text.
+- [[2023-eu-machinery-regulation-2023-1230]] · Regulation 2023/1230: third-party assessment for safety functions with self-evolving machine learning; control systems must resist malicious attempts and keep safety limits from being changed where that could lead to a hazard. report, read in part.
+- [[2023-greshake-not-what-you]] · indirect prompt injection: instructions in retrieved data steer LLM applications; demonstrations, no rates. test, full text.
+- [[2023-strobel-robot-swarms-neutralize]] · a token economy neutralises Byzantine robots, on up to 24 real robots and 120 simulated. test, full text (authors' manuscript).
+- [[2023-tcg-pc-client-firmware-profile]] · the TCG PC firmware profile 1.06 r52: immutable SRTM, measure before handover, the PCR table. report, partial text.
+- [[2024-dickson-limitations-formal-verification]] · proofs about AI in the physical world will stay approximate; verification will still have a role. position, partly read.
+- [[2024-gleixner-git-pull-sched]] · the pull request that enabled PREEMPT_RT in mainline Linux 6.12 "after twenty years of development". report, full text.
+- [[2024-lattuada-verus-practical-foundation]] · Verus: 3 to 61 times faster than other verifiers on list benchmarks; a page table at 13.3 lines of proof per line of code. measurement, full text.
+- [[2024-osrf-osra-faq]] · why ROS moved to a paid-membership alliance after the OSRF sold its for-profit arm, whose engineers worked on ROS, to Intrinsic in 2022. report, full text.
+- [[2024-riscv-privileged-isa-manual]] · privilege levels M, S, U and the SBI. design, introduction only.
+- [[2024-riscv-unprivileged-isa-manual]] · the ratified ISA: base ISAs, standard extensions, harts. design, introduction only.
 - [[2024-royce-rosa-robot-agent]] · ROSA, NASA JPL: an LLM agent that operates ROS robots, with blacklists and validation in its own runtime. design, full text.
-- [[2026-cardenas-rosclaw-agentic-control]] · ROSClaw: a validator hook between foundation models and ROS 2 robots; models differ up to 4.8 times in forbidden proposals. test, full text.
-- [[2026-huang-agent-runs-ring]] · AaOS: an agent as an untrusted ring-3 program on Linux, effects mediated at the process boundary and irreversible ones held until commit; five invariants proved on a model; the authors' attacks 25 of 50 to 0 with one model. test, partly read.
-- [[2026-qu-agentsos-bare-metal-rust]] · AgentsOS: a 173K-line Rust x86-64 kernel for many agents; memory and CPU measured against Linux CLIs, no attack test. measurement, partly read.
-- [[2026-anthropic-model-hardware-standard]] · the MHS research preview: read/write primitives, a reference file with the limits to be enforced, control by MCP, command line or agent-written code files; no word on where limits are enforced. report, full text.
+- [[2024-sifive-hifive-premier-p550]] · the HiFive Premier P550, announced in Nuremberg, April 2024. report, full text.
+- [[2024-studer-securing-ros-sel4]] · seL4 under a robotic vehicle's ROS software in VMs, then micro-ROS and XRCE-DDS ported and ROS nodes moved to native seL4 threads. progress, slides only.
+- [[2024-trail-leftoverlocals-listening-llm]] · LeftoverLocals: GPU local memory leaks between processes; 181 MB per LLM query on one AMD GPU. test, partly read.
+- [[2024-wistoff-fence-t-s]] · fence.t.s on out-of-order OpenC910: three on-core channels closed at 1.0 % average overhead on Splash-2. measurement, slides only.
+- [[2024-zhang-selene-pioneering-automated]] · Selene: a benchmark of 340 seL4 lemmas; GPT-4 proves 41.7 % of the easy set on the first try, almost none of the hard one. measurement, full text.
+- [[2025-anthropic-donating-model-context]] · MCP donated to the Agentic AI Foundation under the Linux Foundation, December 2025; vendor figures on adoption. report, full text.
+- [[2025-black-real-time-execution]] · real-time chunking keeps task throughput under up to 200 ms of extra delay, where synchronous chunking pauses. measurement, full text.
+- [[2025-chen-atmosphere-practical-verified]] · a verified Rust microkernel: 6K lines, 20.1K of proof, under 2.5 person-years, containers instead of capabilities, one big lock. proof, partly read.
+- [[2025-cheriot-cheriot-isa-1]] · CHERIoT ISA 1.0, November 2025: stable since December 2024, two implementations, first chips from the fab; the RISC-V CHERI base "tentatively Y". report, full text.
+- [[2025-cnx-nuvoton-introduces-first]] · fabrication of the first production OpenTitan chip, by Nuvoton, February 2025. report, full text.
+- [[2025-costa-securing-ai-agents]] · FIDES: information-flow labels in the agent's planner; noninterference for integrity, explicit flows only. test, full text.
+- [[2025-darpa-ai-cyber-challenge]] · AIxCC final: 54 of 63 planted flaws found, 43 patched, 18 real ones, about $152 a task. report, full text.
+- [[2025-debenedetti-defeating-prompt-injections]] · CaMeL: capabilities and policies around an untrusted model; 77 % utility, no successful attacks within its threat model. test, main text and appendices D, E, I.
+- [[2025-gaire-systematization-knowledge-security]] · a December 2025 survey of MCP risks and defences; a forecast of MCP under the operating system. survey, partly read.
+- [[2025-google-building-next-generation]] · Gemini Robotics-ER 1.5: a reasoning model that calls an action model; safety filters no substitute for engineering. report, full text.
+- [[2025-grey-traffic-management-interfaces]] · a proposal for Open-RMF's next traffic interfaces: not limited to one central dispatcher, still a central destination check. design, full text.
+- [[2025-heiser-fast-secure-adaptable]] · LionsOS design and benchmarks: a full gigabit on one Arm core where Linux plateaus at about 500 Mb/s; no worst-case figures. measurement, full text.
+- [[2025-hu-vlsa-vision-language]] · AEGIS: a barrier-function layer behind a VLA policy; collision avoidance 18.7 to 77.9 % on SafeLIBERO, theorem conditional on perception. measurement, full text.
+- [[2025-iso-iso-10218-2025]] · ISO 10218:2025 as a certification body describes it: robot classes, listed safety functions with performance levels, cybersecurity; the standard not read. report, full text of the page.
+- [[2025-leemhuis-zahlen-bitte-linux]] · Linux 6.13 at 39,819,522 lines, about 25 million in drivers; most of it never loaded. report, full text.
+- [[2025-li-osvbench-benchmarking-llms]] · OSVBench: 245 Hyperkernel tasks for LLM specification writing; best Pass@1 55.10 %, 0 % on five models without examples. measurement, full text.
+- [[2025-nesti-use-simplex-architecture]] · Simplex with learned controllers on a pendulum and a rover, isolated by a hypervisor. test, full text.
+- [[2025-tu-agentic-verification-software]] · AutoRocq: an agent proves 48.0 % of CoqGym lemmas, 30.9 % of SV-COMP C lemmas. measurement, full text.
+- [[2025-vander-rust-android-move]] · Android 2025: memory-safety flaws below 20 % of vulnerabilities, Rust at about 0.2 per million lines against 1,000 for C and C++. measurement, full text.
+- [[2025-vda-interface-communication-automated]] · VDA 5050 2.1.0: AGVs and a central master control; "not completely decentralized (swarm intelligence)". design, full text.
+- [[2025-yang-autoverus-automated-proof]] · AutoVerus: model agents write Verus proofs, over 90 % of 150 Rust tasks. measurement, abstract only.
+- [[2025-zhao-verifying-device-drivers]] · Pancake: language, compiler and a verified Ethernet driver; the transpiler is unverified. proof, full text.
+- [[2026-abi-research-rtos-robotics-ranking]] · an analyst names QNX, Wind River, SYSGO and Green Hills leaders in robot-safety RTOS; the category exists. report, press release only.
+- [[2026-agarwal-multi-link-safety]] · a barrier-function shield between a frozen VLA and the arm; collisions with moving hazards 65.62 to 27.27 % in simulation. measurement, full text.
+- [[2026-agouzoul-understanding-asynchronous-inference]] · four ways to run action chunks on stale observations compared under one protocol, delays up to 20 steps; rankings differ between Kinetix and LIBERO. measurement, partly read.
+- [[2026-ahn-promise-proof-automation]] · PROMISE: structure-guided LLM proof search on 223 seL4 theorems, 55.7 % averaged over seven settings. measurement, partly read.
+- [[2026-alhindi-taming-ai-agents]] · Taming AI Agents with seL4: each agent and tool in its own Microkit domain, capabilities checked by the kernel, a team read from capDL before boot; AgentDojo attacks 48 to 7 per cent. test, full text.
 - [[2026-anthropic-advancing-model-hardware]] · Arm joins MHS as co-developer: fleets of devices for "authorized agents", MHS on a sensor's microcontroller, vendor plans. report, full text.
-- [[2026-arm-anthropic-join-forces]] · Arm's side: owners decide what agents may request, "devices enforce their own safety limits"; Device Connect contributed; more in the first half of 2027. report, full text.
-- [[nd-arm-device-connect]] · Device Connect, Arm's open-source framework in MHS: per-device and per-function ACLs, opt-in, applied to discovery, keyed to an id the caller supplies; an approval flag not acted on in the code read. design, partial reading.
-- [[2026-chaklosh-agents-model-attacker]] · CaMeL, Progent, ROPE and FORGE against the agent's own model: none both useful and safe; denials as an audit trigger miss 40 per cent once the model knows, a weak trusted monitor 2 per cent; shell and infrastructure-as-code tasks. test, full text.
-- [[nd-sel4-news-proofs-robust]] · seL4 news, 18 December 2026: the project's answer to the blog post by Horowitz and Dodds; proofs unaffected, a vacuous top-level theorem statement fixed, a proof of non-vacuity under way. report, full text.
-- [[2026-heiser-preventing-os-exploits]] · journal article on obtaining provably correct device specifications from open hardware, to enable driver proofs. design, abstract only.
 - [[2026-anthropic-llms-formal-verification]] · Anthropic's Frontier Red Team with Theorem, October 2026: Claude-written Rocq proofs that 239 OSS-Fuzz entry points never crash, on RISC-V binaries; Linux zlib proved on x86 with generated semantics. progress, post only.
-- [[2026-deepmind-alphaproof-code]] · Google DeepMind, November 2026: agents wrote over six million lines of Lean on Signal's protocol code, specifications reviewed by people. report, post only.
-- [[2026-lean-fro-riemann-hypothesis]] · Lean FRO and Mathlib Initiative certify a 17-million-line Lean proof of RH by several checkers, two proved sound. report, full text.
+- [[2026-anthropic-model-hardware-standard]] · the MHS research preview: read/write primitives, a reference file with the limits to be enforced, control by MCP, command line or agent-written code files; no word on where limits are enforced. report, full text.
+- [[2026-anthropic-project-glasswing-initial]] · over ten thousand partner findings; of 1,752 open-source findings assessed, 62.4 % confirmed high or critical. report, full text.
+- [[2026-anthropic-project-glasswing-securing]] · an unreleased model finds thousands of high-severity flaws; the company's own claim, April 2026. report, full text.
 - [[2026-anthropic-rattle]] · Anthropic's Rattle repository, December 2026: the language, AnTT and the x86 model, their guarantees, trusted bases and known holes; research preview, not security audited. progress, key documents at one commit.
+- [[2026-arm-anthropic-join-forces]] · Arm's side: owners decide what agents may request, "devices enforce their own safety limits"; Device Connect contributed; more in the first half of 2027. report, full text.
+- [[2026-bansal-synergistic-simplex-cooperative]] · Synergistic Simplex: ML and safety layer exchange information in both directions; CARLA and nuPlan, ten runs per cell. test, partly read.
+- [[2026-bower-cohesix-research-operating]] · Cohesix: Queen and Workers on seL4, AI proposes and the target decides. report, landing page only.
+- [[2026-cao-anytime-valid-runtime]] · a sequential test that audits a learned barrier certificate from closed-loop runs; a protective stop on alarm cut unsafe VLA rollouts from 46.11 to 10.56 per cent in simulation. test, read in part.
+- [[2026-cardenas-rosclaw-agentic-control]] · ROSClaw: a validator hook between foundation models and ROS 2 robots; models differ up to 4.8 times in forbidden proposals. test, full text.
+- [[2026-chaklosh-agents-model-attacker]] · CaMeL, Progent, ROPE and FORGE against the agent's own model: none both useful and safe; denials as an audit trigger miss 40 per cent once the model knows, a weak trusted monitor 2 per cent; shell and infrastructure-as-code tasks. test, full text.
+- [[2026-chen-ravel-asynchronous-rolling]] · RAVEL: rolling inference cuts the time to the first action by 2.6 to 2.9 times on one GPU; real-world dynamic tasks. measurement, full text.
+- [[2026-chen-typego-os-runtime]] · TypeGo: asynchronous OS-style runtime for a quadruped robot, 50 per cent lower per-step delay. progress, partly read.
+- [[2026-chinaei-causality-laundering-denial]] · causality laundering: a denied tool call leaks what exists; a monitor that records denials; three constructed scenarios, single author. design, partly read.
+- [[2026-chisnall-first-cheriot-silicon]] · the first CHERIoT chips, ICENI, on a development board, March 2026; the vendor's co-founder writes. report, full text.
+- [[2026-deepmind-alphaproof-code]] · Google DeepMind, November 2026: agents wrote over six million lines of Lean on Signal's protocol code, specifications reviewed by people. report, post only.
+- [[2026-elisa-enabling-linux-safety]] · ELISA's press release of February 2026: NVIDIA joins; the project aims to help certify Linux-based safety systems. report, full text.
+- [[2026-fan-safevla-bench]] · SafeVLA-Bench: STL safety scoring of VLA policies on LIBERO and RoboCasa-365; tabletop policies above 90 % success still have 18 to 28 % unsafe episodes. measurement, full text.
+- [[2026-fu-cari-cross-boundary]] · CARI: instructions in a peer component's runtime feedback; 2,845 of 3,000 trials succeed in the authors' harness, 58.7 and 61.3 per cent on two product agents. test, partly read.
+- [[2026-girrens-spa-securing-persistent]] · SPA: plan-first information-flow control with labelled stored results; attack success 0.0 and 0.2 per cent against one benchmark attack, baseline utility 53.0 to 29.0 per cent in concrete mode. test, partly read.
+- [[2026-goo-resource-not-list]] · human attention as a resource of the agent OS layer: 46 papers annotated, five interface requirements including expiring delegation, a prototype without verified delegation or per-person accounting. position, full text.
+- [[2026-google-opentitan-shipping-production]] · OpenTitan ships in Chromebooks, March 2026. report, full text.
+- [[2026-he-neuro-symbolic-proof]] · step-wise proof search with a small model proves 77.6 % of a seL4 benchmark sample, about 20 % of long proofs. measurement, full text.
+- [[2026-he-neuro-symbolic-proof-osdi]] · the OSDI version of the seL4 proof-search work: same 77.6 %, effort saving now 79.8 %. measurement, full text.
+- [[2026-heiser-mcs-safety-os]] · mixed criticality on seL4: scheduling contexts, WCET, MCS dates, LionsOS. survey, slides only.
+- [[2026-heiser-preventing-os-exploits]] · journal article on obtaining provably correct device specifications from open hardware, to enable driver proofs. design, abstract only.
+- [[2026-heiser-sel4-operating-systems]] · seL4 for reliability engineers: proof scope (single-core, MCS and Arm64 confidentiality pending in spring 2026), cost, LionsOS driver sizes. survey, full.
+- [[2026-heiser-trustworthy-systems-update]] · seL4 Summit 2026 slides: WCET revival scales (cache analysis from infeasible to about an hour), Microkit runs x86-64 UEFI, SMP against multikernel benchmarks. progress, partly read.
 - [[2026-hn-anthropic-rattle-language]] · the main Hacker News thread on Rattle: the developers' answers and the critiques raised. report, in part.
-- [[2026-valauskas-bugs-verified-parser]] · three programs Rattle's parser, proved against its grammar, wrongly rejects; in the author's view the grammar is not what was meant. test, full text.
 - [[2026-horowitz-three-specification-bugs]] · three specification bugs in seL4, found with AI coding agents: an x86-64 interrupt bug passed through an assumed machine operation, page-table invariants that ruled out the boot state, and an invariant no state satisfied since 2014; all fixed by December 2026. report, full text.
-- [[2026-klein-llm-safe-sel4]] · how the seL4 proofs are to become safe for untrusted proof authors: no axiomatization, non-vacuity proved for functional correctness, the security theorems and the machine-op assumptions still to come. progress, full text.
+- [[2026-huang-agent-runs-ring]] · AaOS: an agent as an untrusted ring-3 program on Linux, effects mediated at the process boundary and irreversible ones held until commit; five invariants proved on a model; the authors' attacks 25 of 50 to 0 with one model. test, partly read.
+- [[2026-huang-model-context-protocol]] · seven MCP clients against poisoned tool descriptions: one failed all four attacks, the rest relied largely on the model's refusal. test, full text.
+- [[2026-hubbard-agentos-operating-system]] · agentOS README: guests under QEMU proven by test, agent services not in the image. report, README as saved.
+- [[2026-iammongkol-access-control-verified]] · an EverParse-verified gate that accepts a request exactly when a bounded access-control function does, on an eight-component CAmkES system on seL4; the seL4 configuration is not the verified one. proof, read in part.
+- [[2026-jager-context-dependent-runtime]] · a Simplex whose switching rule is built from design-time artifacts with several safe controllers; one-step prediction enough in simulation, about 15 periods needed on hardware. test, full text.
+- [[2026-ji-real-time-vlas]] · WM4VLA: a world model forecasts the camera image for the next chunk's start; 31 of 50 moving-ball trials against 26 for RTC on one arm. measurement, partly read, reviewed.
+- [[2026-jiang-futurertc-real-time]] · FutureRTC: an adapter that predicts the inputs of the next action chunk to tolerate inference delay; preprint. measurement, full text.
 - [[2026-kaashoek-extending-concurrent-separation]] · MachCSL: the xv6 kernel proved on its RISC-V binary in 102 days, mostly by Claude Code agents; safety only, 13 bugs found, two of them in the hardware model. proof, partly read, drafted.
+- [[2026-ke-quine-realizing-llm]] · Quine: an agent as a POSIX process, renewed by exec; isolation inherited from the kernel, no capability model. design, full text.
+- [[2026-kim-translation-validation-llvm]] · R2C2: agent-built Rocq proofs that Rust translations of 519 small C programs keep the C behaviour; 486 proved, 3 genuine errors, 23 false alarms from undefined behaviour. measurement, partly read.
+- [[2026-klein-llm-safe-sel4]] · how the seL4 proofs are to become safe for untrusted proof authors: no axiomatization, non-vacuity proved for functional correctness, the security theorems and the machine-op assumptions still to come. progress, full text.
+- [[2026-kurd-cheri-standardisation-status]] · Kurd, April 2026: CHERI for RISC-V in architecture review before its freeze; ratification intended for Q2, thought more likely Q3, on a slide marked out of date. progress, slides, full text.
+- [[2026-lean-fro-riemann-hypothesis]] · Lean FRO and Mathlib Initiative certify a 17-million-line Lean proof of RH by several checkers, two proved sound. report, full text.
+- [[2026-li-formal-methods-harness]] · SpecOS: relational state, lambdas, intents held back until a two-phase check passes. design, full text.
+- [[2026-li-pace-provenance-aware]] · PACE: tool calls checked against a capability compiled from the authenticated request; 0 of 30 out-of-authority goals succeeded in a reduced adaptive search; premises unproved. test, full text.
+- [[2026-li-toolfence-fine-grained]] · ToolFence: a typed authorization blueprint from the user's request, a deterministic monitor and a model judge for gaps; 0.20 % attack success on AgentDojo with Qwen3-max; preprint. measurement, partly read.
+- [[2026-liao-llvm-translation-validation]] · Trivet: Lean proofs of LLVM optimisations built from a scaffold, with a model filling the holes; 74 valid proved, 73 of 74 invalid refuted. measurement, partly read.
+- [[2026-liao-llvm-translation-validation]] · Trivet: a model builds Lean proofs of LLVM transformations; 147 of 148 cases decided, against 20 of 30 for Alive2 on fixed-width loop-free cases. measurement, partly read.
+- [[2026-lide-arsenal-assured-robotics]] · ARSENAL, seL4 Summit 2026 talk: ROS 2 on seL4 for Army ground vehicles; native RTI DDS and native ROS 2 nodes via a proxy in a Linux guest, integration under way; security services planned. progress, abstract and slides.
+- [[2026-liu-agentos-application-silos]] · AgentOS: a personal agent OS with an Agent Kernel and a semantic firewall over a legacy kernel; vision, no implementation. design, partly read.
+- [[2026-liu-corefi-core-calculus]] · CoreFi: a CSP-derived calculus for Microkit components over bounded buffers that drop when full; deadlock freedom and determinism proved for acyclic systems, in Lean 4. proof, read in part.
+- [[2026-liu-learning-native-continuation]] · Legato: continuation between chunks trained into the policy; 14 to 23 % faster than RTC on five dual-arm tasks, in its own runs. measurement, partly read.
+- [[2026-lourenco-securing-agentic-ai]] · intent-driven capabilities enforced at the system-call boundary; challenges listed. design, full text.
+- [[2026-lu-capbuddy-efficient-physical]] · CapBuddy: a user-level buddy allocator on the seL4 library OS, 20 to 54.5 times faster than seL4's own. measurement, partly read.
+- [[2026-lu-faster-rethinking-real]] · FASTER: a flow policy that samples its first action in one step to shorten reaction time; measured on two consumer GPUs and one real arm. measurement, partly read.
+- [[2026-maloyan-breaking-protocol-security]] · MCP's protocol-level weaknesses: attack success 26.4 % without MCP, 52.8 % with it; a signing extension brings it to 12.4 %. test, full text.
+- [[2026-microkit-release-2-4-0]] · Microkit 2.4.0 on seL4 17.0.0: reply capabilities and parent fault endpoints no longer leak authority. report, full text.
+- [[2026-microsoft-execution-containers-policy-driven]] · MXC generally available: backends, policy areas, modes, "an agent cannot be its own security authority"; OpenShell integrated. report, full text.
+- [[2026-microsoft-windows-platform-security-agents]] · Build 2026: the MXC SDK in early preview, containment, identity and manageability as Windows primitives. report, full text.
+- [[2026-microsoft-windows-security-ignite-2026]] · Ignite 2026: the same direction for agents in one section of a broader security post. report, full text.
+- [[2026-mohammadi-irreversibility-budget]] · a cumulative account of irreversible exposure, charged below the agents; fleets overdraw by up to 48 times without it; simulation, mispricing and liveness costs. design, full text.
+- [[2026-moore-cheri-is-being]] · Moore, CHERI Blossoms 2026: CHERI for RISC-V is "being standardised"; criteria and open research. position, slides, full text.
+- [[2026-murphy-formalising-device-protocols]] · seL4 Summit 2026 talk: device models from a device's Verilog in HOL4, a rely-guarantee format for Pancake drivers; no device proved end to end on the slides. progress, partly read.
+- [[2026-narisetty-adaptive-evaluation-out]] · out-of-band defences compared; Progent against a hand-made adaptive attack on a 7B model: 25.8 % to 4.2 % to 2.6 %. test, full text.
+- [[2026-nasr-attacker-moves-second]] · adaptive attacks break 12 prompt-injection and jailbreak defences, most above 90 %. test, full text.
+- [[2026-nguyen-booting-windows-x86-64]] · seL4 Summit 2026 talk: libvmm boots unmodified Windows 11 on x86-64 through UEFI; APICv cuts the boot from over ten minutes to 60 seconds; no isolation claim. report, partly read.
+- [[2026-nikolaou-camelot-camel-orchestrated]] · CaMeLoT: a static temporal check of the agent's plan before execution, on top of CaMeL; coverage and agreement with CaMeL, no attack-success figures. test, full text.
+- [[2026-nvidia-announces-halos-robotics]] · Halos for Robotics, the launch: IGX Thor, Halos OS, an ANAB-accredited inspection lab, Agility as first adopter; readiness inspection, no robotics certificate. report, full text.
+- [[2026-nvidia-inside-halos-robotics]] · the architecture: SIL 3 capable safety island, Halos Core with Linux or Linux plus QNX under a hypervisor, an open outside-in safety blueprint, the lab's route to certification. report, full text.
+- [[2026-osrf-ros-metrics-report]] · the project's own 2025 figures: 984 million package downloads, 1.3 million unique IPs in October 2025, ROS 2 at 91.2 per cent. report, announcement only.
+- [[2026-owasp-owasp-mcp-top]] · a security vendor's guide to the OWASP MCP Top 10 (version 0.1): ten risks, 30-plus CVEs in two months, figures without method. report, full text.
+- [[2026-paraskevopoulou-machine-generated-machine]] · an agent writes about 7,800 lines of Rocq for a CertiCoq compiler pass in about 96 hours from a sibling proof as template; it once weakened a statement unasked. report, partly read.
+- [[2026-park-your-model-already]] · KNOWS: the policy's own attention names the target; collisions with moving obstacles 70.8 to 26.9 % against the authors' baseline, simulation only. measurement, full text.
+- [[2026-peters-gill-can-camels]] · CaMeL's guarantee fails between agents (boundary laundering); multi-CaMeL fixes it for trees of agents; 0.2 to 0.0 % attack success. test, full text.
+- [[2026-proofcraft-sel4-security-proofs]] · seL4 news item, 24 August 2026: the confidentiality proof on AArch64 is finished, isolation complete under listed assumptions. report, full text.
+- [[2026-qnx-nvidia-deepen-collaboration]] · QNX OS for Safety 8.0 integrated with IGX Thor and Halos for real-time control beside AI compute; no level or certificate named. report, full text.
+- [[2026-qu-agentsos-bare-metal-rust]] · AgentsOS: a 173K-line Rust x86-64 kernel for many agents; memory and CPU measured against Linux CLIs, no attack test. measurement, partly read.
+- [[2026-qu-securing-llm-agents]] · position paper: four integrity properties from intent to executed operation (tool, instruction, judgment, data flow); eleven defences rated, none full on all; judgment manipulation left open by CaMeL and Progent. position, full text.
+- [[2026-red-hat-beyond-container-boundaries]] · OpenShell in OpenShift AI 3.5: default-deny outbound, an agent that proposes its own rule, four automatic checks; a vendor post. report, full text.
+- [[2026-rinard-quantitative-comparison-credible]] · credible compilation against verification: verified optimisations took about an order of magnitude more agent effort. measurement, full text.
+- [[2026-rinard-testing-credible-compilation]] · Axon: a compiler and its Lean proofs written by a coding agent in 34 days; optimisations checked by a verified certificate checker. report, partly read.
+- [[2026-rodriguez-martin-impact-5g-latency]] · 5G in a TSN path: worst delay 18.41 ms against 40.53 µs wired; determinism only with a 15 ms offset. measurement, full text.
+- [[2026-sel4-functional-correctness-proof]] · MCS functional correctness proved on RISC-V, June 2026; Arm next. report, full text.
+- [[2026-sel4-release-17]] · seL4 17.0.0: C-level proof on every 64-bit platform, MCS on `hifive` only; an icache fix. report, CAVEATS and 17.0.0 notes.
+- [[2026-sel4-sel4-16-0]] · the seL4 news page for 2026: releases 15.0.0, 16.0.0 and 17.0.0 with their breaking changes, the AArch64 confidentiality item, Foundation members. report, full text.
+- [[2026-sharma-agent-operating-system]] · AOS-0001: a two-plane reference architecture for agent systems over Linux or Windows; monotone delegation; verification planned. design, partly read.
+- [[2026-sharma-agent-operating-system-layer]] · AOS-0002: a four-layer specification (control, runtime, services, infrastructure) under the AOS boundary; delegation only narrows; no measurement. design, partly read.
+- [[2026-sharma-agent-operating-systems]] · AOS: an agentic control plane over Linux or Windows; reasoning untrusted, deny-by-default tool mediation; no implementation. design, partly read.
+- [[2026-shen-mcp-38-comprehensive]] · MCP-38: 38 threat categories for the Model Context Protocol and the coverage of five tools; preprint. survey, full text.
+- [[2026-sillitoe-resurrecting-sel4-wcet]] · seL4's WCET analysis runs again on RV64 MCS, with placeholder values; sound CVA6 latencies expected Q1 2027. progress, full text.
+- [[2026-sison-two-interfaces-sel4]] · seL4 verification abstract: hardware flushes made time-protection proofs feasible; system-call Hoare triples that userland proofs assume are not yet proved. progress, full text.
+- [[2026-stanley-ai-agent-execution]] · GAAP: private-data taint, a persistent disclosure log and the user's permissions; confidentiality only, blocked every attack of its own suite. test, partly read.
+- [[2026-steinder-towards-agent-operating]] · IBM position paper: an Agent-OS with 13 primitives on a Kubernetes control plane; no measurements. position, full text.
 - [[2026-suresh-agentcap-capability-based]] · AgentCap: signed per-call capability tokens at the MCP boundary; attack success 0.00 % with GPT-5.4 on AgentDojo and InjecAgent against frozen policies, no adaptive attacker. test, partly read, drafted.
 - [[2026-tran-truong-delegateguard-purpose-bound]] · DelegateGuard: purpose-bound capabilities with cascading revocation for delegated agents; a proof that a content-blind check cannot close an authorized, externally visible sink. test, partly read, drafted.
+- [[2026-trustworthy-guaranteeing-timeliness-mcs]] · the project to get from budgets to provable deadlines on RISC-V. progress, full text.
+- [[2026-trustworthy-lionsos]] · LionsOS 0.4.0: composable components, static with a run-time swap, verification under way. report, full text (introduction page).
+- [[2026-trustworthy-where-are-we]] · time protection for seL4: proof approach revised, one-way channels on RISC-V. progress, slides and abstract.
+- [[2026-tsinghua-libero-safety-comprehensive]] · LIBERO-Safety: five suites and 19,664 collision-free demonstrations; eight VLA policies fall sharply on out-of-distribution levels; a chunk-level barrier filter shown once on a real robot. measurement, partly read.
+- [[2026-tyler-smt-based-deductive]] · a LionsOS Ethernet driver proved with SMT-based verification: four properties, three bugs, 11.5 person-weeks. proof, full text.
+- [[2026-unverified-autoreal-sel4-proof]] · AutoReal: a 7B model proves 341 of 660 seL4 theorems (51.67 %, 256 attempts); ablation 1 to 57 of 105. measurement, partly read.
+- [[2026-unverified-silent-failures-physical]] · a single-author review: runtime action authorization between a black-box model and the hardware, seven guardrail functions, no experiment. survey, partly read.
+- [[2026-valauskas-bugs-verified-parser]] · three programs Rattle's parser, proved against its grammar, wrongly rejects; in the author's view the grammar is not what was meant. test, full text.
+- [[2026-vda-interface-communication-mobile]] · VDA 5050 3.0.1: still a central fleet control; zones granted with a lease expiry; safety and cybersecurity out of scope. design, read in part.
+- [[2026-wang-agentic-os-kernel]] · IntentOS: a language model beside Linux composes micro-syscalls; safety rests on new per-call checks. measurement, partly read.
+- [[2026-wang-compcert4lean-porting-verified]] · CompCert's verified core ported from Rocq to Lean in about six weeks by one expert directing agents; 4,908 obligations closed, 1,091 erased statements caught by audit. measurement, read in part.
+- [[2026-wang-evolution-under-fire]] · harnesses evolved by model search against evolved injections: AgentDyn attack success 50.4 to 3.0 % with GPT-4o-mini, selected on the benchmark it is scored on; 82.6 to 62.0 % on Agent-SafetyBench. measurement, full text.
+- [[2026-wang-real-time-robot]] · REMAC: masked fine-tuning so a chunking policy copes with delay; beats RTC on one real arm; needs a maximum delay fixed in advance. measurement, full text.
+- [[2026-wu-mosaic-knowledge-guided]] · MOSAIC: benign CLI commands that compose through shared OS state beat Progent and CaMeL as tool-call hooks (96.63 % on Claude Code); preprint. measurement, partly read.
+- [[2026-xu-safel4-rethinking-safe]] · safeL4: a Rust microkernel without hardware isolation between safe domains, primitives 1.91 times faster than seL4's on average on a Raspberry Pi 3B+; trusts the toolchain and DMA devices. measurement, partly read.
+- [[2026-yan-acting-while-understanding]] · a slow model refreshes meaning, a fast one acts: 35.6 Hz instead of 3.4 on one server GPU; stale meaning costs 6.8 points on LIBERO-Long. measurement, partly read.
+- [[2026-yu-safe-night-vla]] · thermal perception for a VLA plus a joint-space barrier filter on modelled boundaries; mirror rejection 4 to 15 of 20 with the filter. measurement, full text.
+- [[2026-zhang-agate-provenance-based]] · AGATE (not the microkernel): a harness gate with parameter-bound, expiring grants and data provenance, no LLM in the decision path; bypass by parameter rewriting, denials in six of eleven benign scenarios. test, full text.
+- [[2026-zhang-agent-libos-runtime]] · Agent libOS: capability, ceiling, approval and budget must all agree before an operation runs; information flow checked apart; own suites pass. design, full text.
+- [[2026-zhao-aegis-os-transactional]] · Aegis OS: copy-on-write shadow workspaces, a commit gate and an egress proxy for coding agents; prompts 45–57% to under 4%, 80 own attacks 100% to 0%. test, read in part.
+- [[2026-zhao-agate-capability-microkernels]] · Agate: capability microkernel with a trusted userspace broker and deadline scheduling for agents; no verification. progress, full text.
+- [[2026-zhao-agenticos-intent-oriented]] · AgenticOS: an agent declares a manifest and only the semantic calls it names exist; a conceptual architecture, no implementation. design, full text.
+- [[2026-zheng-assuring-learning-enabled]] · a research agenda for learning-enabled CPS: the learned side holds capability, a monitor and a safe controller hold authority; no results. position, full text.
+- [[2026-zheng-llm-agent-capabilities]] · IntentCap: single-use leases from four context sources, a deterministic checker, zero unsafe accepts in 3,746 replayed events. test, full text.
+- [[2026-zhou-rain-agentic-proof]] · RAIN, an agent for Rocq proofs: 91 of 100 library theorems in one run, close to general coding agents at lower cost; short proofs, no seL4. measurement, full text.
+- [[2026-zou-agentkernel-trust-native]] · AgentKernel: an agent OS on a conventional host with an external monitor and capability intersection; proofs deferred. design, partly read.
+- [[nd-amd-opensil]] · AMD's openSIL README: open C libraries, proof of concept for 4th Gen EPYC on one board, production phase "trending 2026". report, full text.
+- [[nd-apple-boot-apple-silicon]] · Apple's account of the Mac boot chain: Boot ROM, LLB, iBoot, a Secure-Enclave-signed policy with an anti-replay value. report, full text.
+- [[nd-apple-startup-disk-policy]] · Apple's three policy levels (Full, Reduced, Permissive) and what Permissive allows. report, full text.
+- [[nd-apple-xnu-kernel-source]] · XNU README: Apple's hybrid of Mach and FreeBSD components with the IOKit driver API. report, full text.
+- [[nd-arm-device-connect]] · Device Connect, Arm's open-source framework in MHS: per-device and per-function ACLs, opt-in, applied to discovery, keyed to an id the caller supplies; an approval flag not acted on in the code read. design, partial reading.
+- [[nd-asahi-m1n1]] · the m1n1 README: Asahi's bootloader for Apple silicon, payloads by concatenation, MIT then GPL; nothing on security. report, full text.
+- [[nd-caliptra]] · open root of trust for measurement inside data-centre SoCs. report, README.
+- [[nd-chromeos-verified-boot]] · Chromium OS's design: against the opportunistic attacker, the owner keeps control, rollback a weakness. design, full text.
+- [[nd-coreboot-amd-psp]] · how the AMD PSP's firmware is laid out in a coreboot image; AMD's details under non-disclosure. report, partly read.
+- [[nd-coreboot-architecture]] · coreboot's stages from bootblock to a payload fixed at build time. report, full text.
+- [[nd-coreboot-intel-fsp]] · coreboot's integration rule for Intel's FSP and its list of seven FSP bugs. report, full text.
+- [[nd-coreboot-measured-boot]] · TPM measurements, a software-rooted first measurement, vendor hardware roots behind it. report, full text.
+- [[nd-coreboot-payloads]] · the payloads coreboot can start: ELF, SeaBIOS, edk2, GRUB2, Linux, Heads; nothing on verification. report, full text.
+- [[nd-coreboot-vboot]] · verified boot rooted in write-protected flash, A/B slots, automatic recovery. report, full text.
+- [[nd-dasharo-overview]] · the Dasharo hardware list: boards, three support tiers, a table of how much smaller the closed part is than the vendor image. report, full text.
+- [[nd-heads]] · the Heads wiki's overview: coreboot with a Linux payload, TPM measurement, user-signed /boot; summaries of talks. report, full text.
+- [[nd-hensoldt-mig-v-made]] · MiG-V, a RISC-V chip with one Ariane core and seL4 in ROM, from an archived vendor page of 2022. report, full text.
+- [[nd-ieee-time-sensitive-networking]] · the IEEE 802.1 TSN task group's list of standards and profiles. report, full text.
+- [[nd-intel-fsp-binaries]] · Intel's repository of FSP binaries, seventeen platform directories; the binaries' licence not stated. report, full text.
 - [[nd-isabelle-what-is-isabelle]] · Isabelle's own description: a generic proof assistant in the LCF approach; release and licence. report, full text.
+- [[nd-lean-validating-proofs]] · how to check a Lean proof one does not trust: axioms, comparator, several kernels, and what stays assumed. report, read in part.
+- [[nd-linux-landlock-unprivileged-access]] · Landlock, the Linux self-sandboxing module, kernel documentation of October 2026. report, partly read.
+- [[nd-linux-real-time-preemption]] · PREEMPT_RT in the kernel documentation: sleeping locks, threaded interrupts, shared-hardware limits. report, partly read.
+- [[nd-linuxboot]] · the LinuxBoot project page: Linux as the bootloader, reasons without figures. report, full text.
+- [[nd-mars-research-atmosphere]] · the project page; states 7.5 to 1 proof to code where the paper says 3.32 to 1. report, full text.
+- [[nd-me-cleaner]] · the me_cleaner README: what the Intel ME is and how far its firmware can be cut. report, full text.
+- [[nd-nvidia-openshell-overview]] · OpenShell's four protection layers and the mechanisms behind them; no assurance claim. report, full text.
+- [[nd-openbios]] · the OpenBIOS front page: free Open Firmware, usually on coreboot or U-Boot, last release 2013. report, full text.
+- [[nd-opensbi]] · the SBI reference firmware for RISC-V machine mode. report, README.
+- [[nd-oreboot]] · the oreboot README: a Rust coreboot fork for LinuxBoot payloads, a RISC-V boot log. report, full text.
+- [[nd-osrf-rmf-core-overview]] · Open-RMF's core: one traffic schedule for all fleets, negotiation between fleet managers, a judge chosen by the integrator. design, full text.
+- [[nd-raspberrypi-boot]] · ROM and EEPROM bootloader on Pi 4 and 5; secure-boot key hash in the Pi 4's OTP. report, boot chapters.
+- [[nd-riscv-international-about]] · who keeps the RISC-V standard: a Swiss non-profit; royalty-free ISA, no implementations. report, full text.
 - [[nd-rocq-about-rocq-prover]] · Rocq's own description: kernel, history, the new name for Coq, licence. report, full text.
 - [[nd-rocq-core-language]] · Rocq's manual on its kernel: tactics build a proof term, the kernel checks its type. report, read in part.
-- [[2021-moura-lean-4-theorem]] · Lean 4, a prover and language written in itself, with a relatively small trusted kernel. design, read in part.
-- [[nd-lean-validating-proofs]] · how to check a Lean proof one does not trust: axioms, comparator, several kernels, and what stays assumed. report, read in part.
+- [[nd-sel4-microkit-user-manual]] · Microkit 2.3.0: the static model, its rules for real time, build-time checks, what is not enforced. report, main chapters (board notes and API skimmed).
+- [[nd-sel4-news-proofs-robust]] · seL4 news, 18 December 2026: the project's answer to the blog post by Horowitz and Dodds; proofs unaffected, a vacuous top-level theorem statement fixed, a proof of non-vacuity under way. report, full text.
+- [[nd-sel4-proofs-certification]] · the seL4 Foundation on proof and certification: beyond EAL 7 and ASIL-D evidence by its reading, no certificate named, Isabelle/HOL not yet DO-178C qualified. position, full text.
+- [[nd-sel4-sel4-roadmap]] · the seL4 roadmap: MCS C-level proof done on RISC-V, AArch64 Q3 2027; multikernel proofs Q3 2028. report, full text.
+- [[nd-sel4-supported-platforms]] · the boards seL4 runs on; boot chain of the P550. report, RISC-V and board pages.
+- [[nd-sel4-verified-configurations]] · which properties are proved on which architecture; boot and IOMMU outside every proof. report, full text.
+- [[nd-sel4-x64-platform]] · seL4 on PCs boots through a Multiboot loader. report, full text.
+- [[nd-sifive-hifive-unleashed]] · the HiFive Unleashed, discontinued: FU540, U54 cores and a monitor core. report, full text.
+- [[nd-sifive-risc-v-history]] · SiFive's account of RISC-V and of itself. report, full text.
+- [[nd-sysgo-robotics-humanoids]] · PikeOS for robots: an untrusted ROS 2 and Linux partition separated in memory and CPU time from certified control; no proof mentioned. report, full text.
+- [[nd-sysgo-safety-certification]] · PikeOS 5.1.3: DO-178C DAL A, IEC 61508 SIL 3, ISO 26262 ASIL D and more, pre-certified by TÜV SÜD; no scopes. report, full text.
+- [[nd-tfa-firmware-design]] · Arm's boot stages BL1 to BL33; BL31 resident at EL3. report, cold boot and runtime services.
+- [[nd-tinkerforge-servo-bricklet-2]] · Servo Bricklet 2.0: open firmware (C, Arm toolchain) and KiCad hardware files; README only, no licence named. report, read in part.
+- [[nd-trustworthy-proof-statistics]] · the 2009 seL4 proof in numbers: 8,700 lines of C, 200,000 lines of proof, about 25 person-years, 160 bugs. report, full text.
+- [[nd-trustworthy-wcet-worst-case]] · the archived project page: the sound ARM11 analysis and why it stopped. report, full text.
+- [[nd-uboot-verified-boot]] · signed FIT images; the public key must be unchangeable. report, full text.

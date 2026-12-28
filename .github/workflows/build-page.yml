@@ -46,12 +46,12 @@ jobs:
           bad=0
           while IFS= read -r f; do
             [ -n "$f" ] || continue
-            if ! printf '%s\n' "$f" | grep -qE '^wiki/((CLAUDE|index|log|rings)\.md|(sources|concepts|systems|design)/[a-z0-9-]+\.md)$'; then
+            if ! printf '%s\n' "$f" | grep -qE '^wiki/((CLAUDE|index|log|rings)\.md|(sources|concepts|systems|design|log)/[a-z0-9-]+\.md)$'; then
               echo "::error file=$f::Not a wiki page. Only pages, the index, the log, the rings and the schema belong in wiki/."; bad=1; continue
             fi
             [ -f "$f" ] || continue   # added by one commit, removed by a later one: the path check above is enough
             case "$f" in wiki/*/*.md)
-              if ! head -n 1 "$f" | grep -qx -- '---' || ! sed -n '2,12p' "$f" | grep -q '^type: '; then
+              if [ "${f#wiki/log/}" = "$f" ] && { ! head -n 1 "$f" | grep -qx -- '---' || ! sed -n '2,12p' "$f" | grep -q '^type: '; }; then
                 echo "::error file=$f::A wiki page starts with its front matter (type, status, sources, updated)."; bad=1
               fi
               if [ "$(wc -c < "$f")" -gt 20000 ]; then
