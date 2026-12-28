@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://silentzero.ooo/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://silentzero.ooo/silent-zero.pdf</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://silentzero.ooo/lexicon/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://silentzero.ooo/lexicon/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://silentzero.ooo/use/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://silentzero.ooo/devel/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/action-chunking.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/agent-operating-systems.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/byzantine-faults.html</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/concepts/confused-deputy.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/concepts/confused-deputy.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/control-barrier-functions.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/functional-correctness.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/information-flow-control.html</loc><lastmod>2026-12-04</lastmod></url>
@@ -20,9 +20,9 @@
   <url><loc>https://silentzero.ooo/wiki/concepts/mixed-criticality.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/model-context-protocol.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/multi-robot-coordination.html</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/concepts/object-capabilities.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/concepts/prompt-injection.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://silentzero.ooo/wiki/concepts/proof-automation.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/concepts/object-capabilities.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/concepts/prompt-injection.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/concepts/proof-automation.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/real-time.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/reference-monitor.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/concepts/risc-v.html</loc><lastmod>2026-11-21</lastmod></url>
@@ -158,6 +158,7 @@
   <url><loc>https://silentzero.ooo/wiki/sources/2026-jager-context-dependent-runtime.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-jiang-futurertc-real-time.html</loc><lastmod>2026-11-05</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html</loc><lastmod>2026-12-20</lastmod></url>
@@ -212,6 +213,8 @@
   <url><loc>https://silentzero.ooo/wiki/sources/2026-sison-two-interfaces-sel4.html</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-trustworthy-guaranteeing-timeliness-mcs.html</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-trustworthy-lionsos.html</loc><lastmod>2026-10-29</lastmod></url>
   <url><loc>https://silentzero.ooo/wiki/sources/2026-trustworthy-where-are-we.html</loc><lastmod>2026-11-21</lastmod></url>
