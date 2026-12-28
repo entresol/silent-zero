@@ -102,6 +102,7 @@ A different kind of guard watches the certificate behind a filter instead of the
 
 - [Many robots](https://silentzero.ooo/wiki/design/many-robots.html.md)
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md)
 - [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md)
 - [Multi-robot coordination](https://silentzero.ooo/wiki/concepts/multi-robot-coordination.html.md)

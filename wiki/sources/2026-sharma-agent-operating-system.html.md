@@ -38,6 +38,7 @@ It bears on the *broker* page as one more design of the authority layer, with a 
 ## Related pages
 
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Agent authority designs](https://silentzero.ooo/wiki/concepts/agent-authority-designs.html.md)
 - [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
 - [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md)
 - [Agent Operating Systems](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-systems.html.md)

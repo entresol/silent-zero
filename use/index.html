@@ -400,6 +400,16 @@ nav.az a { text-decoration: none; color: var(--ink-deep); }
 nav.az a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
 nav.az span { color: var(--muted); opacity: 0.45; }
 article > nav.az { margin-bottom: 1rem; }
+/* what opens the search (paper/search.py); the script shows it, without JavaScript it stays hidden */
+button.sr-open { padding: 0.45rem 0.9rem; border: 1px solid var(--rule); border-radius: 4px; background: none; color: var(--ink-deep); font: 500 0.95rem/1.2 var(--font-text); cursor: pointer; }
+button.sr-open[hidden] { display: none; }
+button.sr-open:hover { border-color: var(--accent); }
+button.sr-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+nav.toc li.toc-search { margin-bottom: 1.2rem; }
+nav.toc li.toc-search:has([hidden]) { display: none; }
+article > button.sr-open, article > .wide > button.sr-open { display: block; width: 100%; max-width: 24rem; margin: 0 0 1.2rem; text-align: left; color: var(--muted); }
+article > button.sr-open[hidden], article > .wide > button.sr-open[hidden] { display: none; }
+@media print { button.sr-open { display: none; } }
 h2.lx-letter { font: 600 0.95rem/1 var(--font-text); color: var(--accent); margin: 1.6rem 0 0.3rem; letter-spacing: 0.04em; }
 h2.lx-letter::before { display: none; }
 dl.lexicon { margin: 0; }
@@ -526,7 +536,7 @@ figure.video .when { color: var(--muted); font-size: 0.85rem; margin-left: 0.4re
 </header>
 <button class="menu" type="button" aria-controls="toc" aria-expanded="false" aria-label="Contents" hidden><span></span></button>
 <div class="layout">
-  <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-back"><a href="/">← The paper</a></li><li><a href="#top">↑ Top</a></li></ol></nav>
+  <nav class="toc" id="toc" aria-label="Contents"><p>Contents</p><ol><li class="toc-search"><button type="button" class="sr-open" hidden>Search</button></li><li class="toc-back"><a href="/">← The paper</a></li><li><a href="#top">↑ Top</a></li></ol></nav>
   <article>
 <ul class="points"><li><span class="st st-now">available now</span><div><strong>What it is for</strong><p>AI agents that deliver work and, increasingly, move arms or wheels. Silent Zero treats every agent as untrusted, whatever model drives it, and keeps the agent's authority and the machine's safety beneath it. <a href="/silent-zero.pdf">The paper</a></p></div></li><li><span class="st st-now">available now</span><div><strong>See it boot</strong><p>A graphical loader checks the seL4 kernel image, shows the result and starts the kernel. 24 seconds of video. <a href="/assets/video/loader-sel4-boot.mp4">Watch</a></p></div></li><li><span class="st st-now">available now</span><div><strong>What verification gives you</strong><p>The proven part of the kernel does what its specification says. Everything else is labelled tested or assumed and never passed off as proven; firmware and graphics hardware stay trusted. <a href="/wiki/design/kernel.html">Which is which</a></p></div></li><li><span class="st st-wip">in progress</span><div><strong>What real-time gives you</strong><p>By design, processor time is held like memory: an agent cannot starve the control loop, and a small deterministic loop has the last word on every motion. Timing bounds for modern processors are not yet proven. <a href="/wiki/design/safety-path.html">The design</a></p></div></li><li><span class="st st-now">available now</span><div><strong>Open and free</strong><p>The code is BSD-2-Clause, the paper and the texts CC BY 4.0. <a href="https://github.com/entresol/silent-zero/blob/main/README.md#licence">Licence</a></p></div></li><li><span class="st st-now">available now</span><div><strong>Ask a question</strong><p>Discussions for questions and ideas, Issues for a flaw or a wrong claim. <a href="https://github.com/entresol/silent-zero/discussions">Discussions</a></p></div></li><li><span class="st st-plan">planned</span><div><strong>Try it</strong><p>A bootable image, first in an emulator.</p></div></li><li><span class="st st-plan">planned</span><div><strong>Check your download</strong><p>Checksums and signatures, and how to verify them before you boot.</p></div></li><li><span class="st st-plan">planned</span><div><strong>Which hardware</strong><p>A first board, then a list of what runs on what.</p></div></li><li><span class="st st-open">open question</span><div><strong>Is it certified?</strong><p>Not yet. Today's commercial robot stacks list certificates (PikeOS) or work towards them (NVIDIA Halos); the seL4 Foundation's own page names none. How a proof becomes evidence for a certification body is open, and we promise no route to a certificate. <a href="/wiki/concepts/safety-certification.html">Safety certification in the wiki</a></p></div></li></ul>
 <p class="other">Looking for the other door? <a href="/devel/">Developers</a></p>
@@ -562,6 +572,19 @@ function mark() {
 }
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
 mark();
+</script>
+<script>
+// the search (paper/search.js) is fetched when it is first opened, never before
+(() => {
+  let ready;
+  function open() {
+    if (typeof setMenu === 'function' && isOpen()) setMenu(false);
+    ready ??= import('/search/search.js').catch(() => { ready = undefined; location.href = '/lexicon/'; });
+    ready.then(m => m?.open());
+  }
+  document.querySelectorAll('button.sr-open').forEach(b => { b.hidden = false; b.addEventListener('click', open); });
+  addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); } });
+})();
 </script>
 </body>
 </html>

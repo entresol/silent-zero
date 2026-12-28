@@ -53,8 +53,8 @@ The layer between the kernel and the components. In Silent Zero one description 
 
 - [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md)
 - [Many robots](https://silentzero.ooo/wiki/design/many-robots.html.md)
-- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Agent authority designs](https://silentzero.ooo/wiki/concepts/agent-authority-designs.html.md)
 - [IOMMU](https://silentzero.ooo/wiki/concepts/iommu.html.md)
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md)
 - [LionsOS](https://silentzero.ooo/wiki/systems/lionsos.html.md)
