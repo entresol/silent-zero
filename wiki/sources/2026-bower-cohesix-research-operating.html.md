@@ -44,5 +44,6 @@ The paper (Section 5, "Nothing to invent at the base") lists Cohesix among agent
 ## Related pages
 
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Agent authority designs](https://silentzero.ooo/wiki/concepts/agent-authority-designs.html.md)
 - [Cohesix](https://silentzero.ooo/wiki/systems/cohesix.html.md)
 - [Raspberry Pi](https://silentzero.ooo/wiki/systems/raspberry-pi.html.md)

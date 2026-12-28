@@ -38,7 +38,7 @@ Section 5 of the paper: "Google's KataOS paired seL4 with Rust for machine-learn
 
 ## Related pages
 
-- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Agent authority designs](https://silentzero.ooo/wiki/concepts/agent-authority-designs.html.md)
 - [KataOS](https://silentzero.ooo/wiki/systems/kataos.html.md)
 - [OpenTitan](https://silentzero.ooo/wiki/systems/opentitan.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)

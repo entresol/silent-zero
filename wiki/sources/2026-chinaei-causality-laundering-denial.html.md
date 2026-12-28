@@ -36,6 +36,7 @@ The author's own list (§7.6, §9.1) is long. The scenarios are hand-built and n
 ## Related pages
 
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Agent authority designs](https://silentzero.ooo/wiki/concepts/agent-authority-designs.html.md)
 - [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)

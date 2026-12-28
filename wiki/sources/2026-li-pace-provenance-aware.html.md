@@ -60,6 +60,7 @@ A careful reader adds the following (inference).
 ## Related pages
 
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Agent authority designs](https://silentzero.ooo/wiki/concepts/agent-authority-designs.html.md)
 - [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md)
 - [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
 - [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
