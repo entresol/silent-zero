@@ -5,7 +5,7 @@ How we work on Silent Zero, for everyone who changes and commits here, people an
 ## What lives where
 
 - `paper/`: the paper's source (`src.md`), its glossary and the build for PDF and page. See [`paper/README.md`](paper/README.md).
-- `CHANGELOG.md`: what changed in substance. The build reads the current paper version from it.
+- `changelog/`: what changed in substance, one file per entry; `CHANGELOG.md` holds the entries up to 28 December 2026. The build reads both and takes the current paper version from them.
 - `loader/`, `splash/`: the first code, a loader and its boot screen, with their own READMEs and tests.
 - `review/`: reviews of earlier drafts.
 - `assets/`: fonts and images for the page.
@@ -17,13 +17,14 @@ How we work on Silent Zero, for everyone who changes and commits here, people an
 1. Branch from an up-to-date `main`, named by area: `paper/…`, `site/…`, `project/…`, `loader/…`.
 2. One topic per pull request. `main` accepts changes only through pull requests, because every merge is published at once; GitHub rejects direct pushes, with the one exception in point 4. The core group, the paper's authors, has write access and merges. Everyone else works from a fork and opens a pull request from there.
 3. A member of the core group may merge their own pull request for typos, wording in the changelog, links and formatting. Claims in the paper, a new version, changes to the build or the design, and anything that touches a source get a second pair of eyes first.
-4. A minifix goes straight to `main`, without a pull request: a typo, a broken link, formatting, an outdated path or name. It changes no claim, no source and no behaviour, and it leaves the files the page is built from alone (`paper/`, `CHANGELOG.md`), because only a pull request is built and checked before it is published. For now only the repository's admins may push directly; GitHub lets them past the rule, and force pushes and deleting `main` stay blocked for everyone. The first line of the commit starts with `Minifix:`, so `git log --grep '^Minifix:'` lists them all. In doubt, it is not a minifix.
+4. A minifix goes straight to `main`, without a pull request: a typo, a broken link, formatting, an outdated path or name. It changes no claim, no source and no behaviour, and it leaves the files the page is built from alone (`paper/`, `changelog/`), because only a pull request is built and checked before it is published. For now only the repository's admins may push directly; GitHub lets them past the rule, and force pushes and deleting `main` stay blocked for everyone. The first line of the commit starts with `Minifix:`, so `git log --grep '^Minifix:'` lists them all. In doubt, it is not a minifix.
 5. The site is built from the sources, and nothing the build generates is committed, so pull requests do not conflict over it. The workflow *Build page* builds every pull request as it would look merged into `main`; wait for its green check before merging. After the merge it builds `main` and publishes the result, which takes a few minutes. If that build fails, the site stays as it was. To see a change yourself, run `paper/build.sh` and serve `_site/`, for example with `python3 -m http.server -d _site`.
 6. Commit messages in English. First line: area and what changed (`Site: contents menu on narrow screens`, `Version 2026-10-23-v0.11: a glossary of 38 terms`). Body: why, and how it was checked.
 
 ## Versions and the changelog
 
-- **A change to the paper's text is a new paper version.** Add an entry `## YYYY-MM-DD-vX.Y · Paper` at the top of `CHANGELOG.md`; the build prints that version on the paper and the page and writes `versions/zos-zero-os-YYYY-MM-DD-vX.Y.pdf`. Commit that PDF with the version; if it is missing, the workflow adds it to the pull request.
+- **One file per entry**, so that two pull requests never write to the same place: `changelog/YYYY-MM-DD-<area>-<topic>.md`, with the entry's heading and one paragraph. Do not add to `CHANGELOG.md`.
+- **A change to the paper's text is a new paper version.** Add an entry `## YYYY-MM-DD-vX.Y · Paper`; the build prints that version on the paper and the page and writes `versions/zos-zero-os-YYYY-MM-DD-vX.Y.pdf`. Commit that PDF with the version; if it is missing, the workflow adds it to the pull request.
 - **A published version never changes.** Once a version's PDF is on `main`, the build leaves it as it is and warns if the paper it just built differs. That warning means: add a new version.
 - **Changes without a new paper version** (the page, the project) get an entry with only their date: `## YYYY-MM-DD · Site` or `· Project`.
 - **What goes in:** what a reader or contributor notices or needs to know. Typos, small layout fixes and build internals stay in the commit history.

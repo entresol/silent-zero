@@ -145,7 +145,7 @@ for ver, scope, text in changes:
     rev_items.append(f'<li><p class="rev-date"><span class="rev-ver">{ver}</span> · {scope}{pdf}</p><p>{text}</p></li>')
 revisions_html = ('<h2 id="changes">Changes</h2>'
                   f'<p>Every change is recorded in the <a href="{REPO}/commits/main">commit history</a>. '
-                  f'This list says what changed in substance: in the paper, on this page and in the project. Its source is <a href="{REPO}/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>'
+                  f'This list says what changed in substance: in the paper, on this page and in the project. Its source is <a href="{REPO}/tree/main/changelog">changelog/</a>, up to 28 December 2026 <a href="{REPO}/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>'
                   f'<ol class="revisions">{"".join(rev_items[:SHOWN])}</ol>'
                   + (f'<details class="revisions-more"><summary>All {len(rev_items) - SHOWN} earlier changes</summary>'
                      f'<ol class="revisions">{"".join(rev_items[SHOWN:])}</ol></details>' if len(rev_items) > SHOWN else ''))
@@ -420,7 +420,7 @@ if published:
         return re.sub(r"-\n", "", raw).split()                # line breaks and hyphenation vary with TeX
     if text(src_dir / "paper.pdf") != text(out / pdf_name):
         print(f"warning: the paper differs from published {CURRENT_VERSION}, which stays as it was; "
-              "add a new paper version to CHANGELOG.md", file=sys.stderr)
+              "add a new paper version in changelog/", file=sys.stderr)
 else:
     shutil.copy(src_dir / "paper.pdf", out / pdf_name)      # this version, named by its version
     shutil.copy(src_dir / "paper.pdf", repo / pdf_name)     # and in the repository, to be committed with the version

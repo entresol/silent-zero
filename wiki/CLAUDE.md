@@ -1,6 +1,6 @@
 # The zOS wiki – the schema
 
-This file tells Claude Code how to build and keep the zOS wiki. Read it before any work in this directory. People read the wiki; Claude writes it and keeps it in order. The pattern follows Karpathy's "LLM Wiki" (gist, 4 April 2026). The sources stay unchanged, the wiki is a set of linked Markdown pages, and this file holds the rules. When a rule turns out wrong, change it here and say why in `log.md`.
+This file tells Claude Code how to build and keep the zOS wiki. Read it before any work in this directory. People read the wiki; Claude writes it and keeps it in order. The pattern follows Karpathy's "LLM Wiki" (gist, 4 April 2026). The sources stay unchanged, the wiki is a set of linked Markdown pages, and this file holds the rules. When a rule turns out wrong, change it here and say why in the log.
 
 ## Where it lives
 
@@ -22,7 +22,7 @@ Write the project's name as `zOS`. It is the team's working name; the build of t
 The sources live in the private research repository, usually cloned next to this one as `../silent-zero-research` (from this directory: `../../silent-zero-research`).
 
 - Its `pool.json` is the list of sources and the source of truth for authors, year, title and link. A wiki source page carries the pool id and nothing contradicts the pool.
-- The texts are its `papers/<id>.pdf` and `sources/web/<id>--<date>.html`. They never change. Extract text with `pdftotext -layout`; the result goes to `/tmp/wiki-text/<id>.txt`, outside both repositories, so that no source text can be committed by mistake. Only the wiki's own pages cross from the private repository to this one: the pages, `index.md`, `log.md`, `rings.md` and this file. Commit them by name, never a whole directory; the workflow *Build page* fails a pull request in which any commit brings anything else into `wiki/`, a page without front matter, or a page over 20 KB. The texts stay in the private repository; the public one holds only what the wiki says about them.
+- The texts are its `papers/<id>.pdf` and `sources/web/<id>--<date>.html`. They never change. Extract text with `pdftotext -layout`; the result goes to `/tmp/wiki-text/<id>.txt`, outside both repositories, so that no source text can be committed by mistake. Only the wiki's own pages cross from the private repository to this one: the pages, `index.md`, the log, `rings.md` and this file. Commit them by name, never a whole directory; the workflow *Build page* fails a pull request in which any commit brings anything else into `wiki/`, a page without front matter, or a page over 20 KB. The texts stay in the private repository; the public one holds only what the wiki says about them.
 - A source we can read only in part (abstract, a talk's slides, a press release) can have a page, and the page says so.
 
 ## Pages
@@ -34,7 +34,7 @@ The sources live in the private research repository, usually cloned next to this
 | `systems/` | piece of existing work | e.g. seL4, LionsOS, Microkit, OpenTitan, CHERI, agentOS |
 | `design/` | part of the zOS design | which sources carry it, and how well |
 
-Plus `index.md` (the catalogue, read first for every question) and `log.md` (what happened, newest last). The build (`paper/build_wiki.py`, run by `paper/build.sh` and by the workflow *Build page*) renders every page as HTML into `_site/`, which is not committed.
+Plus `index.md` (the catalogue, read first for every question) and the log (what happened, one file per entry in `log/`; `log.md` holds the entries up to 28 December 2026). The build (`paper/build_wiki.py`, run by `paper/build.sh` and by the workflow *Build page*) renders every page as HTML into `_site/`, which is not committed.
 
 File names are lower case with hyphens. A source page is named by its pool id. Links between pages are `[[name]]` or `[[name|text]]`, so the wiki works in Obsidian and the build of the page can translate them.
 
@@ -83,10 +83,10 @@ One per part of the design: root of trust, bootloader, kernel, static system, dr
 2. Write the source page.
 3. Compare it with the wiki. This is the point of the exercise. Go through `index.md`, open every page the source touches, and update it: new facts, a newer date, a contradiction stated openly. Do not overwrite an existing claim quietly. If the new source replaces it, say which source is newer and what changed.
 4. Create a concept or system page when the source needs one and it does not exist.
-   A source the text relies on but the pool lacks goes into `log.md` as a candidate for the pool; the page names it and says it is not yet in the pool.
+   A source the text relies on but the pool lacks goes into the log as a candidate for the pool; the page names it and says it is not yet in the pool.
 5. Check facts (below), then style (below).
-6. Update `index.md` and append to `log.md`.
-7. Add an entry `## <date> · Site` at the top of `CHANGELOG.md` in the repository root, one per pull request: the sources worked in, the pages created, the pages changed in substance, and new lexicon terms, in one paragraph. It is the one file outside `wiki/` a wiki pull request touches.
+6. Update `index.md`; a new source goes where its name sorts, not at the end. Write the log entry as a new file ("The log" below).
+7. Write the changelog entry as a new file `changelog/<date>-wiki-<topic>.md` in the repository root, one per pull request, with the heading `## <date> · Site`: the sources worked in, the pages created, the pages changed in substance, and new lexicon terms, in one paragraph. It is the one file outside `wiki/` a wiki pull request touches.
 
 ## Checking facts
 
@@ -118,7 +118,7 @@ A question that outlives its pull request is lost once the pull request is merge
 
 ## The daily run
 
-The routine "Silent Zero research pool – daily" works the wiki in two ways. On Mondays it starts with the lint ("Lint" below). Each source it adds to the pool is worked in on the same day, following "Ingest" above. Then it takes up to three sources from the backlog in `rings.md`, in the order of the rings, top to bottom, and marks them done there. Its wiki changes and their changelog entry come as a pull request to this repository; pool entries and digests go to the private one. Each ingest gets the fact check by a second agent with fresh context. The pull request lists the pages it touched and every open question under **Needs a decision**. Decided on 2026-10-31: the routine merges its own wiki pull request, and so does a session that works through the rings, so its pages go live the same day, when three things hold: every page it created or changed is `reviewed`, no question under **Needs a decision** concerns a wiki page, and the latest run of the workflow *Build page* on the pull request has succeeded, on the pull request's last commit or on the last commit before the ones the workflow pushed itself (it merges main into the branch and commits the rendered HTML, and no check runs on those commits). A question about the paper alone does not hold the merge back, because the wiki does not change the paper. Otherwise the pull request stays open for the team. It merges with squash, so that nothing a branch carried on its way stays in the public history.
+The routine "Silent Zero research pool – daily" works the wiki in two ways. On Mondays it starts with the lint ("Lint" below). Each source it adds to the pool is worked in on the same day, following "Ingest" above. Then it takes up to three sources from the backlog in `rings.md`, in the order of the rings, top to bottom, and marks them done there. Its wiki changes and their changelog entry come as a pull request to this repository; pool entries and digests go to the private one. Each ingest gets the fact check by a second agent with fresh context. The pull request lists the pages it touched and every open question under **Needs a decision**. Decided on 2026-10-31: the routine merges its own wiki pull request, and so does a session that works through the rings, so its pages go live the same day, when three things hold: every page it created or changed is `reviewed`, no question under **Needs a decision** concerns a wiki page, and the latest run of the workflow *Build page* on the pull request has succeeded on the pull request's last commit. A question about the paper alone does not hold the merge back, because the wiki does not change the paper. Otherwise the pull request stays open for the team. It merges with squash, so that nothing a branch carried on its way stays in the public history.
 
 Open decisions limit new work. Before it takes sources from the backlog, the run counts the open issues labelled `needs-decision`. If there are more than five, it works in only the sources it added to the pool that day, takes nothing from `rings.md`, and says so in its pull request. The backlog waits until the team has decided enough to bring the count down to five. The limit is a first try, decided on 2026-11-02; the team may change it.
 
@@ -126,9 +126,9 @@ Open decisions limit new work. Before it takes sources from the backlog, the run
 
 `rings.md` holds the order in which the pool is worked in: from the sources the design rests on outwards, in waves. The rings are a guide to the order, not a gate: when one ring is done, the work continues with the next. The team may reorder them at any time.
 
-## log.md
+## The log
 
-One entry per ingest, rule, query worth keeping or lint pass, with a fixed prefix so it can be searched:
+One entry per ingest, rule, query worth keeping or lint pass, each a new file `log/YYYY-MM-DD-<kind>-<topic>.md`, so that two pull requests never write to the same place. Do not add to `log.md`. The heading has a fixed form so it can be searched:
 
 ```
 ## [YYYY-MM-DD] ingest | <pool id>
@@ -150,4 +150,4 @@ The reading half needs the pages themselves. The daily run does it on Mondays, b
 - places where a page names another page's subject without linking it,
 - `drafted` pages whose reason for being held back no longer holds.
 
-What has a clear answer in the sources it fixes in its wiki pull request: a missing link, a date or figure a newer source has replaced, a page for a concept several pages need, written by "Ingest". A contradiction it cannot settle from the sources, and anything under "When to stop and ask", goes under **Needs a decision** and into an issue. Each lint pass gets one entry in `log.md`, `## [YYYY-MM-DD] lint`, with what it found, what it fixed and what it left open; a pass that finds nothing says so in one line.
+What has a clear answer in the sources it fixes in its wiki pull request: a missing link, a date or figure a newer source has replaced, a page for a concept several pages need, written by "Ingest". A contradiction it cannot settle from the sources, and anything under "When to stop and ask", goes under **Needs a decision** and into an issue. Each lint pass gets one entry in the log, `## [YYYY-MM-DD] lint`, with what it found, what it fixed and what it left open; a pass that finds nothing says so in one line.

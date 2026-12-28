@@ -9,12 +9,12 @@
 - `src.md`: the text, in Markdown. Edit this, nothing generated.
 - `build_paper.py`: Markdown to LaTeX (two-column A4); `build.sh` runs pdfLaTeX twice on the result.
 - `build_site.py`, `site.css`: the landing page. Navigation: on wide screens the contents stay in a sticky column; below 76rem a menu button at the top left opens them as a panel (a few lines of script; without JavaScript the button stays hidden). Both lead with a link back to the top. The list of changes at the end comes from `../CHANGELOG.md`.
-- `changelog.py`: reads `../CHANGELOG.md`; the newest paper version in it is the one printed on the paper and the page, with its date.
+- `changelog.py`: reads `../changelog/` and `../CHANGELOG.md`; the newest paper version in it is the one printed on the paper and the page, with its date.
 - `glossary.md`: the glossary, one entry per term; `glossary.py` turns it into the appendix and the term links on the page.
 - `tools/`: scripts that check a draft: `slop_lint.py` and `vorfeld.py` measure it for machine prose, `glossary_check.py` checks that terms are explained where a reader first meets them. See "Writing the paper" in `../CONTRIBUTING.md`. The build does not use them.
 - `figs.py`: draws Figures 1 and 2 as SVG and HTML; `figshot.py` turns the HTML into the PNGs in `figs/` (needs Playwright). The PNGs are committed, so `build.sh` does not need either.
 
-Every published version is kept as `../versions/zos-zero-os-YYYY-MM-DD-vX.Y.pdf`; on the site, `silent-zero.pdf` is always the newest, and `zos-zero-os.pdf`, the same file under its old name, stays for existing links. Once a version's PDF is on `origin/main`, the build keeps it unchanged and warns if the paper it built differs; a changed paper needs a new version in `../CHANGELOG.md`. The check needs `pdftotext` (Poppler, like `pdfinfo`).
+Every published version is kept as `../versions/zos-zero-os-YYYY-MM-DD-vX.Y.pdf`; on the site, `silent-zero.pdf` is always the newest, and `zos-zero-os.pdf`, the same file under its old name, stays for existing links. Once a version's PDF is on `origin/main`, the build keeps it unchanged and warns if the paper it built differs; a changed paper needs a new version in `../changelog/`. The check needs `pdftotext` (Poppler, like `pdfinfo`).
 
 Licence: the build scripts are BSD-2-Clause. The text and figures: [CC BY 4.0](../LICENSE-CC-BY-4.0.txt).
 
@@ -24,7 +24,7 @@ Licence: the build scripts are BSD-2-Clause. The text and figures: [CC BY 4.0](.
 
 ## The activity band
 
-`pulse.py` writes the band of latest changes under the header and the date in the header's "latest changes" link, from `CHANGELOG.md` and `wiki/log.md`: the date of the newest change, a 28-day strip ending on it, and the newest change of each area (paper, wiki, project). It reads no clock, so the build stays reproducible; do not edit the band by hand.
+`pulse.py` writes the band of latest changes under the header and the date in the header's "latest changes" link, from the changelog and the wiki's log: the date of the newest change, a 28-day strip ending on it, and the newest change of each area (paper, wiki, project). It reads no clock, so the build stays reproducible; do not edit the band by hand.
 
 ## The two doors: Use and Devel
 

@@ -61,6 +61,7 @@ for f in sorted(wiki.rglob("*.md")):
     if m:   # "Klein et al. 2009: seL4, ..." shows the topic first; the authors go to the meta line
         by, t = m.group(1), m.group(2)
     pages[name] = {"file": f, "meta": meta, "body": body, "url": url, "n_sources": len(srcs), "srcs": srcs, "title": t, "by": by}
+pages["index"]["meta"]["updated"] = max(p["meta"].get("updated", "") for p in pages.values())   # the newest page's date
 
 # the catalogue's one-line descriptions double as each page's subtitle
 index_md = pages["index"]["body"]
@@ -325,7 +326,7 @@ intro = (f"This wiki gathers what the sources behind the paper show. It has a pa
          f"the page's claims against the sources. This is the state of most pages.\n"
          f"- **Human curated.** Someone on the team has also compared the page with its sources.\n\n"
          f"A page can still be wrong or misleading in detail. If you find a mistake, please [open an issue]({REPO}/issues). "
-         f"Wiki rules are noted [here]({REPO}/blob/main/wiki/CLAUDE.md), changes are followed [here]({REPO}/blob/main/wiki/log.md).\n\n")
+         f"Wiki rules are noted [here]({REPO}/blob/main/wiki/CLAUDE.md), changes are followed [here]({REPO}/tree/main/wiki/log) and, up to 28 December 2026, [here]({REPO}/blob/main/wiki/log.md).\n\n")
 index_body = ('<p class="az-lead">Looking for a term? The <a href="/lexicon/">lexicon</a> has every concept, system and '
               'part of the design in one line, A to Z, with a link to its page. Below, systems and concepts are listed by name '
               'and sources by year.</p>\n' + search.BUTTON + lexicon.az_bar(lx, "/lexicon/") + "\n" + to_html(intro + wikilinks(cat, "index")))
@@ -386,7 +387,7 @@ def last_commit(*paths):
 # the lexicon is collected from the glossary and the wiki's pages (lexicon.py), each door from sheets.json (sheets.py);
 # the PDF is the newest paper version, so its date is that version's
 urls = [("/", todate), ("/silent-zero.pdf", todate), ("/wiki/", pages["index"]["meta"].get("updated", todate)),
-        ("/lexicon/", last_commit("paper/glossary.md", "paper/lexicon.py", ":(glob)wiki/*/*.md"))]
+        ("/lexicon/", last_commit("paper/glossary.md", "paper/lexicon.py", ":(glob)wiki/*/*.md", ":(exclude,glob)wiki/log/*.md"))]
 urls += [(f"/{sheets.DATA[n]['dir']}/", last_commit("paper/sheets.json", "paper/sheets.py")) for n in sheets.NAMES]
 urls += [(p["url"], p["meta"].get("updated")) for _, p, _ in catalogue]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -418,7 +419,7 @@ for key, title, blurb in GROUPS:
 ll += ["", "## Project", "",
        f"- [Repository]({REPO}): code, paper source, wiki source",
        f"- [CONTRIBUTING.md]({REPO}/blob/main/CONTRIBUTING.md): how the team works and how to take part",
-       f"- [CHANGELOG.md]({REPO}/blob/main/CHANGELOG.md): where things stand, newest first", "",
+       f"- [Changes]({SITE}/#changes): where things stand, newest first", "",
        "## Optional", "",
        f"- [Lexicon]({SITE}/lexicon/): every term of the paper and wiki in one line"]
 ll += [f"- [{public(p['title'])}]({SITE + md_url(p['url'])})" + (f" ({p['by']})" if p["by"] else "")

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: BSD-2-Clause
 """The band of latest changes on the landing page, and the date of the newest change for the header.
 
-Nothing is written for it. Two files in the repository say what changed: CHANGELOG.md (paper, project and page) and
-wiki/log.md (the wiki). A day counts when either has an entry for it. The band lists the newest change of each area:
+Nothing is written for it. Two logs in the repository say what changed: the changelog (paper, project and page; changelog.py) and
+the wiki's log (wiki/log.md and wiki/log/). A day counts when either has an entry for it. The band lists the newest change of each area:
 the paper, the wiki, the project. The window ends on the newest date, not on the day of the build, so the build stays
 reproducible: the same repository gives the same band."""
 import datetime as dt
@@ -40,7 +40,8 @@ def _short(title):
 
 def _log(root):
     """The wiki log's entries as (date, kind, ids), oldest first."""
-    text = (Path(root) / "wiki" / "log.md").read_text(encoding="utf-8")
+    wiki = Path(root) / "wiki"   # log.md up to 28 December 2026, since then one file per entry in log/
+    text = "\n".join(f.read_text(encoding="utf-8") for f in [wiki / "log.md", *sorted((wiki / "log").glob("*.md"))])
     return [(dt.date.fromisoformat(m.group(1)), m.group(2), [x.strip() for x in (m.group(3) or "").split(",") if x.strip()])
             for m in re.finditer(r"^## \[(\d{4}-\d\d-\d\d)\] (\w+)(?: \| (.*))?$", text, re.M)]
 
