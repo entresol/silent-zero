@@ -21,7 +21,9 @@ from pathlib import Path
 import glossary
 
 # The buttons are hidden until this script runs: without JavaScript the lexicon stays the way in.
-BUTTON = '<button type="button" class="sr-open" hidden>Search</button>'
+LENS = ('<svg class="sr-lens" viewBox="0 0 20 20" width="1em" height="1em" fill="none"'
+        ' stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75"/><path d="M12.8 12.8 17.5 17.5"/></svg>')
+BUTTON = f'<button type="button" class="sr-open" hidden>{LENS}<span>Search</span></button>'
 OPENER = """<script>
 // the search (paper/search.js) is fetched when it is first opened, never before
 (() => {
