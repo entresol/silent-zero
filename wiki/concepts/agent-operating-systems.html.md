@@ -49,7 +49,7 @@ Four of the eighteen build on seL4 (the three above and [Taming AI Agents with s
 
 ## Open questions
 
-- Which of them could carry a proof. Those on seL4 have a verified kernel under them in some configurations, and the agent-facing parts are not covered by that proof. See [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md), [The broker](https://silentzero.ooo/wiki/design/broker.html.md).
+- Which of them could carry a proof. Those on seL4 have a verified kernel under them in some configurations, and the agent-facing parts are not covered by that proof. See [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md), [The broker](https://silentzero.ooo/wiki/design/broker.html.md) and, for designs that do the broker's job, [Agent authority designs](https://silentzero.ooo/wiki/concepts/agent-authority-designs.html.md).
 - How any of them treats a deadline. See [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md).
 
 ## Sources
@@ -86,6 +86,7 @@ Four of the eighteen build on seL4 (the three above and [Taming AI Agents with s
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [Agent authority designs](https://silentzero.ooo/wiki/concepts/agent-authority-designs.html.md)
 - [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
 - [Agate](https://silentzero.ooo/wiki/systems/agate.html.md)
 - [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md)

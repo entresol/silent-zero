@@ -56,6 +56,7 @@ A careful reader adds the following (inference).
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
 - [The static system](https://silentzero.ooo/wiki/design/static-system.html.md)
+- [Agent authority designs](https://silentzero.ooo/wiki/concepts/agent-authority-designs.html.md)
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
 - [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md)
 - [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)

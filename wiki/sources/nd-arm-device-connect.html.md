@@ -41,6 +41,7 @@ Our reading: the code shows where industry starts. There are permissions per dev
 ## Related pages
 
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Agent authority designs](https://silentzero.ooo/wiki/concepts/agent-authority-designs.html.md)
 - [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md)
 - [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md)
