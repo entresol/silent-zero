@@ -47,4 +47,5 @@ Our reading: support for the paper's Section 2.3, that proving correctness is ge
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 - [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
 - [Introducing AlphaProof Code](https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html.md)
+- [MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md)
 - [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)

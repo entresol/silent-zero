@@ -229,3 +229,6 @@ Systems and sources the wiki will need that the pool lacks. They go into the poo
 - [x] 2026-wang-agentic-os-kernel
 - [x] 2026-chen-ravel-asynchronous-rolling
 - [x] 2026-ji-real-time-vlas (added to the pool 2026-12-27 and worked in the same day)
+- [x] 2026-kaashoek-extending-concurrent-separation (added to the pool 2026-12-28 and worked in the same day)
+- [x] 2026-suresh-agentcap-capability-based (added to the pool 2026-12-28 and worked in the same day)
+- [x] 2026-tran-truong-delegateguard-purpose-bound (added to the pool 2026-12-28 and worked in the same day)

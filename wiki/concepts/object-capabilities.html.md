@@ -1,8 +1,8 @@
 # Object capabilities
 
-> References that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model.
+> References that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model. 8 sources; AgentCap and DelegateGuard as monitor-held capabilities for agents.
 
-Concept · LLM reviewed · updated 2026-12-01 · 8 sources · https://silentzero.ooo/wiki/concepts/object-capabilities.html
+Concept · LLM reviewed · updated 2026-12-28 · 10 sources · https://silentzero.ooo/wiki/concepts/object-capabilities.html
 
 A capability is a reference that indivisibly combines designating an object, the permission to use it, and the means to use it. In the object-capability model, a program can obtain a reference only by holding it from the start, by creating the object, by being created with it, or by being handed it by someone who holds it: "only connectivity begets connectivity" ([Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md), §9.1, §9.2).
 
@@ -26,6 +26,8 @@ The list-of-capabilities model is described in Dennis and Van Horn's 1966 articl
 - FIDES, like CaMeL, labels data for information flow; the labels convey no authority ([Securing AI agents with information-flow control](https://silentzero.ooo/wiki/sources/2025-costa-securing-ai-agents.html.md); our reading). See [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md).
 - Agent libOS builds typed capabilities in a library: resource, rights, expiry and use counts, with delegation that may narrow a grant but never widen it, and checks at the primitive that touches the resource. Its capabilities live in a Python process on a host and rest on that host ([Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md), §3.1, §9.1).
 
+AgentCap and DelegateGuard, preprints of November and October 2026 (AgentCap revised 3 December), put capability checks outside the model. AgentCap issues signed, short-lived tokens per tool call, bound to action, resource, session and call budget, with delegation chains that may only narrow and revocation by a trust score ([AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md), §3). DelegateGuard grants purpose, labels, operations and sinks, lets a child only narrow them, and revokes a whole subtree at once; its authors prove that such a check, blind to content, cannot stop leakage through a sink that is authorized and externally visible ([DelegateGuard, purpose-bound capabilities for delegated agents](https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html.md), §5.6). Our reading: AgentCap's are signed bearer tokens the agent presents, DelegateGuard's are identifiers in a monitor's table; neither is a reference held in the sense of a kernel capability, and in both the guarantee rests on the software that hosts the check.
+
 PACE's "capabilities" are request-compiled records checked by the host (purpose, resource, arguments, budget, expiry, delegation depth) ([PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md), §4.1). Our reading: not tokens the agent holds, and closer to per-request policy than to object capabilities.
 
 ## Open questions
@@ -35,8 +37,10 @@ PACE's "capabilities" are request-compiled records checked by the host (purpose,
 ## Sources
 
 - [Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md)
+- [AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md)
 - [CHERIoT, complete memory safety for embedded devices](https://silentzero.ooo/wiki/sources/2023-amar-cheriot-complete-memory.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
+- [DelegateGuard, purpose-bound capabilities for delegated agents](https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html.md)
 - [Dennis and Van Horn: Programming Semantics for Multiprogrammed Computations (1966)](https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md)
