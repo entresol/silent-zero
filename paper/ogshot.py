@@ -10,7 +10,7 @@ root = Path(__file__).resolve().parent.parent
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome")
     pg = b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=2, color_scheme="light")
-    pg.goto((root / "index.html").as_uri())
+    pg.goto((root / "_site" / "index.html").as_uri())
     pg.add_style_tag(content="""
       /* the preview shows the core at a glance: the 1991 line, the name with its subline, the three pillars */
       .langs, button.menu, .ver, .actions, .lede, .sh-tab, .signpost, .hero .status > p.turn, .pillars p { display: none !important; }
