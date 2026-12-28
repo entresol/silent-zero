@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Local prototype of the two sheets ("Use it" from the left, "Get involved" from the right) over the entry sheet.
 
-Not part of the site and not wired into paper/build.sh. It takes the built ../index.html (its styles, header, the band of
+Not part of the site and not wired into paper/build.sh. It takes the built ../_site/index.html (its styles, header, the band of
 latest changes and the existing Get involved section), adds two sheets with placeholder content, and writes
 proto-sheets/index.html. Open that file in a browser, or serve the repository root and open /proto-sheets/.
 Run: python3 proto-sheets/build.py"""
@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
-src = (here.parent / "index.html").read_text(encoding="utf-8")
+src = (here.parent / "_site" / "index.html").read_text(encoding="utf-8")
 
 css = re.search(r"<style>(.*?)</style>", src, re.S).group(1)
 css = css.replace("url(assets/", "url(../assets/")   # the prototype lives one folder down

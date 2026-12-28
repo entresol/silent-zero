@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-28 · Project
+
+The built site is no longer kept in the repository. A workflow builds it from the sources after every merge and publishes it; pull requests now hold only what somebody wrote, and no longer conflict over generated files. The addresses on the site stay the same. The PDFs of the published paper versions remain in `versions/`.
+
 ## 2026-12-28 · Site
 
 The wiki has pages for the three proof assistants its sources use most: Isabelle, which checks the seL4 proofs, Rocq, called Coq until 2025, and Lean. Each says what has been proved with it and what a proof in it still leaves to trust. Five sources worked in: the projects' own descriptions of Isabelle and Rocq, Rocq's manual on its kernel, the Lean 4 paper of 2021 and Lean's guide to checking a proof one does not trust. New lexicon terms: Isabelle, Rocq (with Coq pointing to it) and Lean.

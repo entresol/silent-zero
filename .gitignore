@@ -1,3 +1,23 @@
 .DS_Store
 wiki/.cache/
 __pycache__/
+
+# The built site. paper/build.sh writes it to _site/, and the workflow Build page publishes it from there.
+# Nothing it generates is committed, so two pull requests cannot conflict over it. Only a published PDF is
+# kept in Git, in versions/. The build fails if a file listed here is committed.
+/_site/
+/index.html
+/index.html.md
+/404.html
+/llms.txt
+/llms-full.txt
+/sitemap.xml
+/silent-zero.pdf
+/zos-zero-os.pdf
+/assets/fig1.png
+/lexicon/
+/search/
+/use/
+/devel/
+/wiki/**/*.html
+/wiki/**/*.html.md

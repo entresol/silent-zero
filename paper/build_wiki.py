@@ -380,7 +380,7 @@ todate = version[:10]
 def last_commit(*paths):
     """The date of the last commit that touched these sources, as YYYY-MM-DD; None without git history, and the entry then has no lastmod.
     The workflow Build page checks out the full history (fetch-depth: 0), so the date is the same there as in a local clone."""
-    out = subprocess.run(["git", "-C", str(root), "log", "-1", "--format=%cs", "--", *paths], capture_output=True, text=True)
+    out = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent.parent), "log", "-1", "--format=%cs", "--", *paths], capture_output=True, text=True)
     return (out.stdout.strip() or None) if out.returncode == 0 else None
 
 # the lexicon is collected from the glossary and the wiki's pages (lexicon.py), each door from sheets.json (sheets.py);
