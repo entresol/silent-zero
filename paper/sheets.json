@@ -5,12 +5,12 @@
   "dir": "use",
   "title": "Use Silent Zero",
   "description": "What you can look at today and what is still to come, for the people who will run Silent Zero.",
-  "lede": "Silent Zero is a small operating system for machines where AI acts in the physical world. You cannot install it yet. This page says what you can look at today and what is still to come.",
+  "lede": "We are building Silent Zero, an operating system for the AI era: bare minimum, verified, real-time. You cannot install it yet. This page says what you can look at today and what is still to come.",
   "items": [
    [
     "now",
     "What it is for",
-    "AI agents that deliver work and, increasingly, move arms or wheels. Silent Zero treats every agent as untrusted, whatever model drives it, and keeps the agent's authority and the machine's safety beneath it.",
+    "Computers on which AI agents act on their own. Silent Zero treats every agent as untrusted, whatever model drives it. An agent gets only the permissions a person has granted.",
     [
      "The paper",
      "/silent-zero.pdf"
@@ -37,7 +37,7 @@
    [
     "wip",
     "What real-time gives you",
-    "By design, processor time is held like memory: an agent cannot starve the control loop, and a small deterministic loop has the last word on every motion. Timing bounds for modern processors are not yet proven.",
+    "By design, processor time is protected like memory, so an agent cannot take it from a critical task. Where software moves a machine, a small loop has the last word on every motion. Timing bounds for modern processors are not yet proven.",
     [
      "The design",
      "/wiki/design/safety-path.html"
