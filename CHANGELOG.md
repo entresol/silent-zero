@@ -4,6 +4,10 @@ What changed in substance, newest first: in the paper, on its page and in the pr
 
 Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-MM-DD-vX.Y` and has its own PDF in `versions/`; the newest one is the version the build prints on the paper and the page. A change without a new paper version carries only its date (`YYYY-MM-DD`). Scope is `Paper`, `Site` or `Project`. The build turns this file into the list at the end of the page.
 
+## 2026-12-28 · Site
+
+The wiki ran its lint and worked in three sources: the MIT proof of the xv6 kernel on RISC-V with AI agents (MachCSL), AgentCap and DelegateGuard, two capability monitors for LLM agents. Three source pages created; four concept pages changed in substance, proof automation, object capabilities, confused deputy and prompt injection. No new lexicon terms. The lint found nothing mechanical and fixed nothing; it lists CAmkES, Heptane, Progent and AgentDojo as named on many pages without a page of their own.
+
 ## 2026-12-27 · Site
 
 The wiki worked in one source, a December 2026 preprint on real-time VLA execution (WM4VLA), which forecasts the camera image expected when the next action chunk starts: one source page, and two pages changed in substance, the concept page on action chunking and the design page on the real-time loops. No new lexicon terms.

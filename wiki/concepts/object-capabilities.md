@@ -1,9 +1,9 @@
 ---
 type: concept
 status: reviewed
-sources: [1966-dennis-programming-semantics-multiprogrammed, 2006-miller-robust-composition-towards, 2018-klein-formally-verified-software, 2025-debenedetti-defeating-prompt-injections, 2023-amar-cheriot-complete-memory, 2025-costa-securing-ai-agents, 2026-zhang-agent-libos-runtime, 2026-li-pace-provenance-aware]
+sources: [1966-dennis-programming-semantics-multiprogrammed, 2006-miller-robust-composition-towards, 2018-klein-formally-verified-software, 2025-debenedetti-defeating-prompt-injections, 2023-amar-cheriot-complete-memory, 2025-costa-securing-ai-agents, 2026-zhang-agent-libos-runtime, 2026-li-pace-provenance-aware, 2026-suresh-agentcap-capability-based, 2026-tran-truong-delegateguard-purpose-bound]
 glossary: Capability
-updated: 2026-12-01
+updated: 2026-12-28
 ---
 
 # Object capabilities
@@ -29,6 +29,8 @@ The list-of-capabilities model is described in Dennis and Van Horn's 1966 articl
 - In hardware, CHERI makes every pointer a capability with bounds and permissions that the processor checks on each memory access and that cannot be forged or widened. CHERIoT adapts it to 32-bit RISC-V embedded cores and adds revocation of capabilities to freed memory ([[2023-amar-cheriot-complete-memory]], §2.4, §3.3). See [[cheriot]].
 - FIDES, like CaMeL, labels data for information flow; the labels convey no authority ([[2025-costa-securing-ai-agents]]; our reading). See [[information-flow-control]].
 - Agent libOS builds typed capabilities in a library: resource, rights, expiry and use counts, with delegation that may narrow a grant but never widen it, and checks at the primitive that touches the resource. Its capabilities live in a Python process on a host and rest on that host ([[2026-zhang-agent-libos-runtime]], §3.1, §9.1).
+
+AgentCap and DelegateGuard, preprints of November and October 2026 (AgentCap revised 3 December), put capability checks outside the model. AgentCap issues signed, short-lived tokens per tool call, bound to action, resource, session and call budget, with delegation chains that may only narrow and revocation by a trust score ([[2026-suresh-agentcap-capability-based]], §3). DelegateGuard grants purpose, labels, operations and sinks, lets a child only narrow them, and revokes a whole subtree at once; its authors prove that such a check, blind to content, cannot stop leakage through a sink that is authorized and externally visible ([[2026-tran-truong-delegateguard-purpose-bound]], §5.6). Our reading: AgentCap's are signed bearer tokens the agent presents, DelegateGuard's are identifiers in a monitor's table; neither is a reference held in the sense of a kernel capability, and in both the guarantee rests on the software that hosts the check.
 
 PACE's "capabilities" are request-compiled records checked by the host (purpose, resource, arguments, budget, expiry, delegation depth) ([[2026-li-pace-provenance-aware]], §4.1). Our reading: not tokens the agent holds, and closer to per-request policy than to object capabilities.
 
