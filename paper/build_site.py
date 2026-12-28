@@ -163,7 +163,8 @@ toc += '<li><a href="#lexicon">Lexicon A\u2013Z</a></li>'   # the A-Z line above
 
 # A published version never changes. Once its PDF is on origin/main, the build keeps that file,
 # and the page describes the PDF it serves, not the one just built (another TeX gives other pages).
-published = subprocess.run(["git", "-C", str(out), "cat-file", "-e", f"origin/main:{pdf_name}"],
+repo = Path(__file__).resolve().parent.parent
+published = subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"origin/main:{pdf_name}"],
                            capture_output=True).returncode == 0
 served = out / pdf_name if published else src_dir / "paper.pdf"
 pages = subprocess.run(["pdfinfo", str(served)], capture_output=True, text=True).stdout
@@ -422,6 +423,7 @@ if published:
               "add a new paper version to CHANGELOG.md", file=sys.stderr)
 else:
     shutil.copy(src_dir / "paper.pdf", out / pdf_name)      # this version, named by its version
+    shutil.copy(src_dir / "paper.pdf", repo / pdf_name)     # and in the repository, to be committed with the version
 shutil.copy(out / pdf_name, out / "silent-zero.pdf")         # stable name, always the newest version
 shutil.copy(out / pdf_name, out / "zos-zero-os.pdf")         # the same under the old name, for existing links
 (out / ".nojekyll").write_text("")
