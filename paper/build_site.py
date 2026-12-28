@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import changelog
 import glossary
 import lexicon
+import search
 import pulse
 import sheets
 gl_groups = glossary.parse(Path(__file__).resolve().parent / "glossary.md")
@@ -155,7 +156,7 @@ CURRENT_VERSION = changelog.current(changes)
 pdf_name = f"versions/zos-zero-os-{CURRENT_VERSION}.pdf"
 
 # table of contents from h2, led by a link back to the top
-toc = '<li><a href="#top">\u2191 Top</a></li>' + "".join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>'
+toc = f'<li class="toc-search">{search.BUTTON}</li>' + '<li><a href="#top">\u2191 Top</a></li>' + "".join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>'
               for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html_body))
 toc += '<li class="toc-sep"><a href="wiki/">Wiki \u2192</a></li>'   # the paper's sources, page by page
 toc += '<li><a href="#lexicon">Lexicon A\u2013Z</a></li>'   # the A-Z line above the footer
@@ -312,7 +313,7 @@ page = f"""<!doctype html>
 {html_body}
   </article>
 </div>
-<section class="az-band" id="lexicon" aria-label="Lexicon"><div><a class="az-title" href="lexicon/">Lexicon</a>{az}</div></section>
+<section class="az-band" id="lexicon" aria-label="Lexicon"><div><a class="az-title" href="lexicon/">Lexicon</a>{az}{search.BUTTON}</div></section>
 <footer><div><span class="about"><span>Silent Zero OS</span><span class="sep"> · </span><span>Working paper {CURRENT_VERSION}</span><span class="sep"> · </span><span>Text and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></span><span class="links"><a href="silent-zero.pdf" download="silent-zero.pdf">PDF</a> <a href="wiki/">Wiki</a> <a href="https://github.com/entresol/silent-zero">GitHub</a> <a href="https://unwritten.studio/impressum">Imprint</a></span></div></footer>
 <script>
 {sheets_js}
@@ -393,6 +394,7 @@ function mark() {{
 addEventListener('scroll', () => {{ if (!queued) {{ queued = true; requestAnimationFrame(mark); }} }}, {{ passive: true }});
 mark();
 </script>
+{search.OPENER}
 </body>
 </html>
 """

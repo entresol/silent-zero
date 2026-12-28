@@ -6,6 +6,10 @@ Format: `## <version> · <scope>`, then one paragraph. A paper version is `YYYY-
 
 ## 2026-12-28 · Site
 
+The site has a search. It covers the paper, the glossary, the two doors and every wiki page, by title, heading and full text, and opens from the contents, the A to Z line, the wiki's front page and the lexicon, or with Ctrl+K or Cmd+K. It runs in the browser on two index files the build writes, with no server and no outside service, and a page loads nothing for it until it is opened. Exact terms come first, then the design, concept and system pages, and source pages last. Without JavaScript the lexicon stays the way in.
+
+## 2026-12-28 · Site
+
 The wiki ran its lint and worked in three sources: the MIT proof of the xv6 kernel on RISC-V with AI agents (MachCSL), AgentCap and DelegateGuard, two capability monitors for LLM agents. Three source pages created; four concept pages changed in substance, proof automation, object capabilities, confused deputy and prompt injection. No new lexicon terms. The lint found nothing mechanical and fixed nothing; it lists CAmkES, Heptane, Progent and AgentDojo as named on many pages without a page of their own.
 
 ## 2026-12-27 · Site

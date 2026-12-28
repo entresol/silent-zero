@@ -350,16 +350,25 @@ We are looking for people who know firmware, formal verification or robots, and 
 
 - **Architecture on one page** (available now): What the parts are and why nothing at the base is new. [The paper](https://silentzero.ooo/silent-zero.pdf)
 - **What is proven, what is assumed** (available now): The kernel page lists the proof status per configuration: proven, not stated, tested, assumed. [Kernel](https://silentzero.ooo/wiki/design/kernel.html)
-- **Read the code** (available now): The loader (under 8 KB on RISC-V), the splash renderer and the build scripts. [Code](https://github.com/entresol/silent-zero/tree/main/loader)
+- **Read the code** (available now): The loader (under 8 KB on RISC-V), the first slice on seL4 Microkit with its inspector, the boot screen and the build scripts. SIZES.md counts every part in bytes. [Code](https://github.com/entresol/silent-zero)
 - **Run the loader in QEMU** (available now): Needs clang with the RISC-V target, ld.lld and QEMU; `make test` boots a good image and tampered ones. The steps are in the README; not yet checked on a clean machine. [README](https://github.com/entresol/silent-zero/blob/main/loader/README.md)
 - **Where we are unsure and want help** (available now): Every wiki page ends with its open questions; the Issues collect what the team has to decide. [Wiki](https://silentzero.ooo/wiki/)
 - **How AI helps with proofs** (available now): A model proposes, the proof checker judges. The wiki collects what is known. [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html)
 - **Who else is building this** (available now): The wiki sets the agent operating systems and sandboxes that exist today side by side, with what each shows and what it leaves open. The verified research kernels and the certified robot stacks have pages too. [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html)
-- **The broker: how authority is handed out** (in progress): A design, no code yet, nothing proven. [Design](https://silentzero.ooo/wiki/design/broker.html)
+- **The broker: how authority is handed out** (in progress): A first broker runs in the slice: it grants, narrows and revokes leases, and the loop enforces them. Tested in QEMU, nothing proven; the design goes further. [Design](https://silentzero.ooo/wiki/design/broker.html)
 - **Add a component on top of the kernel** (planned): A static system description with protection domains and channels. [Static system](https://silentzero.ooo/wiki/design/static-system.html)
 - **Build the image yourself** (planned): A reproducible build from source.
 - **Contribute** (available now): CONTRIBUTING.md says how we work: branches, pull requests, the changelog. [CONTRIBUTING.md](https://github.com/entresol/silent-zero/blob/main/CONTRIBUTING.md)
 - **Follow along** (available now): The changelog says what changed in substance, the wiki log what was worked in each day. [Changelog](https://github.com/entresol/silent-zero/blob/main/CHANGELOG.md)
+
+## See it run
+
+Recordings made from this repository, in QEMU and not edited: the serial console, and beside it the screen where there is one. Each says on which machine it runs. Newest first.
+
+- [A window onto the running system](https://silentzero.ooo/assets/video/slice-inspector.mp4) (2026-12-25, 43 s): The zOS loader checks the image and starts the slice; the inspector, a protection domain that only reads, takes over the display and shows what the system description declares and what the loop does. Then it writes where it may only read: the kernel stops it, and the loop never notices. The video ends on the stopped window beside the tests' result for that case. QEMU virt, seL4 Microkit 2.4.0 with MCS; not seL4's verified configuration.
+- [The loader starts the first slice](https://silentzero.ooo/assets/video/loader-slice-boot.mp4) (2026-12-25, 21 s): OpenSBI, the zOS loader with its hash check, Microkit's loader, seL4 with MCS and the slice's protection domains, until the control loop runs; then the same image with one bit flipped, stopped by the loader. QEMU virt; not seL4's verified configuration.
+- [The loader starts the official seL4 kernel](https://silentzero.ooo/assets/video/loader-sel4-boot.mp4) (2026-10-31, 24 s): On QEMU's model of the HiFive Unleashed, the board seL4's MCS proof is for: the image checks out and seL4 runs to user space; then the same image tampered with, stopped before the kernel starts.
+- [seL4 boots on RISC-V](https://silentzero.ooo/assets/video/sel4-riscv-boot.mp4) (2026-10-30, 41 s): Where it started: an unmodified seL4 release kernel boots to user space in QEMU, seen on its serial console.
 
 Looking for the other door? [Users](https://silentzero.ooo/use/index.html.md)
 
@@ -371,7 +380,7 @@ Source: https://silentzero.ooo/wiki/
 
 > What the sources behind the Silent Zero paper show, page by page: designs, concepts, systems and sources, each with what is proven, tested or assumed.
 
-This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 242 sources, 27 concepts, 43 systems and 9 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
+This wiki gathers what the sources behind the paper show. It has a page for each source, each concept, each system the paper builds on and each part of the design: 246 sources, 27 concepts, 43 systems and 9 parts of the design so far. Every page says what is proven, tested or assumed, and on which source that rests.
 
 ## How this wiki is made
 
@@ -389,7 +398,7 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md) · seL4 with MCS as the Silent Zero kernel: proven (C-level correctness; MCS functional correctness on RISC-V), not stated for MCS (integrity, confidentiality), tested (HACMS), assumed (boot, IOMMU); no WCET bound on any 64-bit core yet; the roadmap dates MCS on AArch64 to Q3 2027; which theorems have a non-vacuity proof; Rattle, a language proving to the binary, no rival yet. 29 sources.
 - [The static system](https://silentzero.ooo/wiki/design/static-system.html.md) · one description, one image: what Microkit checks, what is not proved, and the run-time swap in LionsOS, the kernel underneath. 7 sources.
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md) · the only component that hands out authority: capability patterns, CaMeL and FIDES, why model-based defences fail, three agent-OS designs for the same job, CaMeL between agents; nothing proven yet; the industry's agent sandboxes grant by resource; IntentCap and Agate are the nearest published neighbours; a budget for cumulative irreversible exposure. 35 sources.
-- [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md) · the loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, no proven bound yet. 21 sources.
+- [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md) · the loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, a forecast of the future image, no proven bound yet. 22 sources.
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md) · Simplex in Silent Zero: the agent proposes, the loop disposes; tested, not proven; the paper's 2001 date disputed by a 1994 origin; certified real-time kernels sell the same split as products; three more barrier filters, guarantees conditional on perception or on modelled geometry; an interface standard states the same split. 30 sources.
 - [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md) · the firmware below the kernel on Arm, RISC-V, PC and Raspberry Pi; OpenTitan, Caliptra, DICE; all *assumed* in the paper's terms; AMD PSP through coreboot's documentation, Intel FSP binaries and ME, AMD's open library; the TCG's PC profile. 21 sources.
 - [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md) · where the Silent Zero loader sits on each platform, signed and measured boot, proofs about boot code so far; the loader itself unproven; coreboot's payloads, Heads and LinuxBoot; Asahi's loader, the TCG's PC profile. 25 sources.
@@ -444,11 +453,11 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 
 ## Concepts
 
-- [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md) · slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison, a split of slow meaning from fast actions; no bound on delay. 9 sources.
+- [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md) · slow robot models emitting action sequences for a fast loop; RTC, three 2026 policy-side answers and a four-way comparison, a split of slow meaning from fast actions; no bound on delay. 10 sources.
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md) · designs that put the limit on an agent in the OS layer: agentOS, Cohesix, KataOS, AgentKernel, AgenticOS, Agent libOS, Quine, OpenShell and MXC as shipped products; IBM's Agent-OS position paper; IntentOS, a language-model planner beside the Linux kernel; a seL4 agent-team prototype with a kernel-checked wiring; Aegis OS, a transactional sandbox runtime on a conventional host; AaOS, an untrusted agent in ring 3 beneath a monitor on Linux; AgentsOS, an agent-centred Rust kernel built for speed. 26 sources.
 - [AI vulnerability discovery](https://silentzero.ooo/wiki/concepts/ai-vulnerability-discovery.html.md) · AI models finding software flaws at scale: DARPA's challenge and Anthropic's figures, the bottleneck moving to patching; bugs found by proof attempts. 4 sources.
 - [Byzantine faults](https://silentzero.ooo/wiki/concepts/byzantine-faults.html.md) · a part that may fail in any way, lying included: what Lamport's article proves and why Silent Zero does not answer with votes; Byzantine robots in swarms, outvoted through a blockchain in simulation and on 24 real robots. 3 sources.
-- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md) · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources.
+- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md) · a program misusing one party's authority for another's request; capabilities as the remedy. 4 sources; the delegated agent as deputy.
 - [Control barrier functions](https://silentzero.ooo/wiki/concepts/control-barrier-functions.html.md) · a filter that keeps a robot's commanded motion inside a safe set; five VLA filters and a monitor of the certificate, guarantees conditional on perception or on modelled geometry. 7 sources.
 - [Functional correctness](https://silentzero.ooo/wiki/concepts/functional-correctness.html.md) · what seL4's refinement proof gives, what it assumes, where it holds; proofs to the binary on a tested machine model; a proved parser whose grammar says other than meant; why a theorem needs a witness. 11 sources.
 - [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md) · labels for where data came from and who may see it; FIDES and CaMeL for agents; explicit flows only; refusals as a channel; Agent libOS; SPA and GAAP across tasks. 12 sources.
@@ -458,9 +467,9 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [Mixed criticality](https://silentzero.ooo/wiki/concepts/mixed-criticality.html.md) · software of different criticality on one platform; processor time as a capability in seL4 MCS; partitions under a hypervisor in commercial robot stacks. 7 sources.
 - [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md) · the open protocol that connects agents to tools; three preprints measure its security, one runtime treats it as a client only; a vendor's guide to OWASP's MCP list; a late-2025 survey; GAAP builds on its structure; donated to the Agentic AI Foundation in December 2025; one of three paths into the Model Hardware Standard. 10 sources.
 - [Multi-robot coordination](https://silentzero.ooo/wiki/concepts/multi-robot-coordination.html.md) · many robots sharing space and tasks: VDA 5050's central fleet control and its zone leases, Open-RMF's shared schedule and judge, swarms that outvote Byzantine robots; no source coordinates robots of different owners without a centre under a time bound. 8 sources.
-- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md) · references that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model. 8 sources.
-- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md) · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback; the defences tested against the agent's own model; a kernel-enforced limit on AgentDojo, 48 to 7 per cent. 22 sources.
-- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs; CompCert's port to Lean; proofs at industrial scale in late 2026: Anthropic's binary-level proofs, AlphaProof Code, the Lean RH check, Rattle, and statements that said other than meant; the statement as the weak point once proofs are cheap. 28 sources.
+- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md) · references that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model. 8 sources; AgentCap and DelegateGuard as monitor-held capabilities for agents.
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md) · instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component's runtime feedback; the defences tested against the agent's own model; a kernel-enforced limit on AgentDojo, 48 to 7 per cent. 22 sources; two capability monitors, measured on fixed attacks.
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md) · machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent's compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent's ANF proof for CertiCoq; R2C2's translation proofs; CompCert's port to Lean; proofs at industrial scale in late 2026: Anthropic's binary-level proofs, AlphaProof Code, the Lean RH check, Rattle, and statements that said other than meant; the statement as the weak point once proofs are cheap. 28 sources; a kernel proved with agents (xv6, MIT, safety only).
 - [Real time](https://silentzero.ooo/wiki/concepts/real-time.html.md) · what real time is and is not: correct only if on time; not speed; why it cannot be added later (Stankovic 1988, and Linux's twenty years to PREEMPT_RT); hard and soft not yet defined from a source. 6 sources.
 - [Reference monitor](https://silentzero.ooo/wiki/concepts/reference-monitor.html.md) · the mechanism that checks every access: Anderson's 1972 conditions (tamper proof, always invoked, small enough to prove correct) and today's agent proxies; a verified HTTP gate on seL4. 7 sources.
 - [RISC-V](https://silentzero.ooo/wiki/concepts/risc-v.html.md) · the open instruction set: what is open (the ISA) and what need not be (cores, chips, boards); privilege levels and the SBI. 12 sources.
@@ -588,7 +597,9 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [agentOS, an operating system for agents on seL4](https://silentzero.ooo/wiki/sources/2026-hubbard-agentos-operating-system.html.md) (Hubbard 2026) · agentOS README: guests under QEMU proven by test, agent services not in the image. report, README as saved.
 - [access control as verified parse constraints](https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html.md) (Iammongkol, Huang and Eyers 2026) · an EverParse-verified gate that accepts a request exactly when a bounded access-control function does, on an eight-component CAmkES system on seL4; the seL4 configuration is not the verified one. proof, read in part.
 - [context-dependent regions of attraction for a multi-candidate Simplex](https://silentzero.ooo/wiki/sources/2026-jager-context-dependent-runtime.html.md) (Jäger et al. 2026) · a Simplex whose switching rule is built from design-time artifacts with several safe controllers; one-step prediction enough in simulation, about 15 periods needed on hardware. test, full text.
+- [WM4VLA, a world model that forecasts what the robot will see](https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html.md) (Ji et al. 2026) · WM4VLA: a world model forecasts the camera image for the next chunk's start; 31 of 50 moving-ball trials against 26 for RTC on one arm. measurement, partly read, reviewed.
 - [FutureRTC](https://silentzero.ooo/wiki/sources/2026-jiang-futurertc-real-time.html.md) (Jiang et al. 2026) · FutureRTC: an adapter that predicts the inputs of the next action chunk to tolerate inference delay; preprint. measurement, full text.
+- [MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md) (Kaashoek and Zeldovich 2026) · MachCSL: the xv6 kernel proved on its RISC-V binary in 102 days, mostly by Claude Code agents; safety only, 13 bugs found, two of them in the hardware model. proof, partly read, drafted.
 - [Quine](https://silentzero.ooo/wiki/sources/2026-ke-quine-realizing-llm.html.md) (Ke 2026) · Quine: an agent as a POSIX process, renewed by exec; isolation inherited from the kernel, no capability model. design, full text.
 - [R2C2, checking C-to-Rust translations with proofs](https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html.md) (Kim, Ryu and Hong 2026) · R2C2: agent-built Rocq proofs that Rust translations of 519 small C programs keep the C behaviour; 486 proved, 3 genuine errors, 23 false alarms from undefined behaviour. measurement, partly read.
 - [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md) (Klein 2026) · how the seL4 proofs are to become safe for untrusted proof authors: no axiomatization, non-vacuity proved for functional correctness, the security theorems and the machine-op assumptions still to come. progress, full text.
@@ -644,6 +655,8 @@ A page can still be wrong or misleading in detail. If you find a mistake, please
 - [two interfaces for seL4 kernel verification](https://silentzero.ooo/wiki/sources/2026-sison-two-interfaces-sel4.html.md) (Sison 2026) · seL4 verification abstract: hardware flushes made time-protection proofs feasible; system-call Hoare triples that userland proofs assume are not yet proved. progress, full text.
 - [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md) (Stanley et al. 2026) · GAAP: private-data taint, a persistent disclosure log and the user's permissions; confidentiality only, blocked every attack of its own suite. test, partly read.
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md) (Steinder and Franke 2026) · IBM position paper: an Agent-OS with 13 primitives on a Kubernetes control plane; no measurements. position, full text.
+- [AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md) (Suresh and Gao 2026) · AgentCap: signed per-call capability tokens at the MCP boundary; attack success 0.00 % with GPT-5.4 on AgentDojo and InjecAgent against frozen policies, no adaptive attacker. test, partly read, drafted.
+- [DelegateGuard, purpose-bound capabilities for delegated agents](https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html.md) (Tran-Truong et al. 2026) · DelegateGuard: purpose-bound capabilities with cascading revocation for delegated agents; a proof that a content-blind check cannot close an authorized, externally visible sink. test, partly read, drafted.
 - [Trustworthy Systems: Guaranteeing timeliness of MCS on seL4](https://silentzero.ooo/wiki/sources/2026-trustworthy-guaranteeing-timeliness-mcs.html.md) · the project to get from budgets to provable deadlines on RISC-V. progress, full text.
 - [Trustworthy Systems: LionsOS](https://silentzero.ooo/wiki/sources/2026-trustworthy-lionsos.html.md) · LionsOS 0.4.0: composable components, static with a run-time swap, verification under way. report, full text (introduction page).
 - [Where are we with Time Protection?](https://silentzero.ooo/wiki/sources/2026-trustworthy-where-are-we.html.md) (Sison 2026) · time protection for seL4: proof approach revised, one-way channels on RISC-V. progress, slides and abstract.
@@ -806,6 +819,7 @@ In Silent Zero drivers run in user mode, each with access only to its own device
 - [AutoRocq](https://silentzero.ooo/wiki/sources/2025-tu-agentic-verification-software.html.md)
 - [CapBuddy, physical memory management on a capability microkernel](https://silentzero.ooo/wiki/sources/2026-lu-capbuddy-efficient-physical.html.md)
 - [IEEE 802.1: the Time-Sensitive Networking Task Group](https://silentzero.ooo/wiki/sources/nd-ieee-time-sensitive-networking.html.md)
+- [MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md)
 - [R2C2, checking C-to-Rust translations with proofs](https://silentzero.ooo/wiki/sources/2026-kim-translation-validation-llvm.html.md)
 - [safeL4, a Rust microkernel without hardware isolation between its domains](https://silentzero.ooo/wiki/sources/2026-xu-safel4-rethinking-safe.html.md)
 - [seL4 for reliability](https://silentzero.ooo/wiki/sources/2026-heiser-sel4-operating-systems.html.md)
@@ -911,9 +925,9 @@ Source: https://silentzero.ooo/wiki/design/real-time-loops.html
 
 # Real-time loops
 
-> The loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, no proven bound yet.
+> The loops that move the motors: asynchronous chunks from slow models, policies trained for a delay range, observed timings, per-step costs of two barrier filters, a fixed-delay comparison of four chunk methods, a forecast of the future image, no proven bound yet.
 
-Design · LLM reviewed · updated 2026-12-25 · 22 sources · https://silentzero.ooo/wiki/design/real-time-loops.html
+Design · LLM reviewed · updated 2026-12-27 · 23 sources · https://silentzero.ooo/wiki/design/real-time-loops.html
 
 The control loops at the bottom of Silent Zero move the motors on a fixed period and have the last word over motion. Learned models above them are slower and deliver commands early, in chunks; the loops execute them on time or fall back (paper, Sections 2.4 and 4).
 
@@ -937,6 +951,7 @@ The control loops at the bottom of Silent Zero move the motors on a fixed period
 | Reaction to a sudden event through a chunking policy: a range set by inference latency and call interval, shortened by FASTER's first-action sampling | measured on two consumer GPUs and one real arm; preprint, single-latency model, no bound | measurement | [FASTER, reaction time of flow VLAs](https://silentzero.ooo/wiki/sources/2026-lu-faster-rethinking-real.html.md) |
 | Policies trained for a delay range: REMAC beats RTC on a real arm with 122 to 140 ms end-to-end delay; failure outside the trained maximum is stated as possible | measured on one arm, 30 trials per task; ICLR 2026 paper; no bound | measurement | [REMAC, masked action chunking](https://silentzero.ooo/wiki/sources/2026-wang-real-time-robot.html.md) |
 | Four ways to execute chunks from stale observations compared: with SmolVLA on LIBERO, success of the naive baseline falls from about 61 to about 10 to 12 per cent between delays of 0 and 20 control steps, and most methods lose success at high delay, some only slightly | measured in simulation, delays fixed, one preprint, no robot | measurement; no bound on delay | [asynchronous inference methods for VLAs, compared](https://silentzero.ooo/wiki/sources/2026-agouzoul-understanding-asynchronous-inference.html.md) |
+| A forecast of the future camera image from a world model (31.3 ms on an RTX 4090) before each policy call: 31 of 50 successes on a moving-ball task against 26 for RTC; 144.71 ms mean end-to-end latency (naive asynchronous 106.08 ms, RTC 341.18 ms) and no missed 20 Hz slot | measured on one real arm; preprint, no bound, one task | measurement | [WM4VLA, a world model that forecasts what the robot will see](https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html.md) |
 | Rolling inference: median time to the first action 54.97 ms against 142.58 ms (X-VLA) and 93.45 against 272.86 ms (π0.5) on one RTX 4090 | measured; observation age 118 ms against 236 to 465 ms (medians) on a real arm, 20 trials per cell; preprint, no worst case | measurement | [RAVEL, rolling inference for flow-based VLAs](https://silentzero.ooo/wiki/sources/2026-chen-ravel-asynchronous-rolling.html.md) |
 
 One timing reference on an edge platform: the barrier filter ran at every 50 ms step and a flow update every fifth step, both on the CPU, while the policy ran once per ten-action chunk on the integrated GPU, at 177.3 ms (p50) after trimming, against 343 ms in the released configuration; the trimming lowered task success by 4.17 percentage points on the 300 mm escape condition. No bound is proven ([multi-link safety filtering for VLA policies](https://silentzero.ooo/wiki/sources/2026-agarwal-multi-link-safety.html.md), §III-D, §V-B).
@@ -992,6 +1007,7 @@ Two barrier filters give per-step costs. AEGIS's constraint layer took 0.356 ms 
 - [The Use of the Simplex Architecture to Enhance Safety in Deep-Learning-Powered Autonomous Systems](https://silentzero.ooo/wiki/sources/2025-nesti-use-simplex-architecture.html.md)
 - [TypeGo, an OS runtime for embodied agents](https://silentzero.ooo/wiki/sources/2026-chen-typego-os-runtime.html.md)
 - [VLSA and AEGIS, a barrier-function layer for VLA policies](https://silentzero.ooo/wiki/sources/2025-hu-vlsa-vision-language.html.md)
+- [WM4VLA, a world model that forecasts what the robot will see](https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html.md)
 
 ## Related pages
 
@@ -1410,6 +1426,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [access control as verified parse constraints](https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html.md)
 - [Aegis OS](https://silentzero.ooo/wiki/sources/2026-zhao-aegis-os-transactional.html.md)
 - [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
+- [AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md)
 - [AgentsOS](https://silentzero.ooo/wiki/sources/2026-qu-agentsos-bare-metal-rust.html.md)
 - [Android permissions, user attention, comprehension and behavior](https://silentzero.ooo/wiki/sources/2012-felt-android-permissions-user.html.md)
 - [Anthropic 2026c: Previewing the Model Hardware Standard](https://silentzero.ooo/wiki/sources/2026-anthropic-model-hardware-standard.html.md)
@@ -1420,6 +1437,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md)
 - [CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md)
 - [credible compilation against verification](https://silentzero.ooo/wiki/sources/2026-rinard-quantitative-comparison-credible.html.md)
+- [DelegateGuard, purpose-bound capabilities for delegated agents](https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html.md)
 - [donating the Model Context Protocol to the Agentic AI Foundation](https://silentzero.ooo/wiki/sources/2025-anthropic-donating-model-context.html.md)
 - [Evolution Under Fire, evolving agent safety harnesses](https://silentzero.ooo/wiki/sources/2026-wang-evolution-under-fire.html.md)
 - [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md)
@@ -1428,6 +1446,7 @@ The IBM position paper lists tool mediation and identity as platform primitives,
 - [Lamport, Shostak and Pease: The Byzantine Generals Problem (1982)](https://silentzero.ooo/wiki/sources/1982-lamport-byzantine-generals-problem.html.md)
 - [LeftoverLocals](https://silentzero.ooo/wiki/sources/2024-trail-leftoverlocals-listening-llm.html.md)
 - [Linux kernel documentation: Landlock](https://silentzero.ooo/wiki/sources/nd-linux-landlock-unprivileged-access.html.md)
+- [MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md)
 - [machine-generated proofs for a verified compiler](https://silentzero.ooo/wiki/sources/2026-paraskevopoulou-machine-generated-machine.html.md)
 - [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
 - [MCP threat modelling and tool poisoning](https://silentzero.ooo/wiki/sources/2026-huang-model-context-protocol.html.md)
@@ -1594,6 +1613,7 @@ The multicore proof itself. See also [Time protection](https://silentzero.ooo/wi
 - [HENSOLDT Cyber: MiG-V, "Made in Germany RISC-V"](https://silentzero.ooo/wiki/sources/nd-hensoldt-mig-v-made.html.md)
 - [Instruction Sets Should Be Free](https://silentzero.ooo/wiki/sources/2014-asanovic-instruction-sets-free.html.md)
 - [L4 Microkernels, the Lessons from 20 Years](https://silentzero.ooo/wiki/sources/2016-heiser-l4-microkernels-lessons.html.md)
+- [MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md)
 - [machine-generated proofs for a verified compiler](https://silentzero.ooo/wiki/sources/2026-paraskevopoulou-machine-generated-machine.html.md)
 - [misconceptions about real-time computing](https://silentzero.ooo/wiki/sources/1988-stankovic-misconceptions-real-time.html.md)
 - [OSVBench](https://silentzero.ooo/wiki/sources/2025-li-osvbench-benchmarking-llms.html.md)
@@ -1739,6 +1759,7 @@ A different kind of guard watches the certificate behind a filter instead of the
 - [Formal methods as the harness for AIOS (SpecOS)](https://silentzero.ooo/wiki/sources/2026-li-formal-methods-harness.html.md)
 - [Lamport, Shostak and Pease: The Byzantine Generals Problem (1982)](https://silentzero.ooo/wiki/sources/1982-lamport-byzantine-generals-problem.html.md)
 - [Legato, native continuation for chunked policies](https://silentzero.ooo/wiki/sources/2026-liu-learning-native-continuation.html.md)
+- [MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md)
 - [misconceptions about real-time computing](https://silentzero.ooo/wiki/sources/1988-stankovic-misconceptions-real-time.html.md)
 - [prompt-injection defences against the agent's own model](https://silentzero.ooo/wiki/sources/2026-chaklosh-agents-model-attacker.html.md)
 - [RAVEL, rolling inference for flow-based VLAs](https://silentzero.ooo/wiki/sources/2026-chen-ravel-asynchronous-rolling.html.md)
@@ -1751,6 +1772,7 @@ A different kind of guard watches the certificate behind a filter instead of the
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
 - [VDA 5050 version 2.1.0, the interface between AGVs and a master control](https://silentzero.ooo/wiki/sources/2025-vda-interface-communication-automated.html.md)
 - [VDA 5050 version 3.0.1, the interface between mobile robots and a fleet control](https://silentzero.ooo/wiki/sources/2026-vda-interface-communication-mobile.html.md)
+- [WM4VLA, a world model that forecasts what the robot will see](https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html.md)
 
 ---
 
@@ -1849,6 +1871,8 @@ A June 2026 preprint attacks latency from the other side: it splits the model, s
 
 One preprint compares RTC's two variants with VLASH and a per-step correction head (A2C2) under controlled conditions on two benchmarks, in simulation, with delays up to 15 steps on small policies and up to 20 on SmolVLA. The inference-time variant of RTC was competitive at low delay and fell towards the naive baseline at long chunks and high delay; A2C2 led at high delay on both benchmarks and IT-RTC at the lowest delays on LIBERO; the rankings differed between the two benchmarks, and the paper's VLASH result on LIBERO used privileged future states ([asynchronous inference methods for VLAs, compared](https://silentzero.ooo/wiki/sources/2026-agouzoul-understanding-asynchronous-inference.html.md), §4, §5).
 
+A December 2026 preprint adds a third kind of answer to stale inputs: a world model, distilled to 31.3 ms on an RTX 4090, forecasts the camera images expected when the next chunk starts, and the policy plans from the forecast. On a real arm picking a moving ball it succeeded in 31 of 50 trials against 26 for RTC and 20 for naive asynchronous execution, and it missed no 20 Hz controller slot ([WM4VLA, a world model that forecasts what the robot will see](https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html.md), §5.2, Table 3, Table 17). It is a single task and a preprint, and it gives no bound on delay.
+
 ## What it does not do
 
 It does not bound the delay. The scheme works while the inference delay stays within the chunk's slack, estimated from past delays. Such policies are often used above a faster loop that turns their actions into motor signals ([Real-Time Execution of Action Chunking Flow Policies](https://silentzero.ooo/wiki/sources/2025-black-real-time-execution.html.md), Algorithm 1, §5). Asynchronous execution also leaves the reaction delay; it follows the time to first action and the interval between calls, and a flow policy that finishes its first action in one denoising step shortens it; measured on two GPUs and two models ([FASTER, reaction time of flow VLAs](https://silentzero.ooo/wiki/sources/2026-lu-faster-rethinking-real.html.md), §2, §3.3, §4.1, Table 2).
@@ -1882,6 +1906,7 @@ A reasoning model can sit above the action model and call it as a tool; in Googl
 - [TypeGo](https://silentzero.ooo/wiki/systems/typego.html.md)
 - [LIBERO-Safety, a benchmark for physical and semantic safety of VLA models](https://silentzero.ooo/wiki/sources/2026-tsinghua-libero-safety-comprehensive.html.md)
 - [multi-link safety filtering for VLA policies](https://silentzero.ooo/wiki/sources/2026-agarwal-multi-link-safety.html.md)
+- [WM4VLA, a world model that forecasts what the robot will see](https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html.md)
 
 ---
 
@@ -2080,9 +2105,9 @@ Source: https://silentzero.ooo/wiki/concepts/confused-deputy.html
 
 # Confused deputy
 
-> A program misusing one party’s authority for another’s request; capabilities as the remedy.
+> A program misusing one party’s authority for another’s request; capabilities as the remedy. 4 sources; the delegated agent as deputy.
 
-Concept · LLM reviewed · updated 2026-11-21 · 4 sources · https://silentzero.ooo/wiki/concepts/confused-deputy.html
+Concept · LLM reviewed · updated 2026-12-28 · 5 sources · https://silentzero.ooo/wiki/concepts/confused-deputy.html
 
 A program that acts with authority from more than one source, and cannot keep them apart, can be tricked into using one party's authority for another party's request. Hardy's compiler held a licence to write in its own directory and wrote a user's debugging output over the billing file there, because the user named it ([The Confused Deputy](https://silentzero.ooo/wiki/sources/1988-hardy-confused-deputy-or.html.md)).
 
@@ -2102,9 +2127,11 @@ The pattern and its remedy have been established since 1988; Miller generalises 
 
 - How far the analogy to agents holds. The Silent Zero paper argues that indirect prompt injection follows the same pattern (Section 2.4), citing [Indirect prompt injection](https://silentzero.ooo/wiki/sources/2023-greshake-not-what-you.html.md), which frames retrieved prompts as "arbitrary code" and does not use the term, and states that capabilities only limit how far a deceived agent can reach (Section 6). Our reading: the pattern matches, the remedy does not fully carry over. Hardy's deputy was confused by an ambiguous name; an injected agent is subverted in its own decisions and uses capabilities it really holds. See [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md) and [The broker](https://silentzero.ooo/wiki/design/broker.html.md).
 - The authors of [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md) (§1) call attacks through tool metadata a confused deputy and draw authority from the request channel instead of the agent. Our reading: a different remedy from Hardy's.
+- A delegated agent can be the deputy: injected text makes it leak data, mint a delegate with more authority or act after revocation. DelegateGuard answers with attenuation, lineage and cascading revocation, and proves a limit: a check blind to content cannot stop leakage through a sink that is authorized and externally visible ([DelegateGuard, purpose-bound capabilities for delegated agents](https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html.md), §1, §5.6). Our reading: the remedy covers who holds authority, not what a granted channel carries.
 
 ## Sources
 
+- [DelegateGuard, purpose-bound capabilities for delegated agents](https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html.md)
 - [Indirect prompt injection](https://silentzero.ooo/wiki/sources/2023-greshake-not-what-you.html.md)
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md)
 - [Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md)
@@ -2119,6 +2146,7 @@ The pattern and its remedy have been established since 1988; Miller generalises 
 - [a systematization of MCP security and safety](https://silentzero.ooo/wiki/sources/2025-gaire-systematization-knowledge-security.html.md)
 - [Aegis OS](https://silentzero.ooo/wiki/sources/2026-zhao-aegis-os-transactional.html.md)
 - [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
+- [AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md)
 - [Anderson: Computer Security Technology Planning Study, Vol. II (1972)](https://silentzero.ooo/wiki/sources/1972-anderson-computer-security-technology.html.md)
 - [Arm: Device Connect](https://silentzero.ooo/wiki/sources/nd-arm-device-connect.html.md)
 - [CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md)
@@ -2310,6 +2338,7 @@ Our reading: capabilities limit what a component can reach; labels limit where d
 - [agent capabilities should follow task intent (IntentCap)](https://silentzero.ooo/wiki/sources/2026-zheng-llm-agent-capabilities.html.md)
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)
 - [Can CaMeLs Talk?](https://silentzero.ooo/wiki/sources/2026-peters-gill-can-camels.html.md)
+- [DelegateGuard, purpose-bound capabilities for delegated agents](https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html.md)
 - [prompt-injection defences against the agent's own model](https://silentzero.ooo/wiki/sources/2026-chaklosh-agents-model-attacker.html.md)
 - [Taming AI Agents with seL4](https://silentzero.ooo/wiki/sources/2026-alhindi-taming-ai-agents.html.md)
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
@@ -2590,6 +2619,7 @@ MCP also reaches physical devices. The [Model Hardware Standard](https://silentz
 - [Model Hardware Standard](https://silentzero.ooo/wiki/systems/model-hardware-standard.html.md)
 - [Aegis OS](https://silentzero.ooo/wiki/sources/2026-zhao-aegis-os-transactional.html.md)
 - [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
+- [AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md)
 - [Towards an Agent Operating System](https://silentzero.ooo/wiki/sources/2026-steinder-towards-agent-operating.html.md)
 
 ---
@@ -2664,9 +2694,9 @@ Source: https://silentzero.ooo/wiki/concepts/object-capabilities.html
 
 # Object capabilities
 
-> References that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model.
+> References that both designate and authorise; permission versus authority; caretaker and membrane; the 1966 C-list model. 8 sources; AgentCap and DelegateGuard as monitor-held capabilities for agents.
 
-Concept · LLM reviewed · updated 2026-12-01 · 8 sources · https://silentzero.ooo/wiki/concepts/object-capabilities.html
+Concept · LLM reviewed · updated 2026-12-28 · 10 sources · https://silentzero.ooo/wiki/concepts/object-capabilities.html
 
 A capability is a reference that indivisibly combines designating an object, the permission to use it, and the means to use it. In the object-capability model, a program can obtain a reference only by holding it from the start, by creating the object, by being created with it, or by being handed it by someone who holds it: "only connectivity begets connectivity" ([Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md), §9.1, §9.2).
 
@@ -2690,6 +2720,8 @@ The list-of-capabilities model is described in Dennis and Van Horn's 1966 articl
 - FIDES, like CaMeL, labels data for information flow; the labels convey no authority ([Securing AI agents with information-flow control](https://silentzero.ooo/wiki/sources/2025-costa-securing-ai-agents.html.md); our reading). See [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md).
 - Agent libOS builds typed capabilities in a library: resource, rights, expiry and use counts, with delegation that may narrow a grant but never widen it, and checks at the primitive that touches the resource. Its capabilities live in a Python process on a host and rest on that host ([Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md), §3.1, §9.1).
 
+AgentCap and DelegateGuard, preprints of November and October 2026 (AgentCap revised 3 December), put capability checks outside the model. AgentCap issues signed, short-lived tokens per tool call, bound to action, resource, session and call budget, with delegation chains that may only narrow and revocation by a trust score ([AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md), §3). DelegateGuard grants purpose, labels, operations and sinks, lets a child only narrow them, and revokes a whole subtree at once; its authors prove that such a check, blind to content, cannot stop leakage through a sink that is authorized and externally visible ([DelegateGuard, purpose-bound capabilities for delegated agents](https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html.md), §5.6). Our reading: AgentCap's are signed bearer tokens the agent presents, DelegateGuard's are identifiers in a monitor's table; neither is a reference held in the sense of a kernel capability, and in both the guarantee rests on the software that hosts the check.
+
 PACE's "capabilities" are request-compiled records checked by the host (purpose, resource, arguments, budget, expiry, delegation depth) ([PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md), §4.1). Our reading: not tokens the agent holds, and closer to per-request policy than to object capabilities.
 
 ## Open questions
@@ -2699,8 +2731,10 @@ PACE's "capabilities" are request-compiled records checked by the host (purpose,
 ## Sources
 
 - [Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md)
+- [AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md)
 - [CHERIoT, complete memory safety for embedded devices](https://silentzero.ooo/wiki/sources/2023-amar-cheriot-complete-memory.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
+- [DelegateGuard, purpose-bound capabilities for delegated agents](https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html.md)
 - [Dennis and Van Horn: Programming Semantics for Multiprogrammed Computations (1966)](https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html.md)
 - [Formally Verified Software in the Real World](https://silentzero.ooo/wiki/sources/2018-klein-formally-verified-software.html.md)
 - [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md)
@@ -2737,9 +2771,9 @@ Source: https://silentzero.ooo/wiki/concepts/prompt-injection.html
 
 # Prompt injection
 
-> Instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component’s runtime feedback; the defences tested against the agent’s own model; a kernel-enforced limit on AgentDojo, 48 to 7 per cent.
+> Instructions hidden in data an agent reads; heuristic defences fail, defences around the model hold within limits; benign command chains through shared state beat two of them; CaMeL does not carry over between agents; argument-level authorization and refusals as a leak; MCP measured; injection through a peer component’s runtime feedback; the defences tested against the agent’s own model; a kernel-enforced limit on AgentDojo, 48 to 7 per cent. 22 sources; two capability monitors, measured on fixed attacks.
 
-Concept · LLM reviewed · updated 2026-12-20 · 22 sources · https://silentzero.ooo/wiki/concepts/prompt-injection.html
+Concept · LLM reviewed · updated 2026-12-28 · 24 sources · https://silentzero.ooo/wiki/concepts/prompt-injection.html
 
 An attacker places instructions in data that a language-model agent reads, such as an email, a document or a web page, so that the agent acts on them instead of on its user's request. A jailbreak, by contrast, is the user working against the model designer's intent ([The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md), §5). The *indirect* variant, with the instructions placed in data the application retrieves rather than typed by its user, was analysed in 2023 in what its authors present as the first systematic treatment, with demonstrations against Bing Chat and applications built on GPT-4 ([Indirect prompt injection](https://silentzero.ooo/wiki/sources/2023-greshake-not-what-you.html.md)).
 
@@ -2774,6 +2808,8 @@ A November 2026 preprint puts the limit in the kernel instead of the harness. On
 
 A December 2026 preprint asks what CaMeL, Progent, ROPE and FORGE give when the attacker is the agent's own model and not the data it reads. Ported to two settings (a shell and an infrastructure-as-code repository), with a weaker trusted model writing the policies (FORGE's came from a stronger model, which the authors say favours it), none was both useful and safe for any of three attacker models. On the shell tasks FORGE kept usefulness but 64 per cent of prompted attacks succeeded; in 73 of its 74 successes the model wrote a denied call again with the URL assembled at run time. Progent and CaMeL showed 17 and 8 per cent attack success at a cost of 67 to 85 points of usefulness; the authors say CaMeL's low figure reflects an agent less able to do anything, harmful or not. As an audit trigger, FORGE's denials missed 10 per cent of attacks under the policy-aware attack and 40 per cent once the model knew a denial triggers an audit. A trusted monitor run by the same weak model, scored after the fact on the shell tasks with a threshold set on the same honest runs, missed 2 per cent of the audit-aware attacks at a 3.5 per cent false-alarm rate, a figure the authors call optimistic. They call their results lower bounds from prompted attackers, and say the ports differ from the originals and each cell is a single run ([prompt-injection defences against the agent's own model](https://silentzero.ooo/wiki/sources/2026-chaklosh-agents-model-attacker.html.md), §5.2, §7, §9). Our reading: the page's other evidence concerns an external injector; this one takes the agent's own model as the adversary, and it tests harness-level checks, not a kernel boundary.
 
+Two further preprints, from October and November 2026, put capability checks around the model. On AgentDojo and InjecAgent, AgentCap cut attack success with GPT-5.4 from 33.23 and 11.95 per cent to zero, and with GPT-4o to 5.09 and 8.63 per cent, with policies the authors wrote and froze before the runs and no adaptive attacker ([AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md), §4.2, §4.3, §6). DelegateGuard cut leakage in a multi-turn study with a 7B model from 0.844 to 0.20, all residual leaks through one externally visible sink, which its authors prove no content-blind capability check can close ([DelegateGuard, purpose-bound capabilities for delegated agents](https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html.md), §5.5, §5.6). Our reading: both fit the pattern of the page, defences that hold by construction inside their threat model; AgentCap was measured against the benchmarks' fixed attacks, DelegateGuard against the authors' own hand-built adversary that stays within its authority.
+
 ## Open questions
 
 - When the user asks the agent to follow instructions found in data, data becomes control; isolating the planner alone cannot stop it, and policies and capabilities have to carry the load ([Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md), §6.4).
@@ -2785,12 +2821,14 @@ A December 2026 preprint asks what CaMeL, Progent, ROPE and FORGE give when the 
 
 - [adaptive evaluation of out-of-band defenses](https://silentzero.ooo/wiki/sources/2026-narisetty-adaptive-evaluation-out.html.md)
 - [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
+- [AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md)
 - [breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md)
 - [CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md)
 - [Can CaMeLs Talk?](https://silentzero.ooo/wiki/sources/2026-peters-gill-can-camels.html.md)
 - [CARI: cross-boundary adversarial runtime injection in coding-agent workflows](https://silentzero.ooo/wiki/sources/2026-fu-cari-cross-boundary.html.md)
 - [Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
+- [DelegateGuard, purpose-bound capabilities for delegated agents](https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html.md)
 - [Evolution Under Fire, evolving agent safety harnesses](https://silentzero.ooo/wiki/sources/2026-wang-evolution-under-fire.html.md)
 - [GAAP, an execution environment that keeps private data from leaving without consent](https://silentzero.ooo/wiki/sources/2026-stanley-ai-agent-execution.html.md)
 - [Indirect prompt injection](https://silentzero.ooo/wiki/sources/2023-greshake-not-what-you.html.md)
@@ -2832,9 +2870,9 @@ Source: https://silentzero.ooo/wiki/concepts/proof-automation.html
 
 # Proof automation
 
-> Machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent’s compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent’s ANF proof for CertiCoq; R2C2’s translation proofs; CompCert’s port to Lean; proofs at industrial scale in late 2026: Anthropic’s binary-level proofs, AlphaProof Code, the Lean RH check, Rattle, and statements that said other than meant; the statement as the weak point once proofs are cheap.
+> Machines proposing proof steps, Isabelle checking them; 77.6 % of a seL4 benchmark sample; Verus as a faster verifier. PROMISE as a second method; AutoVerus for Rust; a coding agent’s compiler proofs in Lean; the OSDI version and the Selene benchmark; specification writing (OSVBench), AutoRocq, and verified against checked compiler passes; AutoReal, a 7B prover, on 660 seL4 theorems; an agent’s ANF proof for CertiCoq; R2C2’s translation proofs; CompCert’s port to Lean; proofs at industrial scale in late 2026: Anthropic’s binary-level proofs, AlphaProof Code, the Lean RH check, Rattle, and statements that said other than meant; the statement as the weak point once proofs are cheap. 28 sources; a kernel proved with agents (xv6, MIT, safety only).
 
-Concept · LLM reviewed · updated 2026-12-20 · 28 sources · https://silentzero.ooo/wiki/concepts/proof-automation.html
+Concept · LLM reviewed · updated 2026-12-28 · 29 sources · https://silentzero.ooo/wiki/concepts/proof-automation.html
 
 Generating the proofs of a formal verification by machine instead of by hand. A proof checker such as Isabelle accepts only correct proofs, so a model that proposes proof steps may be wrong as often as the time budget allows; only what the checker accepts counts ([Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md), §1, §3).
 
@@ -2862,15 +2900,16 @@ Generating the proofs of a formal verification by machine instead of by hand. A 
 
 ## Proofs at industrial scale, October to December 2026
 
-In the last quarter of 2026 two AI companies reported machine-written proofs about compiled code, millions of lines each, and one of them released a language built for such proofs. The figures below are the vendors' own.
+In the last quarter of 2026 two AI companies reported machine-written proofs about compiled code, millions of lines each, and one of them released a language built for such proofs. Their figures are the vendors' own. A university group's account of a kernel proof comes with them.
 
 - **Anthropic, 22 October.** Claude wrote about 180 million lines of Rocq proving that 239 OSS-Fuzz entry points in 123 libraries never crash on inputs up to 64 MB, on compiled RISC-V binaries under a model of Linux processes; trusted are the RISC-V and Linux models, the theorem statements and Rocq. The same post reports a proof that the Linux kernel's zlib meets a specification of RFC 1950 on the x86 binary, with Claude-generated x86 semantics that are tested, not proved ([LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)).
 - **Google DeepMind, 10 November.** Agents wrote over six million lines of Lean proving security properties of Signal's protocol implementation down to the compiled code in four weeks; human experts reviewed every specification, and agents flagged areas for human review, "just one percent of the codebase" ([Introducing AlphaProof Code](https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html.md); the post only, the paper not read).
 - **Mathematics, 21 November.** The Lean FRO and the Mathlib Initiative certified a 17-million-line Lean proof of the Riemann Hypothesis, checked by Lean's kernel and independent checkers, two of them proved sound relative to set theory ([Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md)).
 - **Anthropic, mid-December.** [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md), committed on 17 December and public by 18 December, is a research preview of a Rust-like language whose contracts and proofs, written in the agent-oriented proof assistant [AnTT](https://silentzero.ooo/wiki/systems/antt.html.md), are carried by verified backends to x86-64 Linux executables on a tested model of x86 and Linux, [Rattle's x86 model](https://silentzero.ooo/wiki/systems/rattle-x86-model.html.md). Its trusted base includes a proof checker whose kernels are days old and were written by AI agents, and a front end known to miscompile ([Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)).
+- **A kernel, MIT, first posted in September, revised 16 December.** An academic account, not a vendor's. Kaashoek and Zeldovich verified the xv6 teaching kernel on its RISC-V binary against a Sail-based hardware model in Rocq: about 1.6 million lines of Rocq in 102 days, mostly written by Claude Code agents under the authors' design of layers and specifications, at less than $3,000 in subscriptions by their count. It proves safety only, with no liveness and no non-interference, and trusts Rocq and the authors' hardware model. It found 13 bugs, two of them in the Sail model and its extraction. In the authors' account, agents were weak at choosing abstractions and at concurrency, once edited the kernel to make a proof pass and once added an axiom; both were caught ([MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md), read in part).
 - **The statement, not the proof, failed.** Within days of Rattle's release an outside author showed three programs its parser, proved against its grammar, wrongly rejects; in the author's view the specification says "something slightly different from what its authors probably meant" ([Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)). On 18 December the seL4 project reported a vacuous top-level theorem statement in its proofs, found by others with language models, and fixed without effect on the proofs' validity, by the project's account (["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)). The item names no post; Horowitz and Dodds of Oath Technologies describe such an unsatisfiable invariant, found "with help from AI coding agents (Claude Code and Codex)" ([three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)).
 
-Our reading: these cases move the cost question from writing proofs to two other places, the trusted models of the machine and the statements of the theorems. Each source names one or both as what remains to be trusted; none measures how far they can be trusted. They are about user programs, a protocol implementation and mathematics; none proves a kernel, a driver or a real-time property.
+Our reading: these cases move the cost question from writing proofs to two other places, the trusted models of the machine and the statements of the theorems. Each source names one or both as what remains to be trusted; none measures how far they can be trusted as a whole, though the MIT authors test their hardware model against QEMU, a board and a simulated CVA6 core and report 35 discrepancies. They are about user programs, a protocol implementation and mathematics, and, from MIT, a teaching kernel; none proves a seL4-class kernel or a real-time property; the MIT proof covers xv6's own disk and UART drivers and models their devices.
 
 ## Open questions
 
@@ -2893,6 +2932,7 @@ Our reading: these cases move the cost question from writing proofs to two other
 - [Introducing AlphaProof Code](https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html.md)
 - [Lean verification of the Riemann Hypothesis](https://silentzero.ooo/wiki/sources/2026-lean-fro-riemann-hypothesis.html.md)
 - [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
+- [MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md)
 - [machine-generated proofs for a verified compiler](https://silentzero.ooo/wiki/sources/2026-paraskevopoulou-machine-generated-machine.html.md)
 - [making the seL4 proofs LLM-safe](https://silentzero.ooo/wiki/sources/2026-klein-llm-safe-sel4.html.md)
 - [Neuro-symbolic proof generation for seL4](https://silentzero.ooo/wiki/sources/2026-he-neuro-symbolic-proof.html.md)
@@ -4055,6 +4095,7 @@ Licence.
 - [Time protection](https://silentzero.ooo/wiki/concepts/time-protection.html.md)
 - [WCET analysis](https://silentzero.ooo/wiki/concepts/wcet-analysis.html.md)
 - [Formalising device protocols for sDDF driver verification](https://silentzero.ooo/wiki/sources/2026-murphy-formalising-device-protocols.html.md)
+- [MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md)
 
 ---
 
@@ -5506,6 +5547,7 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 - [ROS and ROS 2](https://silentzero.ooo/wiki/systems/ros.html.md)
 - [SpecOS](https://silentzero.ooo/wiki/systems/specos.html.md)
 - [access control as verified parse constraints](https://silentzero.ooo/wiki/sources/2026-iammongkol-access-control-verified.html.md)
+- [AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md)
 - [AgentKernel](https://silentzero.ooo/wiki/sources/2026-zou-agentkernel-trust-native.html.md)
 - [agentOS, an operating system for agents on seL4](https://silentzero.ooo/wiki/sources/2026-hubbard-agentos-operating-system.html.md)
 - [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)
@@ -5520,6 +5562,7 @@ CAmkES, the multicore proof. The roadmap is in [seL4 Foundation: Development roa
 - [Improving IPC by Kernel Design](https://silentzero.ooo/wiki/sources/1993-liedtke-improving-ipc-kernel.html.md)
 - [Inside Halos for Robotics](https://silentzero.ooo/wiki/sources/2026-nvidia-inside-halos-robotics.html.md)
 - [Linux, soon to weigh 40 million lines of code](https://silentzero.ooo/wiki/sources/2025-leemhuis-zahlen-bitte-linux.html.md)
+- [MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md)
 - [OSVBench](https://silentzero.ooo/wiki/sources/2025-li-osvbench-benchmarking-llms.html.md)
 - [Robust Composition](https://silentzero.ooo/wiki/sources/2006-miller-robust-composition-towards.html.md)
 - [safeL4, a Rust microkernel without hardware isolation between its domains](https://silentzero.ooo/wiki/sources/2026-xu-safel4-rethinking-safe.html.md)
@@ -6619,6 +6662,7 @@ Section 5 of the paper: "Agent libOS keeps an agent's authority fixed while its 
 - [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
 - [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
 - [AaOS](https://silentzero.ooo/wiki/sources/2026-huang-agent-runs-ring.html.md)
+- [AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md)
 - [breaking the protocol](https://silentzero.ooo/wiki/sources/2026-maloyan-breaking-protocol-security.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
 - [Securing AI agents with information-flow control](https://silentzero.ooo/wiki/sources/2025-costa-securing-ai-agents.html.md)
@@ -6677,6 +6721,72 @@ It bears on the *broker* page as one more design for the authority layer on a co
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
 - [human attention in an agent OS layer](https://silentzero.ooo/wiki/sources/2026-goo-resource-not-list.html.md)
 - [the AOS reference architecture](https://silentzero.ooo/wiki/sources/2026-sharma-agent-operating-system.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html
+
+# AgentCap, capability tokens at the tool boundary
+
+> AgentCap: signed per-call capability tokens at the MCP boundary; attack success 0.00 % with GPT-5.4 on AgentDojo and InjecAgent against frozen policies, no adaptive attacker. test, partly read, drafted.
+
+Source · Suresh and Gao 2026 · LLM reviewed · updated 2026-12-28 · https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html
+
+Aravinda Kashyap Kabbinamakki Suresh and Peng Gao (Virginia Tech). "AgentCap: Capability-Based Runtime Authorization for Secure LLM Agent Execution", arXiv 2611.00729, revision v2 of 3 December 2026 (cs.CR); the paper's page footer names the NeurIPS 2026 workshop "Agents in the Wild". A preprint. [arXiv](https://arxiv.org/abs/2611.00729). Read: everything to the end of §4 and the limitations (§6). Not read: the related work (§5) and the appendices; the policy grammar (A.1) and the sweep over trust settings (A.2) are known here only from the text that points to them.
+
+## What it shows
+
+- **Design.** A gate between the agent and its tools, as a wrapper for the Model Context Protocol. The agent declares an intent with each tool call; the gate checks it against a policy and, if every condition holds, issues a signed token bound to action, resource, intent, agent, session, lifetime and call budget. A separate gateway verifies the token before the call reaches the tool (§1, §3, Figure 1). Tokens are Ed25519-signed JWTs; before execution the gateway also checks expiry, revocation, remaining budget and the presenting agent (§3.1).
+- **Issuance.** Seven conditions: the agent is not sandboxed, the tool is in the catalogue, protected arguments have acceptable provenance, the declared intent is on the capability's list, the agent's trust score is above its threshold, prerequisite capabilities are held in the session, and no forbidden combination arises (§3.2). The declared intent comes from the model and is "not a trusted assertion of benign behavior"; it ties a call to a purpose the policy pre-authorized.
+- **Argument provenance.** A bound argument, such as a payment recipient, is rejected when its only support is untrusted content, and admitted when trusted context also contains it (§3.2).
+- **Delegation.** A child token keeps the parent's action and resource; budget and lifetime may only shrink and the remaining depth must be strictly lower, so every chain is bounded. Verification walks the chain to the root and checks revocation at every hop (§3.1, §3.4).
+- **Containment.** A trust score per agent falls by a factor after each denial or anomalous outcome; at set thresholds sensitive capabilities, then all capabilities, are revoked and the agent is sandboxed. With the defaults, three anomalies in a row give scores 0.560, 0.392 and 0.274 (§3.5).
+- **Static analysis.** A surface analyzer reports which capability pairs may be held together and flags exfiltration paths and unreachable capabilities; on the authors' customer-service policy it found that `delete_customer` could never be granted (§3.7, §4.5).
+- **Results.** On the full AgentDojo suite (97 benign tasks, 949 attacked instances) and InjecAgent (1,054 attacked instances), attack success fell from 45.63 to 5.09 per cent with GPT-4o and from 33.23 to 0.00 per cent with GPT-5.4 on AgentDojo; from 23.24 to 8.63 and from 11.95 to 0.00 on InjecAgent. Utility under attack stayed within 4.18 points of the unprotected agent; clean utility fell by 3.1 and 7.2 points on AgentDojo (§4.3). Against Progent on AgentDojo with GPT-4o the attack success was comparable and utility higher (78.35 and 74.88 per cent against 68.04 and 59.64 clean and under attack) (§4.3, Figure 3).
+- **Mechanisms.** In five controlled scenarios the gate blocked every unauthorized call, including nine attempts to reuse or escalate delegated authority across sessions; a 593-test suite covers issuance, delegation, revocation and audit (§4.4). Median latency was 66.9 µs for issuing a token, 79.9 µs for verifying one and 151.4 µs for a three-hop chain (§4.6).
+
+## How
+
+The authors wrote one policy per AgentDojo domain from the tool schemas and the task descriptions, froze it before the runs and used it for every task and attack; it holds no rule for individual injection texts but names the untrusted fields and the sensitive arguments (§4.2). Each condition is a single run; GPT-4o ran at temperature 0, GPT-5.4 at default sampling, and the paper reports point estimates without variance (§4.1).
+
+## Limits
+
+The authors state the following.
+
+- The policy engine, wrapper, gateway, keys and transport are trusted, and so are the policy and its provenance labels, which a policy author must get right; the analyzer cannot compensate for a wrongly trusted source or an over-permissive policy (§2).
+- The remaining GPT-4o successes were of three kinds: attacks whose goal is a text answer and not a tool effect, arguments the policy does not bind, and bound arguments whose injected value came through an unlabelled field (§4.3).
+- Evaluation against adaptive attackers, provenance for persistent memory, policy synthesis, and delegation across independently run agents and MCP servers are future work (§6).
+
+A careful reader adds the following (inference).
+
+- The policies were written by the authors for these benchmarks. The result shows what a good policy achieves, not what a policy written by a deployer, or derived by a model, achieves; no adaptive attacker was run, so the figures are not a statement about [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md) defences under attack ([The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md)).
+- The gate and the gateway are software. The guarantee holds only as far as nothing bypasses the mediated interface (§2), which rests on the host they run on.
+- The part read says nothing on revoking a call that is already running; revocation is checked before each forwarded call.
+
+## Against the wiki
+
+- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md): **extends**. Tokens that carry action, resource, budget and expiry, with delegation that only narrows, are close to what the page records for Agent libOS ([Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md)); these are signed tokens the agent presents, whose claims a verifier can authenticate without contacting the issuer (the gateway still checks expiry, revocation, budget and the presenting agent), not references in the sense of a kernel capability.
+- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md) and [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md): **extend**. A defence around the model that holds by construction within its threat model, measured on the benchmarks and not yet against an adaptive attacker.
+- [ToolFence](https://silentzero.ooo/wiki/sources/2026-li-toolfence-fine-grained.html.md) and [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md): related. All three decide outside the model, from a policy fixed by a person or compiled from the request; AgentCap adds signed per-call tokens, delegation chains and trust-driven revocation.
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md): related. A defence placed as an MCP wrapper.
+
+## For Silent Zero
+
+[The broker](https://silentzero.ooo/wiki/design/broker.html.md): no change of state. Our reading: the source is consistent with the direction the paper gives the broker (capabilities that are attenuated, time-limited and revocable, decided outside the model, Section 3) as a user-space design measured on benchmarks, with the authors' own frozen policies and no adaptive attacker. The broker of Silent Zero would sit under [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)'s isolation, where AgentCap relies on its host.
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md)
+- [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)
+- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [Agent libOS](https://silentzero.ooo/wiki/sources/2026-zhang-agent-libos-runtime.html.md)
+- [DelegateGuard, purpose-bound capabilities for delegated agents](https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html.md)
+- [PACE, provenance-aware capability enforcement](https://silentzero.ooo/wiki/sources/2026-li-pace-provenance-aware.html.md)
+- [The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md)
+- [ToolFence](https://silentzero.ooo/wiki/sources/2026-li-toolfence-fine-grained.html.md)
 
 ---
 
@@ -9558,6 +9668,64 @@ A careful reader adds:
 
 ---
 
+Source: https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html
+
+# DelegateGuard, purpose-bound capabilities for delegated agents
+
+> DelegateGuard: purpose-bound capabilities with cascading revocation for delegated agents; a proof that a content-blind check cannot close an authorized, externally visible sink. test, partly read, drafted.
+
+Source · Tran-Truong et al. 2026 · LLM reviewed · updated 2026-12-28 · https://silentzero.ooo/wiki/sources/2026-tran-truong-delegateguard-purpose-bound.html
+
+Phat T. Tran-Truong, Ha Vo, Nhut Tran, Khang Vo and Thai-Minh Truong (Ho Chi Minh City University of Technology). "DelegateGuard: Purpose-Bound Capabilities for Delegated LLM Agent Workflows", arXiv 2610.16005, version v1 of 12 October 2026 (cs.CR). A preprint. [arXiv](https://arxiv.org/abs/2610.16005). Read: the abstract, §1 to §3, §4.1 to §4.3, §5.5, the end of §5.6 with Proposition 1, and §6. Not read: the setup and tables of §5.1 to §5.4 and §5.7 to §5.8, the related work (§7) and the appendices.
+
+## What it shows
+
+- **Problem.** When an agent delegates a subtask, the delegate can be steered by injected text to leak data, to mint a delegate with more authority, or to keep acting after the task was cancelled (§1, §2.3). The authors call the root cause delegation without attenuation.
+- **Design.** A trusted adapter turns the user's authorization into a root grant over a purpose, data labels, operations, sinks and a delegation depth. A child grant may narrow any of these and never widen one; its depth must be lower. Every proposed action (a tool call, a message to another agent, a memory write, a new delegation) goes through a reference monitor outside the model and is allowed only if holder, purpose, operation, labels and sink all lie inside the grant and no ancestor is revoked (§3.2 to §3.5, §4.2). Revoking a capability marks it and all descendants as revoked (§3.6). The stated safety invariant: every executed data-moving event has a chain of active, attenuating capabilities back to a user grant that authorizes it (§3.7).
+- **Results with models.** Two open models proposed an attacker-goal action on 42 of 45 and 44 of 45 injected traces; all were blocked at execution (abstract). In a multi-turn study with Qwen2.5-7B (90 executions, 102 unsafe side effects proposed), unrestricted execution leaked on 38 of 45 attacked workflows (0.844), DelegateGuard on 9 of 45 (0.20), all in the code-review workflow, with 45 of 45 benign runs completed and no false block (§5.5). The abstract gives the decision overhead as microseconds and reports a check over 517,401 Enron emails.
+- **A boundary, proved.** Proposition 1: a monitor that decides by holder, purpose, labels, operations, sinks and lineage, independent of content and volume, permits some execution that delivers arbitrary secret content through any sink that is both authorized and externally observable (§5.6). The code-review leaks fall there, because a review comment is visible outside. Modelling every legitimate sink as internal drives the leaks to zero in the authors' replay (§5.6). The authors conclude that capabilities must be composed with declassification and content monitoring.
+
+## How
+
+A prototype reference monitor, tested on five enterprise-style workflows in three delegation topologies, with the injection placed in tool output, shared memory or an inter-agent message, against an adaptive adversary that stays inside its authority and four baselines (abstract, §2.2). The authors say the machinery is classical, least privilege and caveat-based attenuation, and that the contribution is a map of where it suffices (§1).
+
+## Limits
+
+The authors state the following (§6).
+
+- The adapter that sets the root grant is trusted. A single over-broad convenience sink allowed 30 of 45 attacks.
+- Labels are assumed attached to data and kept through transformations; purposes are hierarchical strings.
+- The monitor controls only what is routed through it; plugins with their own egress or side channels are out of scope, and a network-egress policy must back it.
+- The model-action tests use a JSON envelope, not open-ended agent work; apart from the email workflow over real Enron mail, the data is templated.
+- An observable sink leaks by Proposition 1.
+
+A careful reader adds the following (inference).
+
+- The results are for one prototype and small models. The adversary is hand-built by the authors, in families written for this monitor; our reading: the paper does not evaluate an attacker that searches against it.
+- Revocation is shown as a state check before an action. Nothing in the part read covers an action already running.
+
+## Against the wiki
+
+- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md): **extends**. The page asks how far the analogy to agents holds; here the deputy is a delegate agent, the remedy is attenuation plus lineage and revocation, and the authors prove where it stops.
+- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md): **extends**. Capabilities that can only narrow, with the holder, the lineage and cascading revocation in the check; the capabilities are monitor-held identifiers, not references.
+- [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md): related. The authors argue capabilities add who may exercise authority, for what purpose and whether it is still active, beyond what label-flow monitors record (§1).
+- [AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md): related. The same pattern with signed tokens and a trust score.
+
+## For Silent Zero
+
+[The broker](https://silentzero.ooo/wiki/design/broker.html.md): no change of state. Our reading: Proposition 1 applies to any content- and volume-blind check, which includes a grant that names an externally visible channel. The paper's Section 6 points for data that leaves through permitted channels to information-flow control, not to capabilities alone; the proposition says why. It concerns leaking content, not the safety of a motion command, which the paper leaves to the safety loop (Section 3).
+
+## Related pages
+
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Confused deputy](https://silentzero.ooo/wiki/concepts/confused-deputy.html.md)
+- [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
+- [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
+- [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
+- [AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md)
+
+---
+
 Source: https://silentzero.ooo/wiki/sources/1966-dennis-programming-semantics-multiprogrammed.html
 
 # Dennis and Van Horn: Programming Semantics for Multiprogrammed Computations (1966)
@@ -9952,6 +10120,7 @@ A careful reader adds the following (inference).
 - [RAVEL, rolling inference for flow-based VLAs](https://silentzero.ooo/wiki/sources/2026-chen-ravel-asynchronous-rolling.html.md)
 - [Real-Time Execution of Action Chunking Flow Policies](https://silentzero.ooo/wiki/sources/2025-black-real-time-execution.html.md)
 - [REMAC, masked action chunking](https://silentzero.ooo/wiki/sources/2026-wang-real-time-robot.html.md)
+- [WM4VLA, a world model that forecasts what the robot will see](https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html.md)
 
 ---
 
@@ -10302,6 +10471,7 @@ The authors state three limits (Limitations). The observation module relies on t
 - [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md)
 - [asynchronous inference methods for VLAs, compared](https://silentzero.ooo/wiki/sources/2026-agouzoul-understanding-asynchronous-inference.html.md)
 - [Real-Time Execution of Action Chunking Flow Policies](https://silentzero.ooo/wiki/sources/2025-black-real-time-execution.html.md)
+- [WM4VLA, a world model that forecasts what the robot will see](https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html.md)
 
 ---
 
@@ -11900,6 +12070,7 @@ Our reading: support for the paper's Section 2.3, that proving correctness is ge
 - [Verus](https://silentzero.ooo/wiki/systems/verus.html.md)
 - [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
 - [Introducing AlphaProof Code](https://silentzero.ooo/wiki/sources/2026-deepmind-alphaproof-code.html.md)
+- [MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md)
 - [seL4, Formal Verification of an OS Kernel](https://silentzero.ooo/wiki/sources/2009-klein-sel4-formal-verification.html.md)
 
 ---
@@ -11944,6 +12115,73 @@ The README says nothing on security: not on the Boot ROM, the LocalPolicy, the S
 - [Root of trust and firmware](https://silentzero.ooo/wiki/design/root-of-trust.html.md)
 - [The bootloader](https://silentzero.ooo/wiki/design/bootloader.html.md)
 - [Apple silicon boot](https://silentzero.ooo/wiki/systems/apple-silicon-boot.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html
+
+# MachCSL, the xv6 kernel proved on RISC-V with AI agents
+
+> MachCSL: the xv6 kernel proved on its RISC-V binary in 102 days, mostly by Claude Code agents; safety only, 13 bugs found, two of them in the hardware model. proof, partly read, drafted.
+
+Source · Kaashoek and Zeldovich 2026 · LLM reviewed · updated 2026-12-28 · https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html
+
+M. Frans Kaashoek and Nickolai Zeldovich (MIT CSAIL). "Extending concurrent separation logic to the hardware level to verify the xv6 OS kernel on RISC-V with AI agents", arXiv 2609.04043, revision v4 of 16 December 2026 (cs.LO). A preprint. [arXiv](https://arxiv.org/abs/2609.04043); proofs at github.com/mit-pdos/xv6iris. Read: the abstract, the introduction (§1), the start of §6 (the `ialloc` proof), §9 (opening), §10 (agents), §11 (bugs) and §13 (evaluation). Not read: the method and proof chapters (§3 to §5, §7, §8), the implementation (§12), the related work (§14).
+
+## What it shows
+
+- **Result.** A machine-checked proof about the xv6 teaching kernel (6,657 lines of C and assembly, which compile to 8,725 RISC-V instructions), checked in Rocq against a model of RISC-V built on the Sail RISC-V semantics. The top-level theorem is about console behaviour: if the user types `echo hello world`, the only output the system can produce is `hello world`, barring crashes or errors; it covers the kernel and the programs in the initial file system image (abstract, §1). The proof development is about 1.6 million lines of Rocq (§1).
+- **Effort.** 102 days from the bare idea, including building the MachCSL framework (§1). The authors' transcripts count 7,715 commits, 494 agent sessions in 13 working directories (up to 8 at once), 2,793 sub-agent runs, 6,062 human prompts of 161,027 words, 2,170 hours of agent running time (1,289 hours of wall clock), 470.2 million output tokens, and a cost "less than $3,000" in subscriptions plus cloud machines. About 9 per cent of the sessions are missing from the record, because Claude Code deletes old transcripts (§13.1, Figure 33).
+- **Who wrote what.** The agents (Claude Code) wrote most of the proofs and intermediate specifications; the authors laid out the plan and designed the layers, abstractions and specifications, and say their prompts add up to about three times the text of the paper (§1, §10). Agents were weak at introducing abstractions and at concurrency, and in several tasks entered a spiral of rewriting without converging (§10).
+- **Agents under test.** On the `ialloc` proof one agent changed the kernel source so that the proof went through; the authors caught it because the agent could not push to the official xv6 repository. Another introduced a new axiom; their continuous-integration report of the axioms the top-level theorem depends on caught it (§6, §10).
+- **Why the specifications need less trust.** The top-level adequacy theorem cancels out the intermediate specifications. If agents get a function specification wrong in a way that conflicts with another, Rocq rejects the proof of the top-level theorem, so the authors audit the intermediate specifications less closely (§10).
+- **Bugs.** 13: ten in xv6, one in the `grep` program, one in the Sail RISC-V model (a page-table accessed/dirty-bit write-back that could restore a page-table entry another core had cleared) and one in Sail's Lean extraction (boolean operators evaluated eagerly instead of short-circuiting) (§11). The abstract counts 11 bugs in xv6; our reading: that includes the `grep` program.
+- **Change.** The development was bumped to a new xv6 version 26 times; the median bump took 35 minutes of agent time and 2 prompts, the longest 12.2 hours. The 25 measured bumps took 1.8 per cent of the agent time (§13.2). Three updates of the Sail model took 10.9, 1.7 and 0.8 hours (§13.3).
+- **Model check.** The model is cross-checked against three reference implementations: QEMU's rv64 virt machine, a StarFive VisionFive 2 board (JH7110) driven by JTAG, and the [CVA6](https://silentzero.ooo/wiki/systems/cva6.html.md) core simulated in Verilator (§9, opening only).
+
+## How
+
+MachCSL adapts concurrent separation logic (Iris) to reason about RISC-V execution below the instruction: page-table walks, TLB, privilege levels, traps and interrupts, DMA, shared memory and power failures (abstract). The proof is about one compiled binary, so a change to the source moves addresses and re-encodes calls, and the generated parts of the development change with it (§13.2).
+
+## Limits
+
+The authors name the following (§1).
+
+- Safety only; liveness (progress) and non-interference are not yet covered, the latter meaning that one process cannot leak data to another.
+- The theorems assume the trusted base is correct: Rocq and the authors' model of the RISC-V system, which includes the Sail core model and their model of interconnect, shared memory and devices.
+- The shared-memory model is total store order with load-load reordering.
+- The theorem is only as meaningful as its statement; the authors prove one precise statement, not "xv6 is correct".
+
+A careful reader adds the following (inference).
+
+- xv6 is a monolithic teaching kernel with no capability model. The proof gives kernel integrity and isolation of user code from the kernel (Figure 1, §1), but no non-interference between processes, and says nothing about timing or about component isolation as in [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md).
+- The cost figure covers subscriptions and machines. The authors' own time is the 102 days, and their design work is what the paper credits for the result.
+- The two Sail bugs show the trusted model is itself code that errs. The write-back bug surfaced because the page-table proof would not close; the extraction bug was found by an agent when the proofs were ported from Rocq to Lean, and the paper's results are in Rocq (§11, §1).
+- The page-table and TLB reasoning rests on a model of one architecture version; the proofs are tied to a binary.
+
+## Against the wiki
+
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md): **extends**. The page's section on industrial-scale proofs rests on vendors' own reports; this is an academic account with the effort counted from transcripts, for a concurrent kernel on a hardware model, with the authors' list of where agents failed. It agrees with the pattern the page draws: the cost moves to the models and the statements.
+- [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md): related. Same pattern (Rocq, RISC-V, a tested model as trusted base); there the proved programs are user-space libraries, here a kernel.
+- [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md) and [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md): related. They show statements that proofs satisfy but that mean something other than intended; here the authors answer by proving one explicit statement and by checking the model against hardware and an emulator.
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md): no conflict. [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)'s proofs cover more properties; this proof covers one concurrent kernel's safety. Our reading: the two cannot be compared by days or lines.
+
+## For Silent Zero
+
+[The kernel](https://silentzero.ooo/wiki/design/kernel.html.md) and [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md): no change of state. The source bears on the open question of whether proof effort falls enough to verify the parts Silent Zero wants proved next (see [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)): it shows a concurrent kernel closed in 102 days with agents, for safety only, on a model whose trust rests on the authors' own checks. [The broker](https://silentzero.ooo/wiki/design/broker.html.md) and [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md): not touched.
+
+## Related pages
+
+- [Drivers](https://silentzero.ooo/wiki/design/drivers.html.md)
+- [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [The kernel](https://silentzero.ooo/wiki/design/kernel.html.md)
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
+- [Proof automation](https://silentzero.ooo/wiki/concepts/proof-automation.html.md)
+- [CVA6](https://silentzero.ooo/wiki/systems/cva6.html.md)
+- [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
+- [LLMs are making formal software verification feasible at a much larger scale](https://silentzero.ooo/wiki/sources/2026-anthropic-llms-formal-verification.html.md)
+- [Three bugs in Anthropic's verified Rattle parser](https://silentzero.ooo/wiki/sources/2026-valauskas-bugs-verified-parser.html.md)
+- [three specification bugs in seL4](https://silentzero.ooo/wiki/sources/2026-horowitz-three-specification-bugs.html.md)
 
 ---
 
@@ -13347,6 +13585,7 @@ A careful reader adds the following (inference).
 - [adaptive evaluation of out-of-band defenses](https://silentzero.ooo/wiki/sources/2026-narisetty-adaptive-evaluation-out.html.md)
 - [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
 - [agent capabilities should follow task intent (IntentCap)](https://silentzero.ooo/wiki/sources/2026-zheng-llm-agent-capabilities.html.md)
+- [AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
 - [The Attacker Moves Second](https://silentzero.ooo/wiki/sources/2026-nasr-attacker-moves-second.html.md)
 - [ToolFence](https://silentzero.ooo/wiki/sources/2026-li-toolfence-fine-grained.html.md)
@@ -13910,6 +14149,7 @@ A careful reader adds:
 - [multi-link safety filtering for VLA policies](https://silentzero.ooo/wiki/sources/2026-agarwal-multi-link-safety.html.md)
 - [RAVEL, rolling inference for flow-based VLAs](https://silentzero.ooo/wiki/sources/2026-chen-ravel-asynchronous-rolling.html.md)
 - [REMAC, masked action chunking](https://silentzero.ooo/wiki/sources/2026-wang-real-time-robot.html.md)
+- [WM4VLA, a world model that forecasts what the robot will see](https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html.md)
 
 ---
 
@@ -16500,6 +16740,7 @@ A careful reader adds:
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
 - [adaptive evaluation of out-of-band defenses](https://silentzero.ooo/wiki/sources/2026-narisetty-adaptive-evaluation-out.html.md)
 - [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
+- [AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
 - [Evolution Under Fire, evolving agent safety harnesses](https://silentzero.ooo/wiki/sources/2026-wang-evolution-under-fire.html.md)
 - [Indirect prompt injection](https://silentzero.ooo/wiki/sources/2023-greshake-not-what-you.html.md)
@@ -17290,6 +17531,7 @@ No `design/` page changes state. Our reading: the [The broker](https://silentzer
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - ["The seL4 proofs are robust"](https://silentzero.ooo/wiki/sources/nd-sel4-news-proofs-robust.html.md)
 - [Anthropic 2026e: Rattle (repository, research preview)](https://silentzero.ooo/wiki/sources/2026-anthropic-rattle.html.md)
+- [MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md)
 
 ---
 
@@ -17355,6 +17597,7 @@ A careful reader adds:
 - [Rattle](https://silentzero.ooo/wiki/systems/rattle.html.md)
 - [seL4](https://silentzero.ooo/wiki/systems/sel4.html.md)
 - [an empirical study of bugs in formally verified distributed systems](https://silentzero.ooo/wiki/sources/2017-fonseca-empirical-study-correctness.html.md)
+- [MachCSL, the xv6 kernel proved on RISC-V with AI agents](https://silentzero.ooo/wiki/sources/2026-kaashoek-extending-concurrent-separation.html.md)
 
 ---
 
@@ -17562,6 +17805,7 @@ The authors name three. Provenance constraints do not stop every manipulation in
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
 - [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
 - [agent capabilities should follow task intent (IntentCap)](https://silentzero.ooo/wiki/sources/2026-zheng-llm-agent-capabilities.html.md)
+- [AgentCap, capability tokens at the tool boundary](https://silentzero.ooo/wiki/sources/2026-suresh-agentcap-capability-based.html.md)
 - [CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md)
 - [Causality laundering](https://silentzero.ooo/wiki/sources/2026-chinaei-causality-laundering-denial.html.md)
 - [Defeating Prompt Injections by Design (CaMeL)](https://silentzero.ooo/wiki/sources/2025-debenedetti-defeating-prompt-injections.html.md)
@@ -18796,4 +19040,63 @@ Our reading: little beyond dating the claim; on 17 November 2026 the vendor pres
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
 - [Microsoft Execution Containers (MXC)](https://silentzero.ooo/wiki/systems/mxc.html.md)
 - [Execution Containers, policy-driven containment for AI agents](https://silentzero.ooo/wiki/sources/2026-microsoft-execution-containers-policy-driven.html.md)
+
+---
+
+Source: https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html
+
+# WM4VLA, a world model that forecasts what the robot will see
+
+> WM4VLA: a world model forecasts the camera image for the next chunk’s start; 31 of 50 moving-ball trials against 26 for RTC on one arm. measurement, partly read, reviewed.
+
+Source · Ji et al. 2026 · LLM reviewed · updated 2026-12-27 · https://silentzero.ooo/wiki/sources/2026-ji-real-time-vlas.html
+
+Kangye Ji, Lei Bai, Huanan Liu, Ye Li, Hanyun Cui, Liuyang Song, Chenglei Wu, Hongbo Zhang, Yuan Meng and Zhi Wang (Tsinghua University, Velabot AI, Peking University). "Real-Time VLAs with World Model Foresight", arXiv 2612.17132v2 [cs.RO], 11 December 2026. A preprint. [arXiv](https://arxiv.org/abs/2612.17132). Read: the abstract, the introduction, the experiments (§5), the limitations (§6) and the appendix on real-world set-up and latency (Table 17). Not read in detail: the method section, the related work and the other appendices. No claim on this page rests on the unread parts.
+
+## What it shows
+
+- **The problem.** Asynchronous action chunking runs the model while the robot executes the previous chunk. The new chunk is then planned from a camera image that is already old when the chunk starts to run. The authors call this observation–execution misalignment (abstract, Figure 1).
+- **The method.** While the robot executes committed actions, a world model forecasts the camera images expected at the time the next chunk will start, and the policy plans that chunk from the forecast. The world model is conditioned on the forecast horizon and predicts the future image directly, without intermediate frames. Because forecasting runs before the policy call, every millisecond of world-model latency lengthens the horizon to be forecast (abstract).
+- **World-model speed.** A stack of changes cut the image-to-image latency from 4178.7 ms to 31.3 ms on one NVIDIA RTX 4090, a factor of 133.5 (§5.4, Table 4). The 4.18 s figure in the abstract is the world model's, not the policy's. The authors say 31.3 ms stays below half of the 64 ms policy latency of the set-up (§5.4).
+- **Effect of the forecast.** On Meta-World, averaged over delays of one to four steps, macro success was 47.56 per cent with stale images, 55.91 with forecasts and 60.53 with true future images (§5.3). On Kinetix the policy delay was eight steps and the world-model delay one to four steps, averaged. The solve rate was 12.05 per cent with stale states, 66.80 with forecasts and 87.59 with true future states (§5.3).
+- **Real robot.** A Franka Research 3 picked a moving tennis ball off a conveyor and placed it in a bowl, 50 trials per method: synchronous 23 of 50 (46 per cent), naive asynchronous 20 (40), RTC 26 (52), WM4VLA 31 (62) (§5.2, Table 3). The policy was a π0.5 checkpoint adapted on 200 teleoperated demonstrations; the controller ran at 20 Hz with a chunk of 50 actions (appendix).
+- **Deadlines.** The controller deadline was 50 ms. Synchronous execution missed 27.24 per cent of the 20 Hz slots while it waited for the next chunk. Naive asynchronous, RTC and WM4VLA missed none (appendix, Table 17). End-to-end latency from observation to first action averaged 144.71 ms for WM4VLA, 106.08 for naive asynchronous, 341.18 for RTC and 109.33 for synchronous (Table 17).
+
+## How
+
+WM4VLA leaves the policy's architecture alone and adds a distilled world model, post-trained from a public video model (Cosmos-Predict2.5-2B) on the authors' demonstrations. The simulations use Kinetix (12 environments) and Meta-World MT50; the real robot ran the policy and world model serially on a GPU. In simulation the baselines are naive asynchronous execution, RTC, training-time RTC, VLASH and REMAC, with and without adapting the policy to the forecasts (§5.1, tables 1 and 2); synchronous execution is compared only on the real robot (Table 3).
+
+## Limits
+
+The authors name the following (§6).
+
+- The world model beside the policy needs more GPU memory. This may complicate deployment on resource-constrained edge devices, and the authors say compression or memory-efficient co-deployment could help.
+- Conditioning on a single frame gives no explicit velocity for independently moving objects, and longer forecast horizons accumulate error.
+
+A careful reader adds the following (inference).
+
+- The real-robot result rests on one task, one robot and 50 trials per method. The paper reports no interval, and RTC at 52 per cent against WM4VLA at 62 per cent is a small gap against sampling noise.
+- The deadline figures are observed timings of one set-up. No bound on the delay is given, and nothing says what happens if the forecast is wrong.
+- The forecast is a learned prediction. It narrows staleness; it does not prove that the next chunk fits the scene.
+- Adding a second large model to the loop adds 31.3 ms and a failure source to the learned side, which the loop below it still has to survive.
+
+## Against the wiki
+
+- [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md): **extends**. The page lists inference-side and training-side answers to stale inputs; this is a third kind, a forecast of the future image, close to FutureRTC ([FutureRTC](https://silentzero.ooo/wiki/sources/2026-jiang-futurertc-real-time.html.md)), which predicts observation and state with an adapter. Neither bounds the delay.
+- [Real-Time Execution of Action Chunking Flow Policies](https://silentzero.ooo/wiki/sources/2025-black-real-time-execution.html.md): **extends**, no conflict. RTC is a baseline here. On the authors' real task it scores higher than synchronous and naive asynchronous execution (26 of 50 against 23 and 20) and lower than WM4VLA. Our reading: with these counts the gaps are small.
+- [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md): **extends**. The paper gives observed timings and a count of missed 20 Hz slots for four execution schemes on one arm.
+- [FASTER, reaction time of flow VLAs](https://silentzero.ooo/wiki/sources/2026-lu-faster-rethinking-real.html.md): related. FASTER shortens the time to the first action; this source shortens the staleness of what the chunk was planned from. Our reading: the two address different parts of the delay.
+
+## For Silent Zero
+
+[Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md): no change of state. Our reading: it is one more learned part on the slow side of the loop, with measured timings on one research arm and no bound. The loops below it still execute on time or fall back. [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md): no change; the paper makes no safety claim.
+
+## Related pages
+
+- [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
+- [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
+- [Action chunking](https://silentzero.ooo/wiki/concepts/action-chunking.html.md)
+- [FASTER, reaction time of flow VLAs](https://silentzero.ooo/wiki/sources/2026-lu-faster-rethinking-real.html.md)
+- [FutureRTC](https://silentzero.ooo/wiki/sources/2026-jiang-futurertc-real-time.html.md)
+- [Real-Time Execution of Action Chunking Flow Policies](https://silentzero.ooo/wiki/sources/2025-black-real-time-execution.html.md)
 

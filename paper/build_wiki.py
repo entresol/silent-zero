@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import changelog
 import lexicon
+import search
 import sheets
 import wiki_lint
 
@@ -37,7 +38,7 @@ GROUP_NAME = {k: n for k, n, _ in GROUPS}
 # the lexicon is the A to Z of the wiki as well: its letters stand on every wiki page (lexicon.py)
 lx, lx_problems = lexicon.collect(root)
 AZ_BAND = ('<section class="az-band" aria-label="Lexicon"><div><a class="az-title" href="/lexicon/">Lexicon</a>'
-           + lexicon.az_bar(lx, "/lexicon/") + "</div></section>")
+           + lexicon.az_bar(lx, "/lexicon/") + search.BUTTON + "</div></section>")
 STATUS = {"drafted": "Draft", "reviewed": "LLM reviewed", "doublechecked": "Human curated"}
 
 def front(text):
@@ -184,7 +185,7 @@ def page(title, head, body, crumb, path="/", description="", markdown=True, full
     with_az = in_wiki and title != "Lexicon"   # the lexicon page has its letters at the top
     if with_az:
         back += '<li><a href="/lexicon/">A to Z: Lexicon</a></li>'
-    toc = back.replace('<li>', '<li class="toc-back">') + '<li><a href="#top">↑ Top</a></li>' + "".join(
+    toc = f'<li class="toc-search">{search.BUTTON}</li>' + back.replace('<li>', '<li class="toc-back">') + '<li><a href="#top">↑ Top</a></li>' + "".join(
         f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>' for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body))
     shown = full_title if full_title else (PUBLIC_NAME + " wiki" if title == "Wiki" else title + " · " + PUBLIC_NAME + " wiki")
     return f"""<!doctype html>
@@ -223,6 +224,7 @@ def page(title, head, body, crumb, path="/", description="", markdown=True, full
 {AZ_BAND if with_az else ""}
 <footer><div><span class="about"><span>{PUBLIC_NAME} OS</span><span class="sep"> · </span><span>{"Wiki" if in_wiki else _h.escape(title)}</span><span class="sep"> · </span><span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></span><span class="links"><a href="/">Paper</a> <a href="{REPO}/tree/main/wiki">GitHub</a> <a href="https://unwritten.studio/impressum">Imprint</a></span></div></footer>
 {SCRIPT}
+{search.OPENER}
 </body>
 </html>
 """
@@ -326,7 +328,7 @@ intro = (f"This wiki gathers what the sources behind the paper show. It has a pa
          f"Wiki rules are noted [here]({REPO}/blob/main/wiki/CLAUDE.md), changes are followed [here]({REPO}/blob/main/wiki/log.md).\n\n")
 index_body = ('<p class="az-lead">Looking for a term? The <a href="/lexicon/">lexicon</a> has every concept, system and '
               'part of the design in one line, A to Z, with a link to its page. Below, systems and concepts are listed by name '
-              'and sources by year.</p>\n' + lexicon.az_bar(lx, "/lexicon/") + "\n" + to_html(intro + wikilinks(cat, "index")))
+              'and sources by year.</p>\n' + search.BUTTON + lexicon.az_bar(lx, "/lexicon/") + "\n" + to_html(intro + wikilinks(cat, "index")))
 index_head = (f'    <div class="titleblock">\n      <h1 class="name">Wiki</h1>\n'
               f'      <p class="sub">What the sources behind the paper show, page by page.</p>\n'
               f'      <p class="ver">{len(pages) - 1} pages · updated {date(pages["index"]["meta"].get("updated", "2026-01-01"))} · <a href="#how">How this wiki is made</a></p>\n    </div>')
@@ -342,7 +344,7 @@ for msg in wiki_lint.check(root):
 # the lexicon: one line per term, collected from glossary and wiki (lexicon.py); G and W lead to the longer texts
 for msg in lx_problems:
     print("lexicon:", msg, file=sys.stderr)
-lx_body = ['<div class="wide">', lexicon.az_bar(lx, ""), ""]
+lx_body = ['<div class="wide">', search.BUTTON, lexicon.az_bar(lx, ""), ""]
 for c in sorted({lexicon.letter(e) for e in lx}):
     lx_body.append(f'<h2 class="lx-letter" id="{c.lower()}">{c}</h2>\n<dl class="lexicon">')
     for e in (e for e in lx if lexicon.letter(e) == c):
@@ -475,4 +477,7 @@ nf_links = " · ".join([f'<a href="/wiki/">Wiki</a>', f'<a href="/lexicon/">Lexi
 </body>
 </html>
 """, encoding="utf-8")
+# the search over all of it (search.py), from the pages just written
+search.build(root, [(p["url"], GROUP_NAME[p["meta"]["type"]].removesuffix("s"), public(p["title"]), d, p["by"]) for _, p, d in catalogue], lx,
+             [(f"/{sheets.DATA[n]['dir']}/", sheets.DATA[n]["title"], sheets.DATA[n]["description"]) for n in sheets.NAMES])
 print(f"agents: sitemap.xml ({len(urls)} urls), llms.txt, llms-full.txt, 404.html, {len(catalogue) + 1} Markdown pages")
