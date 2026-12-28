@@ -37,6 +37,7 @@ The authors name three. Provenance constraints do not stop every manipulation in
 ## Related pages
 
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Agent authority designs](https://silentzero.ooo/wiki/concepts/agent-authority-designs.html.md)
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
 - [AGATE, a provenance-based gate for LLM agents](https://silentzero.ooo/wiki/sources/2026-zhang-agate-provenance-based.html.md)
 - [agent capabilities should follow task intent (IntentCap)](https://silentzero.ooo/wiki/sources/2026-zheng-llm-agent-capabilities.html.md)

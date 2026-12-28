@@ -53,5 +53,5 @@ Four of the eighteen build on seL4 (the three above and [[2026-alhindi-taming-ai
 
 ## Open questions
 
-- Which of them could carry a proof. Those on seL4 have a verified kernel under them in some configurations, and the agent-facing parts are not covered by that proof. See [[kernel]], [[broker]].
+- Which of them could carry a proof. Those on seL4 have a verified kernel under them in some configurations, and the agent-facing parts are not covered by that proof. See [[kernel]], [[broker]] and, for designs that do the broker's job, [[agent-authority-designs]].
 - How any of them treats a deadline. See [[real-time-loops]].

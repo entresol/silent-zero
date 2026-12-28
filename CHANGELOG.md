@@ -10,6 +10,10 @@ The site has a search. It covers the paper, the glossary, the two doors and ever
 
 ## 2026-12-28 · Site
 
+The wiki's broker page is split in two and can grow again. The broker page now says what the first broker in the slice does and what it leaves out; a new concept page, Agent authority designs, compares the published designs that decide outside the model what an agent may do, with five sources added from the wiki (AaOS, Taming AI Agents with seL4, AgentCap, DelegateGuard, Device Connect). In the lexicon, Capability broker links to its page and Broker points there. New lexicon term: Agent authority designs.
+
+## 2026-12-28 · Site
+
 The wiki ran its lint and worked in three sources: the MIT proof of the xv6 kernel on RISC-V with AI agents (MachCSL), AgentCap and DelegateGuard, two capability monitors for LLM agents. Three source pages created; four concept pages changed in substance, proof automation, object capabilities, confused deputy and prompt injection. No new lexicon terms. The lint found nothing mechanical and fixed nothing; it lists CAmkES, Heptane, Progent and AgentDojo as named on many pages without a page of their own.
 
 ## 2026-12-27 · Site

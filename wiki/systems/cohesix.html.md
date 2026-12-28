@@ -38,6 +38,7 @@ Apache-2.0, as the page's licence section says; it links a GitHub repository and
 
 - [Many robots](https://silentzero.ooo/wiki/design/many-robots.html.md)
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
+- [Agent authority designs](https://silentzero.ooo/wiki/concepts/agent-authority-designs.html.md)
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
 - [Multi-robot coordination](https://silentzero.ooo/wiki/concepts/multi-robot-coordination.html.md)
 - [agentOS](https://silentzero.ooo/wiki/systems/agentos.html.md)

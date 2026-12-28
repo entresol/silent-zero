@@ -65,6 +65,7 @@ The Silent Zero paper (Section 5) says the first designs for the broker's job ha
 - [Real-time loops](https://silentzero.ooo/wiki/design/real-time-loops.html.md)
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [The safety path](https://silentzero.ooo/wiki/design/safety-path.html.md)
+- [Agent authority designs](https://silentzero.ooo/wiki/concepts/agent-authority-designs.html.md)
 - [Agent operating systems](https://silentzero.ooo/wiki/concepts/agent-operating-systems.html.md)
 - [Information-flow control](https://silentzero.ooo/wiki/concepts/information-flow-control.html.md)
 - [Model Context Protocol](https://silentzero.ooo/wiki/concepts/model-context-protocol.html.md)

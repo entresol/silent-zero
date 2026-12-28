@@ -36,6 +36,7 @@ The authors say the 101 paths are evidence-based and not an exhaustive catalogue
 
 - [The broker](https://silentzero.ooo/wiki/design/broker.html.md)
 - [The static system](https://silentzero.ooo/wiki/design/static-system.html.md)
+- [Agent authority designs](https://silentzero.ooo/wiki/concepts/agent-authority-designs.html.md)
 - [Object capabilities](https://silentzero.ooo/wiki/concepts/object-capabilities.html.md)
 - [Prompt injection](https://silentzero.ooo/wiki/concepts/prompt-injection.html.md)
 - [CaMeLoT, a static check of an agent's plan on top of CaMeL](https://silentzero.ooo/wiki/sources/2026-nikolaou-camelot-camel-orchestrated.html.md)
