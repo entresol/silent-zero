@@ -232,3 +232,4 @@ Systems and sources the wiki will need that the pool lacks. They go into the poo
 - [x] 2026-kaashoek-extending-concurrent-separation (added to the pool 2026-12-28 and worked in the same day)
 - [x] 2026-suresh-agentcap-capability-based (added to the pool 2026-12-28 and worked in the same day)
 - [x] 2026-tran-truong-delegateguard-purpose-bound (added to the pool 2026-12-28 and worked in the same day)
+- [x] 2026-carvalho-presage-predictive-rerouting (added to the pool 2026-12-30 and worked in the same day)
