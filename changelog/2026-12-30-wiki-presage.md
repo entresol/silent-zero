@@ -1,0 +1,3 @@
+## 2026-12-30 · Site
+
+One source worked in, added to the research pool today: PRESAGE (Carvalho et al., arXiv 2612.14886), a control-barrier-function layer that protects every link of a robot arm under a frozen generative or vision-language-action policy. One source page created. Changed in substance: the concept page on control barrier functions and the barrier-filter paragraph of the safety-path design page, which now say what the filter proves, under which premises, and where collisions return (with simulated perception). No new lexicon terms. The backlog waited: twelve questions for the team are open.
